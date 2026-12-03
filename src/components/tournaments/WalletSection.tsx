@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { useArena } from '../../context/ArenaContext';
 import { useCountUp } from '../../hooks/useCountUp';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { soundEngine } from '../../utils/soundEngine';
 import { ChamferBox } from '../ui/ChamferBox';
 import { SectionHeader } from '../ui/SectionHeader';
 import styles from './WalletSection.module.css';
@@ -15,22 +16,30 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
   const { wallet, currentUser } = data;
   const reducedMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 72, gy: 24 });
+  const [hidden, setHidden] = useState(false);
 
   const animBalance = useCountUp(wallet.balance, sectionRef, 950);
 
   const handleCardMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (reducedMotion || !isDesktop || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: Number((-ny * 5).toFixed(2)),
-      ry: Number((nx * 6).toFixed(2)),
+      rx: Number((-(py - 0.5) * 7).toFixed(2)),
+      ry: Number(((px - 0.5) * 9).toFixed(2)),
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
     });
   };
 
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+  const resetTilt = () => setTilt({ rx: 0, ry: 0, gx: 72, gy: 24 });
+
+  const togglePrivacy = () => {
+    soundEngine.playClick();
+    setHidden((prev) => !prev);
+  };
 
   return (
     <section
@@ -52,92 +61,226 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
           }}
         >
+          {/* Ambient backplate halo */}
+          <div className={styles.cardHalo} aria-hidden="true" />
+
           <ChamferBox
             className={styles.card}
             innerClassName={styles.cardInner}
+            accent="both-bevel"
           >
-            {/* Subtle architectural metallic sheen & precision hairline accents only */}
-            <div className={styles.topGlowLine} aria-hidden="true" />
-            <div className={styles.cornerTickTL} aria-hidden="true" />
-            <div className={styles.cornerTickBR} aria-hidden="true" />
+            {/* Dynamic cursor specular reflection + brushed titanium texture + inner engraved bezel */}
+            <div
+              className={styles.specularLayer}
+              style={{
+                background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(43, 255, 153, 0.14), rgba(255, 226, 158, 0.04) 36%, transparent 72%)`,
+              }}
+              aria-hidden="true"
+            />
+            <div className={styles.brushedGrain} aria-hidden="true" />
+            <div className={styles.metallicSheen} aria-hidden="true" />
+            <div className={styles.engravedFrame} aria-hidden="true" />
 
-            {/* Top Row: Minimal Brand Wordmark + Brushed Metal Chip */}
+            {/* Precision CNC laser-etched Nova Blaze Hex Emblem on right side */}
+            <svg
+              viewBox="0 0 220 220"
+              fill="none"
+              aria-hidden="true"
+              className={styles.etchedEmblem}
+            >
+              <polygon
+                points="110,12 195,61 195,159 110,208 25,159 25,61"
+                stroke="#2BFF99"
+                strokeOpacity="0.14"
+                strokeWidth="1"
+              />
+              <polygon
+                points="110,30 179,70 179,150 110,190 41,150 41,70"
+                stroke="#E5C887"
+                strokeOpacity="0.1"
+                strokeWidth="0.9"
+              />
+              <polygon
+                points="110,50 162,80 162,140 110,170 58,140 58,80"
+                stroke="#2BFF99"
+                strokeOpacity="0.12"
+                strokeWidth="0.8"
+                strokeDasharray="6 4"
+              />
+              <polygon
+                points="118,68 86,118 110,118 102,152 134,102 110,102"
+                fill="#2BFF99"
+                fillOpacity="0.06"
+                stroke="#2BFF99"
+                strokeOpacity="0.18"
+                strokeWidth="1"
+              />
+              {/* Precision compass ticks */}
+              <path
+                d="M110 2V12M110 208V218M12 110H24M196 110H208"
+                stroke="#2BFF99"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+              />
+            </svg>
+
+            {/* Top Row: Engraved Brand Mark + Champagne Gold EMV Chip & Contactless Wave */}
             <div className={styles.topRow}>
               <div className={styles.brandGroup}>
+                <div className={styles.brandBadge}>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <polygon
+                      points="12,2 21,7 21,17 12,22 3,17 3,7"
+                      stroke="#2BFF99"
+                      strokeWidth="1.6"
+                    />
+                    <polygon
+                      points="13,6 8.5,13 12,13 11,18 15.5,11 12,11"
+                      fill="#2BFF99"
+                    />
+                  </svg>
+                </div>
+                <div className={styles.brandText}>
+                  <span className={styles.brandName}>NOVA BLAZE</span>
+                  <span className={styles.brandSub}>TITANIUM BLACK VAULT</span>
+                </div>
+              </div>
+
+              <div className={styles.chipCluster}>
+                {/* Minimal Contactless Wave Icon */}
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   aria-hidden="true"
-                  className={styles.brandIcon}
+                  className={styles.nfcIcon}
                 >
-                  <polygon
-                    points="12,2 21,7 21,17 12,22 3,17 3,7"
-                    stroke="#2BFF99"
-                    strokeWidth="1.5"
+                  <path
+                    d="M8.5 8.5C10.5 10.5 10.5 13.5 8.5 15.5"
+                    stroke="#86a398"
+                    strokeWidth="1.6"
+                    strokeLinecap="square"
                   />
-                  <polygon
-                    points="13,6 8.5,13 12,13 11,18 15.5,11 12,11"
-                    fill="#2BFF99"
+                  <path
+                    d="M12 6C15.5 9.5 15.5 14.5 12 18"
+                    stroke="#86a398"
+                    strokeWidth="1.6"
+                    strokeLinecap="square"
+                  />
+                  <path
+                    d="M15.5 3.5C20.5 8.5 20.5 15.5 15.5 20.5"
+                    stroke="#2BFF99"
+                    strokeOpacity="0.7"
+                    strokeWidth="1.6"
+                    strokeLinecap="square"
                   />
                 </svg>
-                <div className={styles.brandText}>
-                  <span className={styles.brandName}>NOVA BLAZE</span>
-                  <span className={styles.brandSub}>BLACK TITANIUM VAULT</span>
+
+                {/* Brushed Champagne-Gold Metallic EMV Chip */}
+                <svg
+                  width="44"
+                  height="32"
+                  viewBox="0 0 44 32"
+                  fill="none"
+                  aria-hidden="true"
+                  className={styles.emvChip}
+                >
+                  <defs>
+                    <linearGradient id="nbGoldChip" x1="0" y1="0" x2="44" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#F3DC9F" />
+                      <stop offset="45%" stopColor="#B89652" />
+                      <stop offset="78%" stopColor="#E6CA86" />
+                      <stop offset="100%" stopColor="#8E6F35" />
+                    </linearGradient>
+                  </defs>
+                  <polygon
+                    points="4,1 40,1 43,4 43,28 40,31 4,31 1,28 1,4"
+                    fill="url(#nbGoldChip)"
+                    stroke="#FFF0C2"
+                    strokeOpacity="0.55"
+                    strokeWidth="1"
+                  />
+                  <path
+                    d="M1 11H15M29 11H43M1 21H15M29 21H43M15 1V31M29 1V31M15 16H29"
+                    stroke="#2B210E"
+                    strokeOpacity="0.58"
+                    strokeWidth="1"
+                  />
+                  <rect
+                    x="18"
+                    y="12"
+                    width="8"
+                    height="8"
+                    fill="none"
+                    stroke="#2B210E"
+                    strokeOpacity="0.45"
+                    strokeWidth="0.9"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Centerpiece: Recessed Optical Balance Module with Privacy Mask Toggle */}
+            <div className={styles.centerBalance}>
+              <div className={styles.balanceHead}>
+                <span className={styles.balanceCaption}>AVAILABLE BALANCE</span>
+                <button
+                  type="button"
+                  className={styles.eyeBtn}
+                  onClick={togglePrivacy}
+                  aria-label={hidden ? 'Show wallet balance' : 'Hide wallet balance'}
+                  aria-pressed={hidden}
+                >
+                  {hidden ? (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.4 10.4 0 0 1 12 5c6 0 10 7 10 7a16.8 16.8 0 0 1-3.3 4.2M6.2 6.2A16.7 16.7 0 0 0 2 12s4 7 10 7a10.4 10.4 0 0 0 4.8-1.2" />
+                    </svg>
+                  ) : (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+
+              <div className={styles.balanceRow}>
+                <span className={styles.balanceNum}>
+                  {hidden ? '• • • •' : animBalance.toLocaleString('en-US')}
+                </span>
+                <span className={styles.balanceUnitPill}>COINS</span>
+              </div>
+            </div>
+
+            {/* Bottom Row: Machined Identity Bar + Subtle Rank Hairline */}
+            <div className={styles.footerBlock}>
+              <div className={styles.bottomRow}>
+                <div className={styles.metaCol}>
+                  <span className={styles.metaLabel}>CARDHOLDER</span>
+                  <strong className={styles.metaValue}>@{currentUser.username}</strong>
+                </div>
+                <div className={styles.metaCol}>
+                  <span className={styles.metaLabel}>RANK</span>
+                  <strong className={styles.metaValue}>LVL {currentUser.level}</strong>
+                </div>
+                <div className={`${styles.metaCol} ${styles.metaRight}`}>
+                  <span className={styles.metaLabel}>TIER</span>
+                  <strong className={styles.metaValueGold}>{currentUser.role}</strong>
                 </div>
               </div>
 
-              <svg
-                width="42"
-                height="30"
-                viewBox="0 0 42 30"
-                fill="none"
-                aria-hidden="true"
-                className={styles.emvChip}
-              >
-                <rect
-                  x="0.75"
-                  y="0.75"
-                  width="40.5"
-                  height="28.5"
-                  fill="#151d19"
-                  stroke="#9db8ac"
-                  strokeWidth="1"
+              <div className={styles.levelRail} aria-hidden="true">
+                <div
+                  className={styles.levelRailFill}
+                  style={{ width: `${currentUser.levelProgress}%` }}
                 />
-                <path
-                  d="M1 10.5H14M28 10.5H41M1 19.5H14M28 19.5H41M14 1V29M28 1V29M14 15H28"
-                  stroke="#9db8ac"
-                  strokeOpacity="0.65"
-                  strokeWidth="0.9"
-                />
-              </svg>
-            </div>
-
-            {/* Centerpiece: Calm, authoritative Balance */}
-            <div className={styles.centerBalance}>
-              <span className={styles.balanceCaption}>BALANCE</span>
-              <div className={styles.balanceRow}>
-                <span className={styles.balanceNum}>
-                  {animBalance.toLocaleString('en-US')}
-                </span>
-                <span className={styles.balanceUnit}>COINS</span>
-              </div>
-            </div>
-
-            {/* Bottom Row: Minimal Centurion-style Identity Strip */}
-            <div className={styles.bottomRow}>
-              <div className={styles.metaCol}>
-                <span className={styles.metaLabel}>MEMBER</span>
-                <strong className={styles.metaValue}>@{currentUser.username}</strong>
-              </div>
-              <div className={styles.metaCol}>
-                <span className={styles.metaLabel}>LEVEL</span>
-                <strong className={styles.metaValue}>{currentUser.level}</strong>
-              </div>
-              <div className={`${styles.metaCol} ${styles.metaRight}`}>
-                <span className={styles.metaLabel}>STATUS</span>
-                <strong className={styles.metaValueAccent}>{currentUser.role}</strong>
               </div>
             </div>
           </ChamferBox>

@@ -9,29 +9,52 @@
 .stage {
   display: flex;
   justify-content: center;
+  padding: 4px 0 8px;
 }
 
 .tiltShell {
+  position: relative;
   width: 100%;
   max-width: 560px;
-  transition: transform 0.24s var(--ease-ui);
+  transition: transform 0.22s var(--ease-ui);
   will-change: transform;
 }
 
+/* Understated emerald + warm titanium underglow behind the floating card */
+.cardHalo {
+  position: absolute;
+  inset: 14px 18px -10px;
+  background: radial-gradient(
+    75% 65% at 50% 60%,
+    rgba(43, 255, 153, 0.16) 0%,
+    rgba(230, 202, 134, 0.06) 45%,
+    transparent 80%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .card {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  --ch: 20px;
-  --ch-bw: 1.25px;
-  --ch-border: #2a5343;
-  --ch-fill: #080d0b;
-  box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(43, 255, 153, 0.06);
-  transition: background 0.2s ease;
+  --ch: 22px;
+  --ch-bw: 1.5px;
+  --ch-border: #2e604c;
+  --ch-fill: #070c0a;
+  --accent-tl-w: 58px;
+  --accent-tl-h: 44px;
+  --accent-br-w: 58px;
+  --accent-br-h: 44px;
+  --accent-bevel: 18px;
+  --accent-bw: 2px;
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.78);
+  transition: background 0.22s ease;
 }
 
 .card:hover {
-  --ch-border: rgba(43, 255, 153, 0.65);
+  --ch-border: #38a074;
 }
 
 .cardInner {
@@ -39,59 +62,115 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 242px;
-  padding: 24px 24px 22px;
+  min-height: 238px;
+  padding: 22px 22px 18px;
   background:
-    radial-gradient(110% 85% at 100% 0%, rgba(43, 255, 153, 0.08) 0%, transparent 56%),
-    radial-gradient(80% 70% at 0% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-    linear-gradient(145deg, #0d1613 0%, #070b09 55%, #0c1310 100%);
+    radial-gradient(95% 80% at 88% 12%, rgba(43, 255, 153, 0.11) 0%, transparent 52%),
+    radial-gradient(70% 65% at 8% 92%, rgba(230, 202, 134, 0.08) 0%, transparent 55%),
+    linear-gradient(140deg, #121e19 0%, #09100d 46%, #070b09 74%, #101915 100%);
   overflow: hidden;
 }
 
 .desktop .cardInner {
-  min-height: 292px;
-  padding: 30px 34px 26px;
+  min-height: 296px;
+  padding: 28px 32px 22px;
 }
 
-/* Precision hairline metallic sheen across top edge */
-.topGlowLine {
+/* Interactive cursor specular layer */
+.specularLayer {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 22px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(43, 255, 153, 0.65) 0%,
-    rgba(255, 255, 255, 0.22) 45%,
-    transparent 100%
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ultra-fine horizontal brushed CNC titanium grain */
+.brushedGrain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
   );
   pointer-events: none;
+  z-index: 1;
 }
 
-.cornerTickTL {
+/* Slow silky diagonal liquid-metal sheen sweep (transform-only GPU animation) */
+.metallicSheen {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 8px;
-  height: 8px;
-  border-top: 1px solid rgba(43, 255, 153, 0.45);
-  border-left: 1px solid rgba(43, 255, 153, 0.45);
+  top: -40%;
+  left: -60%;
+  width: 55%;
+  height: 180%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 44%,
+    rgba(43, 255, 153, 0.06) 50%,
+    rgba(243, 220, 159, 0.04) 55%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  animation: vaultSheenSweep 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   pointer-events: none;
+  z-index: 1;
+  will-change: transform;
 }
 
-.cornerTickBR {
+@keyframes vaultSheenSweep {
+  0%,
+  58% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  92%,
+  100% {
+    transform: translate3d(420%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Recessed inner hairline engraving border (authentic Centurion metal-card detail) */
+.engravedFrame {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  width: 8px;
-  height: 8px;
-  border-bottom: 1px solid rgba(43, 255, 153, 0.35);
-  border-right: 1px solid rgba(43, 255, 153, 0.35);
+  inset: 9px;
+  border: 1px solid rgba(157, 184, 172, 0.12);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
   pointer-events: none;
+  z-index: 1;
 }
 
+/* CNC laser-etched Nova Blaze Hex Emblem */
+.etchedEmblem {
+  position: absolute;
+  right: -28px;
+  top: 50%;
+  width: 196px;
+  height: 196px;
+  transform: translate3d(0, -50%, 0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.desktop .etchedEmblem {
+  right: -18px;
+  width: 236px;
+  height: 236px;
+}
+
+/* Top Row */
 .topRow {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -104,7 +183,14 @@
   gap: 10px;
 }
 
-.brandIcon {
+.brandBadge {
+  width: 34px;
+  height: 34px;
+  background: rgba(10, 18, 15, 0.85);
+  border: 1px solid rgba(43, 255, 153, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -116,30 +202,52 @@
 
 .brandName {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #f2fbf7;
+  color: #f4fdf9;
+  line-height: 1.1;
 }
 
 .brandSub {
   font-family: var(--font-display);
-  font-size: 8px;
-  font-weight: 600;
+  font-size: 7.5px;
+  font-weight: 700;
   letter-spacing: 0.22em;
-  color: #6b8a7d;
+  color: #c8ad70;
+  line-height: 1.1;
+}
+
+.chipCluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nfcIcon {
+  flex-shrink: 0;
 }
 
 .emvChip {
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
 }
 
 /* Centerpiece Balance */
 .centerBalance {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 18px 0 14px;
+  gap: 6px;
+  padding: 20px 0 16px;
+}
+
+.balanceHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .balanceCaption {
@@ -147,40 +255,79 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.24em;
-  color: #6b8a7d;
+  color: #7ca091;
+}
+
+.eyeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(16, 28, 23, 0.8);
+  border: 1px solid rgba(134, 163, 152, 0.24);
+  color: #86a398;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-ui), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.eyeBtn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.eyeBtn:active {
+  transform: scale3d(0.94, 0.94, 1);
 }
 
 .balanceRow {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
 }
 
 .balanceNum {
   font-family: var(--font-display);
-  font-size: clamp(32px, 4.4vw, 48px);
+  font-size: clamp(32px, 5vw, 48px);
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #ffffff;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 0%, #e4f7ef 58%, #a6c7b9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.balanceUnit {
+.balanceUnitPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(43, 255, 153, 0.1);
+  border: 1px solid rgba(43, 255, 153, 0.4);
   font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   letter-spacing: 0.18em;
   color: var(--green);
+  line-height: 1;
 }
 
-/* Bottom Identity Strip */
+/* Bottom Identity Bar + Rank Hairline */
+.footerBlock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .bottomRow {
   display: grid;
-  grid-template-columns: 1.3fr 0.8fr 0.9fr;
-  gap: 12px;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr;
+  gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid rgba(157, 184, 172, 0.14);
+  border-top: 1px solid rgba(200, 173, 112, 0.2);
 }
 
 .metaCol {
@@ -197,26 +344,44 @@
 .metaLabel {
   font-family: var(--font-display);
   font-size: 7.5px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.2em;
-  color: #658276;
+  color: #6b8a7d;
 }
 
 .metaValue,
-.metaValueAccent {
+.metaValueGold {
   font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  color: #e4f3ec;
+  color: #eef9f4;
+  line-height: 1.1;
 }
 
-.metaValueAccent {
-  color: var(--green);
+.metaValueGold {
+  color: #f0d28c;
+}
+
+.levelRail {
+  width: 100%;
+  height: 2px;
+  background: rgba(134, 163, 152, 0.16);
+  overflow: hidden;
+}
+
+.levelRailFill {
+  height: 100%;
+  background: linear-gradient(90deg, #1b9e68 0%, #2bff99 70%, #f0d28c 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tiltShell {
     transition: none;
+  }
+
+  .metallicSheen {
+    animation: none;
+    display: none;
   }
 }
