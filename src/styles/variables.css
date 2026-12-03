@@ -52,9 +52,13 @@
   --font-body: 'Rajdhani', sans-serif;
 
   /* Proportional unit scales:
-     Phone matches 1121-unit reference inside min(100vw, 560px).
-     Desktop matches 1920-unit reference, scaling cleanly down to 1024px. */
-  --p: calc(min(100vw, 560px) / 1121);
+     --ps: Phone header SVG coordinate unit (tightened bezel viewBox 1013).
+     --p-hud: Phone bottom HUD SVG coordinate unit (1121).
+     --p: Phone content unit (~47% larger than legacy 1121px scale for crisp, readable mobile UI).
+     --d: Desktop 1920-unit reference, scaling cleanly down to 1024px. */
+  --ps: calc(min(100vw, 560px) / 1013);
+  --p-hud: calc(min(100vw, 560px) / 1121);
+  --p: clamp(0.47px, calc(min(100vw, 560px) / 760), 0.62px);
   --d: clamp(0.533px, calc(100vw / 1920), 1px);
 
   /* Motion timings (transform-only, zero opacity fades) */

@@ -78,11 +78,11 @@
 .title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(46 * var(--p));
-  line-height: 1.08;
+  font-size: calc(38 * var(--p));
+  line-height: 1.1;
   color: var(--text);
   text-transform: uppercase;
-  margin-top: calc(30 * var(--p));
+  margin-top: calc(24 * var(--p));
 }
 
 .desktop .title {
@@ -119,12 +119,21 @@
 
 .statsGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(16 * var(--p));
 }
 
+.statsGrid > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
 .desktop .statsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(20 * var(--d));
+}
+
+.desktop .statsGrid > :nth-child(3) {
+  grid-column: auto;
 }
 
 .statTile {

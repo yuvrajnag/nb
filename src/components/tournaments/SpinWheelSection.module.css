@@ -50,8 +50,9 @@
 
 .wheelWrap {
   position: relative;
-  width: calc(490 * var(--p));
-  height: calc(490 * var(--p));
+  width: min(100%, calc(420 * var(--p)));
+  aspect-ratio: 1;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,12 +94,13 @@
 }
 
 .spinBtn {
-  --btn-ch: calc(16 * var(--p));
-  --btn-px: calc(42 * var(--p));
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(32 * var(--p));
   --btn-py: calc(16 * var(--p));
-  width: calc(330 * var(--p));
-  height: calc(66 * var(--p));
-  font-size: calc(25 * var(--p));
+  width: 100%;
+  max-width: calc(360 * var(--p));
+  height: calc(74 * var(--p));
+  font-size: calc(24 * var(--p));
 }
 
 .desktop .spinBtn {

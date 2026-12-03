@@ -21,11 +21,11 @@
 }
 
 .chipBtn {
-  --btn-ch: calc(14 * var(--p));
-  --btn-px: calc(12 * var(--p));
+  --btn-ch: calc(12 * var(--p));
+  --btn-px: calc(6 * var(--p));
   --btn-py: calc(12 * var(--p));
-  height: calc(54 * var(--p));
-  font-size: calc(20 * var(--p));
+  height: calc(64 * var(--p));
+  font-size: calc(16 * var(--p));
 }
 
 .desktop .chipBtn {
@@ -53,15 +53,15 @@
 
 .phoneInner {
   display: grid;
-  grid-template-columns: calc(170 * var(--p)) minmax(0, 1fr) auto;
+  grid-template-columns: calc(108 * var(--p)) minmax(0, 1fr) auto;
   align-items: stretch;
-  gap: calc(24 * var(--p));
-  padding: calc(12 * var(--p)) calc(26 * var(--p)) calc(12 * var(--p)) calc(12 * var(--p));
+  gap: calc(16 * var(--p));
+  padding: calc(14 * var(--p)) calc(18 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
 }
 
 .phoneArt {
-  width: calc(170 * var(--p));
-  height: calc(124 * var(--p));
+  width: calc(108 * var(--p));
+  height: calc(108 * var(--p));
   background: var(--card-art);
   display: flex;
   align-items: center;
@@ -69,8 +69,8 @@
 }
 
 .phoneEmblem {
-  width: calc(120 * var(--p));
-  height: calc(96 * var(--p));
+  width: calc(82 * var(--p));
+  height: calc(68 * var(--p));
 }
 
 .phoneMeta {

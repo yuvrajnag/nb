@@ -25,10 +25,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: calc(24 * var(--p));
-  padding: calc(32 * var(--p)) calc(28 * var(--p)) calc(34 * var(--p)) calc(32 * var(--p));
+  gap: calc(28 * var(--p));
+  padding: calc(32 * var(--p)) calc(28 * var(--p)) calc(34 * var(--p));
 }
 
 .desktop .inner {
@@ -84,7 +84,7 @@
 }
 
 .ctaWrap {
-  margin-top: calc(46 * var(--p));
+  margin-top: calc(28 * var(--p));
 }
 
 .desktop .ctaWrap {
@@ -92,12 +92,13 @@
 }
 
 .ctaBtn {
-  --btn-ch: calc(16 * var(--p));
-  --btn-px: calc(32 * var(--p));
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(28 * var(--p));
   --btn-py: calc(14 * var(--p));
-  min-width: calc(360 * var(--p));
-  height: calc(64 * var(--p));
-  font-size: calc(23 * var(--p));
+  width: 100%;
+  min-width: 0;
+  height: calc(74 * var(--p));
+  font-size: calc(22 * var(--p));
 }
 
 .desktop .ctaBtn {

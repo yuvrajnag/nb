@@ -131,7 +131,7 @@
 .lower {
   display: flex;
   flex-direction: column;
-  margin-top: calc(185 * var(--p));
+  margin-top: calc(108 * var(--p));
 }
 
 .desktop .lower {
@@ -141,8 +141,8 @@
 .titlePrimary {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(70 * var(--p));
-  line-height: 1.02;
+  font-size: calc(56 * var(--p));
+  line-height: 1.04;
   color: var(--text);
   text-transform: uppercase;
 }
@@ -155,7 +155,7 @@
 .titleAccent {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(48 * var(--p));
+  font-size: calc(38 * var(--p));
   line-height: 1.16;
   color: var(--green);
   text-transform: uppercase;
@@ -200,11 +200,11 @@
 }
 
 .ctaBtn {
-  --btn-ch: calc(16 * var(--p));
-  --btn-px: calc(40 * var(--p));
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(28 * var(--p));
   --btn-py: calc(14 * var(--p));
-  min-width: calc(231 * var(--p));
-  height: calc(58 * var(--p));
+  min-width: calc(210 * var(--p));
+  height: calc(70 * var(--p));
   font-size: calc(22 * var(--p));
 }
 

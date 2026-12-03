@@ -25,10 +25,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: calc(320 * var(--p)) minmax(0, 1fr);
+  grid-template-columns: 1fr;
   align-items: center;
   gap: calc(32 * var(--p));
-  padding: calc(40 * var(--p)) calc(32 * var(--p)) calc(44 * var(--p)) calc(34 * var(--p));
+  padding: calc(36 * var(--p)) calc(28 * var(--p)) calc(38 * var(--p));
 }
 
 .desktop .inner {

@@ -42,11 +42,12 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(17 * var(--p));
+  grid-template-columns: 1fr;
+  gap: calc(22 * var(--p));
 }
 
 .desktop .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(19 * var(--d));
   flex: 1;
 }
@@ -67,7 +68,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(18 * var(--p)) calc(18 * var(--p)) calc(18 * var(--p));
+  padding: calc(28 * var(--p)) calc(24 * var(--p));
   text-align: center;
 }
 
@@ -78,8 +79,8 @@
 }
 
 .avatar {
-  width: calc(144 * var(--p));
-  height: calc(150 * var(--p));
+  width: calc(168 * var(--p));
+  height: calc(174 * var(--p));
 }
 
 .desktop .avatar {
@@ -88,8 +89,8 @@
 }
 
 .previewImg {
-  width: calc(144 * var(--p));
-  height: calc(144 * var(--p));
+  width: calc(168 * var(--p));
+  height: calc(168 * var(--p));
   object-fit: cover;
   border: 2px solid var(--green);
   display: block;
@@ -103,10 +104,10 @@
 .playerName {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(20 * var(--p));
+  font-size: calc(24 * var(--p));
   line-height: 1.15;
   color: var(--text);
-  margin-top: calc(16 * var(--p));
+  margin-top: calc(18 * var(--p));
 }
 
 .desktop .playerName {
@@ -117,7 +118,7 @@
 .votes {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(20 * var(--p));
+  font-size: calc(22 * var(--p));
   letter-spacing: calc(1.5 * var(--p));
   color: var(--muted);
   margin-top: calc(8 * var(--p));
@@ -132,11 +133,11 @@
 .voteBtn {
   --btn-ch: calc(14 * var(--p));
   --btn-px: calc(20 * var(--p));
-  --btn-py: calc(10 * var(--p));
+  --btn-py: calc(12 * var(--p));
   width: 100%;
-  height: calc(46 * var(--p));
-  font-size: calc(19 * var(--p));
-  margin-top: calc(16 * var(--p));
+  height: calc(64 * var(--p));
+  font-size: calc(21 * var(--p));
+  margin-top: calc(18 * var(--p));
 }
 
 .desktop .voteBtn {

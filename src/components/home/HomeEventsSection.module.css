@@ -6,12 +6,12 @@
   margin-bottom: calc(54 * var(--d));
 }
 
-/* Phone: 2 columns for LIVE/UPCOMING + full-width horizontal row for OVER */
+/* Phone: spacious 1-column stack for big, readable event cards */
 .phoneTopGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(21 * var(--p));
-  margin-bottom: calc(21 * var(--p));
+  grid-template-columns: 1fr;
+  gap: calc(24 * var(--p));
+  margin-bottom: calc(24 * var(--p));
 }
 
 /* Desktop: 3 equal cards side by side */
@@ -203,15 +203,15 @@
 
 .overInner {
   display: grid;
-  grid-template-columns: calc(170 * var(--p)) 1fr auto;
+  grid-template-columns: calc(120 * var(--p)) minmax(0, 1fr) auto;
   align-items: center;
-  gap: calc(24 * var(--p));
-  padding: calc(12 * var(--p)) calc(26 * var(--p)) calc(12 * var(--p)) calc(12 * var(--p));
+  gap: calc(18 * var(--p));
+  padding: calc(14 * var(--p)) calc(20 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
 }
 
 .overArt {
-  width: calc(170 * var(--p));
-  height: calc(126 * var(--p));
+  width: calc(120 * var(--p));
+  height: calc(104 * var(--p));
   background: var(--card-art);
   display: flex;
   align-items: center;

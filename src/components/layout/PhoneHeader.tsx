@@ -18,7 +18,7 @@ export function PhoneHeader() {
     <header className={styles.header}>
       {/* Inline SVG sci-fi top bezel frame (frame only; all UI controls below are real HTML) */}
       <svg
-        viewBox="0 0 1121 270"
+        viewBox="54 0 1013 270"
         preserveAspectRatio="none"
         className={styles.frameSvg}
         aria-hidden="true"

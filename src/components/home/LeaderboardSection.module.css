@@ -72,13 +72,13 @@
 
 .tableHead {
   display: grid;
-  grid-template-columns: calc(120 * var(--p)) 1fr calc(150 * var(--p)) calc(180 * var(--p));
+  grid-template-columns: calc(68 * var(--p)) minmax(0, 1fr) calc(84 * var(--p)) calc(126 * var(--p));
   align-items: center;
-  padding: 0 calc(20 * var(--p)) calc(18 * var(--p));
+  padding: 0 calc(16 * var(--p)) calc(16 * var(--p));
   font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(17 * var(--p));
-  letter-spacing: calc(2 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
   color: var(--muted);
   text-transform: uppercase;
 }
@@ -126,10 +126,10 @@
 
 .rowInner {
   display: grid;
-  grid-template-columns: calc(120 * var(--p)) 1fr calc(150 * var(--p)) calc(180 * var(--p));
+  grid-template-columns: calc(68 * var(--p)) minmax(0, 1fr) calc(84 * var(--p)) calc(126 * var(--p));
   align-items: center;
-  height: calc(63 * var(--p));
-  padding: 0 calc(20 * var(--p));
+  height: calc(70 * var(--p));
+  padding: 0 calc(16 * var(--p));
 }
 
 .desktop .rowInner {

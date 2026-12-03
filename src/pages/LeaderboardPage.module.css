@@ -543,14 +543,14 @@
 
 .tableHead {
   display: grid;
-  grid-template-columns: calc(74 * var(--p)) minmax(0, 1fr) calc(156 * var(--p)) calc(76 * var(--p)) calc(134 * var(--p));
+  grid-template-columns: calc(52 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(58 * var(--p)) calc(108 * var(--p));
   align-items: center;
-  gap: calc(8 * var(--p));
-  padding: 0 calc(16 * var(--p)) calc(16 * var(--p));
+  gap: calc(6 * var(--p));
+  padding: 0 calc(12 * var(--p)) calc(14 * var(--p));
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(16 * var(--p));
-  letter-spacing: calc(1.6 * var(--p));
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(1.2 * var(--p));
   color: var(--muted);
 }
 
@@ -606,11 +606,11 @@
 
 .rowInner {
   display: grid;
-  grid-template-columns: calc(74 * var(--p)) minmax(0, 1fr) calc(156 * var(--p)) calc(76 * var(--p)) calc(134 * var(--p));
+  grid-template-columns: calc(52 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(58 * var(--p)) calc(108 * var(--p));
   align-items: center;
-  gap: calc(8 * var(--p));
-  min-height: calc(62 * var(--p));
-  padding: calc(8 * var(--p)) calc(16 * var(--p));
+  gap: calc(6 * var(--p));
+  min-height: calc(66 * var(--p));
+  padding: calc(8 * var(--p)) calc(12 * var(--p));
 }
 
 .desktop .rowInner {

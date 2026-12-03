@@ -73,7 +73,7 @@
 
 .phoneRail {
   position: relative;
-  margin: 0 calc(74 * var(--p));
+  margin: 0 calc(20 * var(--ps));
   min-height: 100%;
   background: var(--bg);
   border-left: 1.5px solid var(--line);
@@ -85,9 +85,9 @@
 .phoneRail::after {
   content: '';
   position: absolute;
-  top: calc(672 * var(--p));
+  top: calc(672 * var(--ps));
   width: 3px;
-  height: calc(118 * var(--p));
+  height: calc(118 * var(--ps));
   background: var(--green);
   pointer-events: none;
 }
@@ -101,5 +101,5 @@
 }
 
 .phoneMain {
-  padding: calc(22 * var(--p)) calc(29 * var(--p)) calc(250 * var(--p));
+  padding: calc(28 * var(--p)) calc(24 * var(--p)) calc(250 * var(--p-hud));
 }

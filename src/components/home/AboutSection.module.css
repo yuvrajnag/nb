@@ -48,8 +48,8 @@
 }
 
 .phoneBadge {
-  width: calc(170 * var(--p));
-  height: calc(188 * var(--p));
+  width: calc(114 * var(--p));
+  height: calc(126 * var(--p));
   flex-shrink: 0;
 }
 
@@ -106,12 +106,12 @@
 }
 
 .ctaBtn {
-  --btn-ch: calc(16 * var(--p));
-  --btn-px: calc(34 * var(--p));
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(28 * var(--p));
   --btn-py: calc(14 * var(--p));
-  min-width: calc(231 * var(--p));
-  height: calc(58 * var(--p));
-  font-size: calc(20 * var(--p));
+  min-width: calc(220 * var(--p));
+  height: calc(70 * var(--p));
+  font-size: calc(21 * var(--p));
 }
 
 .desktop .ctaBtn {

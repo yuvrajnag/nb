@@ -105,11 +105,11 @@
 .titlePrimary {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(68 * var(--p));
-  line-height: 1;
+  font-size: calc(56 * var(--p));
+  line-height: 1.04;
   color: var(--text);
   text-transform: uppercase;
-  margin-top: calc(74 * var(--p));
+  margin-top: calc(52 * var(--p));
 }
 
 .desktop .titlePrimary {
@@ -121,7 +121,7 @@
 .titleAccent {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(44 * var(--p));
+  font-size: calc(38 * var(--p));
   line-height: 1.15;
   color: var(--green);
   text-transform: uppercase;
@@ -138,7 +138,7 @@
   font-family: var(--font-body);
   font-weight: 600;
   font-size: calc(22 * var(--p));
-  letter-spacing: calc(1.8 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
   color: var(--muted);
   text-transform: uppercase;
   margin-top: calc(14 * var(--p));
@@ -152,9 +152,9 @@
 
 .actions {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: calc(16 * var(--p));
-  margin-top: calc(28 * var(--p));
+  grid-template-columns: 1fr;
+  gap: calc(14 * var(--p));
+  margin-top: calc(26 * var(--p));
 }
 
 .desktop .actions {
