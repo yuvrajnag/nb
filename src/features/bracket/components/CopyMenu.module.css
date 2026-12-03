@@ -1,0 +1,256 @@
+.menuWrap {
+  position: relative;
+}
+
+.triggerBtn {
+  min-height: 38px;
+  padding: 0 12px;
+  background: var(--card-tile);
+  border: 1.5px solid var(--green);
+  border-radius: 0;
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.triggerBtn:hover {
+  background: var(--green);
+  color: #05130c;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 230px;
+  z-index: 80;
+  background: var(--sheet-bg);
+  border: 1.5px solid var(--green);
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 2px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
+}
+
+.menuItem {
+  min-height: 38px;
+  padding: 6px 12px;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.menuItem:hover {
+  background: var(--card-top1);
+  color: var(--green);
+}
+
+/* Editable Preview Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background: rgba(5, 7, 6, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.previewModal {
+  width: min(100%, 600px);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--sheet-bg);
+  border: 1.5px solid var(--green);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.previewEyebrow {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+
+.previewTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.closeBtn {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.closeBtn:hover {
+  border-color: var(--green);
+  color: var(--text);
+}
+
+.formatBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fmtBtn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--card-tile);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.fmtActive {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink-dark);
+}
+
+.previewTextarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.previewTextarea:focus {
+  border-color: var(--green);
+  outline: none;
+}
+
+.splitNotice {
+  padding: 8px 12px;
+  background: var(--cyan-bg);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.fallbackNote {
+  padding: 8px 12px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber);
+  color: #ffe3b0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.previewFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primaryCopyBtn {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--green);
+  border-radius: 0;
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.secondaryBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--card-tile);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Auto-prompt dismissible bar */
+.promptBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card-top1);
+  border: 1.5px solid var(--green);
+  margin-bottom: 12px;
+}
+
+.promptText {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.promptActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promptCta {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--green);
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.promptDismiss {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}

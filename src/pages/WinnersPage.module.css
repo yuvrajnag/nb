@@ -1,0 +1,400 @@
+.page {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topBar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.pageTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+
+.card {
+  --ch: 24px;
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.cardInner {
+  padding: 20px 14px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop .cardInner {
+  padding: 32px 34px 34px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 22px 0;
+}
+
+.tableHeadBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+
+.sectionNote {
+  margin: 4px 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.filteredBadge {
+  padding: 5px 10px;
+  background: #0a110e;
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.catTab {
+  min-height: 36px;
+  padding: 0 11px;
+  background: #0c1411;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.catTab:hover {
+  border-color: var(--green);
+  color: var(--text);
+}
+
+.catTabActive {
+  border-color: var(--green);
+  background: rgba(43, 255, 153, 0.14);
+  color: var(--green);
+}
+
+.catCount {
+  padding: 1px 5px;
+  background: rgba(10, 14, 13, 0.85);
+  border: 1px solid var(--line);
+  font-size: 9px;
+}
+
+.controlsBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .controlsBar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  color: var(--green);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px 0 34px;
+  background: #0a110e;
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.sortWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  min-height: 40px;
+  background: #0a110e;
+  border: 1.5px solid var(--line);
+}
+
+.sortLabel {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.sortSelect {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sortSelect option {
+  background: #0c1411;
+  color: var(--text);
+}
+
+.claimFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.filterCaption {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.filterBtn {
+  min-height: 30px;
+  padding: 0 10px;
+  background: #0b1310;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterBtnActive {
+  background: rgba(43, 255, 153, 0.14);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--line);
+  background: #0c1512;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+}
+
+.table thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--green);
+  background: #080f0c;
+  border-bottom: 1.5px solid var(--line);
+  white-space: nowrap;
+}
+
+.thRight {
+  text-align: right !important;
+}
+
+.table tbody td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--text);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: rgba(43, 255, 153, 0.05);
+}
+
+.topRow {
+  background: rgba(43, 255, 153, 0.07);
+}
+
+.winnerCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.winnerName {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.eventPill {
+  padding: 1px 6px;
+  background: rgba(43, 255, 153, 0.1);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.winsCell {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.prizeCell {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.claimFromCell {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 24px 12px !important;
+  color: var(--muted) !important;
+}
+
+@media (max-width: 767px) {
+  .tableWrap {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .table,
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+    padding: 10px;
+    background: #0c1512;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+  }
+
+  .table tbody td {
+    padding: 0;
+    border: none;
+    white-space: normal;
+  }
+
+  .table tbody td:nth-child(2) {
+    text-align: right;
+  }
+
+  .table tbody td:nth-child(4) {
+    text-align: right !important;
+    font-size: 12.5px;
+  }
+
+  .table tbody td:nth-child(4)::before {
+    content: 'CLAIM: ';
+    font-family: var(--font-display);
+    font-size: 9px;
+    color: var(--muted);
+  }
+}

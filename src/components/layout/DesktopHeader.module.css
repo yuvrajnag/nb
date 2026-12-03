@@ -1,0 +1,217 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(144 * var(--d));
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: calc(49 * var(--d)) calc(62 * var(--d)) calc(10 * var(--d)) calc(54 * var(--d));
+  pointer-events: none;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(18 * var(--d));
+  justify-self: start;
+  pointer-events: auto;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.brand:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.logoIcon {
+  width: calc(56 * var(--d));
+  height: calc(64 * var(--d));
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--d));
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(31 * var(--d));
+  line-height: 1;
+  letter-spacing: calc(1 * var(--d));
+  color: var(--text);
+}
+
+.brandSub {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(15 * var(--d));
+  line-height: 1;
+  letter-spacing: calc(5 * var(--d));
+  color: var(--green);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: calc(20 * var(--d));
+  pointer-events: auto;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(176 * var(--d));
+  height: calc(54 * var(--d));
+  padding: 0 calc(26 * var(--d));
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(21 * var(--d));
+  letter-spacing: calc(1 * var(--d));
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.tab:hover {
+  color: var(--text);
+  transform: translate3d(0, -1px, 0);
+}
+
+.tabActive {
+  font-weight: 700;
+  color: var(--ink-dark);
+  background: var(--green);
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(16 * var(--d))) 0,
+    100% calc(16 * var(--d)),
+    100% 100%,
+    calc(16 * var(--d)) 100%,
+    0 calc(100% - calc(16 * var(--d)))
+  );
+}
+
+.tabActive:hover {
+  color: var(--ink-dark);
+}
+
+.profileWrap {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(14 * var(--d));
+  pointer-events: auto;
+}
+
+.profileCard {
+  --ch: calc(24 * var(--d));
+  --ch-bw: 1.5px;
+  --ch-border: var(--green);
+  --ch-fill: var(--card-upcoming);
+  --accent-tl-w: calc(44 * var(--d));
+  --accent-tl-h: calc(22 * var(--d));
+  --accent-br-w: calc(44 * var(--d));
+  --accent-br-h: calc(22 * var(--d));
+  --accent-bw: calc(3.2 * var(--d));
+  width: calc(348 * var(--d));
+  height: calc(78 * var(--d));
+}
+
+.profileInner {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--d));
+  padding: 0 calc(22 * var(--d)) 0 calc(12 * var(--d));
+}
+
+.profileAvatar {
+  width: calc(56 * var(--d));
+  height: calc(56 * var(--d));
+  flex-shrink: 0;
+  display: block;
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--d));
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--d));
+}
+
+.profileName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(21 * var(--d));
+  line-height: 1;
+  letter-spacing: calc(1 * var(--d));
+  color: var(--text);
+}
+
+.rankRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(8 * var(--d));
+}
+
+.profileLevel {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(15 * var(--d));
+  line-height: 1;
+  letter-spacing: calc(1.8 * var(--d));
+  color: var(--green);
+}
+
+.rankPct {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(12 * var(--d));
+  line-height: 1;
+  color: var(--muted);
+}
+
+.rankTrack {
+  position: relative;
+  width: 100%;
+  height: calc(7 * var(--d));
+  background: var(--card-tile);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.rankFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-bolt-dark) 0%, var(--green) 100%);
+  position: relative;
+}
+
+.rankTrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(25% - 1.5px),
+    var(--card-upcoming) calc(25% - 1.5px),
+    var(--card-upcoming) 25%
+  );
+  pointer-events: none;
+}

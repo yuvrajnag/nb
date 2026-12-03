@@ -1,0 +1,90 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --rb-ch: calc(9 * var(--p));
+  --rb-bw: 1.5px;
+  --rb-ch-in: max(0px, calc(var(--rb-ch) - var(--rb-bw) * 0.586));
+  padding: var(--rb-bw);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--rb-ch)) 0,
+    100% var(--rb-ch),
+    100% 100%,
+    var(--rb-ch) 100%,
+    0 calc(100% - var(--rb-ch))
+  );
+  flex-shrink: 0;
+}
+
+.compact.badge {
+  --rb-ch: calc(6 * var(--d));
+  --rb-bw: 1px;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(34 * var(--p));
+  padding: 0 calc(16 * var(--p));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(1.2 * var(--p));
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--rb-ch-in)) 0,
+    100% var(--rb-ch-in),
+    100% 100%,
+    var(--rb-ch-in) 100%,
+    0 calc(100% - var(--rb-ch-in))
+  );
+}
+
+.compact .inner {
+  height: calc(22 * var(--d));
+  padding: 0 calc(11 * var(--d));
+  font-size: calc(12 * var(--d));
+  letter-spacing: calc(0.9 * var(--d));
+}
+
+/* Role styles */
+.owner {
+  background: var(--green);
+  color: var(--ink-dark);
+}
+
+.owner .inner {
+  background: var(--green);
+}
+
+.dev {
+  background: var(--purple);
+  color: var(--purple);
+}
+
+.dev .inner {
+  background: var(--purple-bg);
+}
+
+.staff {
+  background: var(--gold);
+  color: var(--gold);
+}
+
+.staff .inner {
+  background: var(--gold-bg);
+}
+
+.member {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.member .inner {
+  background: var(--card-tile);
+}

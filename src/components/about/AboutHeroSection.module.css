@@ -1,0 +1,449 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(56 * var(--d));
+}
+
+.bannerCard {
+  --ch: calc(36 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--grad-ban);
+  --accent-tl-w: calc(80 * var(--p));
+  --accent-tl-h: calc(76 * var(--p));
+  --accent-br-w: calc(80 * var(--p));
+  --accent-br-h: calc(76 * var(--p));
+  --accent-bevel: calc(22 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .bannerCard {
+  --ch: calc(40 * var(--d));
+  --ch-fill: var(--grad-hero);
+  --accent-tl-w: calc(120 * var(--d));
+  --accent-tl-h: calc(90 * var(--d));
+  --accent-br-w: calc(110 * var(--d));
+  --accent-br-h: calc(90 * var(--d));
+  --accent-bevel: calc(28 * var(--d));
+  --accent-bw: calc(3 * var(--d));
+}
+
+.bannerInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(38 * var(--p)) calc(34 * var(--p)) calc(34 * var(--p));
+  overflow: hidden;
+}
+
+.desktop .bannerInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: calc(44 * var(--d));
+  padding: calc(50 * var(--d)) calc(58 * var(--d)) calc(46 * var(--d));
+  min-height: calc(456 * var(--d));
+}
+
+.bgArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.leftCol {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  height: calc(36 * var(--p));
+  padding: 0 calc(28 * var(--p)) 0 calc(16 * var(--p));
+  background: var(--green);
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(0.8 * var(--p));
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - calc(13 * var(--p))) 100%, 0 100%);
+}
+
+.desktop .tag {
+  gap: calc(10 * var(--d));
+  height: calc(38 * var(--d));
+  padding: 0 calc(32 * var(--d)) 0 calc(20 * var(--d));
+  font-size: calc(17 * var(--d));
+  letter-spacing: calc(1 * var(--d));
+  clip-path: polygon(0 0, 100% 0, calc(100% - calc(14 * var(--d))) 100%, 0 100%);
+}
+
+.tagDot {
+  width: calc(10 * var(--p));
+  height: calc(10 * var(--p));
+  background: var(--ink-dark);
+  flex-shrink: 0;
+  transform: rotate(45deg);
+}
+
+.desktop .tagDot {
+  width: calc(10 * var(--d));
+  height: calc(10 * var(--d));
+}
+
+.titlePrimary {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(68 * var(--p));
+  line-height: 1;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-top: calc(74 * var(--p));
+}
+
+.desktop .titlePrimary {
+  font-size: calc(82 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(32 * var(--d));
+}
+
+.titleAccent {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(44 * var(--p));
+  line-height: 1.15;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-top: calc(6 * var(--p));
+}
+
+.desktop .titleAccent {
+  font-size: calc(52 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(4 * var(--d));
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(22 * var(--p));
+  letter-spacing: calc(1.8 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: calc(14 * var(--p));
+}
+
+.desktop .subtitle {
+  font-size: calc(22 * var(--d));
+  letter-spacing: calc(3 * var(--d));
+  margin-top: calc(14 * var(--d));
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: calc(16 * var(--p));
+  margin-top: calc(28 * var(--p));
+}
+
+.desktop .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(16 * var(--d));
+  margin-top: calc(32 * var(--d));
+}
+
+.backBtn {
+  grid-column: 1 / -1;
+  --btn-ch: calc(13 * var(--p));
+  --btn-px: calc(18 * var(--p));
+  --btn-py: calc(12 * var(--p));
+  height: calc(52 * var(--p));
+  font-size: calc(18 * var(--p));
+}
+
+.desktop .backBtn {
+  grid-column: auto;
+  --btn-ch: calc(14 * var(--d));
+  --btn-px: calc(24 * var(--d));
+  --btn-py: calc(14 * var(--d));
+  height: calc(64 * var(--d));
+  font-size: calc(18 * var(--d));
+}
+
+.primaryBtn {
+  --btn-ch: calc(15 * var(--p));
+  --btn-px: calc(20 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  height: calc(60 * var(--p));
+  font-size: calc(19 * var(--p));
+}
+
+.desktop .primaryBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(34 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  height: calc(64 * var(--d));
+  font-size: calc(21 * var(--d));
+}
+
+.outlineBtn {
+  --btn-ch: calc(15 * var(--p));
+  --btn-px: calc(18 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  height: calc(60 * var(--p));
+  font-size: calc(19 * var(--p));
+}
+
+.desktop .outlineBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(30 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  height: calc(64 * var(--d));
+  font-size: calc(21 * var(--d));
+}
+
+.rightCol {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(30 * var(--p));
+}
+
+.desktop .rightCol {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(14 * var(--p));
+}
+
+.desktop .statsGrid {
+  gap: calc(18 * var(--d));
+}
+
+.statTile {
+  --ch: calc(16 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: rgba(16, 26, 23, 0.9);
+}
+
+.desktop .statTile {
+  --ch: calc(18 * var(--d));
+}
+
+.statInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--p));
+  height: calc(108 * var(--p));
+  padding: calc(10 * var(--p));
+  text-align: center;
+}
+
+.desktop .statInner {
+  gap: calc(10 * var(--d));
+  height: calc(130 * var(--d));
+  padding: calc(14 * var(--d));
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .statLabel {
+  font-size: calc(17 * var(--d));
+  letter-spacing: calc(2.4 * var(--d));
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(34 * var(--p));
+  line-height: 1;
+  color: var(--text);
+}
+
+.desktop .statValue {
+  font-size: calc(40 * var(--d));
+}
+
+.statAccent {
+  color: var(--green);
+}
+
+.storyBlock {
+  margin-top: calc(56 * var(--p));
+}
+
+.desktop .storyBlock {
+  margin-top: calc(48 * var(--d));
+}
+
+.storyCard {
+  --ch: calc(26 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+  --accent-tl-w: calc(54 * var(--p));
+  --accent-tl-h: calc(52 * var(--p));
+  --accent-br-w: calc(54 * var(--p));
+  --accent-br-h: calc(52 * var(--p));
+  --accent-bevel: calc(20 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .storyCard {
+  --ch: calc(28 * var(--d));
+  --accent-tl-w: calc(74 * var(--d));
+  --accent-tl-h: calc(64 * var(--d));
+  --accent-br-w: calc(74 * var(--d));
+  --accent-br-h: calc(64 * var(--d));
+  --accent-bevel: calc(22 * var(--d));
+  --accent-bw: calc(2.8 * var(--d));
+}
+
+.storyInner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--p));
+  padding: calc(34 * var(--p)) calc(34 * var(--p));
+}
+
+.desktop .storyInner {
+  gap: calc(16 * var(--d));
+  padding: calc(34 * var(--d)) calc(42 * var(--d));
+}
+
+.storyLead {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(28 * var(--p));
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.desktop .storyLead {
+  font-size: calc(25 * var(--d));
+  line-height: 1.48;
+}
+
+.storyBody {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(24 * var(--p));
+  line-height: 1.52;
+  color: var(--muted);
+}
+
+.desktop .storyBody {
+  font-size: calc(22 * var(--d));
+  line-height: 1.55;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(20 * var(--p));
+  margin-top: calc(24 * var(--p));
+}
+
+.desktop .pillarsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(24 * var(--d));
+  margin-top: calc(24 * var(--d));
+}
+
+.pillarCard {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-upcoming);
+  --accent-tl-w: calc(40 * var(--p));
+  --accent-tl-h: calc(40 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .pillarCard {
+  --ch: calc(24 * var(--d));
+  --accent-tl-w: calc(48 * var(--d));
+  --accent-tl-h: calc(44 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+.pillarInner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--p));
+  padding: calc(28 * var(--p)) calc(28 * var(--p));
+  height: 100%;
+}
+
+.desktop .pillarInner {
+  gap: calc(10 * var(--d));
+  padding: calc(28 * var(--d)) calc(30 * var(--d));
+}
+
+.pillarCode {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(20 * var(--p));
+  color: var(--green);
+  letter-spacing: calc(1.5 * var(--p));
+}
+
+.desktop .pillarCode {
+  font-size: calc(18 * var(--d));
+  letter-spacing: calc(1.5 * var(--d));
+}
+
+.pillarTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(24 * var(--p));
+  line-height: 1.25;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .pillarTitle {
+  font-size: calc(22 * var(--d));
+}
+
+.pillarDesc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(22 * var(--p));
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.desktop .pillarDesc {
+  font-size: calc(20 * var(--d));
+  line-height: 1.5;
+}

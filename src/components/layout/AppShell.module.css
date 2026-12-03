@@ -1,0 +1,105 @@
+/* Desktop full-viewport framed shell */
+.desktopShell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.desktopScroll {
+  position: absolute;
+  top: calc(158 * var(--d));
+  bottom: calc(48 * var(--d));
+  left: calc(44 * var(--d));
+  right: calc(44 * var(--d));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--frame-stroke) transparent;
+}
+
+.desktopScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.desktopScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.desktopScroll::-webkit-scrollbar-thumb {
+  background: var(--frame-stroke);
+}
+
+.desktopMain {
+  width: 100%;
+  max-width: 1832px;
+  margin: 0 auto;
+  padding: calc(10 * var(--d)) calc(36 * var(--d)) calc(32 * var(--d));
+}
+
+/* Phone centered rail shell */
+.phoneViewport {
+  width: 100%;
+  height: 100%;
+  background: var(--outer);
+  overflow: hidden;
+}
+
+.phoneShell {
+  position: relative;
+  width: min(100vw, 560px);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--outer);
+  overflow: hidden;
+}
+
+.phoneScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.phoneScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.phoneRail {
+  position: relative;
+  margin: 0 calc(74 * var(--p));
+  min-height: 100%;
+  background: var(--bg);
+  border-left: 1.5px solid var(--line);
+  border-right: 1.5px solid var(--line);
+}
+
+/* Bright green side rail accents matching M75 942V1060 in phone designs */
+.phoneRail::before,
+.phoneRail::after {
+  content: '';
+  position: absolute;
+  top: calc(672 * var(--p));
+  width: 3px;
+  height: calc(118 * var(--p));
+  background: var(--green);
+  pointer-events: none;
+}
+
+.phoneRail::before {
+  left: -1.5px;
+}
+
+.phoneRail::after {
+  right: -1.5px;
+}
+
+.phoneMain {
+  padding: calc(22 * var(--p)) calc(29 * var(--p)) calc(250 * var(--p));
+}

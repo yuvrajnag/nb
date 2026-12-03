@@ -1,0 +1,172 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --btn-ch: 14px;
+  --btn-bw: 1.5px;
+  --btn-ch-in: max(0px, calc(var(--btn-ch) - var(--btn-bw) * 0.586));
+  padding: var(--btn-bw);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--btn-ch)) 0,
+    100% var(--btn-ch),
+    100% 100%,
+    var(--btn-ch) 100%,
+    0 calc(100% - var(--btn-ch))
+  );
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform var(--dur-fast) var(--ease-ui);
+  will-change: transform;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate3d(0, -1.5px, 0);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale3d(0.985, 0.985, 1);
+}
+
+.btn:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 0 2px var(--green));
+  box-shadow: 0 0 0 2px var(--green);
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--btn-py, 10px) var(--btn-px, 24px);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--btn-ch-in)) 0,
+    100% var(--btn-ch-in),
+    100% 100%,
+    var(--btn-ch-in) 100%,
+    0 calc(100% - var(--btn-ch-in))
+  );
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Primary filled green */
+.primary {
+  background: var(--green);
+  color: var(--ink-dark);
+}
+
+.primary .inner {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+}
+
+/* Minimal GPU diagonal sheen sweep on primary buttons (transform-only, zero opacity fades) */
+.primary .inner::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -45%;
+  width: 34%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(234, 255, 246, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-22deg);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.primary:hover:not(:disabled) .inner {
+  background: #4effab;
+}
+
+.primary:hover:not(:disabled) .inner::after {
+  transform: translate3d(480%, 0, 0) skewX(-22deg);
+}
+
+/* Outline green */
+.outline {
+  background: var(--green);
+  color: var(--green);
+}
+
+.outline .inner {
+  background: var(--card);
+}
+
+.outline:hover:not(:disabled) .inner {
+  background: var(--card-hex);
+}
+
+/* Filter chip / tab inactive */
+.chip {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.chip .inner {
+  background: var(--card);
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--green);
+  color: var(--text);
+}
+
+/* Filter chip active */
+.chipActive {
+  background: var(--green);
+  color: var(--ink-dark);
+}
+
+.chipActive .inner {
+  background: var(--green);
+}
+
+/* Style selector pill (Frame Creation) */
+.styleChip {
+  background: var(--line);
+  color: var(--text);
+}
+
+.styleChip .inner {
+  background: var(--card-tile);
+}
+
+.styleChipActive {
+  background: var(--green);
+  color: var(--text);
+}
+
+.styleChipActive .inner {
+  background: var(--card-tile);
+}
+
+/* Disabled / completed state — solid muted colors, NO opacity fades */
+.btn:disabled,
+.disabled {
+  background: var(--disabled-border);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled .inner,
+.disabled .inner {
+  background: var(--disabled-bg);
+}

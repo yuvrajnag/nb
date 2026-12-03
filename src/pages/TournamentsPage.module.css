@@ -1,0 +1,7 @@
+.spinContestRow {
+  display: grid;
+  grid-template-columns: calc(700 * var(--d)) minmax(0, 1fr);
+  gap: calc(30 * var(--d));
+  align-items: stretch;
+  margin-bottom: calc(64 * var(--d));
+}

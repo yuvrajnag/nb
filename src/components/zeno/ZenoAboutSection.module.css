@@ -1,0 +1,170 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(60 * var(--d));
+}
+
+.card {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--grad-ban);
+  --accent-tl-w: calc(78 * var(--p));
+  --accent-tl-h: calc(62 * var(--p));
+  --accent-br-w: calc(78 * var(--p));
+  --accent-br-h: calc(62 * var(--p));
+  --accent-bevel: calc(22 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .card {
+  --ch: calc(30 * var(--d));
+  --accent-tl-w: calc(90 * var(--d));
+  --accent-tl-h: calc(60 * var(--d));
+  --accent-br-w: calc(90 * var(--d));
+  --accent-br-h: calc(60 * var(--d));
+  --accent-bevel: calc(30 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+.inner {
+  padding: calc(34 * var(--p)) calc(32 * var(--p)) calc(34 * var(--p));
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--p));
+}
+
+.desktop .inner {
+  padding: calc(38 * var(--d)) calc(48 * var(--d));
+  gap: calc(32 * var(--d));
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(24 * var(--p));
+}
+
+.desktop .topRow {
+  gap: calc(44 * var(--d));
+}
+
+.badge {
+  width: calc(136 * var(--p));
+  height: calc(150 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .badge {
+  width: calc(136 * var(--d));
+  height: calc(150 * var(--d));
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(28 * var(--p));
+  line-height: 1.15;
+  letter-spacing: calc(1 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .headline {
+  font-size: calc(34 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.lineOne {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(25 * var(--p));
+  line-height: 1.3;
+  color: var(--text);
+  margin-top: calc(12 * var(--p));
+}
+
+.desktop .lineOne {
+  font-size: calc(26 * var(--d));
+  margin-top: calc(12 * var(--d));
+}
+
+.lineTwo {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(24 * var(--p));
+  line-height: 1.3;
+  color: var(--muted);
+  margin-top: calc(10 * var(--p));
+}
+
+.desktop .lineTwo {
+  font-size: calc(25 * var(--d));
+  margin-top: calc(8 * var(--d));
+}
+
+.patchGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(12 * var(--p));
+}
+
+.desktop .patchGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(16 * var(--d));
+}
+
+.patchBox {
+  --ch: calc(14 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-row);
+}
+
+.desktop .patchBox {
+  --ch: calc(14 * var(--d));
+}
+
+.patchInner {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--p));
+  padding: calc(14 * var(--p)) calc(18 * var(--p));
+}
+
+.desktop .patchInner {
+  gap: calc(18 * var(--d));
+  padding: calc(16 * var(--d)) calc(22 * var(--d));
+}
+
+.patchNum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.desktop .patchNum {
+  font-size: calc(21 * var(--d));
+}
+
+.patchText {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(22 * var(--p));
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.desktop .patchText {
+  font-size: calc(23 * var(--d));
+}

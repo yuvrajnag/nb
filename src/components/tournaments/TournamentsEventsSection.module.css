@@ -1,0 +1,218 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(64 * var(--d));
+}
+
+/* Filter chip row */
+.phoneChips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(11 * var(--p));
+  margin-bottom: calc(22 * var(--p));
+}
+
+.desktopChips {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--d));
+}
+
+.chipBtn {
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(12 * var(--p));
+  --btn-py: calc(12 * var(--p));
+  height: calc(54 * var(--p));
+  font-size: calc(20 * var(--p));
+}
+
+.desktop .chipBtn {
+  --btn-ch: calc(12 * var(--d));
+  --btn-px: calc(20 * var(--d));
+  --btn-py: calc(10 * var(--d));
+  width: calc(176 * var(--d));
+  height: calc(46 * var(--d));
+  font-size: calc(18 * var(--d));
+}
+
+/* Phone horizontal list */
+.phoneList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--p));
+}
+
+.phoneCard {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.phoneInner {
+  display: grid;
+  grid-template-columns: calc(170 * var(--p)) minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: calc(24 * var(--p));
+  padding: calc(12 * var(--p)) calc(26 * var(--p)) calc(12 * var(--p)) calc(12 * var(--p));
+}
+
+.phoneArt {
+  width: calc(170 * var(--p));
+  height: calc(124 * var(--p));
+  background: var(--card-art);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneEmblem {
+  width: calc(120 * var(--p));
+  height: calc(96 * var(--p));
+}
+
+.phoneMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(8 * var(--p));
+  min-width: 0;
+}
+
+.phoneRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: calc(8 * var(--p)) 0;
+}
+
+/* Desktop 3-column grid */
+.desktopGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(25 * var(--d));
+}
+
+.desktopCard {
+  --ch: calc(26 * var(--d));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktopInner {
+  display: flex;
+  flex-direction: column;
+  padding: calc(14 * var(--d));
+}
+
+.desktopArt {
+  position: relative;
+  height: calc(196 * var(--d));
+  background: var(--card-art);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktopArtTag {
+  position: absolute;
+  top: calc(16 * var(--d));
+  left: calc(16 * var(--d));
+  z-index: 2;
+}
+
+.desktopEmblem {
+  width: calc(184 * var(--d));
+  height: calc(150 * var(--d));
+}
+
+.desktopBody {
+  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(14 * var(--d));
+  display: flex;
+  flex-direction: column;
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(30 * var(--p));
+  line-height: 1.1;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .eventTitle {
+  font-size: calc(34 * var(--d));
+}
+
+.titleMuted {
+  color: var(--muted);
+}
+
+.schedule {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(23 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .schedule {
+  font-size: calc(23 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.desktopFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--d));
+  margin-top: calc(22 * var(--d));
+}
+
+.statusNote {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .statusNote {
+  font-size: calc(20 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.statusNoteOver {
+  color: var(--muted);
+}
+
+.actionBtn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(21 * var(--p));
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .actionBtn {
+  font-size: calc(21 * var(--d));
+}
+
+.actionBtn:hover {
+  color: var(--green);
+  transform: translate3d(2px, 0, 0);
+}
+
+.actionDone {
+  color: var(--green);
+}

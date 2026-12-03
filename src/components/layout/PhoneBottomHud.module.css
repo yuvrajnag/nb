@@ -1,0 +1,95 @@
+.hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(225 * var(--p));
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hudSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  left: calc(260 * var(--p));
+  top: calc(82 * var(--p));
+  width: calc(530 * var(--p));
+  height: calc(100 * var(--p));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(8 * var(--p));
+  pointer-events: auto;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--p));
+}
+
+.username {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(31 * var(--p));
+  line-height: 1;
+  letter-spacing: calc(1 * var(--p));
+  color: var(--text);
+}
+
+.rankMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12 * var(--p));
+}
+
+.level {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(21 * var(--p));
+  line-height: 1;
+  letter-spacing: calc(2 * var(--p));
+  color: var(--green);
+}
+
+.rankPct {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(17 * var(--p));
+  line-height: 1;
+  color: var(--muted);
+}
+
+.rankTrack {
+  position: relative;
+  width: 100%;
+  height: calc(10 * var(--p));
+  background: var(--card-tile);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.rankFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-bolt-dark) 0%, var(--green) 100%);
+}
+
+.rankTrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(25% - 1.5px),
+    var(--hud-inner) calc(25% - 1.5px),
+    var(--hud-inner) 25%
+  );
+  pointer-events: none;
+}

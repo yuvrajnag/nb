@@ -1,0 +1,226 @@
+.section {
+  margin-bottom: calc(62 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(54 * var(--d));
+}
+
+.card {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(30 * var(--d));
+}
+
+.inner {
+  padding: calc(26 * var(--p)) calc(18 * var(--p)) calc(26 * var(--p));
+}
+
+.desktop .inner {
+  padding: calc(28 * var(--d)) calc(20 * var(--d)) calc(24 * var(--d));
+}
+
+.metaBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(10 * var(--p));
+  padding: 0 calc(20 * var(--p)) calc(18 * var(--p));
+  margin-bottom: calc(18 * var(--p));
+  border-bottom: 1px solid var(--line);
+}
+
+.desktop .metaBar {
+  gap: calc(12 * var(--d));
+  padding: 0 calc(24 * var(--d)) calc(16 * var(--d));
+  margin-bottom: calc(18 * var(--d));
+}
+
+.metaTag {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(16 * var(--p));
+  letter-spacing: calc(1.4 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .metaTag {
+  font-size: calc(15 * var(--d));
+  letter-spacing: calc(1.8 * var(--d));
+}
+
+.metaNote {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(1.6 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .metaNote {
+  font-size: calc(16 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: calc(120 * var(--p)) 1fr calc(150 * var(--p)) calc(180 * var(--p));
+  align-items: center;
+  padding: 0 calc(20 * var(--p)) calc(18 * var(--p));
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .tableHead {
+  grid-template-columns: calc(180 * var(--d)) 1fr calc(320 * var(--d)) calc(260 * var(--d));
+  padding: 0 calc(24 * var(--d)) calc(18 * var(--d));
+  font-size: calc(18 * var(--d));
+  letter-spacing: calc(3 * var(--d));
+}
+
+.colLevel {
+  text-align: center;
+}
+
+.colPoints {
+  text-align: right;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--p));
+}
+
+.desktop .rows {
+  gap: calc(11 * var(--d));
+}
+
+.rowBox {
+  --ch: calc(12 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-row);
+}
+
+.desktop .rowBox {
+  --ch: calc(14 * var(--d));
+}
+
+.rowFirst {
+  --ch-border: var(--green);
+  --ch-fill: var(--card-top1);
+}
+
+.rowInner {
+  display: grid;
+  grid-template-columns: calc(120 * var(--p)) 1fr calc(150 * var(--p)) calc(180 * var(--p));
+  align-items: center;
+  height: calc(63 * var(--p));
+  padding: 0 calc(20 * var(--p));
+}
+
+.desktop .rowInner {
+  grid-template-columns: calc(180 * var(--d)) 1fr calc(320 * var(--d)) calc(260 * var(--d));
+  height: calc(68 * var(--d));
+  padding: 0 calc(24 * var(--d));
+}
+
+.rank {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(25 * var(--p));
+  color: var(--muted);
+}
+
+.desktop .rank {
+  font-size: calc(27 * var(--d));
+}
+
+.rankTop {
+  color: var(--green);
+}
+
+.player {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(23 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop .player {
+  font-size: calc(25 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.level {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(25 * var(--p));
+  color: var(--muted);
+  text-align: center;
+}
+
+.desktop .level {
+  font-size: calc(27 * var(--d));
+}
+
+.points {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(24 * var(--p));
+  color: var(--text);
+  text-align: right;
+}
+
+.desktop .points {
+  font-size: calc(27 * var(--d));
+}
+
+.pointsFirst {
+  color: var(--green);
+}
+
+.ctaWrap {
+  margin-top: calc(22 * var(--p));
+  display: flex;
+  justify-content: center;
+}
+
+.desktop .ctaWrap {
+  margin-top: calc(26 * var(--d));
+}
+
+.ctaBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(40 * var(--p));
+  --btn-py: calc(18 * var(--p));
+  width: 100%;
+  height: calc(78 * var(--p));
+  font-size: calc(27 * var(--p));
+}
+
+.desktop .ctaBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(44 * var(--d));
+  --btn-py: calc(18 * var(--d));
+  width: calc(460 * var(--d));
+  height: calc(74 * var(--d));
+  font-size: calc(24 * var(--d));
+}

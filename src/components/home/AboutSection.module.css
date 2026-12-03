@@ -1,0 +1,125 @@
+.section {
+  margin-bottom: calc(62 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(54 * var(--d));
+}
+
+.card {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--grad-ban);
+  --accent-tl-w: calc(77 * var(--p));
+  --accent-tl-h: calc(60 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .card {
+  --ch: calc(30 * var(--d));
+  --accent-tl-w: calc(90 * var(--d));
+  --accent-tl-h: calc(60 * var(--d));
+  --accent-br-w: calc(90 * var(--d));
+  --accent-br-h: calc(60 * var(--d));
+  --accent-bevel: calc(30 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+/* Phone: text + button left, double hex badge right */
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(24 * var(--p));
+  padding: calc(34 * var(--p)) calc(34 * var(--p)) calc(28 * var(--p)) calc(37 * var(--p));
+}
+
+/* Desktop: hex badge left, text middle, button right */
+.desktop .inner {
+  gap: calc(44 * var(--d));
+  padding: calc(34 * var(--d)) calc(51 * var(--d)) calc(34 * var(--d)) calc(62 * var(--d));
+}
+
+.desktopBadge {
+  width: calc(134 * var(--d));
+  height: calc(148 * var(--d));
+  flex-shrink: 0;
+}
+
+.phoneBadge {
+  width: calc(170 * var(--p));
+  height: calc(188 * var(--p));
+  flex-shrink: 0;
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(28 * var(--p));
+  line-height: 1.15;
+  letter-spacing: calc(1 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .headline {
+  font-size: calc(34 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.lineOne {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(27 * var(--p));
+  line-height: 1.24;
+  color: var(--text);
+  margin-top: calc(14 * var(--p));
+}
+
+.desktop .lineOne {
+  font-size: calc(29 * var(--d));
+  margin-top: calc(12 * var(--d));
+}
+
+.lineTwo {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(27 * var(--p));
+  line-height: 1.24;
+  color: var(--muted);
+  margin-top: calc(4 * var(--p));
+}
+
+.desktop .lineTwo {
+  font-size: calc(29 * var(--d));
+  margin-top: calc(6 * var(--d));
+}
+
+.phoneCtaWrap {
+  margin-top: calc(26 * var(--p));
+}
+
+.ctaBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(34 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  min-width: calc(231 * var(--p));
+  height: calc(58 * var(--p));
+  font-size: calc(20 * var(--p));
+}
+
+.desktop .ctaBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(42 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  min-width: calc(270 * var(--d));
+  height: calc(66 * var(--d));
+  font-size: calc(22 * var(--d));
+  flex-shrink: 0;
+}

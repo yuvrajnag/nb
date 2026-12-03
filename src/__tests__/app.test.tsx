@@ -1,0 +1,510 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { ArenaRoutes } from '../App';
+import { RoleBadge } from '../components/ui/RoleBadge';
+import { ArenaProvider } from '../context/ArenaContext';
+import { MockArenaService } from '../services/arenaService';
+import type { UserRole } from '../types/arena';
+
+function mockViewport(isDesktop: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches:
+      query.includes('min-width: 1024px') ? isDesktop : query.includes('reduced-motion'),
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  }));
+}
+
+function renderArena(initialPath = '/', isDesktop = false) {
+  mockViewport(isDesktop);
+  const service = new MockArenaService();
+  return render(
+    <ArenaProvider service={service}>
+      <MemoryRouter initialEntries={[initialPath]}>
+        <ArenaRoutes />
+      </MemoryRouter>
+    </ArenaProvider>,
+  );
+}
+
+describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
+  it('renders phone layout with players count and fixed bottom profile HUD', () => {
+    renderArena('/', false);
+    expect(screen.getByText('1,248')).toBeInTheDocument();
+    expect(screen.getByText('PLAYERS JOINED')).toBeInTheDocument();
+    expect(screen.getByText('LEVEL 24')).toBeInTheDocument();
+    expect(screen.getByText('OWNER')).toBeInTheDocument();
+  });
+
+  it('renders desktop layout with square avatar, rank progress bar, and no players count', () => {
+    renderArena('/', true);
+    expect(screen.queryByText('PLAYERS JOINED')).not.toBeInTheDocument();
+    expect(screen.getByText('LVL 24')).toBeInTheDocument();
+    expect(screen.getByText('OWNER')).toBeInTheDocument();
+    expect(screen.getByTestId('desktop-square-avatar')).toBeInTheDocument();
+    expect(
+      screen.getByRole('progressbar', { name: /Level 24 rank progress/i }),
+    ).toHaveAttribute('aria-valuenow', '72');
+  });
+
+  it('navigates via 3 header tabs and opens About Us via Home LEARN MORE button', async () => {
+    const user = userEvent.setup();
+    renderArena('/', true);
+
+    expect(screen.getByText('REDESIGNING THE ART OF GAMING')).toBeInTheDocument();
+
+    // Header stays faithful to the 3 designed tabs: HOME, TOURNAMENTS, ZENO
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    expect(within(nav).queryByRole('link', { name: 'ABOUT' })).not.toBeInTheDocument();
+
+    // Clicking LEARN MORE in Home's About Us card opens /about
+    await user.click(screen.getByRole('link', { name: 'LEARN MORE' }));
+    expect(screen.getByText('NOVA BLAZE STAFF')).toBeInTheDocument();
+    expect(screen.getByText('STAFF & MEMBERS')).toBeInTheDocument();
+    expect(screen.getByText('SPECIAL FEATURES')).toBeInTheDocument();
+    expect(screen.getByText('EVENTS & FUN')).toBeInTheDocument();
+    expect(screen.getByText('COMMUNITY FORMS')).toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('link', { name: 'TOURNAMENTS' }));
+    expect(screen.getByText('CURRENT TOURNAMENT')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Sponsors' })).not.toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('link', { name: 'ZENO' }));
+    expect(screen.getByText('BOT 2.0')).toBeInTheDocument();
+    expect(screen.getByText('ABOUT ZENO 2.0')).toBeInTheDocument();
+    expect(screen.getByText('COMMANDS DIRECTORY')).toBeInTheDocument();
+    expect(screen.getByText('GAME GRID — IN-CHAT MINI-GAMES')).toBeInTheDocument();
+    expect(screen.getByText('MODERATION, RANKS, XP & LEADERBOARD')).toBeInTheDocument();
+    expect(screen.getByText('IN-CHAT MINI-GAMES')).toBeInTheDocument();
+    expect(screen.getByText('@ZENO AI & SMART REPLIES')).toBeInTheDocument();
+    expect(screen.getByText('FUN, ROMANCE & ENGAGING CHAT')).toBeInTheDocument();
+  });
+
+  it('renders Quick Links with social URLs and navigates to Leaderboard, Rules, and Support', async () => {
+    const user = userEvent.setup();
+    renderArena('/', true);
+
+    const quickNav = screen.getByRole('navigation', { name: 'Quick links' });
+    expect(within(quickNav).getByRole('link', { name: 'PLATO GC' })).toHaveAttribute(
+      'href',
+      'https://platoapp.com/link/25hurg2omgs2y',
+    );
+    expect(within(quickNav).getByRole('link', { name: 'INSTAGRAM' })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/novablaze01',
+    );
+    expect(within(quickNav).getByRole('link', { name: 'DISCORD' })).toHaveAttribute(
+      'href',
+      'https://discord.gg/Bw8byxRn4R',
+    );
+    expect(within(quickNav).queryByText('HOME')).not.toBeInTheDocument();
+    expect(within(quickNav).queryByText('TOURNAMENTS')).not.toBeInTheDocument();
+    expect(within(quickNav).queryByText('ZENO')).not.toBeInTheDocument();
+
+    // Navigate to Leaderboard page
+    await user.click(within(quickNav).getByRole('button', { name: 'LEADERBOARD' }));
+    expect(screen.getByText('TOP 3 LEADERS')).toBeInTheDocument();
+    expect(screen.getByText('@HawtShot')).toBeInTheDocument();
+
+    // Filter Leaderboard by search
+    const lbSearch = screen.getByRole('searchbox', {
+      name: /Search leaderboard players/i,
+    });
+    await user.type(lbSearch, 'HawtShot');
+    expect(screen.getByText('@HawtShot')).toBeInTheDocument();
+    expect(screen.queryByText('@Romeo')).not.toBeInTheDocument();
+
+    // Navigate back home then open Rules page
+    await user.click(screen.getByRole('link', { name: /BACK TO HOME/i }));
+    const quickNav2 = screen.getByRole('navigation', { name: 'Quick links' });
+    await user.click(within(quickNav2).getByRole('button', { name: 'RULES' }));
+    expect(screen.getByText('PLATO COMMUNITY RULES')).toBeInTheDocument();
+    expect(screen.getByText('WARNINGS, CHAT JAIL & XP RULES')).toBeInTheDocument();
+    expect(screen.getByText('TOURNAMENTS & PRIZE CLAIM RULES')).toBeInTheDocument();
+  });
+
+  it('displays Zeno 2.0 leaderboard data and interactive Home FAQ section', async () => {
+    const user = userEvent.setup();
+    renderArena('/', true);
+
+    const lbSection = screen.getByRole('region', { name: 'Leaderboard' });
+    expect(within(lbSection).getByText('SYNCED WITH ZENO 2.0')).toBeInTheDocument();
+    expect(within(lbSection).getByText('REFRESHES EVERY MONTH')).toBeInTheDocument();
+    expect(within(lbSection).getByText('@Sarlix')).toBeInTheDocument();
+    expect(within(lbSection).getByText('21,608')).toBeInTheDocument();
+    expect(within(lbSection).getByText('@zuriah')).toBeInTheDocument();
+    expect(within(lbSection).getByText('@kithv')).toBeInTheDocument();
+    expect(within(lbSection).getByText('@Zeux_')).toBeInTheDocument();
+    expect(within(lbSection).getByText('@bluberryyess')).toBeInTheDocument();
+
+    const faqSection = screen.getByRole('region', {
+      name: 'Frequently Asked Questions',
+    });
+    // First FAQ item (Ranks & XP) is open by default
+    expect(
+      within(faqSection).getByText(/automatically tracked and updated by Zeno 2.0/i),
+    ).toBeInTheDocument();
+
+    // Open Claims FAQ
+    await user.click(
+      within(faqSection).getByRole('button', {
+        name: /How do prize claims and the winning list work/i,
+      }),
+    );
+    expect(
+      within(faqSection).getByText(/generate your claim ticket and claim your prize/i),
+    ).toBeInTheDocument();
+  });
+
+  it('renders About Us staff hierarchy in exact order and submits community forms', async () => {
+    const user = userEvent.setup();
+    renderArena('/about', true);
+
+    const staffSection = screen.getByRole('region', {
+      name: 'Nova Blaze Staff Directory',
+    });
+    const tierHeadings = within(staffSection)
+      .getAllByRole('heading', { level: 3 })
+      .map((el) => el.textContent);
+
+    expect(tierHeadings).toEqual([
+      'FOUNDER',
+      'OWNERS',
+      'ADMINS',
+      'MODERATORS',
+      'VOLUNTEERS',
+      'TECH & DEVELOPMENT',
+    ]);
+
+    const expectedHandles = [
+      '@TUHIN',
+      '@Dice',
+      '@Kimche3e',
+      '@TheOGGoose',
+      '@zuriah',
+      '@X1_i',
+      '@BabyBee',
+      '@Zeuss',
+      '@diviii',
+      '@Viinay',
+      '@phew',
+      '@AD4RSHH',
+      '@kithv',
+      '@elevxn',
+      '@eyn',
+      '@ZO1R',
+      '@srzt',
+      '@Dion',
+      '@Afrizzle',
+      '@HawtShot',
+    ];
+    for (const handle of expectedHandles) {
+      expect(within(staffSection).getByText(handle)).toBeInTheDocument();
+    }
+    expect(within(staffSection).getByText('DISCORD MANAGER')).toBeInTheDocument();
+    expect(within(staffSection).queryByText('SPONSOR')).not.toBeInTheDocument();
+
+    const formsSection = screen.getByRole('region', {
+      name: 'Community Applications and Suggestions',
+    });
+    await user.click(
+      within(formsSection).getByRole('tab', { name: 'SUPPORT / REPORT' }),
+    );
+    await user.type(
+      within(formsSection).getByLabelText(/PLATO USERNAME/i),
+      'TestPlayer',
+    );
+    await user.type(
+      within(formsSection).getByLabelText(/DESCRIBE THE ISSUE OR REPORT/i),
+      'Need help checking my Squad Siege tournament prize claim ticket.',
+    );
+    await user.click(
+      within(formsSection).getByRole('button', { name: 'SUBMIT TICKET' }),
+    );
+
+    await waitFor(() => {
+      expect(within(formsSection).getByText('SUBMISSION LOGGED')).toBeInTheDocument();
+      expect(within(formsSection).getByText('TICKET #NB-SUP-101')).toBeInTheDocument();
+    });
+  });
+
+  it('switches Zeno 2.0 command categories (CORE, ROMANCE, ON HOLD) and searches across categories', async () => {
+    const user = userEvent.setup();
+    renderArena('/zeno', true);
+
+    const commandsSection = screen.getByRole('region', { name: 'Zeno 2.0 commands' });
+    // Defaults to CORE (no ALL tab to avoid long scrolling)
+    expect(within(commandsSection).queryByRole('tab', { name: /^ALL/i })).not.toBeInTheDocument();
+    expect(within(commandsSection).getByText('/bail [@user]')).toBeInTheDocument();
+
+    // Switch to ROMANCE
+    await user.click(within(commandsSection).getByRole('tab', { name: /ROMANCE/i }));
+    expect(within(commandsSection).getByText(/MARRIAGE PERKS ACTIVE/i)).toBeInTheDocument();
+    expect(within(commandsSection).getByText(/\/marry @user/i)).toBeInTheDocument();
+
+    // Switch to ON HOLD
+    await user.click(within(commandsSection).getByRole('tab', { name: /ON HOLD/i }));
+    expect(
+      within(commandsSection).getByRole('heading', { name: /UNDER REWORK/i }),
+    ).toBeInTheDocument();
+    expect(within(commandsSection).getByText('/bomb')).toBeInTheDocument();
+
+    // Search searches across all categories even while on ON HOLD
+    const search = within(commandsSection).getByRole('searchbox', {
+      name: /Search Zeno commands/i,
+    });
+    await user.type(search, 'bail');
+    expect(within(commandsSection).getByText('/bail [@user]')).toBeInTheDocument();
+    expect(within(commandsSection).queryByText('/bomb')).not.toBeInTheDocument();
+  });
+
+  it('switches banner carousel slides via indicator tabs and prev/next buttons', async () => {
+    const user = userEvent.setup();
+    renderArena('/', true);
+
+    await user.click(screen.getByRole('button', { name: 'Next slide' }));
+    expect(
+      screen.getByRole('tab', { name: /Show slide 2/i }),
+    ).toHaveAttribute('aria-selected', 'true');
+
+    await user.click(screen.getByRole('button', { name: 'Previous slide' }));
+    expect(
+      screen.getByRole('tab', { name: /Show slide 1/i }),
+    ).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('filters tournament events by ALL, LIVE, UPCOMING, and OVER', async () => {
+    const user = userEvent.setup();
+    renderArena('/tournaments', true);
+
+    await user.click(screen.getByRole('tab', { name: 'LIVE' }));
+    expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
+    expect(screen.queryByText('DUO CLASH')).not.toBeInTheDocument();
+    expect(screen.queryByText('SQUAD SIEGE')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'OVER' }));
+    expect(screen.getByText('SQUAD SIEGE')).toBeInTheDocument();
+    expect(screen.queryByText('SOLO RUSH')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'ALL' }));
+    expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
+    expect(screen.getByText('DUO CLASH')).toBeInTheDocument();
+    expect(screen.getByText('SQUAD SIEGE')).toBeInTheDocument();
+  });
+
+  it('renders futuristic Member Wallet without ticket controls and displays live balances', () => {
+    renderArena('/tournaments', true);
+
+    const walletSection = screen.getByRole('region', { name: 'Member wallet' });
+    expect(within(walletSection).getByText('1,500')).toBeInTheDocument();
+    expect(within(walletSection).getByText('NOVA BLAZE')).toBeInTheDocument();
+    expect(
+      within(walletSection).queryByRole('button', { name: /GENERATE CLAIM TICKET/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows compact Dice Bday Bash podium + 5 winners on Tournaments and full 145-winner table on /winners', async () => {
+    const user = userEvent.setup();
+    renderArena('/tournaments', true);
+
+    const winnersSection = screen.getByRole('region', {
+      name: 'Winners and claims',
+    });
+    expect(
+      within(winnersSection).getByText(/DICE BDAY BASH · FINAL RESULTS/i),
+    ).toBeInTheDocument();
+    expect(within(winnersSection).getAllByText('@Rose786').length).toBeGreaterThanOrEqual(1);
+    expect(within(winnersSection).getAllByText('@Lisichka').length).toBeGreaterThanOrEqual(1);
+    expect(within(winnersSection).getAllByText('@Ziuc').length).toBeGreaterThanOrEqual(1);
+    expect(within(winnersSection).getByText('145')).toBeInTheDocument();
+    expect(within(winnersSection).getByText('245')).toBeInTheDocument();
+    expect(within(winnersSection).getByText('1,224,000')).toBeInTheDocument();
+    expect(
+      within(winnersSection).queryByRole('button', { name: /TICKET/i }),
+    ).not.toBeInTheDocument();
+
+    // Navigate to /winners via View All
+    await user.click(
+      within(winnersSection).getByRole('link', { name: /VIEW ALL 145 WINNERS/i }),
+    );
+    expect(screen.getByText('DICE BDAY BASH — ALL WINNERS')).toBeInTheDocument();
+
+    // Switch to OCHO tab and verify Ocho winners
+    await user.click(screen.getByRole('tab', { name: /OCHO/i }));
+    expect(screen.getByText('@Blusshhy')).toBeInTheDocument();
+    expect(screen.getByText('@Selyra')).toBeInTheDocument();
+    expect(screen.getByText('@Zivu')).toBeInTheDocument();
+
+    // Switch to BLACK STAR tab and verify claim filter (@Lucifer -> @xfszno)
+    await user.click(screen.getByRole('tab', { name: /BLACK STAR/i }));
+    expect(screen.getByText('@wonderfurrday')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '@Lucifer' }));
+    expect(screen.getByText('@xfszno')).toBeInTheDocument();
+    expect(screen.queryByText('@wonderfurrday')).not.toBeInTheDocument();
+  });
+
+  it('opens Bracket page, parses bulk players, generates live bracket, scores via ScoreSheet, and previews copy message', async () => {
+    window.localStorage.removeItem('nova.bracket.v1');
+    const user = userEvent.setup();
+    renderArena('/bracket', true);
+
+    expect(screen.getByText('BLAZE CHAMPIONSHIP S01')).toBeInTheDocument();
+    // Quick Links are intentionally hidden on /bracket
+    expect(screen.queryByRole('navigation', { name: 'Quick links' })).not.toBeInTheDocument();
+
+    // Re-draw random seeds before starting
+    await user.click(screen.getByRole('button', { name: /Re-draw/i }));
+
+    // Generate & start the live bracket
+    await user.click(
+      screen.getByRole('button', { name: /GENERATE & START TOURNAMENT/i }),
+    );
+
+    // Live bracket renders SVG connectors and ready match cards
+    const matchCards = screen.getAllByRole('treeitem');
+    expect(matchCards.length).toBeGreaterThanOrEqual(7);
+
+    // Open ScoreSheet on Match 1 and pick a winner with 1 tap
+    await user.click(matchCards[0]);
+    const dialog = screen.getByRole('dialog', { name: /Score match/i });
+    const winButtons = within(dialog).getAllByRole('button', { name: /WINS →/i });
+    await user.click(winButtons[0]);
+
+    // Open Copy Matchups announcement preview
+    await user.click(screen.getByRole('button', { name: /Copy Matchups/i }));
+    const preview = screen.getByRole('dialog', {
+      name: /Announcement message preview/i,
+    });
+    const previewTextarea = within(preview).getByLabelText(
+      /Editable message text/i,
+    ) as HTMLTextAreaElement;
+    expect(previewTextarea.value).toContain('BLAZE CHAMPIONSHIP S01');
+    expect(previewTextarea.value).toContain('@Sarlix');
+  });
+
+  it('adds names to Spin Wheel, spins to pick a lucky winner, and logs history', async () => {
+    const user = userEvent.setup();
+    renderArena('/spin', true);
+    expect(screen.queryByRole('navigation', { name: 'Quick links' })).not.toBeInTheDocument();
+
+    await user.type(
+      screen.getByLabelText(/Add participant name/i),
+      '@LuckyNewPlayer',
+    );
+    await user.click(screen.getByRole('button', { name: '+ ADD' }));
+    expect(screen.getByText('@LuckyNewPlayer')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'SPIN THE WHEEL' }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent(/LUCKY WINNER/i);
+      const historyList = screen.getByRole('list', { name: 'Spin winner history' });
+      expect(within(historyList).getAllByRole('listitem')).toHaveLength(1);
+    });
+  });
+
+  it('opens Creative Contests with Dual Winners, username search, swipe mode, and enforces one vote', async () => {
+    const user = userEvent.setup();
+    renderArena('/contest', true);
+
+    expect(screen.getByText('CREATIVE CONTESTS')).toBeInTheDocument();
+    expect(screen.queryByText('CARD ACCENT COLOUR')).not.toBeInTheDocument();
+    expect(screen.getByText(/COMMUNITY WINNER/i)).toBeInTheDocument();
+    expect(screen.getByText(/JUDGE WINNER · STAFF SELECTION/i)).toBeInTheDocument();
+
+    // Test username search bar
+    const search = screen.getByRole('searchbox', {
+      name: /Search submissions by username/i,
+    });
+    await user.type(search, 'Sarlix');
+    expect(screen.getByRole('button', { name: /Vote for @Sarlix/i })).toBeInTheDocument();
+    await user.clear(search);
+
+    const voteOne = screen.getByRole('button', { name: /Vote for @Sarlix/i });
+    const voteTwo = screen.getByRole('button', { name: /Vote for @zuriah/i });
+
+    await user.click(voteOne);
+
+    await waitFor(() => {
+      expect(screen.getAllByText('129 VOTES').length).toBeGreaterThanOrEqual(1);
+      expect(voteOne).toBeDisabled();
+      expect(voteOne).toHaveTextContent('VOTED');
+      expect(voteTwo).toBeDisabled();
+    });
+
+    // Switch to Tinder-style Swipe Mode
+    await user.click(screen.getByRole('button', { name: 'SWIPE MODE' }));
+    expect(screen.getByText(/SWIPE LEFT TO SKIP/i)).toBeInTheDocument();
+  });
+
+  it('applies chosen frame style and colour to the live user avatar in phone HUD', async () => {
+    const user = userEvent.setup();
+    renderArena('/tournaments', false);
+
+    await user.click(screen.getByRole('radio', { name: 'TECH' }));
+    await user.click(screen.getByRole('radio', { name: 'Champion Gold' }));
+    await user.click(screen.getByRole('button', { name: 'USE THIS FRAME' }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: 'FRAME APPLIED' }),
+      ).toBeInTheDocument();
+      const hudFrame = screen.getByTestId('phone-avatar-frame');
+      expect(hudFrame).toHaveAttribute('data-frame-style', 'TECH');
+      expect(hudFrame).toHaveAttribute('data-frame-color', '#FFD166');
+    });
+  });
+
+  it('opens and closes Coming Soon modal via keyboard Escape for undesigned buttons', async () => {
+    const user = userEvent.setup();
+    renderArena('/', true);
+
+    const updatesSection = screen.getByRole('region', { name: 'Latest updates' });
+    await user.click(within(updatesSection).getByRole('button', { name: 'VIEW ALL >' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByText('COMING SOON')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('renders Quick Links on every route and toggles UI Sound FX cleanly', async () => {
+    const user = userEvent.setup();
+    renderArena('/zeno', true);
+
+    expect(screen.getByRole('navigation', { name: 'Quick links' })).toBeInTheDocument();
+
+    const sfxBtn = screen.getByRole('button', { name: /sound effects/i });
+    const initialPressed = sfxBtn.getAttribute('aria-pressed');
+    await user.click(sfxBtn);
+    expect(sfxBtn).toHaveAttribute(
+      'aria-pressed',
+      initialPressed === 'true' ? 'false' : 'true',
+    );
+    // Restore original state
+    await user.click(sfxBtn);
+  });
+
+  it('renders distinct role badges for MEMBER, STAFF, DEV, and OWNER', () => {
+    const roles: UserRole[] = ['MEMBER', 'STAFF', 'DEV', 'OWNER'];
+    render(
+      <div>
+        {roles.map((r) => (
+          <RoleBadge key={r} role={r} />
+        ))}
+      </div>,
+    );
+
+    for (const r of roles) {
+      const badge = screen.getByText(r).parentElement;
+      expect(badge).toHaveAttribute('data-role', r);
+    }
+  });
+});

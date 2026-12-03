@@ -1,0 +1,157 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--card-upcoming);
+  border: 1px solid var(--line);
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.segBtn {
+  min-height: 38px;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.segActive {
+  background: var(--green);
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.rightActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.redrawBtn {
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--green);
+  border-radius: 0;
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform var(--dur-fast) var(--ease-ui), background var(--dur-fast) ease;
+}
+
+.redrawBtn:hover:not(:disabled) {
+  background: #6bffba;
+  color: #04100a;
+  transform: translate3d(0, -1px, 0);
+}
+
+.redrawBtn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}
+
+.copyBtn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--green);
+  border-radius: 0;
+  background: var(--card-tile);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform var(--dur-fast) var(--ease-ui), background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.copyBtn:hover {
+  transform: translate3d(0, -1px, 0);
+  background: var(--green);
+  color: #05130c;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.codeBadge strong {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.lockCount {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.frozenNote {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.exactLink {
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.exactRow {
+  display: flex;
+  gap: 8px;
+}
+
+.exactInput {
+  flex: 1;
+  min-height: 38px;
+  padding: 0 12px;
+  background: var(--bg);
+  border: 1px solid var(--green);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.exactApplyBtn {
+  min-height: 38px;
+  padding: 0 14px;
+  background: var(--green);
+  color: var(--ink-dark);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+}

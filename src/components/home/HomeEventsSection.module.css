@@ -1,0 +1,240 @@
+.section {
+  margin-bottom: calc(56 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(54 * var(--d));
+}
+
+/* Phone: 2 columns for LIVE/UPCOMING + full-width horizontal row for OVER */
+.phoneTopGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(21 * var(--p));
+  margin-bottom: calc(21 * var(--p));
+}
+
+/* Desktop: 3 equal cards side by side */
+.desktopGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(25 * var(--d));
+}
+
+.card {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(26 * var(--d));
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  padding: calc(12 * var(--p));
+}
+
+.desktop .cardInner {
+  padding: calc(14 * var(--d));
+}
+
+.artBox {
+  position: relative;
+  height: calc(180 * var(--p));
+  background: var(--card-art);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.desktop .artBox {
+  height: calc(232 * var(--d));
+}
+
+.artTag {
+  position: absolute;
+  top: calc(12 * var(--p));
+  left: calc(12 * var(--p));
+  z-index: 2;
+}
+
+.desktop .artTag {
+  top: calc(16 * var(--d));
+  left: calc(16 * var(--d));
+}
+
+.emblem {
+  width: calc(176 * var(--p));
+  height: calc(156 * var(--p));
+}
+
+.desktop .emblem {
+  width: calc(196 * var(--d));
+  height: calc(164 * var(--d));
+}
+
+.body {
+  padding: calc(24 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop .body {
+  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(14 * var(--d));
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(30 * var(--p));
+  line-height: 1.1;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .eventTitle {
+  font-size: calc(34 * var(--d));
+}
+
+.titleMuted {
+  color: var(--muted);
+}
+
+.schedule {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(23 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: calc(12 * var(--p));
+}
+
+.desktop .schedule {
+  font-size: calc(23 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.progressTrack {
+  width: 100%;
+  height: calc(5 * var(--p));
+  background: var(--line);
+  margin-top: calc(22 * var(--p));
+  overflow: hidden;
+}
+
+.desktop .progressTrack {
+  height: calc(5 * var(--d));
+  margin-top: calc(18 * var(--d));
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--green);
+}
+
+.progressFillOver {
+  background: var(--muted);
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--p));
+  margin-top: calc(22 * var(--p));
+}
+
+.desktop .cardFoot {
+  margin-top: calc(20 * var(--d));
+}
+
+.statusNote {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  letter-spacing: calc(1.4 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.desktop .statusNote {
+  font-size: calc(20 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.statusNoteOver {
+  color: var(--muted);
+}
+
+.actionLink {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(20 * var(--p));
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .actionLink {
+  font-size: calc(21 * var(--d));
+}
+
+.actionLink:hover {
+  color: var(--green);
+  transform: translate3d(2px, 0, 0);
+}
+
+/* Phone horizontal OVER card (Squad Siege) */
+.overCard {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.overInner {
+  display: grid;
+  grid-template-columns: calc(170 * var(--p)) 1fr auto;
+  align-items: center;
+  gap: calc(24 * var(--p));
+  padding: calc(12 * var(--p)) calc(26 * var(--p)) calc(12 * var(--p)) calc(12 * var(--p));
+}
+
+.overArt {
+  width: calc(170 * var(--p));
+  height: calc(126 * var(--p));
+  background: var(--card-art);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overEmblem {
+  width: 100%;
+  height: 100%;
+}
+
+.overMeta {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--p));
+  min-width: 0;
+}
+
+.overRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: stretch;
+  padding: calc(10 * var(--p)) 0;
+}

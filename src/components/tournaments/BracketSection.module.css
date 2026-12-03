@@ -1,0 +1,123 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(64 * var(--d));
+}
+
+.card {
+  --ch: calc(27 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(30 * var(--d));
+  --accent-tl-w: calc(90 * var(--d));
+  --accent-tl-h: calc(60 * var(--d));
+  --accent-br-w: calc(90 * var(--d));
+  --accent-br-h: calc(60 * var(--d));
+  --accent-bevel: calc(30 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(24 * var(--p));
+  padding: calc(32 * var(--p)) calc(28 * var(--p)) calc(34 * var(--p)) calc(32 * var(--p));
+}
+
+.desktop .inner {
+  grid-template-columns: minmax(0, calc(560 * var(--d))) minmax(0, 1fr);
+  gap: calc(40 * var(--d));
+  padding: calc(36 * var(--d)) calc(44 * var(--d));
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+}
+
+.provider {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(38 * var(--p));
+  line-height: 1.05;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .provider {
+  font-size: calc(46 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(25 * var(--p));
+  line-height: 1.25;
+  color: var(--muted);
+  margin-top: calc(12 * var(--p));
+}
+
+.desktop .desc {
+  font-size: calc(27 * var(--d));
+  margin-top: calc(14 * var(--d));
+}
+
+.status {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(26 * var(--p));
+  color: var(--green);
+  margin-top: calc(24 * var(--p));
+}
+
+.desktop .status {
+  font-size: calc(28 * var(--d));
+  margin-top: calc(28 * var(--d));
+}
+
+.ctaWrap {
+  margin-top: calc(46 * var(--p));
+}
+
+.desktop .ctaWrap {
+  margin-top: calc(36 * var(--d));
+}
+
+.ctaBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(32 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  min-width: calc(360 * var(--p));
+  height: calc(64 * var(--p));
+  font-size: calc(23 * var(--p));
+}
+
+.desktop .ctaBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(40 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  width: calc(360 * var(--d));
+  height: calc(68 * var(--d));
+  font-size: calc(23 * var(--d));
+}
+
+.treeWrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.treeSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}

@@ -1,0 +1,305 @@
+.page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.viewerBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--cyan-bg);
+  border: 1px solid var(--cyan);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.viewerCloneBtn {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--cyan);
+  color: #05130c;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Desktop Header */
+.topHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pageTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.metaPill {
+  padding: 3px 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modeSwitch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.switchBtn {
+  min-height: 38px;
+  padding: 0 13px;
+  background: transparent;
+  border: none;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.switchActive {
+  background: var(--green-12);
+  color: var(--green);
+}
+
+.actionBtn {
+  min-height: 38px;
+  padding: 0 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionBtn:hover {
+  border-color: var(--green);
+  background: rgba(43, 255, 153, 0.1);
+  color: var(--green);
+}
+
+/* Sharp Sci-Fi Compact Phone Header (fits cleanly inside Nova Blaze PhoneRail) */
+.phoneHeader {
+  display: flex;
+  flex-direction: column;
+  background: #0c1411;
+  border: 1.5px solid var(--line);
+  border-top: 2px solid var(--green);
+}
+
+.phoneTitleBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.phoneBackBtn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--green);
+}
+
+.phoneTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phoneCountBadge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  background: var(--green-12);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.phoneIconBtn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--green);
+  cursor: pointer;
+}
+
+.challongeTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #09100d;
+}
+
+.challongeTab {
+  min-height: 38px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--line-2);
+  border-bottom: 2.5px solid transparent;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.challongeTab:last-child {
+  border-right: none;
+}
+
+.challongeTabActive {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  background: rgba(43, 255, 153, 0.08);
+}
+
+.championBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, rgba(242, 201, 76, 0.16), rgba(16, 26, 23, 0.94));
+  border: 1.5px solid var(--gold);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.champBannerText {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+}
+
+.champBannerText span {
+  color: var(--ink);
+}
+
+.champCopyBtn {
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--gold);
+  color: #09120e;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.liveWorkspace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stageBar {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 0 0 16px;
+    gap: 10px;
+  }
+}

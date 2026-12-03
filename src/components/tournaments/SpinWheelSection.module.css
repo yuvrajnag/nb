@@ -1,0 +1,111 @@
+.section {
+  margin-bottom: calc(68 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card {
+  --ch: calc(27 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--grad-ban);
+  --accent-tl-w: calc(78 * var(--p));
+  --accent-tl-h: calc(78 * var(--p));
+  --accent-br-w: calc(78 * var(--p));
+  --accent-br-h: calc(78 * var(--p));
+  --accent-bevel: calc(19 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .card {
+  --ch: calc(30 * var(--d));
+  --accent-tl-w: calc(90 * var(--d));
+  --accent-tl-h: calc(60 * var(--d));
+  --accent-br-w: calc(90 * var(--d));
+  --accent-br-h: calc(60 * var(--d));
+  --accent-bevel: calc(30 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+  flex: 1;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(24 * var(--p)) calc(32 * var(--p)) calc(26 * var(--p));
+  gap: calc(18 * var(--p));
+}
+
+.desktop .inner {
+  padding: calc(24 * var(--d)) calc(32 * var(--d)) calc(28 * var(--d));
+  gap: calc(18 * var(--d));
+  min-height: calc(648 * var(--d));
+}
+
+.wheelWrap {
+  position: relative;
+  width: calc(490 * var(--p));
+  height: calc(490 * var(--p));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.desktop .wheelWrap {
+  width: calc(474 * var(--d));
+  height: calc(474 * var(--d));
+}
+
+.wheelSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wheelRotor {
+  transform-origin: 0px 0px;
+  will-change: transform;
+}
+
+.wheelSpinning {
+  transition: transform 4s cubic-bezier(0.15, 0.8, 0.15, 1);
+}
+
+.statusMsg {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(23 * var(--p));
+  letter-spacing: calc(3 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.desktop .statusMsg {
+  font-size: calc(22 * var(--d));
+  letter-spacing: calc(3 * var(--d));
+}
+
+.spinBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(42 * var(--p));
+  --btn-py: calc(16 * var(--p));
+  width: calc(330 * var(--p));
+  height: calc(66 * var(--p));
+  font-size: calc(25 * var(--p));
+}
+
+.desktop .spinBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(42 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  width: calc(320 * var(--d));
+  height: calc(64 * var(--d));
+  font-size: calc(24 * var(--d));
+}

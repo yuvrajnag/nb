@@ -1,0 +1,134 @@
+.section {
+  margin-bottom: calc(60 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(54 * var(--d));
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(19 * var(--p));
+}
+
+.desktop .list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(24 * var(--d));
+}
+
+.cardBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.cardBtn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.card {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(22 * var(--d));
+}
+
+.cardBtn:hover .card {
+  --ch-border: var(--green);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: calc(26 * var(--p));
+  padding: calc(18 * var(--p)) calc(28 * var(--p)) calc(18 * var(--p)) calc(18 * var(--p));
+}
+
+.desktop .inner {
+  gap: calc(28 * var(--d));
+  padding: calc(20 * var(--d)) calc(30 * var(--d)) calc(20 * var(--d)) calc(20 * var(--d));
+}
+
+.badgeBox {
+  --ch: calc(16 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-tile);
+  width: calc(115 * var(--p));
+  height: calc(81 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .badgeBox {
+  --ch: calc(16 * var(--d));
+  width: calc(120 * var(--d));
+  height: calc(86 * var(--d));
+}
+
+.badgeInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(21 * var(--p));
+  color: var(--green);
+}
+
+.desktop .badgeInner {
+  font-size: calc(21 * var(--d));
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(30 * var(--p));
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.desktop .title {
+  font-size: calc(32 * var(--d));
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(23 * var(--p));
+  line-height: 1.2;
+  color: var(--muted);
+  margin-top: calc(6 * var(--p));
+}
+
+.desktop .subtitle {
+  font-size: calc(24 * var(--d));
+  margin-top: calc(6 * var(--d));
+}
+
+.chevron {
+  width: calc(18 * var(--p));
+  height: calc(32 * var(--p));
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .chevron {
+  width: calc(18 * var(--d));
+  height: calc(32 * var(--d));
+}
+
+.cardBtn:hover .chevron {
+  transform: translate3d(3px, 0, 0);
+}

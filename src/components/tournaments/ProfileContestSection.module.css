@@ -1,0 +1,177 @@
+.section {
+  margin-bottom: calc(68 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.desktopOuterCard {
+  --ch: calc(30 * var(--d));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+  flex: 1;
+}
+
+.desktopOuterInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(32 * var(--d)) calc(34 * var(--d)) calc(28 * var(--d));
+  min-height: calc(648 * var(--d));
+}
+
+.description {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(24 * var(--p));
+  line-height: 1.25;
+  color: var(--muted);
+  margin-top: calc(-12 * var(--p));
+  margin-bottom: calc(22 * var(--p));
+}
+
+.desktop .description {
+  font-size: calc(27 * var(--d));
+  margin: 0 0 calc(26 * var(--d)) calc(6 * var(--d));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(17 * var(--p));
+}
+
+.desktop .grid {
+  gap: calc(19 * var(--d));
+  flex: 1;
+}
+
+.entryCard {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .entryCard {
+  --ch: calc(22 * var(--d));
+  --ch-fill: var(--card-row);
+}
+
+.entryInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(18 * var(--p)) calc(18 * var(--p)) calc(18 * var(--p));
+  text-align: center;
+}
+
+.desktop .entryInner {
+  padding: calc(28 * var(--d)) calc(24 * var(--d)) calc(26 * var(--d));
+  justify-content: space-between;
+  height: 100%;
+}
+
+.avatar {
+  width: calc(144 * var(--p));
+  height: calc(150 * var(--p));
+}
+
+.desktop .avatar {
+  width: calc(184 * var(--d));
+  height: calc(192 * var(--d));
+}
+
+.previewImg {
+  width: calc(144 * var(--p));
+  height: calc(144 * var(--p));
+  object-fit: cover;
+  border: 2px solid var(--green);
+  display: block;
+}
+
+.desktop .previewImg {
+  width: calc(184 * var(--d));
+  height: calc(184 * var(--d));
+}
+
+.playerName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(20 * var(--p));
+  line-height: 1.15;
+  color: var(--text);
+  margin-top: calc(16 * var(--p));
+}
+
+.desktop .playerName {
+  font-size: calc(23 * var(--d));
+  margin-top: calc(20 * var(--d));
+}
+
+.votes {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--muted);
+  margin-top: calc(8 * var(--p));
+}
+
+.desktop .votes {
+  font-size: calc(23 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.voteBtn {
+  --btn-ch: calc(14 * var(--p));
+  --btn-px: calc(20 * var(--p));
+  --btn-py: calc(10 * var(--p));
+  width: 100%;
+  height: calc(46 * var(--p));
+  font-size: calc(19 * var(--p));
+  margin-top: calc(16 * var(--p));
+}
+
+.desktop .voteBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(24 * var(--d));
+  --btn-py: calc(12 * var(--d));
+  height: calc(56 * var(--d));
+  font-size: calc(21 * var(--d));
+  margin-top: calc(22 * var(--d));
+}
+
+.enterWrap {
+  margin-top: calc(20 * var(--p));
+  display: flex;
+  justify-content: center;
+}
+
+.desktop .enterWrap {
+  margin-top: calc(24 * var(--d));
+}
+
+.enterBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(36 * var(--p));
+  --btn-py: calc(16 * var(--p));
+  width: 100%;
+  height: calc(66 * var(--p));
+  font-size: calc(24 * var(--p));
+}
+
+.desktop .enterBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(40 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  width: calc(460 * var(--d));
+  height: calc(66 * var(--d));
+  font-size: calc(22 * var(--d));
+}

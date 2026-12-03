@@ -1,0 +1,479 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+  scroll-margin-top: calc(36 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(58 * var(--d));
+  scroll-margin-top: calc(28 * var(--d));
+}
+
+.groupsStack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(46 * var(--p));
+}
+
+.desktop .groupsStack {
+  gap: calc(42 * var(--d));
+}
+
+.tierGroup {
+  --tier-color: var(--green);
+  --tier-border: var(--line);
+  --tier-badge-bg: var(--green);
+  --tier-badge-fg: var(--ink-dark);
+  --tier-avatar-bg: rgba(43, 255, 153, 0.12);
+}
+
+.tierFounder {
+  --tier-color: var(--gold);
+  --tier-border: rgba(255, 209, 102, 0.48);
+  --tier-badge-bg: var(--gold);
+  --tier-badge-fg: #1c1404;
+  --tier-avatar-bg: rgba(255, 209, 102, 0.14);
+}
+
+.tierOwner {
+  --tier-color: var(--green);
+  --tier-border: rgba(43, 255, 153, 0.4);
+  --tier-badge-bg: var(--green);
+  --tier-badge-fg: var(--ink-dark);
+  --tier-avatar-bg: rgba(43, 255, 153, 0.14);
+}
+
+.tierVolunteer {
+  --tier-color: #4ce8ff;
+  --tier-border: rgba(76, 232, 255, 0.38);
+  --tier-badge-bg: #0c2730;
+  --tier-badge-fg: #4ce8ff;
+  --tier-avatar-bg: rgba(76, 232, 255, 0.12);
+}
+
+.tierAdmin {
+  --tier-color: #20df86;
+  --tier-border: rgba(32, 223, 134, 0.34);
+  --tier-badge-bg: #173c2c;
+  --tier-badge-fg: var(--green);
+  --tier-avatar-bg: rgba(32, 223, 134, 0.12);
+}
+
+.tierMod {
+  --tier-color: #9ec0b2;
+  --tier-border: var(--line);
+  --tier-badge-bg: #14221d;
+  --tier-badge-fg: #c9e6da;
+  --tier-avatar-bg: rgba(134, 163, 152, 0.14);
+}
+
+.tierDev {
+  --tier-color: var(--purple);
+  --tier-border: rgba(182, 156, 255, 0.5);
+  --tier-badge-bg: var(--purple);
+  --tier-badge-fg: #120826;
+  --tier-avatar-bg: rgba(182, 156, 255, 0.15);
+}
+
+.tierHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--p));
+  padding-bottom: calc(14 * var(--p));
+  margin-bottom: calc(20 * var(--p));
+  border-bottom: 1px solid var(--line);
+}
+
+.desktop .tierHeader {
+  gap: calc(16 * var(--d));
+  padding-bottom: calc(12 * var(--d));
+  margin-bottom: calc(20 * var(--d));
+}
+
+.tierTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--p));
+  min-width: 0;
+}
+
+.desktop .tierTitleWrap {
+  gap: calc(14 * var(--d));
+}
+
+.tierAccentBar {
+  width: calc(6 * var(--p));
+  height: calc(44 * var(--p));
+  background: var(--tier-color);
+  flex-shrink: 0;
+}
+
+.desktop .tierAccentBar {
+  width: calc(6 * var(--d));
+  height: calc(42 * var(--d));
+}
+
+.tierTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(28 * var(--p));
+  line-height: 1.1;
+  letter-spacing: calc(1.2 * var(--p));
+  color: var(--tier-color);
+  text-transform: uppercase;
+}
+
+.desktop .tierTitle {
+  font-size: calc(25 * var(--d));
+  letter-spacing: calc(1.4 * var(--d));
+}
+
+.tierSubtitle {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(18 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: calc(4 * var(--p));
+}
+
+.desktop .tierSubtitle {
+  font-size: calc(17 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+  margin-top: calc(3 * var(--d));
+}
+
+.tierCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(56 * var(--p));
+  height: calc(40 * var(--p));
+  padding: 0 calc(14 * var(--p));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  color: var(--tier-color);
+  background: var(--card-tile);
+  border: 1px solid var(--tier-border);
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(10 * var(--p))) 0,
+    100% calc(10 * var(--p)),
+    100% 100%,
+    calc(10 * var(--p)) 100%,
+    0 calc(100% - calc(10 * var(--p)))
+  );
+  flex-shrink: 0;
+}
+
+.desktop .tierCount {
+  min-width: calc(52 * var(--d));
+  height: calc(36 * var(--d));
+  padding: 0 calc(12 * var(--d));
+  font-size: calc(18 * var(--d));
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(10 * var(--d))) 0,
+    100% calc(10 * var(--d)),
+    100% 100%,
+    calc(10 * var(--d)) 100%,
+    0 calc(100% - calc(10 * var(--d)))
+  );
+}
+
+.spotlightGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.membersGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(20 * var(--p));
+}
+
+.desktop .membersGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(22 * var(--d));
+}
+
+.card {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--tier-border);
+  --ch-fill: var(--card);
+  --accent-color: var(--tier-color);
+  --accent-tl-w: calc(44 * var(--p));
+  --accent-tl-h: calc(44 * var(--p));
+  --accent-br-w: calc(48 * var(--p));
+  --accent-br-h: calc(48 * var(--p));
+  --accent-bevel: calc(20 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .card {
+  --ch: calc(24 * var(--d));
+  --accent-tl-w: calc(48 * var(--d));
+  --accent-tl-h: calc(44 * var(--d));
+  --accent-br-w: calc(56 * var(--d));
+  --accent-br-h: calc(48 * var(--d));
+  --accent-bevel: calc(22 * var(--d));
+  --accent-bw: calc(2.6 * var(--d));
+}
+
+.card:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+.spotlightCard {
+  --ch-fill: linear-gradient(125deg, #101b18 0%, #0d1513 65%, #111f1a 100%);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--p));
+  padding: calc(28 * var(--p)) calc(26 * var(--p));
+  height: 100%;
+}
+
+.desktop .cardInner {
+  gap: calc(16 * var(--d));
+  padding: calc(26 * var(--d)) calc(28 * var(--d));
+}
+
+.desktop .spotlightInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: calc(36 * var(--d));
+  padding: calc(30 * var(--d)) calc(38 * var(--d));
+}
+
+.compactInner {
+  justify-content: center;
+  padding: calc(22 * var(--p)) calc(24 * var(--p));
+}
+
+.desktop .compactInner {
+  padding: calc(22 * var(--d)) calc(26 * var(--d));
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--p));
+}
+
+.desktop .cardTop {
+  gap: calc(16 * var(--d));
+}
+
+.avatarBox {
+  position: relative;
+  width: calc(74 * var(--p));
+  height: calc(74 * var(--p));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tier-avatar-bg);
+  border: 2px solid var(--tier-color);
+  flex-shrink: 0;
+}
+
+.desktop .avatarBox {
+  width: calc(68 * var(--d));
+  height: calc(68 * var(--d));
+}
+
+.desktop .spotlightCard .avatarBox {
+  width: calc(82 * var(--d));
+  height: calc(82 * var(--d));
+}
+
+.avatarInitials {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(26 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  color: var(--tier-color);
+  line-height: 1;
+}
+
+.desktop .avatarInitials {
+  font-size: calc(24 * var(--d));
+}
+
+.desktop .spotlightCard .avatarInitials {
+  font-size: calc(28 * var(--d));
+}
+
+.avatarCorner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(14 * var(--p));
+  height: calc(14 * var(--p));
+  background: var(--tier-color);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.desktop .avatarCorner {
+  width: calc(13 * var(--d));
+  height: calc(13 * var(--d));
+}
+
+.identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--p));
+}
+
+.desktop .identity {
+  gap: calc(9 * var(--d));
+}
+
+.handleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(10 * var(--p));
+}
+
+.desktop .handleRow {
+  gap: calc(10 * var(--d));
+}
+
+.handle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(27 * var(--p));
+  line-height: 1.15;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.desktop .handle {
+  font-size: calc(23 * var(--d));
+}
+
+.desktop .spotlightCard .handle {
+  font-size: calc(28 * var(--d));
+}
+
+.rolePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(5 * var(--p)) calc(12 * var(--p));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  line-height: 1;
+  letter-spacing: calc(0.8 * var(--p));
+  color: var(--tier-badge-fg);
+  background: var(--tier-badge-bg);
+  border: 1px solid var(--tier-color);
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(7 * var(--p))) 0,
+    100% calc(7 * var(--p)),
+    100% 100%,
+    calc(7 * var(--p)) 100%,
+    0 calc(100% - calc(7 * var(--p)))
+  );
+}
+
+.desktop .rolePill {
+  padding: calc(4 * var(--d)) calc(11 * var(--d));
+  font-size: calc(13 * var(--d));
+  letter-spacing: calc(0.9 * var(--d));
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(6 * var(--d))) 0,
+    100% calc(6 * var(--d)),
+    100% 100%,
+    calc(6 * var(--d)) 100%,
+    0 calc(100% - calc(6 * var(--d)))
+  );
+}
+
+.extraTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--p));
+}
+
+.desktop .extraTags {
+  gap: calc(8 * var(--d));
+}
+
+.extraTag {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(4 * var(--p)) calc(10 * var(--p));
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(16 * var(--p));
+  line-height: 1.1;
+  letter-spacing: calc(0.9 * var(--p));
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: var(--card-tile);
+  color: var(--text);
+}
+
+.desktop .extraTag {
+  padding: calc(4 * var(--d)) calc(10 * var(--d));
+  font-size: calc(14 * var(--d));
+  letter-spacing: calc(1 * var(--d));
+}
+
+.extraCyan {
+  border-color: rgba(76, 232, 255, 0.55);
+  background: rgba(76, 232, 255, 0.12);
+  color: #4ce8ff;
+}
+
+.extraGreen {
+  border-color: rgba(43, 255, 153, 0.5);
+  background: rgba(43, 255, 153, 0.1);
+  color: var(--green);
+}
+
+.extraPurple {
+  border-color: rgba(182, 156, 255, 0.55);
+  background: rgba(182, 156, 255, 0.12);
+  color: var(--purple);
+}
+
+.extraMuted {
+  border-color: var(--line);
+  background: var(--card-tile);
+  color: var(--muted);
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(22 * var(--p));
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.desktop .bio {
+  font-size: calc(19 * var(--d));
+  line-height: 1.5;
+}
+
+.desktop .spotlightCard .bio {
+  font-size: calc(21 * var(--d));
+  color: var(--text);
+}

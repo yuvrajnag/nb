@@ -1,0 +1,133 @@
+.section {
+  margin-bottom: calc(20 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(12 * var(--d));
+}
+
+.titleCard {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--green);
+  --ch-fill: var(--card);
+}
+
+.desktop .titleCard {
+  --ch: calc(26 * var(--d));
+}
+
+.titleInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--p));
+  min-height: calc(128 * var(--p));
+  padding: calc(24 * var(--p));
+  text-align: center;
+}
+
+.desktop .titleInner {
+  gap: calc(12 * var(--d));
+  min-height: calc(158 * var(--d));
+  padding: calc(28 * var(--d));
+}
+
+.titleName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(34 * var(--p));
+  letter-spacing: calc(3 * var(--p));
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .titleName {
+  font-size: calc(44 * var(--d));
+  letter-spacing: calc(5 * var(--d));
+}
+
+.titleSub {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(19 * var(--p));
+  letter-spacing: calc(3 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .titleSub {
+  font-size: calc(20 * var(--d));
+  letter-spacing: calc(4 * var(--d));
+}
+
+.partnerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(17 * var(--p));
+  margin-top: calc(18 * var(--p));
+}
+
+.desktop .partnerGrid {
+  gap: calc(25 * var(--d));
+  margin-top: calc(25 * var(--d));
+}
+
+.partnerCard {
+  --ch: calc(18 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .partnerCard {
+  --ch: calc(20 * var(--d));
+}
+
+.partnerInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(98 * var(--p));
+  padding: calc(16 * var(--p));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(22 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.desktop .partnerInner {
+  min-height: calc(118 * var(--d));
+  font-size: calc(26 * var(--d));
+}
+
+.ctaWrap {
+  margin-top: calc(20 * var(--p));
+  display: flex;
+  justify-content: center;
+}
+
+.desktop .ctaWrap {
+  margin-top: calc(27 * var(--d));
+}
+
+.ctaBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(34 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  width: 100%;
+  height: calc(62 * var(--p));
+  font-size: calc(22 * var(--p));
+}
+
+.desktop .ctaBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(40 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  width: calc(460 * var(--d));
+  height: calc(68 * var(--d));
+  font-size: calc(21 * var(--d));
+}

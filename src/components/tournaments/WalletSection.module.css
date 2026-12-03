@@ -1,0 +1,222 @@
+.section {
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(60 * var(--d));
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+}
+
+.tiltShell {
+  width: 100%;
+  max-width: 560px;
+  transition: transform 0.24s var(--ease-ui);
+  will-change: transform;
+}
+
+.card {
+  width: 100%;
+  --ch: 20px;
+  --ch-bw: 1.25px;
+  --ch-border: #2a5343;
+  --ch-fill: #080d0b;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(43, 255, 153, 0.06);
+  transition: background 0.2s ease;
+}
+
+.card:hover {
+  --ch-border: rgba(43, 255, 153, 0.65);
+}
+
+.cardInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 242px;
+  padding: 24px 24px 22px;
+  background:
+    radial-gradient(110% 85% at 100% 0%, rgba(43, 255, 153, 0.08) 0%, transparent 56%),
+    radial-gradient(80% 70% at 0% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    linear-gradient(145deg, #0d1613 0%, #070b09 55%, #0c1310 100%);
+  overflow: hidden;
+}
+
+.desktop .cardInner {
+  min-height: 292px;
+  padding: 30px 34px 26px;
+}
+
+/* Precision hairline metallic sheen across top edge */
+.topGlowLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 22px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(43, 255, 153, 0.65) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.cornerTickTL {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid rgba(43, 255, 153, 0.45);
+  border-left: 1px solid rgba(43, 255, 153, 0.45);
+  pointer-events: none;
+}
+
+.cornerTickBR {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid rgba(43, 255, 153, 0.35);
+  border-right: 1px solid rgba(43, 255, 153, 0.35);
+  pointer-events: none;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandIcon {
+  flex-shrink: 0;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #f2fbf7;
+}
+
+.brandSub {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #6b8a7d;
+}
+
+.emvChip {
+  flex-shrink: 0;
+}
+
+/* Centerpiece Balance */
+.centerBalance {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 0 14px;
+}
+
+.balanceCaption {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #6b8a7d;
+}
+
+.balanceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.balanceNum {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.balanceUnit {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--green);
+}
+
+/* Bottom Identity Strip */
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 0.9fr;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(157, 184, 172, 0.14);
+}
+
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metaRight {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.metaLabel {
+  font-family: var(--font-display);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #658276;
+}
+
+.metaValue,
+.metaValueAccent {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e4f3ec;
+}
+
+.metaValueAccent {
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tiltShell {
+    transition: none;
+  }
+}

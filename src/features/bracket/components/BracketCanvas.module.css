@@ -1,0 +1,788 @@
+.canvasShell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--bg-2);
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.fullscreenShell {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 100vw;
+  height: 100dvh;
+  border: none;
+  background: var(--bg);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  background: rgba(10, 14, 13, 0.96);
+  border-bottom: 1px solid var(--line);
+  z-index: 12;
+}
+
+.toolbarGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolBtn,
+.primaryToolBtn,
+.exitFsBtn,
+.iconBtn,
+.zoomReadout,
+.clearHlBtn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.14s var(--ease-ui), border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.toolBtn {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.toolBtn:hover {
+  border-color: var(--green);
+  background: rgba(43, 255, 153, 0.12);
+  color: var(--green);
+}
+
+.primaryToolBtn {
+  background: rgba(43, 255, 153, 0.12);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.primaryToolBtn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #05130c;
+  transform: translate3d(0, -1px, 0);
+}
+
+.exitFsBtn {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #05130c;
+  min-width: 88px;
+  font-weight: 800;
+}
+
+.exitFsBtn:hover {
+  background: #6bffba;
+  border-color: #6bffba;
+  color: #04100a;
+  transform: translate3d(0, -1px, 0);
+}
+
+.zoomCluster {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.iconBtn {
+  min-width: 34px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.iconBtn:hover:not(:disabled) {
+  background: var(--green-12);
+  color: var(--green);
+}
+
+.iconBtn:disabled {
+  color: var(--ink-dim);
+  cursor: not-allowed;
+}
+
+.zoomReadout {
+  min-width: 48px;
+  padding: 0 6px;
+  border: none;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 10.5px;
+}
+
+.zoomReadout:hover {
+  background: rgba(43, 255, 153, 0.1);
+  color: var(--green);
+}
+
+.searchWrap {
+  position: relative;
+}
+
+.searchInput {
+  height: 36px;
+  width: 152px;
+  padding: 0 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.searchResults {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 196px;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--sheet-bg);
+  border: 1px solid var(--green);
+  z-index: 30;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+}
+
+.searchResultItem {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.searchResultItem:hover {
+  background: var(--green-12);
+  color: var(--green);
+}
+
+.searchSeed {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--green);
+}
+
+.clearHlBtn {
+  background: rgba(242, 201, 76, 0.14);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.clearHlBtn:hover {
+  background: var(--gold);
+  color: #09120e;
+}
+
+/* Angular Sci-Fi Round Jump Strip */
+.roundJumpBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(10, 16, 14, 0.96);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.roundJumpBar::-webkit-scrollbar {
+  display: none;
+}
+
+.roundJumpPill {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.roundJumpPill:hover {
+  border-color: var(--green);
+  background: rgba(43, 255, 153, 0.12);
+  color: var(--green);
+}
+
+.roundJumpCount {
+  color: var(--ink-dim);
+  font-size: 9px;
+}
+
+.viewport {
+  position: relative;
+  flex: 1;
+  min-height: 440px;
+  height: clamp(440px, 55vh, 600px);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(43, 255, 153, 0.04), transparent 55%),
+    linear-gradient(to right, rgba(36, 72, 58, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 72, 58, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.fullscreenShell .viewport {
+  height: auto;
+  max-height: none;
+}
+
+.viewportDragging {
+  cursor: grabbing;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.connectorsSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.laneHeader {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--green);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.roundHeader {
+  position: absolute;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: #111c18;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--bracket-stroke);
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.roundTitle {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roundHeaderRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roundCount {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+
+.roundCopyBtn {
+  background: transparent;
+  border: none;
+  color: var(--ink-2);
+  padding: 2px 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.roundCopyBtn:hover {
+  color: var(--green);
+}
+
+/* True Nova Blaze Double-Chamfer Match Card (continuous 6-edge sci-fi border, ZERO missing diagonals!) */
+.matchCardFrame {
+  position: absolute;
+  --mc-ch: 10px;
+  --mc-bw: 1.5px;
+  --mc-in: calc(var(--mc-ch) - 0.9px);
+  --mc-border: #2a5342;
+  background: var(--mc-border);
+  padding: var(--mc-bw);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--mc-ch)) 0,
+    100% var(--mc-ch),
+    100% 100%,
+    var(--mc-ch) 100%,
+    0 calc(100% - var(--mc-ch))
+  );
+  transition: transform 0.14s var(--ease-ui), background 0.14s ease;
+  box-sizing: border-box;
+}
+
+.matchCardInner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #101b17;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--mc-in)) 0,
+    100% var(--mc-in),
+    100% 100%,
+    var(--mc-in) 100%,
+    0 calc(100% - var(--mc-in))
+  );
+}
+
+.cardInteractive {
+  cursor: pointer;
+}
+
+.cardInteractive:hover {
+  --mc-border: var(--green);
+  transform: translate3d(0, -1px, 0);
+}
+
+.cardReady {
+  --mc-border: rgba(255, 184, 77, 0.8);
+}
+
+.cardLive {
+  --mc-border: var(--cyan);
+}
+
+.cardDone {
+  --mc-border: #227a56;
+}
+
+.cardHighlighted {
+  --mc-border: var(--gold) !important;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 2px 8px;
+  height: 22px;
+  background: #0b1310;
+  border-bottom: 1px solid #1e3d31;
+}
+
+.matchCardCompact .cardMeta {
+  height: 18px;
+  padding: 1px 8px 1px 6px;
+}
+
+.matchNum {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+.cardMetaRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.statusChip {
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+}
+
+.status_ready {
+  color: var(--amber);
+  background: var(--amber-bg);
+}
+
+.status_live {
+  color: var(--cyan);
+  background: var(--cyan-bg);
+}
+
+.status_done {
+  color: var(--green);
+  background: var(--green-12);
+}
+
+.status_pending {
+  color: var(--ink-dim);
+  background: rgba(134, 179, 159, 0.08);
+}
+
+.copyIconBtn {
+  background: transparent;
+  border: none;
+  color: var(--ink-2);
+  padding: 1px 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copyIconBtn:hover {
+  color: var(--green);
+}
+
+.slots {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.slotRow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 28px 1fr 26px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px 0 6px;
+  border-left: 3px solid transparent;
+}
+
+.slotRow + .slotRow {
+  border-top: 1px solid #1e3d31;
+}
+
+.slotWinner {
+  border-left-color: var(--green);
+  background: rgba(43, 255, 153, 0.09);
+}
+
+.slotWinner .playerName {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.slotWinner .scoreCell {
+  color: #05130c;
+  background: var(--green);
+}
+
+.slotLoser .playerName {
+  color: var(--ink-dim);
+  text-decoration: line-through;
+}
+
+.slotHighlighted {
+  background: rgba(242, 201, 76, 0.14);
+}
+
+.seedBtn {
+  height: 20px;
+  min-width: 24px;
+  padding: 0 3px;
+  background: #0b120f;
+  border: 1px solid #214436;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.seedBtn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.seedBtn:disabled {
+  cursor: default;
+  color: var(--ink-dim);
+}
+
+.playerName {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.matchCardCompact .playerName {
+  font-size: 12.5px;
+}
+
+.tbdName {
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.scoreCell {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-2);
+  min-width: 22px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quiet compact BYE stub */
+.byeCard {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: rgba(16, 26, 23, 0.55);
+  border: 1px dashed var(--line);
+  box-sizing: border-box;
+}
+
+.byeSeed {
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--ink-dim);
+}
+
+.byeName {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.byePill {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+
+/* Champion Double-Chamfer Sci-Fi Card */
+.championFrame {
+  position: absolute;
+  --ch-c: 12px;
+  --ch-bw: 1.5px;
+  --ch-in: calc(var(--ch-c) - 0.9px);
+  background: #356350;
+  padding: var(--ch-bw);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch-c)) 0,
+    100% var(--ch-c),
+    100% 100%,
+    var(--ch-c) 100%,
+    0 calc(100% - var(--ch-c))
+  );
+  box-sizing: border-box;
+}
+
+.championInner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #13201b, #1d2a1d);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch-in)) 0,
+    100% var(--ch-in),
+    100% 100%,
+    var(--ch-in) 100%,
+    0 calc(100% - var(--ch-in))
+  );
+  box-sizing: border-box;
+}
+
+.championFilled {
+  background: var(--gold);
+}
+
+.champLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.champName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Zoom hint */
+.zoomHint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translate3d(-50%, 0, 0);
+  padding: 6px 14px;
+  background: rgba(10, 14, 13, 0.94);
+  border: 1px solid var(--green);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* MiniMap */
+.miniMapWrap {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 15;
+}
+
+.miniMap {
+  width: 196px;
+  height: 112px;
+  background: rgba(10, 14, 13, 0.94);
+  border: 1.5px solid var(--line);
+  cursor: crosshair;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 767px) {
+  .toolbar {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+
+  .toolbarGroup {
+    gap: 4px;
+  }
+
+  .toolBtn,
+  .primaryToolBtn,
+  .exitFsBtn {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 9.5px;
+  }
+
+  .exitFsBtn {
+    min-width: 74px;
+  }
+
+  .hideOnPhone {
+    display: none;
+  }
+
+  .viewport {
+    min-height: 380px;
+    height: calc(100dvh - 330px);
+  }
+
+  .miniMapWrap,
+  .miniMapShowFs {
+    display: none;
+  }
+
+  .zoomHint {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matchCardFrame,
+  .toolBtn,
+  .primaryToolBtn,
+  .exitFsBtn {
+    transition: none;
+  }
+}

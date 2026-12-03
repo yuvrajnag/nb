@@ -1,0 +1,228 @@
+.section {
+  margin-bottom: calc(68 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(64 * var(--d));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(16 * var(--p));
+}
+
+.desktop .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(20 * var(--d));
+}
+
+.card {
+  --ch: calc(20 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(22 * var(--d));
+}
+
+.cardHold {
+  --ch-border: #5a4c22;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: calc(12 * var(--p));
+}
+
+.desktop .inner {
+  padding: calc(14 * var(--d));
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--p));
+  padding: calc(14 * var(--p)) calc(14 * var(--p));
+  background: var(--card-art);
+}
+
+.desktop .topBar {
+  padding: calc(16 * var(--d)) calc(16 * var(--d));
+}
+
+.code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(16 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--muted);
+}
+
+.desktop .code {
+  font-size: calc(15 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--p));
+  height: calc(26 * var(--p));
+  padding: 0 calc(11 * var(--p));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(14 * var(--p));
+  text-transform: uppercase;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(6 * var(--p))) 0,
+    100% calc(6 * var(--p)),
+    100% 100%,
+    calc(6 * var(--p)) 100%,
+    0 calc(100% - calc(6 * var(--p)))
+  );
+}
+
+.desktop .statusPill {
+  gap: calc(6 * var(--d));
+  height: calc(26 * var(--d));
+  padding: 0 calc(12 * var(--d));
+  font-size: calc(13 * var(--d));
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(6 * var(--d))) 0,
+    100% calc(6 * var(--d)),
+    100% 100%,
+    calc(6 * var(--d)) 100%,
+    0 calc(100% - calc(6 * var(--d)))
+  );
+}
+
+.statusLive {
+  background: var(--green);
+  color: var(--ink-dark);
+}
+
+.statusHold {
+  background: var(--gold-bg);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.dot {
+  width: calc(8 * var(--p));
+  height: calc(8 * var(--p));
+  border-radius: 50%;
+  background: var(--ink-dark);
+}
+
+.desktop .dot {
+  width: calc(8 * var(--d));
+  height: calc(8 * var(--d));
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: calc(18 * var(--p)) calc(12 * var(--p)) calc(10 * var(--p));
+}
+
+.desktop .body {
+  padding: calc(20 * var(--d)) calc(14 * var(--d)) calc(12 * var(--d));
+}
+
+.bankTag {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(16 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .bankTag {
+  font-size: calc(16 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.bankTagHold {
+  color: var(--gold);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(24 * var(--p));
+  line-height: 1.15;
+  color: var(--text);
+  margin-top: calc(8 * var(--p));
+}
+
+.desktop .name {
+  font-size: calc(24 * var(--d));
+  margin-top: calc(8 * var(--d));
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(21 * var(--p));
+  line-height: 1.28;
+  color: var(--muted);
+  margin-top: calc(10 * var(--p));
+  flex: 1;
+}
+
+.desktop .desc {
+  font-size: calc(20 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--p));
+  margin-top: calc(16 * var(--p));
+  padding-top: calc(12 * var(--p));
+  border-top: 1px solid var(--line);
+}
+
+.desktop .foot {
+  margin-top: calc(18 * var(--d));
+  padding-top: calc(12 * var(--d));
+}
+
+.trigger {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  color: var(--green);
+}
+
+.desktop .trigger {
+  font-size: calc(17 * var(--d));
+}
+
+.triggerHold {
+  color: var(--gold);
+}
+
+.mode {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  color: var(--muted);
+}
+
+.desktop .mode {
+  font-size: calc(15 * var(--d));
+}

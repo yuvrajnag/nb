@@ -1,0 +1,396 @@
+.section {
+  margin-bottom: calc(68 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(64 * var(--d));
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: calc(18 * var(--p));
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop .featuresGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(24 * var(--d));
+  margin-bottom: calc(64 * var(--d));
+}
+
+.featCard {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+  --accent-tl-w: calc(68 * var(--p));
+  --accent-tl-h: calc(52 * var(--p));
+  --accent-br-w: calc(68 * var(--p));
+  --accent-br-h: calc(52 * var(--p));
+  --accent-bevel: calc(20 * var(--p));
+  --accent-bw: calc(2.5 * var(--p));
+}
+
+.desktop .featCard {
+  --ch: calc(28 * var(--d));
+  --accent-tl-w: calc(80 * var(--d));
+  --accent-tl-h: calc(54 * var(--d));
+  --accent-br-w: calc(80 * var(--d));
+  --accent-br-h: calc(54 * var(--d));
+  --accent-bevel: calc(26 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+.featInner {
+  padding: calc(30 * var(--p)) calc(28 * var(--p));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--p));
+  height: 100%;
+}
+
+.desktop .featInner {
+  padding: calc(34 * var(--d)) calc(36 * var(--d));
+  gap: calc(14 * var(--d));
+}
+
+.eyebrowGreen {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(18 * var(--p));
+  letter-spacing: calc(2.5 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.eyebrowGold {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(18 * var(--p));
+  letter-spacing: calc(2.5 * var(--p));
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.eyebrowPurple {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(18 * var(--p));
+  letter-spacing: calc(2.5 * var(--p));
+  color: var(--purple);
+  text-transform: uppercase;
+}
+
+.desktop .eyebrowGreen,
+.desktop .eyebrowGold,
+.desktop .eyebrowPurple {
+  font-size: calc(18 * var(--d));
+  letter-spacing: calc(3 * var(--d));
+}
+
+.featTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(28 * var(--p));
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.desktop .featTitle {
+  font-size: calc(28 * var(--d));
+}
+
+.featDesc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(23 * var(--p));
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.desktop .featDesc {
+  font-size: calc(23 * var(--d));
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--p));
+  margin-top: calc(6 * var(--p));
+}
+
+.desktop .highlights {
+  gap: calc(10 * var(--d));
+}
+
+.highlightItem {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--p));
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(22 * var(--p));
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.desktop .highlightItem {
+  gap: calc(14 * var(--d));
+  font-size: calc(22 * var(--d));
+}
+
+.bullet {
+  width: calc(8 * var(--p));
+  height: calc(8 * var(--p));
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.desktop .bullet {
+  width: calc(8 * var(--d));
+  height: calc(8 * var(--d));
+}
+
+.bulletGold {
+  background: var(--gold);
+}
+
+.bulletPurple {
+  background: var(--purple);
+}
+
+/* Rank ladder */
+.rankCard {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+  margin-bottom: calc(64 * var(--p));
+}
+
+.desktop .rankCard {
+  --ch: calc(28 * var(--d));
+  margin-bottom: calc(64 * var(--d));
+}
+
+.rankInner {
+  padding: calc(26 * var(--p)) calc(24 * var(--p));
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--p));
+}
+
+.desktop .rankInner {
+  padding: calc(28 * var(--d)) calc(32 * var(--d));
+  gap: calc(22 * var(--d));
+}
+
+.rankMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--p));
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .rankMeta {
+  font-size: calc(19 * var(--d));
+  letter-spacing: calc(2.5 * var(--d));
+}
+
+.rankMetaAccent {
+  color: var(--green);
+}
+
+.tiersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--p));
+}
+
+.desktop .tiersGrid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: calc(14 * var(--d));
+}
+
+.tierBox {
+  --ch: calc(14 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-row);
+}
+
+.desktop .tierBox {
+  --ch: calc(14 * var(--d));
+}
+
+.tierApex {
+  --ch-border: var(--green);
+  --ch-fill: var(--card-top1);
+}
+
+.tierInner {
+  padding: calc(16 * var(--p)) calc(12 * var(--p));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--p));
+  text-align: center;
+}
+
+.desktop .tierInner {
+  padding: calc(18 * var(--d)) calc(10 * var(--d));
+  gap: calc(8 * var(--d));
+}
+
+.tierLevel {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--green);
+}
+
+.desktop .tierLevel {
+  font-size: calc(17 * var(--d));
+}
+
+.tierTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  color: var(--text);
+}
+
+.desktop .tierTitle {
+  font-size: calc(18 * var(--d));
+}
+
+/* Roadmap table */
+.roadmapCard {
+  --ch: calc(24 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .roadmapCard {
+  --ch: calc(28 * var(--d));
+}
+
+.roadmapInner {
+  padding: calc(24 * var(--p)) calc(20 * var(--p));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--p));
+}
+
+.desktop .roadmapInner {
+  padding: calc(28 * var(--d)) calc(24 * var(--d));
+  gap: calc(12 * var(--d));
+}
+
+.roadRow {
+  --ch: calc(12 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card-row);
+}
+
+.desktop .roadRow {
+  --ch: calc(14 * var(--d));
+}
+
+.roadRowLive {
+  --ch-border: var(--green);
+  --ch-fill: var(--card-top1);
+}
+
+.roadInner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--p));
+  padding: calc(18 * var(--p)) calc(20 * var(--p));
+}
+
+.desktop .roadInner {
+  display: grid;
+  grid-template-columns: calc(74 * var(--d)) calc(390 * var(--d)) 1fr calc(170 * var(--d));
+  align-items: center;
+  gap: calc(20 * var(--d));
+  padding: calc(18 * var(--d)) calc(26 * var(--d));
+}
+
+.roadTopPhone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--p));
+}
+
+.roadPhase {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(24 * var(--p));
+  color: var(--green);
+}
+
+.desktop .roadPhase {
+  font-size: calc(24 * var(--d));
+}
+
+.roadModule {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(22 * var(--p));
+  color: var(--text);
+}
+
+.desktop .roadModule {
+  font-size: calc(21 * var(--d));
+}
+
+.roadScope {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(22 * var(--p));
+  line-height: 1.28;
+  color: var(--muted);
+}
+
+.desktop .roadScope {
+  font-size: calc(22 * var(--d));
+}
+
+.roadStatus {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.desktop .roadStatus {
+  font-size: calc(17 * var(--d));
+  text-align: right;
+}
+
+.stLive {
+  color: var(--green);
+}
+
+.stRolling {
+  color: var(--purple);
+}
+
+.stHold {
+  color: var(--gold);
+}

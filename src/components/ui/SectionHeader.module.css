@@ -1,0 +1,91 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--p));
+  margin-bottom: calc(32 * var(--p));
+}
+
+.desktop.header {
+  gap: calc(16 * var(--d));
+  margin-bottom: calc(28 * var(--d));
+}
+
+.titleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(14 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .titleGroup {
+  gap: calc(16 * var(--d));
+}
+
+.bar {
+  display: inline-block;
+  width: calc(8 * var(--p));
+  height: calc(26 * var(--p));
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.desktop .bar {
+  width: calc(8 * var(--d));
+  height: calc(28 * var(--d));
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(26 * var(--p));
+  line-height: 1.1;
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .title {
+  font-size: calc(28 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.divider {
+  display: none;
+}
+
+.desktop .divider {
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  margin-left: calc(24 * var(--d));
+  margin-right: calc(8 * var(--d));
+}
+
+.action {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.desktop .action {
+  margin-left: 0;
+}
+
+.viewAllBtn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(21 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .viewAllBtn {
+  font-size: calc(20 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.viewAllBtn:hover {
+  transform: translate3d(2px, 0, 0);
+}

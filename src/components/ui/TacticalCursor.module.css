@@ -1,0 +1,95 @@
+/* Subtle atmospheric carbon-surface pointer light (no cheap neon blob) */
+.ambient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(43, 255, 153, 0.042) 0%,
+    rgba(43, 255, 153, 0.015) 38%,
+    transparent 68%
+  );
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+  display: none;
+}
+
+.ambient[data-visible='true'] {
+  display: block;
+}
+
+/* Precision 4-corner minimal HUD target reticle */
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 90;
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+  display: none;
+}
+
+.reticle[data-visible='true'] {
+  display: block;
+}
+
+.tl,
+.tr,
+.bl,
+.br {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-color: rgba(43, 255, 153, 0.52);
+  border-style: solid;
+  border-width: 0;
+}
+
+.reticle[data-state='hover'] .tl,
+.reticle[data-state='hover'] .tr,
+.reticle[data-state='hover'] .bl,
+.reticle[data-state='hover'] .br {
+  border-color: var(--green);
+}
+
+.reticle[data-state='press'] .tl,
+.reticle[data-state='press'] .tr,
+.reticle[data-state='press'] .bl,
+.reticle[data-state='press'] .br {
+  border-color: var(--text);
+}
+
+.tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}

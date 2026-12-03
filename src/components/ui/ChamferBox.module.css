@@ -1,0 +1,118 @@
+.outer {
+  position: relative;
+  --ch: 24px;
+  --ch-bw: 1.5px;
+  --ch-in: max(0px, calc(var(--ch) - var(--ch-bw) * 0.586));
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+  background: var(--ch-border);
+  padding: var(--ch-bw);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch)) 0,
+    100% var(--ch),
+    100% 100%,
+    var(--ch) 100%,
+    0 calc(100% - var(--ch))
+  );
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--ch-fill);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch-in)) 0,
+    100% var(--ch-in),
+    100% 100%,
+    var(--ch-in) 100%,
+    0 calc(100% - var(--ch-in))
+  );
+}
+
+/* When bottom-right has a 45° beveled accent, clip the card's own bottom-right corner
+   to match the exact bevel angle so no sharp dark corner pokes past the green line */
+.accentBottomRightBevel {
+  --br-ch: var(--accent-bevel, 22px);
+  --br-ch-in: max(0px, calc(var(--br-ch) - var(--ch-bw) * 0.586));
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch)) 0,
+    100% var(--ch),
+    100% calc(100% - var(--br-ch)),
+    calc(100% - var(--br-ch)) 100%,
+    var(--ch) 100%,
+    0 calc(100% - var(--ch))
+  );
+}
+
+.accentBottomRightBevel > .inner {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch-in)) 0,
+    100% var(--ch-in),
+    100% calc(100% - var(--br-ch-in)),
+    calc(100% - var(--br-ch-in)) 100%,
+    var(--ch-in) 100%,
+    0 calc(100% - var(--ch-in))
+  );
+}
+
+/* Bright top-left L-bracket accent */
+.accentTopLeft::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--accent-tl-w, 72px);
+  height: var(--accent-tl-h, 58px);
+  border-top: var(--accent-bw, 2.5px) solid var(--accent-color, var(--green));
+  border-left: var(--accent-bw, 2.5px) solid var(--accent-color, var(--green));
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Bright bottom-right square L-bracket accent (Desktop hero, profile badge) */
+.accentBottomRightSquare::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--accent-br-w, 96px);
+  height: var(--accent-br-h, 76px);
+  border-right: var(--accent-bw, 2.5px) solid var(--accent-color, var(--green));
+  border-bottom: var(--accent-bw, 2.5px) solid var(--accent-color, var(--green));
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Bright bottom-right beveled corner accent (hugs the clipped 45° corner seamlessly) */
+.accentBevelWrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--accent-br-w, 86px);
+  height: var(--accent-br-h, 60px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.accentBevelInner {
+  position: absolute;
+  inset: 0;
+  --ab: var(--accent-bevel, 22px);
+  --abw: var(--accent-bw, 2.5px);
+  background: var(--accent-color, var(--green));
+  clip-path: polygon(
+    calc(100% - var(--abw)) 0,
+    100% 0,
+    100% calc(100% - var(--ab)),
+    calc(100% - var(--ab)) 100%,
+    0 100%,
+    0 calc(100% - var(--abw)),
+    calc(100% - var(--ab) - var(--abw) * 0.414) calc(100% - var(--abw)),
+    calc(100% - var(--abw)) calc(100% - var(--ab) - var(--abw) * 0.414)
+  );
+}

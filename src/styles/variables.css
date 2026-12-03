@@ -1,0 +1,64 @@
+:root {
+  /* Core design palette */
+  --green: #2BFF99;
+  --text: #EAFFF6;
+  --muted: #86A398;
+  --card: #101A17;
+  --line: #24483A;
+  --bg: #0A0E0D;
+  --outer: #050706;
+  --gold: #FFD166;
+
+  /* Supporting surface & accent tones from designs */
+  --ink-dark: #04120B;
+  --green-bolt-dark: #1B9E68;
+  --green-edge-mid: #177A50;
+  --frame-stroke: #1F6B4A;
+  --bracket-stroke: #1E8C5C;
+  --card-row: #13211C;
+  --card-tile: #13251E;
+  --card-art: #14261F;
+  --card-top1: #173026;
+  --card-ready: #10231B;
+  --card-hex: #17392A;
+  --card-upcoming: #0F1D18;
+  --card-over: #1B2421;
+  --card-pill: #111816;
+  --hud-outer: #0B1310;
+  --hud-inner: #0D1814;
+  --wheel-bg: #07100C;
+  --gold-bg: #2A2616;
+  --silver: #C9D6D0;
+  --bronze: #E39A62;
+  --purple: #B69CFF;
+  --purple-bg: #1A142B;
+  --coral: #FF7A7A;
+  --amber: #FFB84D;
+  --amber-bg: #261E0F;
+  --cyan: #4CE8FF;
+  --cyan-bg: #0D232A;
+  --sheet-bg: #0C1512;
+  --bracket-glow: rgba(43, 255, 153, 0.35);
+  --disabled-bg: #172B23;
+  --disabled-text: #567368;
+  --disabled-border: #24483A;
+
+  /* Gradients */
+  --grad-ban: linear-gradient(180deg, #0F211A 0%, #0D2A1E 40%, #08120E 100%);
+  --grad-hero: linear-gradient(135deg, #08120E 0%, #0E2B1F 65%, #0A1913 100%);
+
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  /* Proportional unit scales:
+     Phone matches 1121-unit reference inside min(100vw, 560px).
+     Desktop matches 1920-unit reference, scaling cleanly down to 1024px. */
+  --p: calc(min(100vw, 560px) / 1121);
+  --d: clamp(0.533px, calc(100vw / 1920), 1px);
+
+  /* Motion timings (transform-only, zero opacity fades) */
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-slide: 420ms;
+}

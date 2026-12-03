@@ -1,0 +1,207 @@
+.section {
+  margin-bottom: calc(68 * var(--p));
+}
+
+.desktop.section {
+  margin-bottom: calc(64 * var(--d));
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: calc(18 * var(--p));
+}
+
+.desktop .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(24 * var(--d));
+}
+
+.cardBonus {
+  --ch: calc(27 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--green);
+  --ch-fill: var(--card-ready);
+}
+
+.desktop .cardBonus {
+  --ch: calc(26 * var(--d));
+}
+
+.cardPlacement {
+  --ch: calc(22 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .cardPlacement {
+  --ch: calc(26 * var(--d));
+}
+
+.innerBonus {
+  display: flex;
+  align-items: center;
+  gap: calc(26 * var(--p));
+  padding: calc(34 * var(--p)) calc(32 * var(--p)) calc(34 * var(--p)) calc(28 * var(--p));
+}
+
+.desktop .innerBonus {
+  gap: calc(34 * var(--d));
+  padding: calc(26 * var(--d)) calc(32 * var(--d)) calc(26 * var(--d)) calc(36 * var(--d));
+  min-height: calc(217 * var(--d));
+}
+
+.innerPlacement {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--p));
+  padding: calc(20 * var(--p)) calc(32 * var(--p)) calc(20 * var(--p)) calc(34 * var(--p));
+}
+
+.desktop .innerPlacement {
+  gap: calc(34 * var(--d));
+  padding: calc(26 * var(--d)) calc(32 * var(--d)) calc(26 * var(--d)) calc(42 * var(--d));
+  min-height: calc(217 * var(--d));
+}
+
+.giftIcon {
+  width: calc(146 * var(--p));
+  height: calc(166 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .giftIcon {
+  width: calc(148 * var(--d));
+  height: calc(166 * var(--d));
+}
+
+.rankHex {
+  width: calc(96 * var(--p));
+  height: calc(110 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .rankHex {
+  width: calc(140 * var(--d));
+  height: calc(160 * var(--d));
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrowGreen {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(22 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--green);
+  text-transform: uppercase;
+}
+
+.desktop .eyebrowGreen {
+  font-size: calc(21 * var(--d));
+  letter-spacing: calc(3 * var(--d));
+}
+
+.eyebrowGold {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.desktop .eyebrowGold {
+  font-size: calc(20 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.amountBonus {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(46 * var(--p));
+  line-height: 1.08;
+  color: var(--text);
+  margin-top: calc(10 * var(--p));
+}
+
+.desktop .amountBonus {
+  font-size: calc(44 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.amountPlacement {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(32 * var(--p));
+  line-height: 1.1;
+  color: var(--text);
+  margin-top: calc(8 * var(--p));
+}
+
+.desktop .amountPlacement {
+  font-weight: 800;
+  font-size: calc(40 * var(--d));
+  margin-top: calc(12 * var(--d));
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: calc(24 * var(--p));
+  line-height: 1.2;
+  color: var(--muted);
+  margin-top: calc(8 * var(--p));
+}
+
+.desktop .desc {
+  font-size: calc(24 * var(--d));
+  margin-top: calc(10 * var(--d));
+}
+
+.expiry {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: calc(21 * var(--p));
+  letter-spacing: calc(2 * var(--p));
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: calc(10 * var(--p));
+}
+
+.desktop .expiry {
+  font-weight: 700;
+  font-size: calc(20 * var(--d));
+  margin-top: calc(8 * var(--d));
+}
+
+.claimBtn {
+  --btn-ch: calc(16 * var(--p));
+  --btn-px: calc(32 * var(--p));
+  --btn-py: calc(14 * var(--p));
+  min-width: calc(223 * var(--p));
+  height: calc(74 * var(--p));
+  font-size: calc(23 * var(--p));
+  flex-shrink: 0;
+}
+
+.claimBtnCompact {
+  height: calc(66 * var(--p));
+}
+
+.desktop .claimBtn,
+.desktop .claimBtnCompact {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(32 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  min-width: calc(220 * var(--d));
+  height: calc(70 * var(--d));
+  font-size: calc(23 * var(--d));
+}

@@ -1,0 +1,105 @@
+.section {
+  margin-top: calc(44 * var(--p));
+  margin-bottom: calc(20 * var(--p));
+}
+
+.desktop.section {
+  margin-top: calc(42 * var(--d));
+  margin-bottom: calc(16 * var(--d));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(18 * var(--p)) calc(21 * var(--p));
+}
+
+.desktop .grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(10 * var(--d));
+}
+
+.linkBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.linkBtn:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.card {
+  --ch: calc(18 * var(--p));
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: var(--card);
+}
+
+.desktop .card {
+  --ch: calc(18 * var(--d));
+}
+
+.linkBtn:hover .card {
+  --ch-border: var(--green);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--p));
+  height: calc(77 * var(--p));
+  padding: 0 calc(26 * var(--p)) 0 calc(22 * var(--p));
+}
+
+.desktop .inner {
+  gap: calc(14 * var(--d));
+  height: calc(83 * var(--d));
+  padding: 0 calc(20 * var(--d)) 0 calc(18 * var(--d));
+}
+
+.logoIcon {
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  flex-shrink: 0;
+}
+
+.desktop .logoIcon {
+  width: calc(26 * var(--d));
+  height: calc(26 * var(--d));
+}
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(21 * var(--p));
+  letter-spacing: calc(0.8 * var(--p));
+  color: var(--text);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop .label {
+  font-size: calc(16 * var(--d));
+  letter-spacing: calc(0.8 * var(--d));
+}
+
+.chevron {
+  margin-left: auto;
+  width: calc(16 * var(--p));
+  height: calc(28 * var(--p));
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-ui);
+}
+
+.desktop .chevron {
+  width: calc(11 * var(--d));
+  height: calc(19 * var(--d));
+}
+
+.linkBtn:hover .chevron {
+  transform: translate3d(3px, 0, 0);
+}

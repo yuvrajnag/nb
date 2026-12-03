@@ -1,0 +1,698 @@
+/* RoundPager (Matches List View) — sharp sci-fi Nova Blaze styling */
+.pagerWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pagerTopBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pillRow {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.pillRow::-webkit-scrollbar {
+  display: none;
+}
+
+.roundPill {
+  flex: 0 0 auto;
+  min-height: 36px;
+  min-width: 48px;
+  padding: 0 11px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.roundPillActive {
+  border-color: var(--green);
+  background: var(--green-12);
+  color: var(--green);
+}
+
+.readyDot {
+  width: 6px;
+  height: 6px;
+  background: var(--amber);
+}
+
+.fullBracketBtn {
+  min-height: 40px;
+  width: 100%;
+  background: var(--green-12);
+  border: 1.5px solid var(--green);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.fullBracketBtn:hover {
+  background: var(--green);
+  color: #05130c;
+}
+
+.swipeTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  scrollbar-width: none;
+}
+
+.swipeTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.roundSlide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(10, 14, 13, 0.9);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+}
+
+.slideTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.slideCount {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.copyRoundBtn {
+  min-height: 32px;
+  padding: 0 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phoneCard {
+  background: #101b17;
+  border: 1.5px solid #2a5342;
+  border-radius: 0;
+}
+
+.phoneCardReady {
+  border-color: rgba(255, 184, 77, 0.78);
+}
+
+.phoneCardLive {
+  border-color: var(--cyan);
+}
+
+.phoneCardBtn {
+  width: 100%;
+  padding: 11px 12px;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phoneCardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phoneMatchNum {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-dim);
+}
+
+.phoneStatus {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+
+.phoneRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.phoneName {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.phoneWinner {
+  color: var(--green);
+}
+
+.phoneLoser {
+  color: var(--ink-dim);
+  text-decoration: line-through;
+}
+
+.phoneScore {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.phoneCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(10, 14, 13, 0.72);
+  border-top: 1px solid var(--line-2);
+}
+
+.flowHint {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.phonePingBtn {
+  min-height: 28px;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.phoneByeCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(16, 26, 23, 0.5);
+  border: 1px dashed var(--line);
+}
+
+.phoneByeText {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ScoreSheet (Sharp Sci-Fi Bottom Sheet on Phone / Modal on Desktop) */
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 230;
+  background: rgba(5, 9, 8, 0.82);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 500px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--sheet-bg);
+  border-top: 2px solid var(--green);
+  border-left: 1.5px solid var(--line);
+  border-right: 1.5px solid var(--line);
+  border-radius: 0;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.82);
+  transform: translate3d(0, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .sheetBackdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .sheet {
+    border: 1.5px solid var(--green);
+    padding: 16px 20px 20px;
+  }
+
+  .dragHandle {
+    display: none;
+  }
+}
+
+.dragHandle {
+  width: 44px;
+  height: 3px;
+  background: var(--green);
+  margin: 0 auto 2px;
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheetEyebrow {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.sheetTitle {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sheetCloseBtn {
+  min-width: 38px;
+  min-height: 38px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheetCloseBtn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.modeToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.modeBtn {
+  min-height: 40px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.modeBtnActive {
+  border-color: var(--green);
+  background: var(--green-12);
+  color: var(--green);
+}
+
+.cascadeWarn {
+  padding: 10px 12px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cascadeBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.cascadeConfirm,
+.cascadeCancel {
+  min-height: 36px;
+  padding: 0 14px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cascadeConfirm {
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  color: #05130c;
+}
+
+.cascadeCancel {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.waitingBox {
+  padding: 18px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.quickWinStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bigWinBtn {
+  min-height: 58px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-left: 3px solid var(--green);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s var(--ease-ui), border-color 0.12s ease, background 0.12s ease;
+}
+
+.bigWinBtn:hover:not(:disabled) {
+  border-color: var(--green);
+  background: rgba(43, 255, 153, 0.1);
+  transform: translate3d(0, -1px, 0);
+}
+
+.bigWinSelected {
+  border-color: var(--green);
+  background: var(--green-12);
+}
+
+.bigSeed {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.bigName {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bigTag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.stepperStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scoreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.scorePlayerName {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stepperControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepNumBtn {
+  width: 44px;
+  height: 44px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.scoreValue {
+  min-width: 28px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.confirmScoreBtn {
+  min-height: 48px;
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #05130c;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.confirmScoreBtn:disabled {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--ink-dim);
+  cursor: not-allowed;
+}
+
+.sheetExtras {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-2);
+}
+
+.noteRow,
+.utilRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notePill,
+.utilBtn,
+.clearBtn {
+  min-height: 36px;
+  padding: 0 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.utilBtn:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.notePillActive {
+  border-color: var(--amber);
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.clearBtn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* NextUpBar — crisp angular sci-fi strip */
+.nextUpBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(16, 26, 23, 0.96);
+  border: 1.5px solid var(--green);
+}
+
+.nextUpMain {
+  flex: 1;
+  min-height: 38px;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nextUpTag {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  background: var(--green);
+  color: #05130c;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.nextUpNames {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nextUpNames em {
+  font-style: normal;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.nextUpHint {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.nextUpCopyBtn {
+  min-width: 36px;
+  min-height: 36px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--green);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nextUpCopyBtn:hover {
+  border-color: var(--green);
+  background: var(--green-12);
+}
