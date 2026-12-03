@@ -288,6 +288,240 @@
   font-size: 9.5px;
 }
 
+/* Compact Luxury Mobile Podium (1ST Champion Hero + 2ND/3RD side-by-side) */
+.mobileStage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobileHeroCard {
+  width: 100%;
+  --ch: 14px;
+  --ch-bw: 1.5px;
+  --ch-fill: #0b120f;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+}
+
+.mobileHeroInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 13px;
+  background: linear-gradient(135deg, #1b1a12 0%, #0d1511 55%, #080e0c 100%);
+  overflow: hidden;
+}
+
+.mobileHeroLeft {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.mobileCrestCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.mobileHeroMonogram {
+  width: 36px;
+  height: 36px;
+  background: #0a120f;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.mobileHeroIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mobileRankTag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mobileHeroName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobileClaimLine {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: #6f8f82;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mobileHeroRight {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.mobileHeroPips {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  line-height: 1.1;
+}
+
+.mobileHeroCoins {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #9ab5a9;
+  line-height: 1.1;
+}
+
+.mobileRunnerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mobileRunnerCard {
+  width: 100%;
+  --ch: 11px;
+  --ch-bw: 1.25px;
+  --ch-fill: #09100d;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+
+.mobileRunnerInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 12px 11px;
+  background: linear-gradient(180deg, #111b17 0%, #09100d 65%, #070c0a 100%);
+  overflow: hidden;
+}
+
+.mobileRunnerHead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobileRunnerMonogram {
+  width: 26px;
+  height: 26px;
+  background: #0a120f;
+  border: 1.25px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.mobileRunnerName {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobileRunnerPayout {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(157, 184, 172, 0.16);
+}
+
+.mobileRunnerPips {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--green);
+}
+
+.mobileRunnerCoins {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  color: #8ea99d;
+}
+
+.mobileWatermark {
+  position: absolute;
+  right: 10px;
+  bottom: -10px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 56px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  user-select: none;
+}
+
+.mobileWatermarkSm {
+  position: absolute;
+  right: 8px;
+  bottom: -8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Animated KPI Strip */
 .kpiGrid {
   display: grid;
