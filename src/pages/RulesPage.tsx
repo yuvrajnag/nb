@@ -21,20 +21,43 @@ export function RulesPage() {
         >
           <svg
             className={styles.bgArt}
-            viewBox="0 0 1200 440"
-            preserveAspectRatio="xMaxYMid slice"
+            viewBox="0 0 360 360"
+            preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
-            <g fill="none" stroke="#1B2866" strokeWidth="1.5" opacity="0.55">
-              <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
-              <line x1="650" y1="0" x2="890" y2="440" />
-              <line x1="720" y1="0" x2="960" y2="440" />
+            <defs>
+              <linearGradient id="rulesShieldGrad" x1="180" y1="22" x2="180" y2="338" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#74AEF8" stopOpacity="0.32" />
+                <stop offset="56%" stopColor="#3474F7" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#2526A3" stopOpacity="0.1" />
+              </linearGradient>
+            </defs>
+            {/* Clean Sentinel Shield watermark */}
+            <g>
+              <path
+                d="M180 26L300 76V174C300 254 248 312 180 338C112 312 60 254 60 174V76L180 26Z"
+                fill="url(#rulesShieldGrad)"
+                stroke="#74AEF8"
+                strokeOpacity="0.3"
+                strokeWidth="2.5"
+              />
+              <path
+                d="M180 56L274 96V172C274 236 232 284 180 306C128 284 86 236 86 172V96L180 56Z"
+                fill="none"
+                stroke="#C4C9FB"
+                strokeOpacity="0.22"
+                strokeWidth="2"
+              />
+              <path
+                d="M134 180L166 212L232 144"
+                fill="none"
+                stroke="#C4C9FB"
+                strokeOpacity="0.34"
+                strokeWidth="15"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
             </g>
-            <path
-              d="M940 94L1032 134V206C1032 268 992 314 940 334C888 314 848 268 848 206V134L940 94Z"
-              fill="#3474F7"
-              opacity="0.14"
-            />
           </svg>
 
           <div className={styles.leftCol}>

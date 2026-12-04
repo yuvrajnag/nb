@@ -63,11 +63,22 @@
 
 .bgArt {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 50%;
+  left: 50%;
+  width: 76%;
+  height: 76%;
+  transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 0;
+}
+
+.desktop .bgArt {
+  left: auto;
+  right: calc(118 * var(--d));
+  top: 50%;
+  width: calc(430 * var(--d));
+  height: calc(430 * var(--d));
+  transform: translateY(-50%);
 }
 
 .leftCol {

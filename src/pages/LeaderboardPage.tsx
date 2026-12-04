@@ -72,20 +72,62 @@ export function LeaderboardPage() {
         >
           <svg
             className={styles.bgArt}
-            viewBox="0 0 1200 440"
-            preserveAspectRatio="xMaxYMid slice"
+            viewBox="0 0 360 360"
+            preserveAspectRatio="xMidYMid meet"
             aria-hidden="true"
           >
-            <g fill="none" stroke="#1B2866" strokeWidth="1.5" opacity="0.55">
-              <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
-              <polygon points="940,72 1054,136 1054,264 940,328 826,264 826,136" />
-              <line x1="650" y1="0" x2="890" y2="440" />
-              <line x1="720" y1="0" x2="960" y2="440" />
-            </g>
-            <g fill="#3474F7" opacity="0.14">
-              <rect x="855" y="210" width="46" height="106" />
-              <rect x="917" y="138" width="46" height="178" />
-              <rect x="979" y="178" width="46" height="138" />
+            <defs>
+              <linearGradient id="lbTrophyGrad" x1="180" y1="24" x2="180" y2="338" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#74AEF8" stopOpacity="0.34" />
+                <stop offset="55%" stopColor="#3474F7" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#2526A3" stopOpacity="0.12" />
+              </linearGradient>
+            </defs>
+            {/* Clean Championship Trophy watermark */}
+            <g>
+              {/* Cup body */}
+              <path
+                d="M92 34H268V130C268 184 228 224 180 224C132 224 92 184 92 130V34Z"
+                fill="url(#lbTrophyGrad)"
+                stroke="#74AEF8"
+                strokeOpacity="0.3"
+                strokeWidth="2.5"
+              />
+              {/* Left & right sculpted handles */}
+              <path
+                d="M92 62H44V106C44 144 66 168 100 174M268 62H316V106C316 144 294 168 260 174"
+                fill="none"
+                stroke="#3474F7"
+                strokeOpacity="0.36"
+                strokeWidth="11"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              {/* Center star crest */}
+              <path
+                d="M180 80L193 114L227 127L193 140L180 174L167 140L133 127L167 114L180 80Z"
+                fill="#C4C9FB"
+                fillOpacity="0.3"
+              />
+              {/* Stem & stepped pedestal */}
+              <rect x="162" y="224" width="36" height="50" fill="url(#lbTrophyGrad)" />
+              <path
+                d="M110 274H250L264 298H96L110 274Z"
+                fill="url(#lbTrophyGrad)"
+                stroke="#74AEF8"
+                strokeOpacity="0.26"
+                strokeWidth="2"
+              />
+              <rect
+                x="82"
+                y="304"
+                width="196"
+                height="24"
+                fill="url(#lbTrophyGrad)"
+                stroke="#3474F7"
+                strokeOpacity="0.28"
+                strokeWidth="2"
+              />
             </g>
           </svg>
 
