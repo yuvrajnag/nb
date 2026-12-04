@@ -348,7 +348,7 @@ export function SpinPage() {
       >
         <polygon
           points="250,56 230,16 270,16"
-          fill="#FFD166"
+          fill="#77E8FE"
           stroke="#0E1026"
           strokeWidth="2.5"
         />
