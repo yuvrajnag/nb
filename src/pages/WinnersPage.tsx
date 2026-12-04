@@ -34,7 +34,8 @@ const SECTION_ORDER: Array<Exclude<DiceEventCategory, 'all'>> = [
 
 const ALL_WINNERS_COUNT = DICE_BDAY_WINNERS.length; // 145
 const ALL_TOTAL_WINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.wins, 0); // 245
-const ALL_TOTAL_COINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.coins, 0); // 1,224,000
+const ALL_TOTAL_COINS = 1_300_000;
+const ALL_TOTAL_PIPS = 300;
 
 export function WinnersPage() {
   const isDesktop = useIsDesktop();
@@ -125,11 +126,12 @@ export function WinnersPage() {
 
         <div className={styles.divider} />
 
-        {/* Grand Animated Totals: 145 winners · 245 total wins · 1,224,000 total coins */}
+        {/* Grand Animated Totals: 145 winners · 245 total wins · 1,300,000 coins & 300 pips */}
         <AnimatedKpiStrip
           winnersCount={ALL_WINNERS_COUNT}
           totalWins={ALL_TOTAL_WINS}
           totalCoins={ALL_TOTAL_COINS}
+          totalPips={ALL_TOTAL_PIPS}
         />
 
         <div className={styles.divider} />

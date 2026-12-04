@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
@@ -11,12 +11,12 @@ import { soundEngine } from '../utils/soundEngine';
 import styles from './SpinPage.module.css';
 
 const SLICE_PALETTE = [
-  { fill: '#3474F7', text: '#010615' },
-  { fill: '#060C37', text: '#F4F6FF' },
-  { fill: '#2526A3', text: '#F4F6FF' },
-  { fill: '#09124D', text: '#C4C9FB' },
-  { fill: '#4E4BDD', text: '#F4F6FF' },
-  { fill: '#0A1974', text: '#F4F6FF' },
+  { id: 's0', outer: '#0A1974', inner: '#02071D', text: '#C4C9FB' },
+  { id: 's1', outer: '#2144D2', inner: '#09124D', text: '#F4F6FF' },
+  { id: 's2', outer: '#151B6D', inner: '#050B2F', text: '#74AEF8' },
+  { id: 's3', outer: '#4E4BDD', inner: '#151B6D', text: '#F4F6FF' },
+  { id: 's4', outer: '#09124D', inner: '#010615', text: '#C4C9FB' },
+  { id: 's5', outer: '#3474F7', inner: '#162296', text: '#F4F6FF' },
 ];
 
 const SAMPLE_NAMES = [
@@ -48,6 +48,7 @@ function easeOutQuint(t: number): number {
 export function SpinPage() {
   const isDesktop = useIsDesktop();
   const reducedMotion = usePrefersReducedMotion();
+  const wheelUid = useId().replace(/:/g, '');
   const {
     data,
     updateSpinEntries,
@@ -231,135 +232,203 @@ export function SpinPage() {
     window.setTimeout(() => setCopiedWinner(false), 1800);
   };
 
-  const renderWheelSvg = (sizeClass: string) => (
-    <svg
-      viewBox="0 0 500 500"
-      className={sizeClass}
-      role="img"
-      aria-label={`Spin wheel with ${entries.length} participants`}
-    >
-      <circle
-        cx="250"
-        cy="250"
-        r="224"
-        fill="none"
-        stroke="#1B2866"
-        strokeWidth="2"
-        strokeDasharray="10 8"
-      />
-      <circle
-        cx="250"
-        cy="250"
-        r="218"
-        fill="#010615"
-        stroke="#3474F7"
-        strokeWidth="4"
-      />
-      <g transform="translate(250, 250)">
+  const renderWheelSvg = (sizeClass: string, scopeKey = 'main') => {
+    const uid = `${wheelUid}-${scopeKey}`;
+    return (
+      <svg
+        viewBox="0 0 500 500"
+        className={sizeClass}
+        role="img"
+        aria-label={`Spin wheel with ${entries.length} participants`}
+      >
+        <defs>
+          {SLICE_PALETTE.map((t) => (
+            <radialGradient
+              key={t.id}
+              id={`${uid}-${t.id}`}
+              cx="0"
+              cy="0"
+              r="216"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="18%" stopColor={t.inner} />
+              <stop offset="100%" stopColor={t.outer} />
+            </radialGradient>
+          ))}
+          <radialGradient id={`${uid}-hub`} cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stopColor="#0A1974" />
+            <stop offset="68%" stopColor="#02071D" />
+            <stop offset="100%" stopColor="#010615" />
+          </radialGradient>
+          <radialGradient id={`${uid}-core`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#F4F6FF" stopOpacity="0.95" />
+            <stop offset="45%" stopColor="#74AEF8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#3474F7" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${uid}-spire`} x1="511.5" y1="11" x2="511.5" y2="997" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F4F6FF" />
+            <stop offset="28%" stopColor="#C4C9FB" />
+            <stop offset="58%" stopColor="#74AEF8" />
+            <stop offset="100%" stopColor="#3474F7" />
+          </linearGradient>
+          <linearGradient id={`${uid}-wings`} x1="80" y1="220" x2="940" y2="740" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F4F6FF" />
+            <stop offset="25%" stopColor="#C4C9FB" />
+            <stop offset="50%" stopColor="#3474F7" />
+            <stop offset="75%" stopColor="#C4C9FB" />
+            <stop offset="100%" stopColor="#F4F6FF" />
+          </linearGradient>
+          <linearGradient id={`${uid}-arc`} x1="193" y1="181" x2="830" y2="414" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#74AEF8" />
+            <stop offset="50%" stopColor="#4E4BDD" />
+            <stop offset="100%" stopColor="#74AEF8" />
+          </linearGradient>
+          <linearGradient id={`${uid}-blade`} x1="512" y1="436" x2="512" y2="905" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#74AEF8" />
+            <stop offset="55%" stopColor="#3474F7" />
+            <stop offset="100%" stopColor="#2526A3" />
+          </linearGradient>
+          <linearGradient id={`${uid}-ptr`} x1="250" y1="16" x2="250" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F4F6FF" />
+            <stop offset="100%" stopColor="#74AEF8" />
+          </linearGradient>
+        </defs>
+
+        <circle
+          cx="250"
+          cy="250"
+          r="224"
+          fill="none"
+          stroke="#2526A3"
+          strokeOpacity="0.65"
+          strokeWidth="2"
+          strokeDasharray="10 8"
+        />
+        <circle
+          cx="250"
+          cy="250"
+          r="218"
+          fill="#010615"
+          stroke="#3474F7"
+          strokeWidth="4"
+        />
+        <g transform="translate(250, 250)">
+          <g
+            style={{
+              transform: `rotate(${rotationDeg}deg)`,
+              transformOrigin: '0px 0px',
+            }}
+          >
+            {entries.length === 0 ? (
+              <circle cx="0" cy="0" r="214" fill="#050B2F" />
+            ) : entries.length === 1 ? (
+              <g>
+                <circle cx="0" cy="0" r="214" fill={`url(#${uid}-s1)`} />
+                <text
+                  x="0"
+                  y="-115"
+                  textAnchor="middle"
+                  fill="#F4F6FF"
+                  fontFamily="Orbitron, sans-serif"
+                  fontWeight="800"
+                  fontSize="24"
+                >
+                  {entries[0]}
+                </text>
+              </g>
+            ) : (
+              entries.map((name, idx) => {
+                const start = idx * sliceAngle - sliceAngle / 2;
+                const end = start + sliceAngle;
+                const mid = idx * sliceAngle;
+                const palette = SLICE_PALETTE[idx % SLICE_PALETTE.length];
+                const shortLabel = name.length > 12 ? `${name.slice(0, 11)}…` : name;
+                const fontSize =
+                  entries.length > 14
+                    ? 12
+                    : entries.length > 10
+                      ? 14
+                      : entries.length > 6
+                        ? 17
+                        : 21;
+
+                return (
+                  <g key={`${name}-${idx}`}>
+                    <path
+                      d={buildSlicePath(start, end)}
+                      fill={`url(#${uid}-${palette.id})`}
+                      stroke="#010615"
+                      strokeWidth="2.5"
+                    />
+                    <g transform={`rotate(${start}) translate(0, -210)`}>
+                      <circle cx="0" cy="0" r="3.2" fill="#74AEF8" />
+                    </g>
+                    <g transform={`rotate(${mid}) translate(0, -138)`}>
+                      <text
+                        x="0"
+                        y="5"
+                        textAnchor="middle"
+                        fill={palette.text}
+                        fontFamily="Orbitron, sans-serif"
+                        fontWeight="800"
+                        fontSize={fontSize}
+                        transform={entries.length > 8 ? 'rotate(-90)' : undefined}
+                      >
+                        {shortLabel}
+                      </text>
+                    </g>
+                  </g>
+                );
+              })
+            )}
+          </g>
+        </g>
+
+        <circle
+          cx="250"
+          cy="250"
+          r="54"
+          fill={`url(#${uid}-hub)`}
+          stroke="#3474F7"
+          strokeWidth="3.5"
+        />
+        <circle
+          cx="250"
+          cy="250"
+          r="47"
+          fill="none"
+          stroke="#74AEF8"
+          strokeOpacity="0.32"
+          strokeWidth="1.2"
+        />
+        <g transform="translate(212, 212) scale(0.074)">
+          <NovaBlazeCrestGroup
+            spireFill={`url(#${uid}-spire)`}
+            wingFill={`url(#${uid}-wings)`}
+            arcFill={`url(#${uid}-arc)`}
+            bladeFill={`url(#${uid}-blade)`}
+            coreGlow
+            coreGlowId={`${uid}-core`}
+          />
+        </g>
+
         <g
           style={{
-            transform: `rotate(${rotationDeg}deg)`,
-            transformOrigin: '0px 0px',
+            transform: pointerKick ? 'rotate(-16deg)' : 'rotate(0deg)',
+            transformOrigin: '250px 18px',
+            transition: 'transform 60ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
         >
-          {entries.length === 0 ? (
-            <circle cx="0" cy="0" r="214" fill="#060C37" />
-          ) : entries.length === 1 ? (
-            <g>
-              <circle cx="0" cy="0" r="214" fill="#3474F7" />
-              <text
-                x="0"
-                y="-115"
-                textAnchor="middle"
-                fill="#010615"
-                fontFamily="Orbitron, sans-serif"
-                fontWeight="800"
-                fontSize="24"
-              >
-                {entries[0]}
-              </text>
-            </g>
-          ) : (
-            entries.map((name, idx) => {
-              const start = idx * sliceAngle - sliceAngle / 2;
-              const end = start + sliceAngle;
-              const mid = idx * sliceAngle;
-              const palette = SLICE_PALETTE[idx % SLICE_PALETTE.length];
-              const shortLabel = name.length > 12 ? `${name.slice(0, 11)}…` : name;
-              const fontSize =
-                entries.length > 14
-                  ? 12
-                  : entries.length > 10
-                    ? 14
-                    : entries.length > 6
-                      ? 17
-                      : 21;
-
-              return (
-                <g key={`${name}-${idx}`}>
-                  <path
-                    d={buildSlicePath(start, end)}
-                    fill={palette.fill}
-                    stroke="#010615"
-                    strokeWidth="3"
-                  />
-                  <g transform={`rotate(${start}) translate(0, -210)`}>
-                    <circle cx="0" cy="0" r="3.5" fill="#F4F6FF" />
-                  </g>
-                  <g transform={`rotate(${mid}) translate(0, -138)`}>
-                    <text
-                      x="0"
-                      y="5"
-                      textAnchor="middle"
-                      fill={palette.text}
-                      fontFamily="Orbitron, sans-serif"
-                      fontWeight="800"
-                      fontSize={fontSize}
-                      transform={entries.length > 8 ? 'rotate(-90)' : undefined}
-                    >
-                      {shortLabel}
-                    </text>
-                  </g>
-                </g>
-              );
-            })
-          )}
+          <polygon
+            points="250,56 230,16 270,16"
+            fill={`url(#${uid}-ptr)`}
+            stroke="#010615"
+            strokeWidth="2.5"
+          />
         </g>
-      </g>
-
-      <circle
-        cx="250"
-        cy="250"
-        r="52"
-        fill="#010615"
-        stroke="#3474F7"
-        strokeWidth="3.5"
-      />
-      <g transform="translate(211.1, 211.1) scale(0.076)">
-        <NovaBlazeCrestGroup
-          spireFill="#F4F6FF"
-          wingFill="#74AEF8"
-          arcFill="#4E4BDD"
-          bladeFill="#3474F7"
-        />
-      </g>
-
-      <g
-        style={{
-          transform: pointerKick ? 'rotate(-16deg)' : 'rotate(0deg)',
-          transformOrigin: '250px 18px',
-          transition: 'transform 60ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-      >
-        <polygon
-          points="250,56 230,16 270,16"
-          fill="#74AEF8"
-          stroke="#010615"
-          strokeWidth="2.5"
-        />
-      </g>
-    </svg>
-  );
+      </svg>
+    );
+  };
 
   return (
     <div className={`${styles.page} ${isDesktop ? styles.desktop : ''}`}>
@@ -698,7 +767,7 @@ export function SpinPage() {
             </div>
 
             <div className={styles.fsCenter}>
-              {renderWheelSvg(styles.fsWheelSvg)}
+              {renderWheelSvg(styles.fsWheelSvg, 'fs')}
 
               <ChamferButton
                 variant="primary"

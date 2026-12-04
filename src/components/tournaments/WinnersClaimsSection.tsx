@@ -12,7 +12,8 @@ interface WinnersClaimsSectionProps {
 
 const TOTAL_WINNERS = DICE_BDAY_WINNERS.length; // 145
 const TOTAL_WINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.wins, 0); // 245
-const TOTAL_COINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.coins, 0); // 1,224,000
+const TOTAL_PRIZE_POOL_COINS = 1_300_000;
+const TOTAL_PRIZE_POOL_PIPS = 300;
 
 // Featured 5 preview winners: Mixed Tour 1st-3rd + top 2 Bingo champions (@cuw, @kushal)
 const PREVIEW_FIVE = [
@@ -50,7 +51,8 @@ export function WinnersClaimsSection({ isDesktop }: WinnersClaimsSectionProps) {
         <AnimatedKpiStrip
           winnersCount={TOTAL_WINNERS}
           totalWins={TOTAL_WINS}
-          totalCoins={TOTAL_COINS}
+          totalCoins={TOTAL_PRIZE_POOL_COINS}
+          totalPips={TOTAL_PRIZE_POOL_PIPS}
         />
 
         <div className={styles.previewHeader}>

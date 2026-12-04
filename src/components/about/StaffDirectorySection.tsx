@@ -34,6 +34,52 @@ function getExtraTagClass(tag: string): string {
   return styles.extraMuted;
 }
 
+function DevCodeEmblem() {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="devCodeSlash" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#F4F6FF" stopOpacity="0.95" />
+          <stop offset="50%" stopColor="#74AEF8" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#4E4BDD" stopOpacity="0.65" />
+        </linearGradient>
+        <linearGradient id="devCodeBrackets" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#C4C9FB" stopOpacity="0.85" />
+          <stop offset="55%" stopColor="#6F77F0" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#3474F7" stopOpacity="0.55" />
+        </linearGradient>
+      </defs>
+      {/* Left angle bracket < */}
+      <path
+        d="M72 52L24 100L72 148"
+        stroke="url(#devCodeBrackets)"
+        strokeWidth="12"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+      {/* Center slash / */}
+      <path
+        d="M116 38L84 162"
+        stroke="url(#devCodeSlash)"
+        strokeWidth="11"
+        strokeLinecap="square"
+      />
+      {/* Right angle bracket > */}
+      <path
+        d="M128 52L176 100L128 148"
+        stroke="url(#devCodeBrackets)"
+        strokeWidth="12"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
+
 function StaffCard({
   member,
   spotlight,
@@ -43,6 +89,7 @@ function StaffCard({
 }) {
   const tierClass = getTierClass(member.tier);
   const hasBio = Boolean(member.bio && member.bio.trim().length > 0);
+  const isDev = member.tier === 'DEV';
 
   return (
     <ChamferBox
@@ -51,8 +98,11 @@ function StaffCard({
       accent={spotlight ? 'both-bevel' : 'top-left'}
     >
       {spotlight && (
-        <div className={styles.spotlightWatermark} aria-hidden="true">
-          <NovaBlazeCrest variant="etched" />
+        <div
+          className={`${styles.spotlightWatermark} ${isDev ? styles.devWatermark : ''}`}
+          aria-hidden="true"
+        >
+          {isDev ? <DevCodeEmblem /> : <NovaBlazeCrest variant="etched" />}
         </div>
       )}
 

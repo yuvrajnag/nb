@@ -54,19 +54,19 @@
 .phoneInner {
   display: flex;
   flex-direction: column;
-  padding: 15px 16px;
+  padding: 10px 14px 10px 10px;
 }
 
 .phoneTopRow {
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
 }
 
 .phoneArt {
-  width: 54px;
-  height: 54px;
+  width: 74px;
+  height: 74px;
   background: var(--card-art);
   display: flex;
   align-items: center;
@@ -75,15 +75,15 @@
 }
 
 .phoneEmblem {
-  width: 42px;
-  height: 36px;
+  width: 54px;
+  height: 46px;
 }
 
 .phoneMeta {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -104,12 +104,12 @@
 .desktopInner {
   display: flex;
   flex-direction: column;
-  padding: calc(14 * var(--d));
+  padding: calc(10 * var(--d));
 }
 
 .desktopArt {
   position: relative;
-  height: calc(196 * var(--d));
+  height: calc(272 * var(--d));
   background: var(--card-art);
   display: flex;
   align-items: center;
@@ -118,18 +118,18 @@
 
 .desktopArtTag {
   position: absolute;
-  top: calc(16 * var(--d));
-  left: calc(16 * var(--d));
+  top: calc(14 * var(--d));
+  left: calc(14 * var(--d));
   z-index: 2;
 }
 
 .desktopEmblem {
-  width: calc(184 * var(--d));
-  height: calc(150 * var(--d));
+  width: calc(226 * var(--d));
+  height: calc(186 * var(--d));
 }
 
 .desktopBody {
-  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(22 * var(--d));
+  padding: calc(18 * var(--d)) calc(14 * var(--d)) calc(14 * var(--d));
   display: flex;
   flex-direction: column;
 }
@@ -137,14 +137,15 @@
 .eventTitle {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(30 * var(--p));
-  line-height: 1.1;
+  font-size: calc(22 * var(--p));
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   color: var(--text);
   text-transform: uppercase;
 }
 
 .desktop .eventTitle {
-  font-size: calc(34 * var(--d));
+  font-size: calc(25 * var(--d));
 }
 
 .titleMuted {
@@ -154,14 +155,14 @@
 .schedule {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: calc(23 * var(--p));
-  letter-spacing: calc(2 * var(--p));
+  font-size: calc(16.5 * var(--p));
+  letter-spacing: calc(1.8 * var(--p));
   color: var(--muted);
   text-transform: uppercase;
 }
 
 .desktop .schedule {
-  font-size: calc(23 * var(--d));
+  font-size: calc(17 * var(--d));
   letter-spacing: calc(2 * var(--d));
-  margin-top: calc(10 * var(--d));
+  margin-top: calc(6 * var(--d));
 }

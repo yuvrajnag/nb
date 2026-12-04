@@ -35,16 +35,16 @@
 .cardInner {
   display: flex;
   flex-direction: column;
-  padding: calc(12 * var(--p));
+  padding: calc(10 * var(--p));
 }
 
 .desktop .cardInner {
-  padding: calc(14 * var(--d));
+  padding: calc(10 * var(--d));
 }
 
 .artBox {
   position: relative;
-  height: calc(180 * var(--p));
+  height: calc(242 * var(--p));
   background: var(--card-art);
   display: flex;
   align-items: center;
@@ -53,7 +53,7 @@
 }
 
 .desktop .artBox {
-  height: calc(232 * var(--d));
+  height: calc(292 * var(--d));
 }
 
 .artTag {
@@ -64,41 +64,42 @@
 }
 
 .desktop .artTag {
-  top: calc(16 * var(--d));
-  left: calc(16 * var(--d));
+  top: calc(14 * var(--d));
+  left: calc(14 * var(--d));
 }
 
 .emblem {
-  width: calc(176 * var(--p));
-  height: calc(156 * var(--p));
+  width: calc(210 * var(--p));
+  height: calc(182 * var(--p));
 }
 
 .desktop .emblem {
-  width: calc(196 * var(--d));
-  height: calc(164 * var(--d));
+  width: calc(236 * var(--d));
+  height: calc(196 * var(--d));
 }
 
 .body {
-  padding: calc(24 * var(--p)) calc(14 * var(--p)) calc(20 * var(--p));
+  padding: calc(16 * var(--p)) calc(12 * var(--p)) calc(14 * var(--p));
   display: flex;
   flex-direction: column;
 }
 
 .desktop .body {
-  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(22 * var(--d));
+  padding: calc(18 * var(--d)) calc(14 * var(--d)) calc(14 * var(--d));
 }
 
 .eventTitle {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(30 * var(--p));
-  line-height: 1.1;
+  font-size: calc(23 * var(--p));
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   color: var(--text);
   text-transform: uppercase;
 }
 
 .desktop .eventTitle {
-  font-size: calc(34 * var(--d));
+  font-size: calc(25 * var(--d));
 }
 
 .titleMuted {
@@ -108,17 +109,17 @@
 .schedule {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: calc(23 * var(--p));
-  letter-spacing: calc(2 * var(--p));
+  font-size: calc(17 * var(--p));
+  letter-spacing: calc(1.8 * var(--p));
   color: var(--muted);
   text-transform: uppercase;
-  margin-top: calc(12 * var(--p));
+  margin-top: calc(6 * var(--p));
 }
 
 .desktop .schedule {
-  font-size: calc(23 * var(--d));
+  font-size: calc(17 * var(--d));
   letter-spacing: calc(2 * var(--d));
-  margin-top: calc(10 * var(--d));
+  margin-top: calc(6 * var(--d));
 }
 
 /* Phone horizontal OVER card (Squad Siege) */
@@ -131,15 +132,15 @@
 
 .overInner {
   display: grid;
-  grid-template-columns: calc(120 * var(--p)) minmax(0, 1fr) auto;
+  grid-template-columns: calc(140 * var(--p)) minmax(0, 1fr) auto;
   align-items: center;
-  gap: calc(18 * var(--p));
-  padding: calc(14 * var(--p)) calc(20 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
+  gap: calc(16 * var(--p));
+  padding: calc(10 * var(--p)) calc(16 * var(--p)) calc(10 * var(--p)) calc(10 * var(--p));
 }
 
 .overArt {
-  width: calc(120 * var(--p));
-  height: calc(104 * var(--p));
+  width: calc(140 * var(--p));
+  height: calc(114 * var(--p));
   background: var(--card-art);
   display: flex;
   align-items: center;

@@ -276,6 +276,11 @@
   z-index: 1;
 }
 
+.devWatermark {
+  right: 8px;
+  opacity: 0.2;
+}
+
 .spotlightWatermark svg {
   width: 100%;
   height: 100%;
@@ -287,6 +292,13 @@
   width: calc(184 * var(--d));
   height: calc(184 * var(--d));
   margin-top: calc(-92 * var(--d));
+}
+
+.desktop .devWatermark {
+  right: calc(28 * var(--d));
+  width: calc(164 * var(--d));
+  height: calc(164 * var(--d));
+  margin-top: calc(-82 * var(--d));
 }
 
 .desktop .spotlightInner {

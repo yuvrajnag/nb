@@ -38,12 +38,11 @@
 }
 
 .desktop .inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: calc(44 * var(--d));
-  padding: calc(52 * var(--d)) calc(60 * var(--d)) calc(48 * var(--d));
-  min-height: calc(476 * var(--d));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(56 * var(--d)) calc(64 * var(--d)) calc(52 * var(--d));
+  min-height: calc(436 * var(--d));
 }
 
 .bgArt {

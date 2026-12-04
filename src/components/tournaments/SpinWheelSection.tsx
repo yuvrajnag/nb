@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
@@ -9,8 +10,14 @@ interface SpinWheelSectionProps {
   isDesktop: boolean;
 }
 
-const SLICE_FILLS = ['#3474F7', '#060C37', '#2526A3', '#09124D'];
-const SLICE_TEXTS = ['#010615', '#F4F6FF', '#F4F6FF', '#C4C9FB'];
+const SLICE_THEMES = [
+  { id: 's0', outer: '#0A1974', inner: '#02071D', text: '#C4C9FB' },
+  { id: 's1', outer: '#2144D2', inner: '#09124D', text: '#F4F6FF' },
+  { id: 's2', outer: '#151B6D', inner: '#050B2F', text: '#74AEF8' },
+  { id: 's3', outer: '#4E4BDD', inner: '#151B6D', text: '#F4F6FF' },
+  { id: 's4', outer: '#09124D', inner: '#010615', text: '#C4C9FB' },
+  { id: 's5', outer: '#3474F7', inner: '#162296', text: '#F4F6FF' },
+];
 
 function buildSlicePath(startAngleDeg: number, endAngleDeg: number, r = 215): string {
   const startRad = ((startAngleDeg - 90) * Math.PI) / 180;
@@ -26,6 +33,7 @@ function buildSlicePath(startAngleDeg: number, endAngleDeg: number, r = 215): st
 export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
   const { data } = useArena();
   const { spinWheel } = data;
+  const uid = useId().replace(/:/g, '');
   const previewNames =
     spinWheel.entries.length >= 2
       ? spinWheel.entries.slice(0, 8)
@@ -51,6 +59,69 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
             role="img"
             aria-label={`Lucky winner wheel with ${spinWheel.entries.length} players ready`}
           >
+            <defs>
+              {SLICE_THEMES.map((t) => (
+                <radialGradient
+                  key={t.id}
+                  id={`${uid}-${t.id}`}
+                  cx="0"
+                  cy="0"
+                  r="215"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="18%" stopColor={t.inner} />
+                  <stop offset="100%" stopColor={t.outer} />
+                </radialGradient>
+              ))}
+              <radialGradient id={`${uid}-hub`} cx="50%" cy="42%" r="58%">
+                <stop offset="0%" stopColor="#0A1974" />
+                <stop offset="68%" stopColor="#02071D" />
+                <stop offset="100%" stopColor="#010615" />
+              </radialGradient>
+              <radialGradient id={`${uid}-core`} cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#F4F6FF" stopOpacity="0.95" />
+                <stop offset="45%" stopColor="#74AEF8" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#3474F7" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id={`${uid}-spire`} x1="511.5" y1="11" x2="511.5" y2="997" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F4F6FF" />
+                <stop offset="28%" stopColor="#C4C9FB" />
+                <stop offset="58%" stopColor="#74AEF8" />
+                <stop offset="100%" stopColor="#3474F7" />
+              </linearGradient>
+              <linearGradient id={`${uid}-wings`} x1="80" y1="220" x2="940" y2="740" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F4F6FF" />
+                <stop offset="25%" stopColor="#C4C9FB" />
+                <stop offset="50%" stopColor="#3474F7" />
+                <stop offset="75%" stopColor="#C4C9FB" />
+                <stop offset="100%" stopColor="#F4F6FF" />
+              </linearGradient>
+              <linearGradient id={`${uid}-arc`} x1="193" y1="181" x2="830" y2="414" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#74AEF8" />
+                <stop offset="50%" stopColor="#4E4BDD" />
+                <stop offset="100%" stopColor="#74AEF8" />
+              </linearGradient>
+              <linearGradient id={`${uid}-blade`} x1="512" y1="436" x2="512" y2="905" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#74AEF8" />
+                <stop offset="55%" stopColor="#3474F7" />
+                <stop offset="100%" stopColor="#2526A3" />
+              </linearGradient>
+              <linearGradient id={`${uid}-ptr`} x1="250" y1="16" x2="250" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#F4F6FF" />
+                <stop offset="100%" stopColor="#74AEF8" />
+              </linearGradient>
+            </defs>
+
+            <circle
+              cx="250"
+              cy="250"
+              r="224"
+              fill="none"
+              stroke="#2526A3"
+              strokeOpacity="0.65"
+              strokeWidth="2"
+              strokeDasharray="8 7"
+            />
             <circle
               cx="250"
               cy="250"
@@ -64,8 +135,7 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
                 const start = idx * sliceAngle - sliceAngle / 2;
                 const end = start + sliceAngle;
                 const mid = idx * sliceAngle;
-                const fill = SLICE_FILLS[idx % SLICE_FILLS.length];
-                const textColor = SLICE_TEXTS[idx % SLICE_TEXTS.length];
+                const theme = SLICE_THEMES[idx % SLICE_THEMES.length];
                 const shortName =
                   name.length > 10 ? `${name.slice(0, 9)}…` : name;
 
@@ -73,16 +143,19 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
                   <g key={`${name}-${idx}`}>
                     <path
                       d={buildSlicePath(start, end)}
-                      fill={fill}
+                      fill={`url(#${uid}-${theme.id})`}
                       stroke="#010615"
-                      strokeWidth="3"
+                      strokeWidth="2.5"
                     />
+                    <g transform={`rotate(${start}) translate(0, -210)`}>
+                      <circle cx="0" cy="0" r="3" fill="#74AEF8" />
+                    </g>
                     <g transform={`rotate(${mid}) translate(0, -142)`}>
                       <text
                         x="0"
                         y="6"
                         textAnchor="middle"
-                        fill={textColor}
+                        fill={theme.text}
                         fontFamily="Orbitron, sans-serif"
                         fontWeight="800"
                         fontSize={previewNames.length > 6 ? '18' : '22'}
@@ -99,21 +172,37 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
             <circle
               cx="250"
               cy="250"
-              r="52"
-              fill="#010615"
+              r="54"
+              fill={`url(#${uid}-hub)`}
               stroke="#3474F7"
               strokeWidth="3.5"
             />
-            <g transform="translate(211.1, 211.1) scale(0.076)">
+            <circle
+              cx="250"
+              cy="250"
+              r="47"
+              fill="none"
+              stroke="#74AEF8"
+              strokeOpacity="0.32"
+              strokeWidth="1.2"
+            />
+            <g transform="translate(212, 212) scale(0.074)">
               <NovaBlazeCrestGroup
-                spireFill="#F4F6FF"
-                wingFill="#74AEF8"
-                arcFill="#4E4BDD"
-                bladeFill="#3474F7"
+                spireFill={`url(#${uid}-spire)`}
+                wingFill={`url(#${uid}-wings)`}
+                arcFill={`url(#${uid}-arc)`}
+                bladeFill={`url(#${uid}-blade)`}
+                coreGlow
+                coreGlowId={`${uid}-core`}
               />
             </g>
             {/* Top pointer */}
-            <polygon points="250,52 230,18 270,18" fill="#F4F6FF" />
+            <polygon
+              points="250,56 231,18 269,18"
+              fill={`url(#${uid}-ptr)`}
+              stroke="#010615"
+              strokeWidth="2.5"
+            />
           </svg>
         </div>
 

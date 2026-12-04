@@ -30,14 +30,7 @@ export function AboutHeroSection({ isDesktop, onJumpTo }: AboutHeroSectionProps)
           preserveAspectRatio="xMaxYMid slice"
           aria-hidden="true"
         >
-          <g fill="none" stroke="#1B2866" strokeWidth="1.5" opacity="0.55">
-            <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
-            <polygon points="940,72 1054,136 1054,264 940,328 826,264 826,136" />
-            <line x1="640" y1="0" x2="880" y2="440" />
-            <line x1="710" y1="0" x2="950" y2="440" />
-            <line x1="780" y1="0" x2="1020" y2="440" />
-          </g>
-          <g transform="translate(772, 32) scale(0.328)" opacity="0.24">
+          <g transform="translate(772, 32) scale(0.328)" opacity="0.18">
             <NovaBlazeCrestGroup
               spireFill="#C4C9FB"
               wingFill="#3474F7"

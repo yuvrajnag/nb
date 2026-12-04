@@ -325,7 +325,8 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(within(winnersSection).getAllByText('@Ziuc').length).toBeGreaterThanOrEqual(1);
     expect(within(winnersSection).getByText('145')).toBeInTheDocument();
     expect(within(winnersSection).getByText('245')).toBeInTheDocument();
-    expect(within(winnersSection).getByText('1,224,000')).toBeInTheDocument();
+    expect(within(winnersSection).getByText(/1,300,000 COINS/i)).toBeInTheDocument();
+    expect(within(winnersSection).getByText(/300 PIPS/i)).toBeInTheDocument();
     expect(
       within(winnersSection).queryByRole('button', { name: /TICKET/i }),
     ).not.toBeInTheDocument();

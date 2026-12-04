@@ -231,12 +231,14 @@ interface AnimatedKpiStripProps {
   winnersCount: number;
   totalWins: number;
   totalCoins: number;
+  totalPips?: number;
 }
 
 export function AnimatedKpiStrip({
   winnersCount,
   totalWins,
   totalCoins,
+  totalPips = 300,
 }: AnimatedKpiStripProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const animWinners = useCountUp(winnersCount, ref, 950);
@@ -254,10 +256,13 @@ export function AnimatedKpiStrip({
         <strong className={styles.kpiVal}>{animWins.toLocaleString('en-US')}</strong>
       </div>
       <div className={`${styles.kpiCard} ${styles.kpiCardAccent}`}>
-        <span className={styles.kpiLabel}>TOTAL COINS</span>
+        <span className={styles.kpiLabel}>TOTAL PRIZE POOL</span>
         <strong className={styles.kpiValGreen}>
-          {animCoins.toLocaleString('en-US')}
+          {animCoins.toLocaleString('en-US')} COINS
         </strong>
+        <span className={styles.kpiSub}>
+          &amp; {totalPips.toLocaleString('en-US')} PIPS
+        </span>
       </div>
       <div className={styles.kpiCard}>
         <span className={styles.kpiLabel}>PIP RATE</span>
