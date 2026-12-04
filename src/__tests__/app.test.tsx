@@ -72,13 +72,13 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.getByText('EVENTS & FUN')).toBeInTheDocument();
     expect(screen.getByText('COMMUNITY FORMS')).toBeInTheDocument();
 
-    await user.click(within(nav).getByRole('link', { name: 'EVENTS' }));
+    await user.click(within(nav).getByRole('link', { name: 'ARENA' }));
     expect(screen.getByText('NOVA BLAZE ARENA')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Sponsors' })).not.toBeInTheDocument();
 
     await user.click(within(nav).getByRole('link', { name: 'ZENO' }));
-    expect(screen.getByText('BOT 2.0')).toBeInTheDocument();
-    expect(screen.getByText('ABOUT ZENO 2.0')).toBeInTheDocument();
+    expect(screen.getByText('AI BOT')).toBeInTheDocument();
+    expect(screen.getByText('ABOUT ZENO')).toBeInTheDocument();
     expect(screen.getByText('COMMANDS DIRECTORY')).toBeInTheDocument();
     expect(screen.getByText('GAME GRID — IN-CHAT MINI-GAMES')).toBeInTheDocument();
     expect(screen.getByText('MODERATION, RANKS, XP & LEADERBOARD')).toBeInTheDocument();

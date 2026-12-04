@@ -7,7 +7,7 @@ import styles from './PhoneHeader.module.css';
 
 const NAV_ITEMS = [
   { to: '/', label: 'HOME', end: true },
-  { to: '/tournaments', label: 'EVENTS', end: false },
+  { to: '/tournaments', label: 'ARENA', end: false },
   { to: '/zeno', label: 'ZENO', end: false },
 ];
 

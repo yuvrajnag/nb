@@ -1,7 +1,7 @@
 import { useArena } from '../../context/ArenaContext';
 import { ChamferBox } from '../ui/ChamferBox';
-import { AboutHexBadge } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
+import { ZenoDancingRobot } from './ZenoDancingRobot';
 import styles from './ZenoAboutSection.module.css';
 
 interface ZenoAboutSectionProps {
@@ -15,9 +15,9 @@ export function ZenoAboutSection({ isDesktop }: ZenoAboutSectionProps) {
   return (
     <section
       className={`${styles.section} ${isDesktop ? styles.desktop : ''}`}
-      aria-label="About Zeno 2.0"
+      aria-label="About Zeno"
     >
-      <SectionHeader title="ABOUT ZENO 2.0" isDesktop={isDesktop} />
+      <SectionHeader title="ABOUT ZENO" isDesktop={isDesktop} />
 
       <ChamferBox
         className={styles.card}
@@ -25,18 +25,27 @@ export function ZenoAboutSection({ isDesktop }: ZenoAboutSectionProps) {
         accent="both-bevel"
       >
         <div className={styles.topRow}>
-          {isDesktop && <AboutHexBadge doubleRing className={styles.badge} />}
+          <div className={styles.robotStage}>
+            <ZenoDancingRobot className={styles.robotSvg} />
+          </div>
 
           <div className={styles.copy}>
+            <div className={styles.badgeRow}>
+              <span className={styles.eyebrowPill}>
+                PLATO&apos;S 1ST &amp; MOST ADVANCED AI BOT
+              </span>
+              <span className={styles.comingSoonPill}>
+                INSTA &amp; DISCORD BOT · COMING SOON
+              </span>
+            </div>
+
             <h3 className={styles.headline}>{zeno.aboutHeadline}</h3>
             <p className={styles.lineOne}>{zeno.aboutLineOne}</p>
             <p className={styles.lineTwo}>{zeno.aboutLineTwo}</p>
           </div>
-
-          {!isDesktop && <AboutHexBadge doubleRing className={styles.badge} />}
         </div>
 
-        <div className={styles.patchGrid} aria-label="Zeno 2.0 highlights">
+        <div className={styles.patchGrid} aria-label="Zeno highlights">
           {zeno.patchHighlights.map((highlight, idx) => (
             <ChamferBox
               key={highlight}

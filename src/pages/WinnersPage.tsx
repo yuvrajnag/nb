@@ -116,7 +116,7 @@ export function WinnersPage() {
           >
             <path d="M19 12H5M11 6l-6 6 6 6" />
           </svg>
-          <span>BACK TO EVENTS</span>
+          <span>BACK TO ARENA</span>
         </Link>
         <h1 className={styles.pageTitle}>DICE BDAY BASH — ALL WINNERS</h1>
       </div>

@@ -10,15 +10,15 @@ export function createZenoData(): ZenoData {
     version: '2.0',
     codename: 'ZENO 2.0 // PLATO COMMUNITY OS',
     architect: 'HAWTSHOT',
-    bannerTag: 'ZENO 2.0  ·  SYSTEM ONLINE',
+    bannerTag: 'ZENO AI  ·  SYSTEM ONLINE',
     bannerTitlePrimary: 'ZENO',
-    bannerTitleAccent: 'BOT 2.0',
-    bannerSubtitle: 'PLATO COMMUNITY OS  ·  ENGINEERED BY HAWTSHOT',
-    aboutHeadline: 'YOUR PLATO GROUP. AUTOMATED.',
+    bannerTitleAccent: 'AI BOT',
+    bannerSubtitle: "PLATO'S 1ST & MOST ADVANCED AI BOT  ·  ENGINEERED BY HAWTSHOT",
+    aboutHeadline: 'YOUR PLATO GROUP. SUPERCHARGED.',
     aboutLineOne:
-      'Built for Nova Blaze by HawtShot, Zeno 2.0 is an autonomous Plato community OS powering live commands, Sentinel moderation, XP rank tiers, Marriage perks, 15 native stickers, and nonstop in-chat mini-games.',
+      "Built exclusively for Nova Blaze by HawtShot, Zeno is Plato's first and most advanced AI bot — setting the gold standard with 24/7 intelligent @zeno conversations, Sentinel moderation, XP rank tiers, Marriage perks, 15 native stickers, and nonstop in-chat mini-games.",
     aboutLineTwo:
-      'Version 2.0 brings more games and fun social commands for peak group engagement, sharper @zeno AI replies, Chat Jail with /bail, and upcoming rollouts including the reworked Bomb game & Zeno inside Plato game tabs.',
+      'Engineered to keep every chat sharp, lively, and effortless, Zeno is also expanding beyond Plato — official Instagram and Discord Zeno bots are coming soon.',
     stats: [
       { label: 'ACTIVE COMMANDS', value: '51' },
       { label: 'LIVE GAMES', value: '07' },
@@ -26,10 +26,10 @@ export function createZenoData(): ZenoData {
       { label: 'VERSION', value: '2.0', accent: true },
     ],
     patchHighlights: [
-      'Added more games and fun commands to make the group more engaging',
-      'Upgraded @zeno <question?> for sharper, smarter AI replies',
-      'Added Marriage perks (+10% XP, 100% ship lock, anti-flirt shield) & Chat Jail /bail',
-      'Rolling out soon: Reworked Bomb game & Zeno inside Plato game tabs',
+      "Plato's 1st & most advanced AI bot — built from scratch for Nova Blaze",
+      'Smart @zeno <question?> AI replies, 51+ live commands & nonstop mini-games',
+      'Sentinel moderation, XP ranks, Marriage perks (+10% XP) & Chat Jail /bail',
+      'Coming Soon: Official Zeno AI bots for Instagram & Discord',
     ],
     commands: [
       // CORE

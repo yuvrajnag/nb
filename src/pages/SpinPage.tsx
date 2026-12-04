@@ -451,7 +451,7 @@ export function SpinPage() {
           </div>
 
           <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
-            &lt; EVENTS
+            &lt; ARENA
           </ChamferButton>
         </ChamferBox>
       </section>
