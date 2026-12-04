@@ -10,12 +10,12 @@ import { soundEngine } from '../utils/soundEngine';
 import styles from './SpinPage.module.css';
 
 const SLICE_PALETTE = [
-  { fill: '#2BFF99', text: '#04120B' },
-  { fill: '#163527', text: '#EAFFF6' },
-  { fill: '#1B7F54', text: '#04120B' },
-  { fill: '#11221B', text: '#EAFFF6' },
-  { fill: '#22B573', text: '#04120B' },
-  { fill: '#1A3E2E', text: '#EAFFF6' },
+  { fill: '#B47CFF', text: '#0A0614' },
+  { fill: '#163527', text: '#F5F2FF' },
+  { fill: '#1B7F54', text: '#0A0614' },
+  { fill: '#11221B', text: '#F5F2FF' },
+  { fill: '#22B573', text: '#0A0614' },
+  { fill: '#1A3E2E', text: '#F5F2FF' },
 ];
 
 const SAMPLE_NAMES = [
@@ -242,7 +242,7 @@ export function SpinPage() {
         cy="250"
         r="224"
         fill="none"
-        stroke="#24483A"
+        stroke="#30245C"
         strokeWidth="2"
         strokeDasharray="10 8"
       />
@@ -250,8 +250,8 @@ export function SpinPage() {
         cx="250"
         cy="250"
         r="218"
-        fill="#0A0E0D"
-        stroke="#2BFF99"
+        fill="#090714"
+        stroke="#B47CFF"
         strokeWidth="4"
       />
       <g transform="translate(250, 250)">
@@ -262,15 +262,15 @@ export function SpinPage() {
           }}
         >
           {entries.length === 0 ? (
-            <circle cx="0" cy="0" r="214" fill="#101A17" />
+            <circle cx="0" cy="0" r="214" fill="#110E21" />
           ) : entries.length === 1 ? (
             <g>
-              <circle cx="0" cy="0" r="214" fill="#2BFF99" />
+              <circle cx="0" cy="0" r="214" fill="#B47CFF" />
               <text
                 x="0"
                 y="-115"
                 textAnchor="middle"
-                fill="#04120B"
+                fill="#0A0614"
                 fontFamily="Orbitron, sans-serif"
                 fontWeight="800"
                 fontSize="24"
@@ -299,11 +299,11 @@ export function SpinPage() {
                   <path
                     d={buildSlicePath(start, end)}
                     fill={palette.fill}
-                    stroke="#0A0E0D"
+                    stroke="#090714"
                     strokeWidth="3"
                   />
                   <g transform={`rotate(${start}) translate(0, -210)`}>
-                    <circle cx="0" cy="0" r="3.5" fill="#EAFFF6" />
+                    <circle cx="0" cy="0" r="3.5" fill="#F5F2FF" />
                   </g>
                   <g transform={`rotate(${mid}) translate(0, -138)`}>
                     <text
@@ -330,13 +330,13 @@ export function SpinPage() {
         cx="250"
         cy="250"
         r="52"
-        fill="#0A0E0D"
-        stroke="#2BFF99"
+        fill="#090714"
+        stroke="#B47CFF"
         strokeWidth="3.5"
       />
       <polygon
         points="256,222 232,253 248,253 242,278 268,247 252,247"
-        fill="#2BFF99"
+        fill="#B47CFF"
       />
 
       <g
@@ -349,7 +349,7 @@ export function SpinPage() {
         <polygon
           points="250,56 230,16 270,16"
           fill="#FFD166"
-          stroke="#0A0E0D"
+          stroke="#090714"
           strokeWidth="2.5"
         />
       </g>

@@ -141,7 +141,7 @@
 
 .actionBtn:hover {
   border-color: var(--green);
-  background: rgba(43, 255, 153, 0.1);
+  background: rgba(180, 124, 255, 0.1);
   color: var(--green);
 }
 
@@ -215,7 +215,7 @@
 .challongeTabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #09100d;
+  background: #0C091A;
 }
 
 .challongeTab {
@@ -240,7 +240,7 @@
 .challongeTabActive {
   color: var(--green);
   border-bottom-color: var(--green);
-  background: rgba(43, 255, 153, 0.08);
+  background: rgba(180, 124, 255, 0.08);
 }
 
 .championBanner {

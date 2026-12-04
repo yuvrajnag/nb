@@ -9,8 +9,8 @@
   z-index: 5;
   background: radial-gradient(
     circle,
-    rgba(43, 255, 153, 0.042) 0%,
-    rgba(43, 255, 153, 0.015) 38%,
+    rgba(180, 124, 255, 0.042) 0%,
+    rgba(180, 124, 255, 0.015) 38%,
     transparent 68%
   );
   transform: translate3d(-999px, -999px, 0);
@@ -47,7 +47,7 @@
   position: absolute;
   width: 5px;
   height: 5px;
-  border-color: rgba(43, 255, 153, 0.52);
+  border-color: rgba(180, 124, 255, 0.52);
   border-style: solid;
   border-width: 0;
 }

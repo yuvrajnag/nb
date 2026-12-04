@@ -81,9 +81,9 @@ export function DesktopFrame() {
     >
       <defs>
         <linearGradient id={edgeGradId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#2BFF99" />
-          <stop offset="0.5" stopColor="#177A50" />
-          <stop offset="1" stopColor="#2BFF99" />
+          <stop offset="0" stopColor="#B47CFF" />
+          <stop offset="0.5" stopColor="#6D28D9" />
+          <stop offset="1" stopColor="#B47CFF" />
         </linearGradient>
       </defs>
 
@@ -94,43 +94,43 @@ export function DesktopFrame() {
       <path
         d={cutoutPath}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="7"
         strokeOpacity="0.12"
       />
 
       {/* Crisp dark-emerald frame stroke */}
-      <path d={cutoutPath} fill="none" stroke="#1F6B4A" strokeWidth="1.5" />
+      <path d={cutoutPath} fill="none" stroke="#4F3B94" strokeWidth="1.5" />
 
       {/* 4 bright green corner L-brackets */}
-      <path d="M32 160V75L75 32H400" fill="none" stroke="#2BFF99" strokeWidth="3" />
+      <path d="M32 160V75L75 32H400" fill="none" stroke="#B47CFF" strokeWidth="3" />
       <path
         d={`M${r(400)} 32H${r(75)}L${r(32)} 75V160`}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="3"
       />
       <path
         d={`M32 ${b(160)}V${b(75)}L75 ${b(32)}H400`}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="3"
       />
       <path
         d={`M${r(400)} ${b(32)}H${r(75)}L${r(32)} ${b(75)}V${b(160)}`}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="3"
       />
 
       {/* Top & bottom center bright green trapezoid bars */}
       <path
         d={`M${midX - 320} 20H${midX + 320}L${midX + 302} 32H${midX - 302}Z`}
-        fill="#2BFF99"
+        fill="#B47CFF"
       />
       <path
         d={`M${midX - 170} ${b(24)}H${midX + 170}L${midX + 158} ${b(32)}H${midX - 158}Z`}
-        fill="#2BFF99"
+        fill="#B47CFF"
       />
 
       {/* Header bottom divider line with center notch */}
@@ -142,20 +142,20 @@ export function DesktopFrame() {
       />
       <path
         d={`M${midX - 100} 150H${midX + 100}L${midX + 88} 158H${midX - 88}Z`}
-        fill="#2BFF99"
+        fill="#B47CFF"
       />
 
       {/* Left & right vertical bright green bars */}
       <path
         d={`M20 220V420M20 ${b(420)}V${b(220)}`}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="4"
       />
       <path
         d={`M${r(20)} 220V420M${r(20)} ${b(420)}V${b(220)}`}
         fill="none"
-        stroke="#2BFF99"
+        stroke="#B47CFF"
         strokeWidth="4"
       />
 
@@ -165,14 +165,14 @@ export function DesktopFrame() {
           <path
             d={`M26 ${y}h8`}
             fill="none"
-            stroke="#2BFF99"
+            stroke="#B47CFF"
             strokeWidth="2"
             strokeOpacity="0.5"
           />
           <path
             d={`M${r(34)} ${y}h8`}
             fill="none"
-            stroke="#2BFF99"
+            stroke="#B47CFF"
             strokeWidth="2"
             strokeOpacity="0.5"
           />
@@ -185,7 +185,7 @@ export function DesktopFrame() {
           key={`lt-${t.x}`}
           d={`M${t.x} 26l-8 11`}
           fill="none"
-          stroke="#2BFF99"
+          stroke="#B47CFF"
           strokeWidth="3"
           strokeOpacity={t.opacity}
         />
@@ -195,7 +195,7 @@ export function DesktopFrame() {
           key={`rt-${t.x}`}
           d={`M${t.x} 26l8 11`}
           fill="none"
-          stroke="#2BFF99"
+          stroke="#B47CFF"
           strokeWidth="3"
           strokeOpacity={t.opacity}
         />

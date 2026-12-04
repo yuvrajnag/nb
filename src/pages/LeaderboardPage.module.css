@@ -672,8 +672,8 @@
 }
 
 .tierApex {
-  border-color: rgba(43, 255, 153, 0.55);
-  background: rgba(43, 255, 153, 0.12);
+  border-color: rgba(180, 124, 255, 0.55);
+  background: rgba(180, 124, 255, 0.12);
   color: var(--green);
 }
 

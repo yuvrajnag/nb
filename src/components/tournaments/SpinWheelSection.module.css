@@ -94,20 +94,24 @@
 }
 
 .spinBtn {
-  --btn-ch: calc(14 * var(--p));
-  --btn-px: calc(32 * var(--p));
-  --btn-py: calc(16 * var(--p));
-  width: 100%;
-  max-width: calc(360 * var(--p));
-  height: calc(74 * var(--p));
-  font-size: calc(24 * var(--p));
+  --btn-ch: 11px;
+  --btn-px: 28px;
+  --btn-py: 12px;
+  width: auto;
+  min-width: min(100%, 260px);
+  max-width: 100%;
+  height: 46px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
 }
 
 .desktop .spinBtn {
   --btn-ch: calc(16 * var(--d));
-  --btn-px: calc(42 * var(--d));
+  --btn-px: calc(44 * var(--d));
   --btn-py: calc(16 * var(--d));
-  width: calc(320 * var(--d));
+  width: auto;
+  min-width: calc(360 * var(--d));
   height: calc(64 * var(--d));
-  font-size: calc(24 * var(--d));
+  font-size: calc(20 * var(--d));
+  letter-spacing: 0.06em;
 }

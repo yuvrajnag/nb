@@ -1,5 +1,5 @@
 .section {
-  margin-bottom: calc(62 * var(--p));
+  margin-bottom: 42px;
 }
 
 .desktop.section {
@@ -26,13 +26,13 @@
   --accent-bw: calc(2.5 * var(--d));
 }
 
-/* Phone: text + button left, double hex badge right */
+/* Phone: uncluttered full-width copy + generous golden-ratio breathing room */
 .inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: calc(24 * var(--p));
-  padding: calc(34 * var(--p)) calc(34 * var(--p)) calc(28 * var(--p)) calc(37 * var(--p));
+  gap: 20px;
+  padding: 24px 22px;
 }
 
 /* Desktop: hex badge left, text middle, button right */
@@ -48,9 +48,7 @@
 }
 
 .phoneBadge {
-  width: calc(114 * var(--p));
-  height: calc(126 * var(--p));
-  flex-shrink: 0;
+  display: none;
 }
 
 .copy {
@@ -61,9 +59,9 @@
 .headline {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(28 * var(--p));
-  line-height: 1.15;
-  letter-spacing: calc(1 * var(--p));
+  font-size: 16px;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
   color: var(--green);
   text-transform: uppercase;
 }
@@ -75,11 +73,11 @@
 
 .lineOne {
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: calc(27 * var(--p));
-  line-height: 1.24;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.5;
   color: var(--text);
-  margin-top: calc(14 * var(--p));
+  margin-top: 12px;
 }
 
 .desktop .lineOne {
@@ -90,10 +88,10 @@
 .lineTwo {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: calc(27 * var(--p));
-  line-height: 1.24;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--muted);
-  margin-top: calc(4 * var(--p));
+  margin-top: 8px;
 }
 
 .desktop .lineTwo {
@@ -102,22 +100,24 @@
 }
 
 .phoneCtaWrap {
-  margin-top: calc(26 * var(--p));
+  margin-top: 20px;
 }
 
 .ctaBtn {
-  --btn-ch: calc(14 * var(--p));
-  --btn-px: calc(28 * var(--p));
-  --btn-py: calc(14 * var(--p));
-  min-width: calc(220 * var(--p));
-  height: calc(70 * var(--p));
-  font-size: calc(21 * var(--p));
+  --btn-ch: 11px;
+  --btn-px: 24px;
+  --btn-py: 12px;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  font-size: 12.5px;
 }
 
 .desktop .ctaBtn {
   --btn-ch: calc(16 * var(--d));
   --btn-px: calc(42 * var(--d));
   --btn-py: calc(16 * var(--d));
+  width: auto;
   min-width: calc(270 * var(--d));
   height: calc(66 * var(--d));
   font-size: calc(22 * var(--d));

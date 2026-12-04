@@ -63,8 +63,8 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
             alt={`Live avatar frame preview: ${selectedStyle} style`}
             frameStyle={selectedStyle}
             frameColor={selectedColor}
-            avatarColor="#86A398"
-            bgColor="#14261F"
+            avatarColor="#9D91BD"
+            bgColor="#1C1638"
             strokeWidth={7}
             className={styles.previewHex}
           />

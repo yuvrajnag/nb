@@ -1,5 +1,5 @@
 .section {
-  margin-bottom: calc(62 * var(--p));
+  margin-bottom: 42px;
 }
 
 .desktop.section {

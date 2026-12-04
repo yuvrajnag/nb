@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
 import { ChamferBox } from '../ui/ChamferBox';
-import { ChamferButton } from '../ui/ChamferButton';
 import { SectionHeader } from '../ui/SectionHeader';
 import styles from './LeaderboardSection.module.css';
 
@@ -10,7 +9,7 @@ interface LeaderboardSectionProps {
 }
 
 export function LeaderboardSection({ isDesktop }: LeaderboardSectionProps) {
-  const { data, joinLeaderboard } = useArena();
+  const { data } = useArena();
   const navigate = useNavigate();
 
   return (
@@ -63,17 +62,6 @@ export function LeaderboardSection({ isDesktop }: LeaderboardSectionProps) {
           ))}
         </ol>
       </ChamferBox>
-
-      <div className={styles.ctaWrap}>
-        <ChamferButton
-          variant="primary"
-          className={styles.ctaBtn}
-          disabled={data.joinedLeaderboard}
-          onClick={joinLeaderboard}
-        >
-          {data.joinedLeaderboard ? 'JOINED LEADERBOARD' : 'JOIN LEADERBOARD'}
-        </ChamferButton>
-      </div>
     </section>
   );
 }

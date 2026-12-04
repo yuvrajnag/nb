@@ -24,6 +24,14 @@ const CLAIM_FILTERS: Array<'ALL' | ClaimHost> = [
   '@F2',
 ];
 
+const SECTION_ORDER: Array<Exclude<DiceEventCategory, 'all'>> = [
+  'mixed',
+  'ocho',
+  'ludo',
+  'black_star',
+  'bingo',
+];
+
 const ALL_WINNERS_COUNT = DICE_BDAY_WINNERS.length; // 145
 const ALL_TOTAL_WINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.wins, 0); // 245
 const ALL_TOTAL_COINS = DICE_BDAY_WINNERS.reduce((s, r) => s + r.coins, 0); // 1,224,000
@@ -34,9 +42,6 @@ export function WinnersPage() {
   const [search, setSearch] = useState('');
   const [claimFilter, setClaimFilter] = useState<'ALL' | ClaimHost>('ALL');
   const [sortBy, setSortBy] = useState<SortKey>('prize_desc');
-
-  const activeCategoryMeta =
-    DICE_CATEGORY_META.find((c) => c.id === category) ?? DICE_CATEGORY_META[0];
 
   const filteredRows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -69,6 +74,22 @@ export function WinnersPage() {
     });
     return sorted;
   }, [category, claimFilter, search, sortBy]);
+
+  // Group into section-wise event tables (Mixed Tour, Ocho, Ludo, Black Star, Bingo Tour)
+  const groupedSections = useMemo(() => {
+    const activeIds =
+      category === 'all' ? SECTION_ORDER : [category];
+
+    return activeIds
+      .map((secId) => {
+        const meta = DICE_CATEGORY_META.find((c) => c.id === secId)!;
+        const rows = filteredRows.filter((r) => r.category === secId);
+        const totalCoins = rows.reduce((s, r) => s + r.coins, 0);
+        const totalWins = rows.reduce((s, r) => s + r.wins, 0);
+        return { id: secId, meta, rows, totalCoins, totalWins };
+      })
+      .filter((sec) => sec.rows.length > 0);
+  }, [category, filteredRows]);
 
   const filteredCoins = useMemo(
     () => filteredRows.reduce((s, r) => s + r.coins, 0),
@@ -115,8 +136,10 @@ export function WinnersPage() {
 
         <div className={styles.tableHeadBlock}>
           <div>
-            <h2 className={styles.sectionHeading}>{activeCategoryMeta.label}</h2>
-            <p className={styles.sectionNote}>{activeCategoryMeta.subtitle}</p>
+            <h2 className={styles.sectionHeading}>EVENT WINNER TABLES</h2>
+            <p className={styles.sectionNote}>
+              Separate payout tables for Mixed Tour, Ocho, Ludo, Black Star &amp; Bingo Tour.
+            </p>
           </div>
           <span className={styles.filteredBadge}>
             {filteredRows.length} WINNERS · {filteredWins} WINS ·{' '}
@@ -124,7 +147,7 @@ export function WinnersPage() {
           </span>
         </div>
 
-        {/* Category Tabs */}
+        {/* Category Filter Tabs */}
         <div
           className={styles.categoryTabs}
           role="tablist"
@@ -211,51 +234,79 @@ export function WinnersPage() {
           ))}
         </div>
 
-        {/* Clean 4-column table (NO Ticket column) */}
-        <div className={styles.tableWrap}>
-          <table
-            className={styles.table}
-            aria-label={`${activeCategoryMeta.label} full winners table`}
-          >
-            <thead>
-              <tr>
-                <th>WINNER</th>
-                <th>WINS</th>
-                <th>PRIZE MONEY</th>
-                <th className={styles.thRight}>CLAIM FROM</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredRows.map((row) => (
-                <tr
-                  key={row.id}
-                  className={row.wins >= 4 || row.coins >= 100000 ? styles.topRow : ''}
-                >
-                  <td>
-                    <div className={styles.winnerCell}>
-                      <span className={styles.winnerName}>{row.winner}</span>
-                      {category === 'all' && (
-                        <span className={styles.eventPill}>{row.eventLabel}</span>
-                      )}
+        {/* Section-Wise Dedicated Tables */}
+        {groupedSections.length === 0 ? (
+          <div className={styles.emptyBox}>
+            No winners match your current search or filter.
+          </div>
+        ) : (
+          <div className={styles.sectionsStack}>
+            {groupedSections.map((section) => (
+              <section
+                key={section.id}
+                className={styles.eventTableSection}
+                aria-label={`${section.meta.label} winners section`}
+              >
+                <div className={styles.eventSectionHead}>
+                  <div className={styles.eventSectionTitleRow}>
+                    <span className={styles.sectionAccentBar} aria-hidden="true" />
+                    <div>
+                      <h3 className={styles.eventSectionTitle}>
+                        {section.meta.label} WINNERS
+                      </h3>
+                      <p className={styles.eventSectionSub}>
+                        {section.meta.subtitle}
+                      </p>
                     </div>
-                  </td>
-                  <td className={styles.winsCell}>{row.winsLabel}</td>
-                  <td className={styles.prizeCell}>{row.prizeDisplay}</td>
-                  <td className={`${styles.claimFromCell} ${styles.thRight}`}>
-                    {row.claimFrom}
-                  </td>
-                </tr>
-              ))}
-              {filteredRows.length === 0 && (
-                <tr>
-                  <td colSpan={4} className={styles.emptyCell}>
-                    No winners match your current search or filter.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+                  </div>
+                  <div className={styles.eventSectionStats}>
+                    <span className={styles.eventStatChip}>
+                      {section.rows.length} WINNERS
+                    </span>
+                    <span className={styles.eventStatChipAccent}>
+                      {section.totalCoins.toLocaleString('en-US')} COINS
+                    </span>
+                  </div>
+                </div>
+
+                <div className={styles.tableWrap}>
+                  <table
+                    className={styles.table}
+                    aria-label={`${section.meta.label} winners table`}
+                  >
+                    <thead>
+                      <tr>
+                        <th>WINNER</th>
+                        <th>WINS</th>
+                        <th>PRIZE MONEY</th>
+                        <th className={styles.thRight}>CLAIM FROM</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.rows.map((row) => (
+                        <tr
+                          key={row.id}
+                          className={
+                            row.wins >= 4 || row.coins >= 100000 ? styles.topRow : ''
+                          }
+                        >
+                          <td>
+                            <span className={styles.winnerName}>{row.winner}</span>
+                          </td>
+                          <td className={styles.winsCell}>{row.winsLabel}</td>
+                          <td className={styles.prizeCell}>{row.prizeDisplay}</td>
+                          <td className={`${styles.claimFromCell} ${styles.thRight}`}>
+                            {row.claimFrom}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
       </ChamferBox>
     </div>
   );

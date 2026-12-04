@@ -1,5 +1,5 @@
 .section {
-  margin-bottom: calc(60 * var(--p));
+  margin-bottom: 42px;
 }
 
 .desktop.section {
@@ -9,7 +9,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: calc(19 * var(--p));
+  gap: 14px;
 }
 
 .desktop .list {
@@ -47,8 +47,8 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: calc(26 * var(--p));
-  padding: calc(18 * var(--p)) calc(28 * var(--p)) calc(18 * var(--p)) calc(18 * var(--p));
+  gap: 14px;
+  padding: 16px 16px;
 }
 
 .desktop .inner {
@@ -57,12 +57,12 @@
 }
 
 .badgeBox {
-  --ch: calc(16 * var(--p));
+  --ch: 10px;
   --ch-bw: 1.5px;
   --ch-border: var(--line);
   --ch-fill: var(--card-tile);
-  width: calc(115 * var(--p));
-  height: calc(81 * var(--p));
+  width: 68px;
+  height: 52px;
   flex-shrink: 0;
 }
 
@@ -76,9 +76,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  padding: 0 6px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(21 * var(--p));
+  font-size: 11px;
   color: var(--green);
 }
 
@@ -94,8 +97,8 @@
 .title {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(30 * var(--p));
-  line-height: 1.15;
+  font-size: 16.5px;
+  line-height: 1.25;
   color: var(--text);
 }
 
@@ -106,10 +109,10 @@
 .subtitle {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: calc(23 * var(--p));
-  line-height: 1.2;
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--muted);
-  margin-top: calc(6 * var(--p));
+  margin-top: 5px;
 }
 
 .desktop .subtitle {

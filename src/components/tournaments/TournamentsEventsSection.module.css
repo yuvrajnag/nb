@@ -1,5 +1,5 @@
 .section {
-  margin-bottom: calc(64 * var(--p));
+  margin-bottom: 42px;
 }
 
 .desktop.section {
@@ -37,56 +37,64 @@
   font-size: calc(18 * var(--d));
 }
 
-/* Phone horizontal list */
+/* Phone uncluttered 2-row cards */
 .phoneList {
   display: flex;
   flex-direction: column;
-  gap: calc(16 * var(--p));
+  gap: 14px;
 }
 
 .phoneCard {
-  --ch: calc(22 * var(--p));
+  --ch: 14px;
   --ch-bw: 1.5px;
   --ch-border: var(--line);
   --ch-fill: var(--card);
 }
 
 .phoneInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 14px;
+}
+
+.phoneTopRow {
   display: grid;
-  grid-template-columns: calc(108 * var(--p)) minmax(0, 1fr) auto;
-  align-items: stretch;
-  gap: calc(16 * var(--p));
-  padding: calc(14 * var(--p)) calc(18 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
 }
 
 .phoneArt {
-  width: calc(108 * var(--p));
-  height: calc(108 * var(--p));
+  width: 54px;
+  height: 54px;
   background: var(--card-art);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .phoneEmblem {
-  width: calc(82 * var(--p));
-  height: calc(68 * var(--p));
+  width: 42px;
+  height: 36px;
 }
 
 .phoneMeta {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(8 * var(--p));
+  gap: 4px;
   min-width: 0;
 }
 
-.phoneRight {
+.phoneFootRow {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  padding: calc(8 * var(--p)) 0;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(48, 36, 92, 0.55);
 }
 
 /* Desktop 3-column grid */

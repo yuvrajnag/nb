@@ -94,7 +94,7 @@ export function MiniMap({
         {layout.rects.map((r) => {
           const m = matchesById.get(r.matchId);
           let fill = 'rgba(134, 179, 159, 0.25)';
-          if (m?.status === 'done') fill = 'rgba(43, 255, 153, 0.72)';
+          if (m?.status === 'done') fill = 'rgba(180, 124, 255, 0.72)';
           else if (m?.status === 'live') fill = 'rgba(61, 224, 255, 0.85)';
           else if (m?.status === 'ready') fill = 'rgba(255, 184, 77, 0.72)';
           else if (m?.status === 'bye') fill = 'rgba(134, 179, 159, 0.14)';
@@ -116,8 +116,8 @@ export function MiniMap({
           y={vpTop}
           width={vpW}
           height={vpH}
-          fill="rgba(43, 255, 153, 0.12)"
-          stroke="#2BFF99"
+          fill="rgba(180, 124, 255, 0.12)"
+          stroke="#B47CFF"
           strokeWidth={1.4}
         />
       </svg>

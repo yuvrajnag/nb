@@ -302,8 +302,8 @@
 /* Accents per section */
 .accentGreen {
   --sec-accent: var(--green);
-  --sec-border: rgba(43, 255, 153, 0.35);
-  --sec-pill-bg: rgba(43, 255, 153, 0.12);
+  --sec-border: rgba(180, 124, 255, 0.35);
+  --sec-pill-bg: rgba(180, 124, 255, 0.12);
 }
 
 .accentPurple {

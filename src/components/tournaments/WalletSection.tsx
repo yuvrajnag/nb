@@ -73,7 +73,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             <div
               className={styles.specularLayer}
               style={{
-                background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(43, 255, 153, 0.14), rgba(255, 226, 158, 0.04) 36%, transparent 72%)`,
+                background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(180, 124, 255, 0.14), rgba(255, 226, 158, 0.04) 36%, transparent 72%)`,
               }}
               aria-hidden="true"
             />
@@ -90,7 +90,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             >
               <polygon
                 points="110,12 195,61 195,159 110,208 25,159 25,61"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeOpacity="0.14"
                 strokeWidth="1"
               />
@@ -102,23 +102,23 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
               />
               <polygon
                 points="110,50 162,80 162,140 110,170 58,140 58,80"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeOpacity="0.12"
                 strokeWidth="0.8"
                 strokeDasharray="6 4"
               />
               <polygon
                 points="118,68 86,118 110,118 102,152 134,102 110,102"
-                fill="#2BFF99"
+                fill="#B47CFF"
                 fillOpacity="0.06"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeOpacity="0.18"
                 strokeWidth="1"
               />
               {/* Precision compass ticks */}
               <path
                 d="M110 2V12M110 208V218M12 110H24M196 110H208"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeOpacity="0.22"
                 strokeWidth="1"
               />
@@ -137,12 +137,12 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                   >
                     <polygon
                       points="12,2 21,7 21,17 12,22 3,17 3,7"
-                      stroke="#2BFF99"
+                      stroke="#B47CFF"
                       strokeWidth="1.6"
                     />
                     <polygon
                       points="13,6 8.5,13 12,13 11,18 15.5,11 12,11"
-                      fill="#2BFF99"
+                      fill="#B47CFF"
                     />
                   </svg>
                 </div>
@@ -164,19 +164,19 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 >
                   <path
                     d="M8.5 8.5C10.5 10.5 10.5 13.5 8.5 15.5"
-                    stroke="#86a398"
+                    stroke="#9D91BD"
                     strokeWidth="1.6"
                     strokeLinecap="square"
                   />
                   <path
                     d="M12 6C15.5 9.5 15.5 14.5 12 18"
-                    stroke="#86a398"
+                    stroke="#9D91BD"
                     strokeWidth="1.6"
                     strokeLinecap="square"
                   />
                   <path
                     d="M15.5 3.5C20.5 8.5 20.5 15.5 15.5 20.5"
-                    stroke="#2BFF99"
+                    stroke="#B47CFF"
                     strokeOpacity="0.7"
                     strokeWidth="1.6"
                     strokeLinecap="square"

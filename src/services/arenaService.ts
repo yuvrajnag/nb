@@ -267,7 +267,7 @@ export class MockArenaService implements ArenaService {
       playerName: formatted,
       caption: input.caption.trim() || 'My Nova Blaze Plato profile entry',
       votes: existingIdx >= 0 ? this.state.profileContest.entries[existingIdx].votes : 1,
-      accentColor: input.accentColor || '#2BFF99',
+      accentColor: input.accentColor || '#B47CFF',
       avatarAlt: `${formatted} submitted Plato profile`,
       imageUrl: input.imageUrl,
       isUserSubmission: true,

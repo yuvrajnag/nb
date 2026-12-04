@@ -47,8 +47,8 @@ function buildPrintableBracketSvg(state: TournamentState): {
 
   const lines: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
-    `<rect width="${w}" height="${h}" fill="#0A0E0D"/>`,
-    `<text x="36" y="34" fill="#2BFF99" font-family="Orbitron, sans-serif" font-size="20" font-weight="800">${escapeXml(state.name)}</text>`,
+    `<rect width="${w}" height="${h}" fill="#090714"/>`,
+    `<text x="36" y="34" fill="#B47CFF" font-family="Orbitron, sans-serif" font-size="20" font-weight="800">${escapeXml(state.name)}</text>`,
     `<text x="${w - 36}" y="34" text-anchor="end" fill="#9BB5AA" font-family="Rajdhani, sans-serif" font-size="14">NOVA BLAZE ARENA · ${state.participants.length} PLAYERS</text>`,
     `<g transform="translate(0, ${headerH})">`,
   ];
@@ -56,19 +56,19 @@ function buildPrintableBracketSvg(state: TournamentState): {
   // Connectors
   for (const c of layout.connectors) {
     lines.push(
-      `<path d="${c.path}" fill="none" stroke="${c.active ? '#2BFF99' : '#1E8C5C'}" stroke-width="${c.active ? 2.4 : 1.75}"/>`,
+      `<path d="${c.path}" fill="none" stroke="${c.active ? '#B47CFF' : '#7C5CE6'}" stroke-width="${c.active ? 2.4 : 1.75}"/>`,
     );
   }
   if (layout.championNode?.connectorPath) {
     lines.push(
-      `<path d="${layout.championNode.connectorPath}" fill="none" stroke="${layout.championNode.championId ? '#F2C94C' : '#1E8C5C'}" stroke-width="2.2"/>`,
+      `<path d="${layout.championNode.connectorPath}" fill="none" stroke="${layout.championNode.championId ? '#F2C94C' : '#7C5CE6'}" stroke-width="2.2"/>`,
     );
   }
 
   // Round headers
   for (const rh of layout.roundHeaders) {
     lines.push(
-      `<rect x="${rh.x}" y="${rh.y}" width="${rh.w}" height="26" fill="#101A17" stroke="#24483A"/>`,
+      `<rect x="${rh.x}" y="${rh.y}" width="${rh.w}" height="26" fill="#110E21" stroke="#30245C"/>`,
       `<text x="${rh.x + 8}" y="${rh.y + 17}" fill="#E6F5EE" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">${escapeXml(rh.label)}</text>`,
     );
   }
@@ -82,19 +82,19 @@ function buildPrintableBracketSvg(state: TournamentState): {
     if (m.status === 'bye') {
       const adv = m.p1 ? p1 : p2;
       lines.push(
-        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#0F1714" stroke="#24483A" stroke-dasharray="4 3"/>`,
+        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#0F1714" stroke="#30245C" stroke-dasharray="4 3"/>`,
         `<text x="${r.x + 10}" y="${r.y + r.h / 2 + 4}" fill="#9BB5AA" font-family="Rajdhani, sans-serif" font-size="13">${escapeXml(adv)} (BYE)</text>`,
       );
       continue;
     }
 
     lines.push(
-      `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#101A17" stroke="${m.status === 'done' ? '#1E8C5C' : '#24483A'}"/>`,
+      `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#110E21" stroke="${m.status === 'done' ? '#7C5CE6' : '#30245C'}"/>`,
       `<line x1="${r.x}" y1="${r.y + r.h / 2}" x2="${r.x + r.w}" y2="${r.y + r.h / 2}" stroke="#1B3A2E"/>`,
-      `<text x="${r.x + 10}" y="${r.y + r.h * 0.34}" fill="${m.winnerId === m.p1 ? '#2BFF99' : '#E6F5EE'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p1)}</text>`,
-      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.34}" text-anchor="end" fill="#2BFF99" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score1 : ''}</text>`,
-      `<text x="${r.x + 10}" y="${r.y + r.h * 0.78}" fill="${m.winnerId === m.p2 ? '#2BFF99' : '#E6F5EE'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p2)}</text>`,
-      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.78}" text-anchor="end" fill="#2BFF99" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score2 : ''}</text>`,
+      `<text x="${r.x + 10}" y="${r.y + r.h * 0.34}" fill="${m.winnerId === m.p1 ? '#B47CFF' : '#E6F5EE'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p1)}</text>`,
+      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.34}" text-anchor="end" fill="#B47CFF" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score1 : ''}</text>`,
+      `<text x="${r.x + 10}" y="${r.y + r.h * 0.78}" fill="${m.winnerId === m.p2 ? '#B47CFF' : '#E6F5EE'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p2)}</text>`,
+      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.78}" text-anchor="end" fill="#B47CFF" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score2 : ''}</text>`,
     );
   }
 

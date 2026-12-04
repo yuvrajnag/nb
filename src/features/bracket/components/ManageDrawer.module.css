@@ -40,7 +40,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 14px 14px 10px;
-  background: #0a110e;
+  background: #0E0B1D;
   border-bottom: 1px solid var(--line);
 }
 
@@ -101,7 +101,7 @@
 .tabGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: #080d0b;
+  background: #090714;
   border-bottom: 1px solid var(--line);
 }
 
@@ -131,7 +131,7 @@
 }
 
 .tabActive {
-  background: rgba(43, 255, 153, 0.09);
+  background: rgba(180, 124, 255, 0.09);
   border-bottom-color: var(--green);
   color: var(--green);
 }

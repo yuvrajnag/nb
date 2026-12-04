@@ -39,7 +39,7 @@
 }
 
 .cardOpen {
-  --ch-border: rgba(43, 255, 153, 0.45);
+  --ch-border: rgba(180, 124, 255, 0.45);
   --ch-fill: var(--card-upcoming);
 }
 
@@ -51,37 +51,44 @@
 .trigger {
   width: 100%;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'tag chevron'
+    'question chevron';
   align-items: center;
-  gap: calc(18 * var(--p));
-  padding: calc(22 * var(--p)) calc(24 * var(--p));
+  gap: 10px 14px;
+  padding: 18px 18px;
   text-align: left;
   cursor: pointer;
 }
 
 .desktop .trigger {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'tag question chevron';
   gap: calc(22 * var(--d));
   padding: calc(22 * var(--d)) calc(28 * var(--d));
 }
 
 .tag {
+  grid-area: tag;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: calc(134 * var(--p));
-  padding: calc(7 * var(--p)) calc(12 * var(--p));
+  padding: 4px 10px;
   background: var(--card-tile);
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(15 * var(--p));
-  letter-spacing: calc(0.8 * var(--p));
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
   color: var(--green);
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .desktop .tag {
+  justify-self: stretch;
   min-width: calc(156 * var(--d));
   padding: calc(6 * var(--d)) calc(14 * var(--d));
   font-size: calc(14 * var(--d));
@@ -95,10 +102,11 @@
 }
 
 .question {
+  grid-area: question;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(23 * var(--p));
-  line-height: 1.28;
+  font-size: 13.5px;
+  line-height: 1.4;
   color: var(--text);
 }
 
@@ -108,8 +116,9 @@
 }
 
 .chevron {
-  width: calc(24 * var(--p));
-  height: calc(24 * var(--p));
+  grid-area: chevron;
+  width: 18px;
+  height: 18px;
   color: var(--muted);
   flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-ui);
@@ -126,7 +135,7 @@
 }
 
 .answerWrap {
-  padding: 0 calc(24 * var(--p)) calc(24 * var(--p));
+  padding: 0 18px 18px;
 }
 
 .desktop .answerWrap {
@@ -134,12 +143,12 @@
 }
 
 .answer {
-  padding-top: calc(16 * var(--p));
+  padding-top: 14px;
   border-top: 1px solid var(--line);
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: calc(22 * var(--p));
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted);
 }
 

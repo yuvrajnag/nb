@@ -149,7 +149,7 @@ export function ContestPage() {
       playerName: cleanName,
       caption: fullCaption,
       imageUrl: previewUrl,
-      accentColor: '#2BFF99',
+      accentColor: '#B47CFF',
     });
     setJustSubmitted(true);
     setFilter('ALL');
@@ -527,7 +527,7 @@ export function ContestPage() {
                             frameStyle="DOUBLE"
                             frameColor={activeSwipeCard.accentColor}
                             avatarColor={activeSwipeCard.accentColor}
-                            bgColor="#101E19"
+                            bgColor="#16122B"
                             strokeWidth={8}
                             className={styles.mockHex}
                           />
@@ -650,7 +650,7 @@ export function ContestPage() {
                           frameStyle="DOUBLE"
                           frameColor={entry.accentColor}
                           avatarColor={entry.accentColor}
-                          bgColor="#101E19"
+                          bgColor="#16122B"
                           strokeWidth={8}
                           className={styles.mockHex}
                         />
@@ -771,7 +771,7 @@ export function ContestPage() {
                     frameStyle="DOUBLE"
                     frameColor={inspectEntry.accentColor}
                     avatarColor={inspectEntry.accentColor}
-                    bgColor="#101E19"
+                    bgColor="#16122B"
                     strokeWidth={8}
                     className={styles.lightboxHex}
                   />

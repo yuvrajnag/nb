@@ -143,26 +143,31 @@ export function TournamentsEventsSection({
                 className={styles.phoneCard}
                 innerClassName={styles.phoneInner}
               >
-                <div className={styles.phoneArt}>
-                  <EventEmblem
-                    type={ev.emblem}
-                    muted={isOver}
-                    className={styles.phoneEmblem}
-                  />
+                <div className={styles.phoneTopRow}>
+                  <div className={styles.phoneArt}>
+                    <EventEmblem
+                      type={ev.emblem}
+                      muted={isOver}
+                      className={styles.phoneEmblem}
+                    />
+                  </div>
+
+                  <div className={styles.phoneMeta}>
+                    <h3 className={`${styles.eventTitle} ${isOver ? styles.titleMuted : ''}`}>
+                      {ev.title}
+                    </h3>
+                    <p className={styles.schedule}>{ev.schedule}</p>
+                  </div>
+
+                  <StatusTag status={ev.status} isDesktop={false} />
                 </div>
 
-                <div className={styles.phoneMeta}>
-                  <h3 className={styles.eventTitle}>{ev.title}</h3>
-                  <p className={styles.schedule}>{ev.schedule}</p>
+                <div className={styles.phoneFootRow}>
                   <span
                     className={`${styles.statusNote} ${isOver ? styles.statusNoteOver : ''}`}
                   >
                     {ev.statusNote}
                   </span>
-                </div>
-
-                <div className={styles.phoneRight}>
-                  <StatusTag status={ev.status} isDesktop={false} />
                   <button
                     type="button"
                     className={`${styles.actionBtn} ${ev.registered && !isOver ? styles.actionDone : ''}`}

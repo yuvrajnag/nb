@@ -466,7 +466,7 @@
 
 .bigWinBtn:hover:not(:disabled) {
   border-color: var(--green);
-  background: rgba(43, 255, 153, 0.1);
+  background: rgba(180, 124, 255, 0.1);
   transform: translate3d(0, -1px, 0);
 }
 

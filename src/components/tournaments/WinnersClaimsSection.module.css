@@ -242,7 +242,7 @@
 .ticketConfirm {
   padding: 5px 10px;
   border: 1px solid var(--green);
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.14);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 10.5px;
@@ -261,7 +261,7 @@
 .catTab {
   min-height: 36px;
   padding: 0 11px;
-  background: #0c1411;
+  background: #0f0b20;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -283,13 +283,13 @@
 
 .catTabActive {
   border-color: var(--green);
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.16);
   color: var(--green);
 }
 
 .catCount {
   padding: 1px 5px;
-  background: rgba(10, 14, 13, 0.85);
+  background: rgba(9, 7, 20, 0.85);
   border: 1px solid var(--line);
   font-size: 9px;
   color: inherit;
@@ -305,7 +305,7 @@
 
 .kpiBox {
   padding: 9px 10px;
-  background: #0b1310;
+  background: #0F0B20;
   border: 1px solid var(--line);
   border-top: 2px solid var(--line);
   display: flex;
@@ -370,7 +370,7 @@
   width: 100%;
   min-height: 40px;
   padding: 0 12px 0 34px;
-  background: #0a110e;
+  background: #0E0B1D;
   border: 1.5px solid var(--line);
   border-radius: 0;
   color: var(--text);
@@ -390,7 +390,7 @@
   gap: 8px;
   padding: 0 10px;
   min-height: 40px;
-  background: #0a110e;
+  background: #0E0B1D;
   border: 1.5px solid var(--line);
 }
 
@@ -438,7 +438,7 @@
 .filterBtn {
   min-height: 30px;
   padding: 0 10px;
-  background: #0b1310;
+  background: #0F0B20;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -454,7 +454,7 @@
 }
 
 .filterBtnActive {
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.14);
   border-color: var(--green);
   color: var(--green);
 }
@@ -495,7 +495,7 @@
   width: 100%;
   overflow-x: auto;
   border: 1.5px solid var(--line);
-  background: #0c1512;
+  background: #110D23;
 }
 
 .table {
@@ -513,7 +513,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--green);
-  background: #080f0c;
+  background: #0a0717;
   border-bottom: 1.5px solid var(--line);
   white-space: nowrap;
 }
@@ -531,11 +531,11 @@
 }
 
 .table tbody tr:hover {
-  background: rgba(43, 255, 153, 0.05);
+  background: rgba(180, 124, 255, 0.05);
 }
 
 .topRow {
-  background: rgba(43, 255, 153, 0.07);
+  background: rgba(180, 124, 255, 0.07);
 }
 
 .winnerCell {
@@ -554,7 +554,7 @@
 
 .eventPill {
   padding: 1px 6px;
-  background: rgba(43, 255, 153, 0.1);
+  background: rgba(180, 124, 255, 0.1);
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 8.5px;
@@ -633,7 +633,7 @@
   gap: 10px;
   margin-top: 12px;
   padding: 10px 12px;
-  background: #0a110e;
+  background: #0E0B1D;
   border: 1px solid var(--line);
 }
 
@@ -648,7 +648,7 @@
 .expandBtn {
   min-height: 36px;
   padding: 0 14px;
-  background: rgba(43, 255, 153, 0.12);
+  background: rgba(180, 124, 255, 0.12);
   border: 1.5px solid var(--green);
   color: var(--green);
   font-family: var(--font-display);
@@ -675,7 +675,7 @@
   .table tbody {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .table thead {
@@ -684,10 +684,10 @@
 
   .table tbody tr {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 8px;
-    padding: 10px 10px;
-    background: #0c1512;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    padding: 14px 14px;
+    background: #130f26;
     border: 1px solid var(--line);
     border-left: 3px solid var(--green);
   }
@@ -705,35 +705,36 @@
   .table tbody td:nth-child(2) {
     grid-column: 2 / 3;
     text-align: right;
+    align-self: center;
   }
 
   .table tbody td:nth-child(3) {
     grid-column: 1 / 2;
+    padding-top: 8px;
+    border-top: 1px solid rgba(48, 36, 92, 0.55);
   }
 
   .table tbody td:nth-child(4) {
-    grid-column: 1 / 2;
-    font-size: 12px;
+    grid-column: 2 / 3;
+    padding-top: 8px;
+    border-top: 1px solid rgba(48, 36, 92, 0.55);
+    text-align: right !important;
+    font-size: 13px;
   }
 
   .table tbody td:nth-child(4)::before {
-    content: 'CLAIM FROM: ';
+    content: 'CLAIM · ';
     font-family: var(--font-display);
     font-size: 9px;
+    letter-spacing: 0.08em;
     color: var(--muted);
   }
 
-  .table tbody td:nth-child(5) {
-    grid-column: 2 / 3;
-    grid-row: 2 / 4;
-    align-self: end;
-  }
-
   .winnerName {
-    font-size: 12.5px;
+    font-size: 13.5px;
   }
 
   .prizeCell {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 }

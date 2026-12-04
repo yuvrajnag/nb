@@ -49,45 +49,45 @@ export function ZenoBannerSection({ isDesktop }: ZenoBannerSectionProps) {
               <path
                 d="M21 0L42 12V36L21 48L0 36V12ZM21 48V72"
                 fill="none"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeOpacity="0.07"
               />
             </pattern>
             <linearGradient id={boltId} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#2BFF99" />
-              <stop offset="1" stopColor="#1B9E68" />
+              <stop offset="0" stopColor="#B47CFF" />
+              <stop offset="1" stopColor="#8B5CF6" />
             </linearGradient>
           </defs>
 
           {isDesktop ? (
             <>
               <rect x="640" y="0" width="1120" height="480" fill={`url(#${hexId})`} />
-              <path d="M1240 0h22L1022 480h-22Z" fill="#2BFF99" opacity="0.045" />
-              <path d="M1320 0h12L1092 480h-12Z" fill="#2BFF99" opacity="0.045" />
-              <path d="M1380 0h22L1162 480h-22Z" fill="#2BFF99" opacity="0.045" />
+              <path d="M1240 0h22L1022 480h-22Z" fill="#B47CFF" opacity="0.045" />
+              <path d="M1320 0h12L1092 480h-12Z" fill="#B47CFF" opacity="0.045" />
+              <path d="M1380 0h22L1162 480h-22Z" fill="#B47CFF" opacity="0.045" />
               <path
                 d="M1340 90L1470.5 165V315L1340 390L1209.5 315V165Z"
                 fill="none"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeWidth="1.3"
                 opacity="0.22"
               />
               <path
                 d="M1340 30L1522 135V345L1340 450L1158 345V135Z"
                 fill="none"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeWidth="1.3"
                 opacity="0.14"
               />
             </>
           ) : (
             <>
-              <path d="M662 0h16L408 660h-16Z" fill="#2BFF99" opacity="0.045" />
-              <path d="M740 0h12L480 660h-12Z" fill="#2BFF99" opacity="0.045" />
+              <path d="M662 0h16L408 660h-16Z" fill="#B47CFF" opacity="0.045" />
+              <path d="M740 0h12L480 660h-12Z" fill="#B47CFF" opacity="0.045" />
               <path
                 d="M660 40L794 116V270L660 346L526 270V116Z"
                 fill="none"
-                stroke="#2BFF99"
+                stroke="#B47CFF"
                 strokeWidth="1.2"
                 opacity="0.2"
               />

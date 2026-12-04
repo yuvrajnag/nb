@@ -131,7 +131,7 @@
 
 .formatCardActive {
   border-color: var(--green);
-  background: linear-gradient(155deg, rgba(43, 255, 153, 0.12), rgba(16, 26, 23, 0.96));
+  background: linear-gradient(155deg, rgba(180, 124, 255, 0.12), rgba(16, 26, 23, 0.96));
 }
 
 .formatCardTop {
@@ -432,7 +432,7 @@
 .phoneRedrawBtn {
   min-height: 46px;
   padding: 0 12px;
-  background: rgba(43, 255, 153, 0.1);
+  background: rgba(180, 124, 255, 0.1);
   border: 1.5px solid var(--green);
   border-radius: 0;
   color: var(--green);

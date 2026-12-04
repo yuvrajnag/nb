@@ -23,7 +23,7 @@
   --tier-border: var(--line);
   --tier-badge-bg: var(--green);
   --tier-badge-fg: var(--ink-dark);
-  --tier-avatar-bg: rgba(43, 255, 153, 0.12);
+  --tier-avatar-bg: rgba(180, 124, 255, 0.12);
 }
 
 .tierFounder {
@@ -36,10 +36,10 @@
 
 .tierOwner {
   --tier-color: var(--green);
-  --tier-border: rgba(43, 255, 153, 0.4);
+  --tier-border: rgba(180, 124, 255, 0.4);
   --tier-badge-bg: var(--green);
   --tier-badge-fg: var(--ink-dark);
-  --tier-avatar-bg: rgba(43, 255, 153, 0.14);
+  --tier-avatar-bg: rgba(180, 124, 255, 0.14);
 }
 
 .tierVolunteer {
@@ -63,7 +63,7 @@
   --tier-border: var(--line);
   --tier-badge-bg: #14221d;
   --tier-badge-fg: #c9e6da;
-  --tier-avatar-bg: rgba(134, 163, 152, 0.14);
+  --tier-avatar-bg: rgba(157, 145, 189, 0.14);
 }
 
 .tierDev {
@@ -443,8 +443,8 @@
 }
 
 .extraGreen {
-  border-color: rgba(43, 255, 153, 0.5);
-  background: rgba(43, 255, 153, 0.1);
+  border-color: rgba(180, 124, 255, 0.5);
+  background: rgba(180, 124, 255, 0.1);
   color: var(--green);
 }
 

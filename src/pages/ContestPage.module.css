@@ -196,7 +196,7 @@
 }
 
 .communityWinCard {
-  --ch-border: rgba(43, 255, 153, 0.52);
+  --ch-border: rgba(180, 124, 255, 0.52);
   --accent-color: var(--green);
 }
 
@@ -507,7 +507,7 @@
 .successBanner {
   padding: calc(12 * var(--p)) calc(16 * var(--p));
   border: 1.5px solid var(--green);
-  background: rgba(43, 255, 153, 0.12);
+  background: rgba(180, 124, 255, 0.12);
   color: var(--green);
   font-family: var(--font-display);
   font-weight: 700;
@@ -639,7 +639,7 @@
   align-items: center;
   justify-content: center;
   gap: calc(14 * var(--p));
-  background: radial-gradient(circle at 50% 42%, rgba(43, 255, 153, 0.1), #0b1310 72%);
+  background: radial-gradient(circle at 50% 42%, rgba(180, 124, 255, 0.1), #0F0B20 72%);
 }
 
 .desktop .profileMockShowcase {
@@ -861,7 +861,7 @@
   width: 100%;
   min-height: 42px;
   padding: 0 12px 0 36px;
-  background: #0a110e;
+  background: #0E0B1D;
   border: 1.5px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -878,7 +878,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1.5px solid var(--line);
-  background: #0a110e;
+  background: #0E0B1D;
 }
 
 .viewModeBtn {
@@ -924,7 +924,7 @@
 .voteMeterTrack {
   flex: 1;
   height: 5px;
-  background: #0a120f;
+  background: #0E0B1E;
   border: 1px solid var(--line-2);
 }
 
@@ -956,7 +956,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #0a120f;
+  background: #0E0B1E;
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 9.5px;
@@ -967,7 +967,7 @@
 
 .swipeStatus {
   padding: 6px 14px;
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.14);
   border: 1px solid var(--green);
   font-family: var(--font-display);
   font-size: 10.5px;
@@ -1133,7 +1133,7 @@
   width: min(640px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
-  background: #0d1613;
+  background: #130E27;
   border: 1.5px solid var(--green);
   padding: 16px;
   display: flex;

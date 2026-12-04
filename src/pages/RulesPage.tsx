@@ -25,14 +25,14 @@ export function RulesPage() {
             preserveAspectRatio="xMaxYMid slice"
             aria-hidden="true"
           >
-            <g fill="none" stroke="#24483A" strokeWidth="1.5" opacity="0.55">
+            <g fill="none" stroke="#30245C" strokeWidth="1.5" opacity="0.55">
               <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
               <line x1="650" y1="0" x2="890" y2="440" />
               <line x1="720" y1="0" x2="960" y2="440" />
             </g>
             <path
               d="M940 94L1032 134V206C1032 268 992 314 940 334C888 314 848 268 848 206V134L940 94Z"
-              fill="#2BFF99"
+              fill="#B47CFF"
               opacity="0.14"
             />
           </svg>

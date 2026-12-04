@@ -2,16 +2,16 @@
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 6px 0 36px;
+  padding: 6px 0 40px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .topBar {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .backLink {
@@ -19,7 +19,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--green);
@@ -42,19 +42,19 @@
 }
 
 .cardInner {
-  padding: 20px 14px 24px;
+  padding: 20px 14px 26px;
   display: flex;
   flex-direction: column;
 }
 
 .desktop .cardInner {
-  padding: 32px 34px 34px;
+  padding: 32px 34px 36px;
 }
 
 .divider {
   height: 1px;
   background: var(--line);
-  margin: 22px 0;
+  margin: 24px 0;
 }
 
 .tableHeadBlock {
@@ -63,7 +63,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .sectionHeading {
@@ -84,8 +84,8 @@
 }
 
 .filteredBadge {
-  padding: 5px 10px;
-  background: #0a110e;
+  padding: 6px 11px;
+  background: #0e0b1d;
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 10px;
@@ -97,14 +97,14 @@
 .categoryTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 
 .catTab {
   min-height: 36px;
   padding: 0 11px;
-  background: #0c1411;
+  background: #0f0b20;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -125,13 +125,13 @@
 
 .catTabActive {
   border-color: var(--green);
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.16);
   color: var(--green);
 }
 
 .catCount {
-  padding: 1px 5px;
-  background: rgba(10, 14, 13, 0.85);
+  padding: 1px 6px;
+  background: rgba(9, 7, 20, 0.9);
   border: 1px solid var(--line);
   font-size: 9px;
 }
@@ -139,8 +139,8 @@
 .controlsBar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 @media (max-width: 640px) {
@@ -164,9 +164,9 @@
 
 .searchInput {
   width: 100%;
-  min-height: 40px;
-  padding: 0 12px 0 34px;
-  background: #0a110e;
+  min-height: 42px;
+  padding: 0 12px 0 36px;
+  background: #0e0b1d;
   border: 1.5px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -182,10 +182,11 @@
 .sortWrap {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 0 10px;
-  min-height: 40px;
-  background: #0a110e;
+  padding: 0 12px;
+  min-height: 42px;
+  background: #0e0b1d;
   border: 1.5px solid var(--line);
 }
 
@@ -208,7 +209,7 @@
 }
 
 .sortSelect option {
-  background: #0c1411;
+  background: #110e21;
   color: var(--text);
 }
 
@@ -216,8 +217,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
+  gap: 7px;
+  margin-bottom: 20px;
 }
 
 .filterCaption {
@@ -230,9 +231,9 @@
 }
 
 .filterBtn {
-  min-height: 30px;
-  padding: 0 10px;
-  background: #0b1310;
+  min-height: 32px;
+  padding: 0 11px;
+  background: #0f0b20;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -242,8 +243,85 @@
 }
 
 .filterBtnActive {
-  background: rgba(43, 255, 153, 0.14);
+  background: rgba(180, 124, 255, 0.16);
   border-color: var(--green);
+  color: var(--green);
+}
+
+/* Section-Wise Tables Stack */
+.sectionsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.eventTableSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eventSectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(90deg, rgba(180, 124, 255, 0.1) 0%, #140f28 70%);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+}
+
+.eventSectionTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sectionAccentBar {
+  display: none;
+}
+
+.eventSectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.eventSectionSub {
+  margin: 3px 0 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.eventSectionStats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.eventStatChip,
+.eventStatChipAccent {
+  padding: 4px 9px;
+  background: #0b0818;
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.eventStatChipAccent {
+  border-color: rgba(180, 124, 255, 0.45);
   color: var(--green);
 }
 
@@ -251,7 +329,7 @@
   width: 100%;
   overflow-x: auto;
   border: 1.5px solid var(--line);
-  background: #0c1512;
+  background: #100c22;
 }
 
 .table {
@@ -262,14 +340,14 @@
 }
 
 .table thead th {
-  padding: 10px 12px;
+  padding: 11px 14px;
   text-align: left;
   font-family: var(--font-display);
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--green);
-  background: #080f0c;
+  background: #0a0717;
   border-bottom: 1.5px solid var(--line);
   white-space: nowrap;
 }
@@ -279,48 +357,35 @@
 }
 
 .table tbody td {
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(48, 36, 92, 0.55);
   color: var(--text);
   font-weight: 600;
   vertical-align: middle;
 }
 
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .table tbody tr:hover {
-  background: rgba(43, 255, 153, 0.05);
+  background: rgba(180, 124, 255, 0.06);
 }
 
 .topRow {
-  background: rgba(43, 255, 153, 0.07);
-}
-
-.winnerCell {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  background: rgba(180, 124, 255, 0.08);
 }
 
 .winnerName {
   font-family: var(--font-display);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text);
 }
 
-.eventPill {
-  padding: 1px 6px;
-  background: rgba(43, 255, 153, 0.1);
-  border: 1px solid var(--line);
-  font-family: var(--font-display);
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--green);
-}
-
 .winsCell {
   font-family: var(--font-display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--muted);
   white-space: nowrap;
@@ -328,7 +393,7 @@
 
 .prizeCell {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--green);
   white-space: nowrap;
@@ -336,16 +401,21 @@
 
 .claimFromCell {
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--gold);
   white-space: nowrap;
 }
 
-.emptyCell {
+.emptyBox {
+  padding: 28px 16px;
   text-align: center;
-  padding: 24px 12px !important;
-  color: var(--muted) !important;
+  border: 1px dashed var(--line);
+  background: #0e0b1d;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 @media (max-width: 767px) {
@@ -359,7 +429,7 @@
   .table tbody {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .table thead {
@@ -368,10 +438,10 @@
 
   .table tbody tr {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 4px 8px;
-    padding: 10px;
-    background: #0c1512;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 13px 14px;
+    background: #130f26;
     border: 1px solid var(--line);
     border-left: 3px solid var(--green);
   }
@@ -388,13 +458,14 @@
 
   .table tbody td:nth-child(4) {
     text-align: right !important;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .table tbody td:nth-child(4)::before {
-    content: 'CLAIM: ';
+    content: 'CLAIM · ';
     font-family: var(--font-display);
     font-size: 9px;
+    letter-spacing: 0.08em;
     color: var(--muted);
   }
 }

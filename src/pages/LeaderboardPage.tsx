@@ -28,7 +28,7 @@ function getTierStyle(tier: RankTierName): string {
 
 export function LeaderboardPage() {
   const isDesktop = useIsDesktop();
-  const { data, joinLeaderboard } = useArena();
+  const { data } = useArena();
   const [activeTier, setActiveTier] = useState<TierFilter>('ALL');
   const [query, setQuery] = useState('');
 
@@ -76,13 +76,13 @@ export function LeaderboardPage() {
             preserveAspectRatio="xMaxYMid slice"
             aria-hidden="true"
           >
-            <g fill="none" stroke="#24483A" strokeWidth="1.5" opacity="0.55">
+            <g fill="none" stroke="#30245C" strokeWidth="1.5" opacity="0.55">
               <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
               <polygon points="940,72 1054,136 1054,264 940,328 826,264 826,136" />
               <line x1="650" y1="0" x2="890" y2="440" />
               <line x1="720" y1="0" x2="960" y2="440" />
             </g>
-            <g fill="#2BFF99" opacity="0.14">
+            <g fill="#B47CFF" opacity="0.14">
               <rect x="855" y="210" width="46" height="106" />
               <rect x="917" y="138" width="46" height="178" />
               <rect x="979" y="178" width="46" height="138" />
@@ -102,14 +102,6 @@ export function LeaderboardPage() {
             </p>
 
             <div className={styles.actions}>
-              <ChamferButton
-                variant="primary"
-                className={styles.primaryBtn}
-                disabled={data.joinedLeaderboard}
-                onClick={joinLeaderboard}
-              >
-                {data.joinedLeaderboard ? 'JOINED LEADERBOARD' : 'JOIN LEADERBOARD'}
-              </ChamferButton>
               <ChamferButton variant="chip" className={styles.backBtn} to="/">
                 &lt; BACK TO HOME
               </ChamferButton>
