@@ -261,7 +261,7 @@ export function AnimatedKpiStrip({
       </div>
       <div className={styles.kpiCard}>
         <span className={styles.kpiLabel}>PIP RATE</span>
-        <strong className={styles.kpiVal}>1 PIP = 100</strong>
+        <strong className={styles.kpiVal}>1 PIP = 100 COINS</strong>
       </div>
     </div>
   );

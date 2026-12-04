@@ -114,7 +114,7 @@ export function BracketPage() {
           <div className={styles.titleBlock}>
             <Link to="/tournaments" className={styles.backLink}>
               <IconArrowLeft size={12} />
-              <span>TOURNAMENTS</span>
+              <span>EVENTS</span>
             </Link>
             <div className={styles.titleRow}>
               <h1 className={styles.pageTitle}>{state.name || 'TOURNAMENT BRACKET'}</h1>

@@ -48,6 +48,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
 
   return (
     <section
+      id="frame-creation"
       className={`${styles.section} ${isDesktop ? styles.desktop : ''}`}
       aria-label="Frame creation"
     >

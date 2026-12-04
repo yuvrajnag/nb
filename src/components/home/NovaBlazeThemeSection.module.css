@@ -1,0 +1,182 @@
+.section {
+  margin-bottom: 42px;
+}
+
+.desktop.section {
+  margin-bottom: calc(54 * var(--d));
+}
+
+.card {
+  --ch: 18px;
+  --ch-bw: 1.5px;
+  --ch-border: var(--line);
+  --ch-fill: #02071d;
+  --accent-tl-w: 48px;
+  --accent-tl-h: 38px;
+  --accent-br-w: 48px;
+  --accent-br-h: 38px;
+  --accent-bevel: 16px;
+  --accent-bw: 2px;
+}
+
+.desktop .card {
+  --ch: calc(28 * var(--d));
+  --accent-tl-w: calc(84 * var(--d));
+  --accent-tl-h: calc(56 * var(--d));
+  --accent-br-w: calc(84 * var(--d));
+  --accent-br-h: calc(56 * var(--d));
+  --accent-bevel: calc(26 * var(--d));
+  --accent-bw: calc(2.5 * var(--d));
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 20px;
+  background:
+    radial-gradient(85% 95% at 100% 0%, rgba(52, 116, 247, 0.14) 0%, transparent 58%),
+    radial-gradient(75% 85% at 0% 100%, rgba(78, 75, 221, 0.14) 0%, transparent 56%),
+    linear-gradient(155deg, #060c37 0%, #030820 56%, #010615 100%);
+}
+
+.desktop .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(44 * var(--d));
+  padding: calc(36 * var(--d)) calc(48 * var(--d));
+}
+
+.copyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.desktop .eyebrow {
+  font-size: calc(14 * var(--d));
+  letter-spacing: calc(2.4 * var(--d));
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16.5px;
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.desktop .headline {
+  font-size: calc(30 * var(--d));
+  letter-spacing: calc(1.5 * var(--d));
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.desktop .desc {
+  font-size: calc(23 * var(--d));
+  line-height: 1.45;
+  margin-top: calc(4 * var(--d));
+}
+
+.kitCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desktop .kitCol {
+  gap: calc(18 * var(--d));
+}
+
+.bioDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 14px;
+  background: #010615;
+  border: 1.5px solid var(--frame-stroke);
+  box-shadow: inset 0 0 24px rgba(52, 116, 247, 0.12);
+  text-align: center;
+}
+
+.desktop .bioDisplay {
+  padding: calc(20 * var(--d)) calc(24 * var(--d));
+  gap: calc(8 * var(--d));
+}
+
+.bioCaption {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.desktop .bioCaption {
+  font-size: calc(12 * var(--d));
+}
+
+.bioText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  user-select: all;
+  line-height: 1.2;
+}
+
+.desktop .bioText {
+  font-size: calc(30 * var(--d));
+  letter-spacing: 0.16em;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.desktop .actions {
+  gap: calc(16 * var(--d));
+}
+
+.actionBtn {
+  --btn-ch: 11px;
+  --btn-px: 14px;
+  --btn-py: 12px;
+  width: 100%;
+  height: 46px;
+  font-size: 12px;
+}
+
+.desktop .actionBtn {
+  --btn-ch: calc(15 * var(--d));
+  --btn-px: calc(24 * var(--d));
+  --btn-py: calc(14 * var(--d));
+  height: calc(58 * var(--d));
+  font-size: calc(19 * var(--d));
+}

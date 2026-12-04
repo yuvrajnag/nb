@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChevronLeftIcon, ChevronRightIcon } from '../ui/Icons';
+import { StatusTag } from '../ui/StatusTag';
 import styles from './BannerCarousel.module.css';
 
 interface BannerCarouselProps {
@@ -50,27 +51,65 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
   const reducedMotion = usePrefersReducedMotion();
 
   const slides = HOME_BANNERS;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const count = slides.length;
+  // Extended track: [clone(last), slide0, slide1, slide2, clone(first)] for seamless infinite looping
+  const extendedSlides = [slides[count - 1], ...slides, slides[0]];
+
+  // trackIndex 1..count correspond to real slides 0..count-1
+  const [trackIndex, setTrackIndex] = useState(1);
+  const [noTransition, setNoTransition] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [manualTick, setManualTick] = useState(0);
   const pointerStartX = useRef<number | null>(null);
 
-  const goTo = useCallback(
-    (nextIndex: number) => {
-      setActiveIndex(((nextIndex % slides.length) + slides.length) % slides.length);
+  const activeIndex = ((trackIndex - 1) % count + count) % count;
+
+  const stepBy = useCallback(
+    (delta: 1 | -1) => {
+      setNoTransition(false);
+      setTrackIndex((curr) => {
+        // Normalize if user clicked rapidly while sitting on a clone sentinel
+        if (curr === 0) return count + delta;
+        if (curr === count + 1) return 1 + delta;
+        return curr + delta;
+      });
       setManualTick((n) => n + 1);
     },
-    [slides.length],
+    [count],
   );
 
-  // Auto-timed swipes (5s), paused on hover/focus/drag, respects prefers-reduced-motion
+  const jumpToReal = useCallback((realIndex: number) => {
+    setNoTransition(false);
+    setTrackIndex(realIndex + 1);
+    setManualTick((n) => n + 1);
+  }, []);
+
+  const settleLoopClone = useCallback(() => {
+    if (trackIndex === count + 1) {
+      setNoTransition(true);
+      setTrackIndex(1);
+    } else if (trackIndex === 0) {
+      setNoTransition(true);
+      setTrackIndex(count);
+    }
+  }, [trackIndex, count]);
+
+  // Safety snap timer in case reduced-motion disables CSS transitionend
+  useEffect(() => {
+    if (trackIndex !== 0 && trackIndex !== count + 1) return;
+    const t = window.setTimeout(settleLoopClone, reducedMotion ? 10 : 460);
+    return () => window.clearTimeout(t);
+  }, [trackIndex, count, reducedMotion, settleLoopClone]);
+
+  // Auto-advance continuously forward (right -> right -> right) every 5s
   useEffect(() => {
     if (reducedMotion || isPaused) return;
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
+      setNoTransition(false);
+      setTrackIndex((curr) => (curr >= count + 1 ? 2 : curr + 1));
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, isPaused, slides.length, manualTick]);
+  }, [reducedMotion, isPaused, count, manualTick]);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     pointerStartX.current = event.clientX;
@@ -81,7 +120,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
     if (pointerStartX.current !== null) {
       const delta = event.clientX - pointerStartX.current;
       if (Math.abs(delta) > 40) {
-        goTo(activeIndex + (delta < 0 ? 1 : -1));
+        stepBy(delta < 0 ? 1 : -1);
       }
       pointerStartX.current = null;
     }
@@ -91,10 +130,10 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      goTo(activeIndex + 1);
+      stepBy(1);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      goTo(activeIndex - 1);
+      stepBy(-1);
     }
   };
 
@@ -116,7 +155,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
               type="button"
               className={`${styles.edgeArrow} ${styles.edgeArrowPrev}`}
               aria-label="Previous slide"
-              onClick={() => goTo(activeIndex - 1)}
+              onClick={() => stepBy(-1)}
             >
               <span className={styles.edgeArrowInner}>
                 <ChevronLeftIcon className={styles.arrowIcon} />
@@ -127,7 +166,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
               type="button"
               className={`${styles.edgeArrow} ${styles.edgeArrowNext}`}
               aria-label="Next slide"
-              onClick={() => goTo(activeIndex + 1)}
+              onClick={() => stepBy(1)}
             >
               <span className={styles.edgeArrowInner}>
                 <ChevronRightIcon className={styles.arrowIcon} />
@@ -146,44 +185,58 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
           }}
         >
           <div
-            className={styles.track}
+            className={`${styles.track} ${noTransition ? styles.trackInstant : ''}`}
             style={{
-              transform: `translate3d(calc(${-activeIndex * 100}% - ${activeIndex * 24}px), 0, 0)`,
+              transform: `translate3d(calc(${-trackIndex * 100}% - ${trackIndex * 24}px), 0, 0)`,
             }}
+            onTransitionEnd={settleLoopClone}
           >
-            {slides.map((slide, idx) => (
-              <div
-                key={slide.id}
-                className={styles.slide}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${idx + 1} of ${slides.length}: ${slide.label}`}
-                aria-hidden={idx !== activeIndex}
-              >
-                <ChamferBox
-                  className={styles.card}
-                  innerClassName={styles.cardInner}
-                  accent={isDesktop ? 'both-square' : 'both-bevel'}
-                >
-                  <img
-                    src={isDesktop ? slide.desktopSrc : slide.mobileSrc}
-                    srcSet={`${slide.mobileSrc} 800w, ${slide.desktopSrc} 1024w`}
-                    sizes="(min-width: 1024px) 92vw, 94vw"
-                    width={slide.width}
-                    height={slide.height}
-                    alt={slide.label}
-                    loading="eager"
-                    decoding="async"
-                    draggable={false}
-                    className={styles.bannerImg}
-                  />
+            {extendedSlides.map((slide, extIdx) => {
+              const isClone = extIdx === 0 || extIdx === count + 1;
+              const realIdx = ((extIdx - 1) % count + count) % count;
 
-                  {slide.statusTag && (
-                    <span className={styles.overBadge}>{slide.statusTag}</span>
-                  )}
-                </ChamferBox>
-              </div>
-            ))}
+              return (
+                <div
+                  key={`${slide.id}-${extIdx}`}
+                  className={styles.slide}
+                  role={isClone ? undefined : 'group'}
+                  aria-roledescription={isClone ? undefined : 'slide'}
+                  aria-label={
+                    isClone
+                      ? undefined
+                      : `${realIdx + 1} of ${count}: ${slide.label}`
+                  }
+                  aria-hidden={isClone || realIdx !== activeIndex}
+                >
+                  <ChamferBox
+                    className={styles.card}
+                    innerClassName={styles.cardInner}
+                    accent={isDesktop ? 'both-square' : 'both-bevel'}
+                  >
+                    <img
+                      src={isDesktop ? slide.desktopSrc : slide.mobileSrc}
+                      srcSet={`${slide.mobileSrc} 800w, ${slide.desktopSrc} 1024w`}
+                      sizes="(min-width: 1024px) 92vw, 94vw"
+                      width={slide.width}
+                      height={slide.height}
+                      alt={isClone ? '' : slide.label}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className={styles.bannerImg}
+                    />
+
+                    {slide.statusTag && (
+                      <StatusTag
+                        status={slide.statusTag}
+                        isDesktop={isDesktop}
+                        className={styles.overBadge}
+                      />
+                    )}
+                  </ChamferBox>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -194,7 +247,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
             type="button"
             className={styles.phoneArrow}
             aria-label="Previous slide"
-            onClick={() => goTo(activeIndex - 1)}
+            onClick={() => stepBy(-1)}
           >
             <span className={styles.phoneArrowInner}>
               <ChevronLeftIcon className={styles.phoneArrowIcon} />
@@ -213,7 +266,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
                 aria-selected={isActive}
                 aria-label={`Show slide ${idx + 1}: ${slide.label}`}
                 className={`${styles.dotBtn} ${isActive ? styles.dotActive : ''}`}
-                onClick={() => goTo(idx)}
+                onClick={() => jumpToReal(idx)}
               >
                 <span className={styles.dotBar} />
               </button>
@@ -226,7 +279,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
             type="button"
             className={styles.phoneArrow}
             aria-label="Next slide"
-            onClick={() => goTo(activeIndex + 1)}
+            onClick={() => stepBy(1)}
           >
             <span className={styles.phoneArrowInner}>
               <ChevronRightIcon className={styles.phoneArrowIcon} />

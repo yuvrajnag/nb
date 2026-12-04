@@ -69,6 +69,32 @@ button:disabled {
   outline-offset: 2px;
 }
 
+/* Custom Nova Blaze text selection — crisp Royal Violet with zero blend/glitch */
+::selection {
+  background-color: #2526a3;
+  color: #f4f6ff;
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background-color: #2526a3;
+  color: #f4f6ff;
+  text-shadow: none;
+}
+
+/* Inverted selection on bright Electric Blue buttons/active controls so text stays legible */
+[class*='primary']::selection,
+[class*='primary'] *::selection,
+[class*='tabActive']::selection,
+[class*='tabActive'] *::selection,
+[class*='chipActive']::selection,
+[class*='chipActive'] *::selection,
+[class*='tag']::selection,
+[class*='tag'] *::selection {
+  background-color: #010615;
+  color: #c4c9fb;
+}
+
 /* GPU-only pulse animation for LIVE dot (no opacity fades) */
 @keyframes livePulse {
   0%,

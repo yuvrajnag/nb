@@ -52,9 +52,9 @@
   --glow-violet: rgba(78, 75, 221, 0.30);
   --glow-cyan: rgba(116, 174, 248, 0.25);
 
-  /* Hero & card gradients */
-  --grad-hero: linear-gradient(135deg, #010615 0%, #09124D 48%, #2526A3 100%);
-  --grad-ban: linear-gradient(180deg, #09124D 0%, #151B6D 46%, #010615 100%);
+  /* Hero & card gradients — deep midnight obsidian with subtle directional electric depth */
+  --grad-hero: radial-gradient(78% 120% at 88% 12%, rgba(52, 116, 247, 0.2) 0%, transparent 58%), radial-gradient(65% 95% at 12% 100%, rgba(78, 75, 221, 0.16) 0%, transparent 56%), linear-gradient(145deg, #060d38 0%, #030822 52%, #010615 100%);
+  --grad-ban: radial-gradient(90% 80% at 92% 8%, rgba(52, 116, 247, 0.16) 0%, transparent 56%), linear-gradient(175deg, #060d38 0%, #030820 58%, #010615 100%);
   --wallet-gradient: linear-gradient(140deg, #151B6D 0%, #060C37 46%, #010615 74%, #09124D 100%);
   --wallet-chip: linear-gradient(135deg, #C4C9FB 0%, #4E4BDD 35%, #74AEF8 70%, #2144D2 100%);
 

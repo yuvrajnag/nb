@@ -247,7 +247,7 @@ export function ContestPage() {
               {userSubmission ? 'UPDATE SUBMISSION' : '+ SUBMIT ENTRY'}
             </ChamferButton>
             <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
-              &lt; TOURNAMENTS
+              &lt; EVENTS
             </ChamferButton>
           </div>
         </ChamferBox>

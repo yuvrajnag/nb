@@ -34,6 +34,10 @@
   will-change: transform;
 }
 
+.trackInstant {
+  transition: none !important;
+}
+
 .slide {
   flex: 0 0 100%;
   min-width: 100%;
@@ -82,36 +86,18 @@
   pointer-events: none;
 }
 
-/* Top-left OVER tag for completed event banners (Dice Birthday Bash) */
+/* Event-card StatusTag OVER positioned cleanly at top-left */
 .overBadge {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: 10px;
+  left: 10px;
   z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 10px 3px 8px;
-  background: rgba(1, 6, 21, 0.9);
-  border: 1px solid var(--muted);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 4px 14px rgba(1, 6, 21, 0.7);
 }
 
 .desktop .overBadge {
-  top: calc(22 * var(--d));
-  left: calc(26 * var(--d));
-  padding: calc(9 * var(--d)) calc(24 * var(--d)) calc(9 * var(--d)) calc(18 * var(--d));
-  font-size: calc(18 * var(--d));
-  letter-spacing: 0.18em;
-  clip-path: polygon(0 0, 100% 0, calc(100% - calc(12 * var(--d))) 100%, 0 100%);
+  top: calc(20 * var(--d));
+  left: calc(24 * var(--d));
 }
 
 /* Desktop edge < / > navigation buttons */

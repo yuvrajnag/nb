@@ -215,7 +215,7 @@ export function createAboutPageData(): AboutPageData {
       {
         id: 'DEV',
         title: 'TECH & DEVELOPMENT',
-        subtitle: 'THE ARCHITECT BEHIND ZENO 2.0 & THE WEBSITE',
+        subtitle: 'CORE ENGINEERING & PLATFORM SYSTEMS',
         members: [
           {
             id: 'st-hawtshot',
@@ -224,7 +224,7 @@ export function createAboutPageData(): AboutPageData {
             tier: 'DEV',
             roleLabel: 'DEV',
             extraTags: ['ZENO 2.0 CREATOR', 'WEB ARCHITECT'],
-            bio: 'The developer behind the tech—engineered the Zeno 2.0 AI Bot, built the Nova Blaze website, and powers the community’s automation, mini-games, and digital platform.',
+            bio: 'Lead developer powering Nova Blaze’s custom tooling—from 24/7 group automation and interactive mini-games to the live events platform.',
           },
         ],
       },

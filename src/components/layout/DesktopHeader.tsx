@@ -8,7 +8,7 @@ import styles from './DesktopHeader.module.css';
 
 const NAV_ITEMS = [
   { to: '/', label: 'HOME', end: true },
-  { to: '/tournaments', label: 'TOURNAMENTS', end: false },
+  { to: '/tournaments', label: 'EVENTS', end: false },
   { to: '/zeno', label: 'ZENO', end: false },
 ];
 

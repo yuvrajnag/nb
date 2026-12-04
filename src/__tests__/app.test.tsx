@@ -72,7 +72,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.getByText('EVENTS & FUN')).toBeInTheDocument();
     expect(screen.getByText('COMMUNITY FORMS')).toBeInTheDocument();
 
-    await user.click(within(nav).getByRole('link', { name: 'TOURNAMENTS' }));
+    await user.click(within(nav).getByRole('link', { name: 'EVENTS' }));
     expect(screen.getByText('CURRENT TOURNAMENT')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Sponsors' })).not.toBeInTheDocument();
 
