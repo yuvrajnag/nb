@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
+import { NovaBlazeCrestGroup } from '../ui/Icons';
 import styles from './ZenoBannerSection.module.css';
 
 interface ZenoBannerSectionProps {
@@ -79,6 +80,14 @@ export function ZenoBannerSection({ isDesktop }: ZenoBannerSectionProps) {
                 strokeWidth="1.3"
                 opacity="0.14"
               />
+              <g transform="translate(1196, 96) scale(0.281)" opacity="0.26">
+                <NovaBlazeCrestGroup
+                  spireFill="#C4C9FB"
+                  wingFill={`url(#${boltId})`}
+                  arcFill="#4E4BDD"
+                  bladeFill="#2144D2"
+                />
+              </g>
             </>
           ) : (
             <>
@@ -91,11 +100,14 @@ export function ZenoBannerSection({ isDesktop }: ZenoBannerSectionProps) {
                 strokeWidth="1.2"
                 opacity="0.2"
               />
-              <path
-                d="M698 70L594 212H654L625 322L739 166H673Z"
-                fill={`url(#${boltId})`}
-                opacity="0.85"
-              />
+              <g transform="translate(534, 67) scale(0.246)" opacity="0.72">
+                <NovaBlazeCrestGroup
+                  spireFill="#F4F6FF"
+                  wingFill={`url(#${boltId})`}
+                  arcFill="#4E4BDD"
+                  bladeFill="#2144D2"
+                />
+              </g>
             </>
           )}
         </svg>

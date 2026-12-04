@@ -4,6 +4,7 @@ import { useCountUp } from '../../hooks/useCountUp';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { soundEngine } from '../../utils/soundEngine';
 import { ChamferBox } from '../ui/ChamferBox';
+import { NovaBlazeCrest } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
 import styles from './WalletSection.module.css';
 
@@ -81,70 +82,26 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             <div className={styles.metallicSheen} aria-hidden="true" />
             <div className={styles.engravedFrame} aria-hidden="true" />
 
-            {/* Precision CNC laser-etched Nova Blaze Hex Emblem on right side */}
-            <svg
-              viewBox="0 0 220 220"
-              fill="none"
-              aria-hidden="true"
+            {/* Precision CNC laser-etched Nova Blaze Winged Crest watermark with cursor parallax */}
+            <div
               className={styles.etchedEmblem}
+              aria-hidden="true"
+              style={
+                !reducedMotion && isDesktop
+                  ? {
+                      transform: `translate3d(${((tilt.gx - 72) * 0.1).toFixed(1)}px, ${((tilt.gy - 24) * 0.08).toFixed(1)}px, 0)`,
+                    }
+                  : undefined
+              }
             >
-              <polygon
-                points="110,12 195,61 195,159 110,208 25,159 25,61"
-                stroke="#3474F7"
-                strokeOpacity="0.14"
-                strokeWidth="1"
-              />
-              <polygon
-                points="110,30 179,70 179,150 110,190 41,150 41,70"
-                stroke="#74AEF8"
-                strokeOpacity="0.1"
-                strokeWidth="0.9"
-              />
-              <polygon
-                points="110,50 162,80 162,140 110,170 58,140 58,80"
-                stroke="#3474F7"
-                strokeOpacity="0.12"
-                strokeWidth="0.8"
-                strokeDasharray="6 4"
-              />
-              <polygon
-                points="118,68 86,118 110,118 102,152 134,102 110,102"
-                fill="#3474F7"
-                fillOpacity="0.06"
-                stroke="#3474F7"
-                strokeOpacity="0.18"
-                strokeWidth="1"
-              />
-              {/* Precision compass ticks */}
-              <path
-                d="M110 2V12M110 208V218M12 110H24M196 110H208"
-                stroke="#3474F7"
-                strokeOpacity="0.22"
-                strokeWidth="1"
-              />
-            </svg>
+              <NovaBlazeCrest variant="etched" />
+            </div>
 
-            {/* Top Row: Engraved Brand Mark + Champagne Gold EMV Chip & Contactless Wave */}
+            {/* Top Row: Engraved Brand Mark + Holographic EMV Chip & Contactless Wave */}
             <div className={styles.topRow}>
               <div className={styles.brandGroup}>
                 <div className={styles.brandBadge}>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <polygon
-                      points="12,2 21,7 21,17 12,22 3,17 3,7"
-                      stroke="#3474F7"
-                      strokeWidth="1.6"
-                    />
-                    <polygon
-                      points="13,6 8.5,13 12,13 11,18 15.5,11 12,11"
-                      fill="#3474F7"
-                    />
-                  </svg>
+                  <NovaBlazeCrest variant="compact" />
                 </div>
                 <div className={styles.brandText}>
                   <span className={styles.brandName}>NOVA BLAZE</span>

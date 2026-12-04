@@ -12,22 +12,11 @@ interface HomeEventsSectionProps {
 }
 
 export function HomeEventsSection({ isDesktop }: HomeEventsSectionProps) {
-  const { data, registerForEvent } = useArena();
+  const { data } = useArena();
   const navigate = useNavigate();
-
-  const handleEventAction = async (ev: ArenaEvent) => {
-    if (ev.status === 'OVER') {
-      navigate('/tournaments#winners');
-      return;
-    }
-    await registerForEvent(ev.id);
-    navigate('/tournaments');
-  };
 
   const renderCard = (ev: ArenaEvent) => {
     const isOver = ev.status === 'OVER';
-    const ctaText =
-      ev.registered && !isOver ? 'ENTERED' : `${ev.ctaLabel} >`;
 
     return (
       <ChamferBox
@@ -56,35 +45,6 @@ export function HomeEventsSection({ isDesktop }: HomeEventsSectionProps) {
             {ev.title}
           </h3>
           <p className={styles.schedule}>{ev.schedule}</p>
-
-          <div
-            className={styles.progressTrack}
-            role="progressbar"
-            aria-label={`${ev.title} slots filled`}
-            aria-valuenow={Math.round(ev.slotsFilledRatio * 100)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              className={`${styles.progressFill} ${isOver ? styles.progressFillOver : ''}`}
-              style={{ width: `${Math.round(ev.slotsFilledRatio * 100)}%` }}
-            />
-          </div>
-
-          <div className={styles.cardFoot}>
-            <span
-              className={`${styles.statusNote} ${isOver ? styles.statusNoteOver : ''}`}
-            >
-              {ev.statusNote}
-            </span>
-            <button
-              type="button"
-              className={styles.actionLink}
-              onClick={() => handleEventAction(ev)}
-            >
-              {ctaText}
-            </button>
-          </div>
         </div>
       </ChamferBox>
     );
@@ -137,13 +97,6 @@ export function HomeEventsSection({ isDesktop }: HomeEventsSectionProps) {
               </div>
               <div className={styles.overRight}>
                 <StatusTag status={ev.status} isDesktop={false} />
-                <button
-                  type="button"
-                  className={styles.actionLink}
-                  onClick={() => handleEventAction(ev)}
-                >
-                  {ev.ctaLabel} &gt;
-                </button>
               </div>
             </ChamferBox>
           ))}

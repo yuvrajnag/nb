@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
+import { NovaBlazeCrestGroup } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useArena } from '../context/ArenaContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
@@ -334,10 +335,14 @@ export function SpinPage() {
         stroke="#3474F7"
         strokeWidth="3.5"
       />
-      <polygon
-        points="256,222 232,253 248,253 242,278 268,247 252,247"
-        fill="#3474F7"
-      />
+      <g transform="translate(211.1, 211.1) scale(0.076)">
+        <NovaBlazeCrestGroup
+          spireFill="#F4F6FF"
+          wingFill="#74AEF8"
+          arcFill="#4E4BDD"
+          bladeFill="#3474F7"
+        />
+      </g>
 
       <g
         style={{

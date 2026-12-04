@@ -5,26 +5,199 @@ interface IconSizeProps {
   className?: string;
 }
 
-/** Brand Hexagon + Lightning Bolt icon */
-export function BrandHexLogo({ className }: IconSizeProps) {
+/** Official Nova Blaze winged-spire emblem geometry (viewBox 0 0 1024 1024, evenodd) */
+export const NOVA_BLAZE_CREST_PATHS = {
+  arcTopLeft:
+    'M470 181 C380 188 262 275 193 383 C210 394 228 405 248 414 C250 412 256 413 258 414 C262 322 355 222 470 181 Z M456 188 C380 212 288 292 238 393 L233 390 C275 295 365 214 456 188 Z',
+  wingUpperLeft:
+    'M81 223 C84 305 136 356 194 391 C270 440 330 440 390 478 C432 506 452 546 450 590 C448 630 428 655 403 673 C416 648 418 628 413 600 C402 548 355 522 290 506 C190 480 118 405 78 335 C52 285 58 250 81 223 Z M84 270 C92 345 168 425 255 458 C330 485 385 500 418 545 C432 565 437 590 432 618 C446 570 425 525 385 500 C335 468 270 460 215 428 C140 385 95 335 84 270 Z',
+  wingMiddleLeft:
+    'M99 436 C140 490 192 524 262 536 C305 546 340 556 367 576 C325 568 300 598 299 632 C299 668 322 690 350 721 L505 893 L494 905 L357 762 C320 722 290 695 262 668 C232 630 190 590 160 552 C125 510 104 475 99 436 Z M112 462 C132 505 185 555 228 585 C238 592 240 605 242 618 C247 640 258 655 272 668 C259 645 252 620 250 592 L262 580 C285 566 315 563 345 568 C310 553 275 550 245 560 L229 573 C185 545 142 505 112 462 Z',
+  bladeLowerLeft:
+    'M152 579 C170 604 198 622 226 633 C275 672 325 712 350 750 C378 795 380 835 363 874 C365 835 350 803 324 772 C290 735 255 715 222 688 C185 658 160 620 152 579 Z',
+  arcTopRight:
+    'M 553 181 C 643 188 761 275 830 383 C 813 394 795 405 775 414 C 773 412 767 413 765 414 C 761 322 668 222 553 181 Z M 567 188 C 643 212 735 292 785 393 L 790 390 C 748 295 658 214 567 188 Z',
+  wingUpperRight:
+    'M 942 223 C 939 305 887 356 829 391 C 753 440 693 440 633 478 C 591 506 571 546 573 590 C 575 630 595 655 620 673 C 607 648 605 628 610 600 C 621 548 668 522 733 506 C 833 480 905 405 945 335 C 971 285 965 250 942 223 Z M 939 270 C 931 345 855 425 768 458 C 693 485 638 500 605 545 C 591 565 586 590 591 618 C 577 570 598 525 638 500 C 688 468 753 460 808 428 C 883 385 928 335 939 270 Z',
+  wingMiddleRight:
+    'M 924 436 C 883 490 831 524 761 536 C 718 546 683 556 656 576 C 698 568 723 598 724 632 C 724 668 701 690 673 721 L 518 893 L 529 905 L 666 762 C 703 722 733 695 761 668 C 791 630 833 590 863 552 C 898 510 919 475 924 436 Z M 911 462 C 891 505 838 555 795 585 C 785 592 783 605 781 618 C 776 640 765 655 751 668 C 764 645 771 620 773 592 L 761 580 C 738 566 708 563 678 568 C 713 553 748 550 778 560 L 794 573 C 838 545 881 505 911 462 Z',
+  bladeLowerRight:
+    'M 871 579 C 853 604 825 622 797 633 C 748 672 698 712 673 750 C 645 795 643 835 660 874 C 658 835 673 803 699 772 C 733 735 768 715 801 688 C 838 658 863 620 871 579 Z',
+  spire:
+    'M511.5 11 L555 182 C575 280 598 340 656 365 C598 385 550 460 550 555 C550 630 578 672 628 692 C578 715 556 775 543 830 L511.5 997 L480 830 C467 775 445 715 395 692 C445 672 473 630 473 555 C473 460 425 385 367 365 C425 340 448 280 468 182 Z M511.5 262 C515 320 540 362 590 373 C540 384 515 425 511.5 482 C508 425 483 384 433 373 C483 362 508 320 511.5 262 Z M511.5 335 C515 360 524 370 548 373 C524 376 515 386 511.5 413 C508 386 499 376 475 373 C499 370 508 360 511.5 335 Z M511.5 626 C515 662 533 689 575 696 C533 703 515 728 511.5 770 C508 728 490 703 448 696 C490 689 508 662 511.5 626 Z M511.5 668 C514 685 520 693 537 696 C520 699 514 707 511.5 724 C509 707 503 699 486 696 C503 693 509 685 511.5 668 Z M511.5 75 C513 135 515 200 511.5 250 C508 200 510 135 511.5 75 Z M511.5 494 C516 530 516 580 511.5 614 C507 580 507 530 511.5 494 Z M511.5 782 C515 835 514 900 511.5 950 C509 900 508 835 511.5 782 Z',
+} as const;
+
+export type NovaBlazeCrestVariant = 'metallic' | 'compact' | 'etched';
+
+/** Reusable group of official Nova Blaze crest paths for embedding inside larger SVGs */
+export function NovaBlazeCrestGroup({
+  spireFill,
+  wingFill,
+  arcFill,
+  bladeFill,
+  coreGlow = false,
+  coreGlowId,
+}: {
+  spireFill: string;
+  wingFill: string;
+  arcFill?: string;
+  bladeFill?: string;
+  coreGlow?: boolean;
+  coreGlowId?: string;
+}) {
+  const resolvedArc = arcFill ?? wingFill;
+  const resolvedBlade = bladeFill ?? wingFill;
+  return (
+    <g fillRule="evenodd">
+      <path d={NOVA_BLAZE_CREST_PATHS.arcTopLeft} fill={resolvedArc} />
+      <path d={NOVA_BLAZE_CREST_PATHS.arcTopRight} fill={resolvedArc} />
+      <path d={NOVA_BLAZE_CREST_PATHS.wingUpperLeft} fill={wingFill} />
+      <path d={NOVA_BLAZE_CREST_PATHS.wingUpperRight} fill={wingFill} />
+      <path d={NOVA_BLAZE_CREST_PATHS.wingMiddleLeft} fill={resolvedBlade} />
+      <path d={NOVA_BLAZE_CREST_PATHS.wingMiddleRight} fill={resolvedBlade} />
+      <path d={NOVA_BLAZE_CREST_PATHS.bladeLowerLeft} fill={resolvedBlade} />
+      <path d={NOVA_BLAZE_CREST_PATHS.bladeLowerRight} fill={resolvedBlade} />
+      <path d={NOVA_BLAZE_CREST_PATHS.spire} fill={spireFill} />
+      {coreGlow && coreGlowId && (
+        <>
+          <circle cx="511.5" cy="373" r="46" fill={`url(#${coreGlowId})`} />
+          <circle cx="511.5" cy="696" r="32" fill={`url(#${coreGlowId})`} />
+        </>
+      )}
+    </g>
+  );
+}
+
+/** Official Nova Blaze winged-spire crest rendered in the Zeno 2.0 palette */
+export function NovaBlazeCrest({
+  className,
+  variant = 'metallic',
+  framed = false,
+}: IconSizeProps & {
+  variant?: NovaBlazeCrestVariant;
+  framed?: boolean;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const spireGrad = `nb-spire-${uid}`;
+  const wingGrad = `nb-wing-${uid}`;
+  const arcGrad = `nb-arc-${uid}`;
+  const bladeGrad = `nb-blade-${uid}`;
+  const coreGrad = `nb-core-${uid}`;
+  const auraGrad = `nb-aura-${uid}`;
+
+  if (variant === 'etched') {
+    return (
+      <svg
+        viewBox="0 0 1024 1024"
+        fill="none"
+        className={className}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={spireGrad} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#C4C9FB" stopOpacity="0.85" />
+            <stop offset="0.52" stopColor="#3474F7" stopOpacity="0.65" />
+            <stop offset="1" stopColor="#2526A3" stopOpacity="0.35" />
+          </linearGradient>
+          <linearGradient id={wingGrad} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#74AEF8" stopOpacity="0.6" />
+            <stop offset="0.55" stopColor="#3474F7" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#4E4BDD" stopOpacity="0.25" />
+          </linearGradient>
+        </defs>
+        <NovaBlazeCrestGroup
+          spireFill={`url(#${spireGrad})`}
+          wingFill={`url(#${wingGrad})`}
+          arcFill={`url(#${wingGrad})`}
+          bladeFill={`url(#${wingGrad})`}
+        />
+      </svg>
+    );
+  }
+
   return (
     <svg
-      viewBox="0 0 60 68"
+      viewBox="0 0 1024 1024"
       fill="none"
       className={className}
       aria-hidden="true"
     >
-      <path
-        d="M30 3L57 19V50L30 66L3 50V19Z"
-        stroke="#3474F7"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M37 14L19 39H30L24 56L43 30H32Z"
-        fill="#3474F7"
+      <defs>
+        <radialGradient id={auraGrad} cx="50%" cy="48%" r="48%">
+          <stop offset="0" stopColor="#3474F7" stopOpacity={framed ? '0.32' : '0.22'} />
+          <stop offset="0.55" stopColor="#4E4BDD" stopOpacity={framed ? '0.12' : '0.07'} />
+          <stop offset="1" stopColor="#010615" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={coreGrad} cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#F4F6FF" stopOpacity="0.95" />
+          <stop offset="0.38" stopColor="#74AEF8" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#3474F7" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id={spireGrad} x1="511.5" y1="11" x2="511.5" y2="997" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#F4F6FF" />
+          <stop offset="0.22" stopColor="#C4C9FB" />
+          <stop offset="0.48" stopColor="#74AEF8" />
+          <stop offset="0.74" stopColor="#3474F7" />
+          <stop offset="1" stopColor="#2144D2" />
+        </linearGradient>
+        <linearGradient id={wingGrad} x1="80" y1="220" x2="940" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#F4F6FF" />
+          <stop offset="0.2" stopColor="#C4C9FB" />
+          <stop offset="0.5" stopColor="#3474F7" />
+          <stop offset="0.8" stopColor="#C4C9FB" />
+          <stop offset="1" stopColor="#F4F6FF" />
+        </linearGradient>
+        <linearGradient id={arcGrad} x1="193" y1="181" x2="830" y2="414" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#74AEF8" />
+          <stop offset="0.5" stopColor="#4E4BDD" />
+          <stop offset="1" stopColor="#74AEF8" />
+        </linearGradient>
+        <linearGradient id={bladeGrad} x1="512" y1="436" x2="512" y2="905" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#74AEF8" />
+          <stop offset="0.48" stopColor="#3474F7" />
+          <stop offset="1" stopColor="#2526A3" />
+        </linearGradient>
+      </defs>
+
+      <circle cx="512" cy="504" r="468" fill={`url(#${auraGrad})`} />
+
+      {framed && (
+        <>
+          <circle
+            cx="512"
+            cy="512"
+            r="486"
+            stroke="#3474F7"
+            strokeOpacity="0.26"
+            strokeWidth="8"
+            strokeDasharray="64 32"
+          />
+          <circle
+            cx="512"
+            cy="512"
+            r="436"
+            stroke="#4E4BDD"
+            strokeOpacity="0.34"
+            strokeWidth="5"
+          />
+        </>
+      )}
+
+      <NovaBlazeCrestGroup
+        spireFill={`url(#${spireGrad})`}
+        wingFill={`url(#${wingGrad})`}
+        arcFill={`url(#${arcGrad})`}
+        bladeFill={`url(#${bladeGrad})`}
+        coreGlow={variant !== 'compact'}
+        coreGlowId={coreGrad}
       />
     </svg>
   );
+}
+
+/** Brand Navbar Logo — Official Nova Blaze Crest */
+export function BrandHexLogo({ className }: IconSizeProps) {
+  return <NovaBlazeCrest variant="compact" className={className} />;
 }
 
 /** Players count silhouette icon (Phone header) */
@@ -65,23 +238,9 @@ export function ChevronRightIcon({ className }: IconSizeProps) {
   );
 }
 
-/** Gradient lightning bolt emblem (Hero slide 1 & About Us) */
+/** Official Nova Blaze crest emblem (Events / Hero fallback) */
 export function BoltEmblem({ className }: IconSizeProps) {
-  const gradId = useId();
-  return (
-    <svg viewBox="0 0 180 315" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3474F7" />
-          <stop offset="1" stopColor="#2144D2" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M129 0L0 175H74L37 315L179 128H97Z"
-        fill={`url(#${gradId})`}
-      />
-    </svg>
-  );
+  return <NovaBlazeCrest variant="metallic" className={className} />;
 }
 
 /** Crosshair target emblem (Solo Rush) */
@@ -182,7 +341,7 @@ export function EventEmblem({
   }
 }
 
-/** Hexagon badge with lightning bolt for About Us */
+/** Official Nova Blaze Crest Badge for About Us & Zeno About sections */
 export function AboutHexBadge({
   doubleRing = false,
   className,
@@ -190,34 +349,12 @@ export function AboutHexBadge({
   doubleRing?: boolean;
   className?: string;
 }) {
-  const gradId = useId();
   return (
-    <svg viewBox="0 0 180 200" fill="none" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3474F7" />
-          <stop offset="1" stopColor="#2144D2" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M90 10L167 55V145L90 190L13 145V55Z"
-        stroke="#3474F7"
-        strokeWidth={doubleRing ? 1.5 : 2.2}
-        strokeOpacity={doubleRing ? 0.3 : 0.5}
-      />
-      {doubleRing && (
-        <path
-          d="M90 35L145 67V133L90 165L35 133V67Z"
-          stroke="#3474F7"
-          strokeWidth="1.5"
-          strokeOpacity="0.3"
-        />
-      )}
-      <path
-        d="M104 48L62 104H86L74 150L116 92H92Z"
-        fill={`url(#${gradId})`}
-      />
-    </svg>
+    <NovaBlazeCrest
+      variant="metallic"
+      framed={doubleRing}
+      className={className}
+    />
   );
 }
 

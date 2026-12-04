@@ -185,37 +185,30 @@
   gap: calc(20 * var(--d));
 }
 
-/* Luxury Architectural Midnight Staff Cards */
+/* Architectural Midnight Staff Dossier Cards (Strictly Static — Zero Hover Effects) */
 .card {
   --ch: 16px;
   --ch-bw: 1.25px;
   --ch-border: var(--tier-border);
   --ch-fill: #02071d;
   --accent-color: var(--tier-color);
-  --accent-tl-w: 28px;
-  --accent-tl-h: 24px;
-  --accent-br-w: 32px;
-  --accent-br-h: 26px;
+  --accent-tl-w: 26px;
+  --accent-tl-h: 22px;
+  --accent-br-w: 30px;
+  --accent-br-h: 24px;
   --accent-bevel: 14px;
   --accent-bw: 2px;
-  box-shadow: 0 10px 26px rgba(1, 5, 17, 0.55);
-  transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
+  box-shadow: 0 10px 24px rgba(1, 5, 17, 0.52);
 }
 
 .desktop .card {
   --ch: calc(20 * var(--d));
-  --accent-tl-w: calc(38 * var(--d));
-  --accent-tl-h: calc(32 * var(--d));
-  --accent-br-w: calc(42 * var(--d));
-  --accent-br-h: calc(34 * var(--d));
+  --accent-tl-w: calc(36 * var(--d));
+  --accent-tl-h: calc(30 * var(--d));
+  --accent-br-w: calc(40 * var(--d));
+  --accent-br-h: calc(32 * var(--d));
   --accent-bevel: calc(18 * var(--d));
   --accent-bw: calc(2.2 * var(--d));
-}
-
-.card:hover {
-  transform: translate3d(0, -2px, 0);
-  --ch-border: var(--tier-color);
-  box-shadow: 0 14px 32px rgba(1, 5, 17, 0.72);
 }
 
 .cardInner {
@@ -223,49 +216,94 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px 18px;
+  padding: 18px 18px 18px 22px;
   height: 100%;
   background:
-    radial-gradient(85% 90% at 100% 0%, var(--tier-glow) 0%, transparent 56%),
-    linear-gradient(160deg, #060d38 0%, #030820 58%, #010615 100%);
+    radial-gradient(78% 100% at 100% 0%, var(--tier-glow) 0%, transparent 58%),
+    linear-gradient(155deg, #071042 0%, #040a29 52%, #010615 100%);
   overflow: hidden;
 }
 
+/* Signature left tier rail */
 .cardInner::before {
   content: '';
   position: absolute;
   top: 0;
+  bottom: 0;
   left: 0;
-  right: 16px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--tier-color) 0%, transparent 72%);
+  width: 3px;
+  background: linear-gradient(180deg, var(--tier-color) 0%, rgba(27, 40, 102, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* Subtle top specular hairline */
+.cardInner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 3px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--tier-color) 0%, rgba(196, 201, 251, 0.14) 48%, transparent 100%);
+  opacity: 0.6;
   pointer-events: none;
 }
 
 .desktop .cardInner {
   gap: calc(16 * var(--d));
-  padding: calc(22 * var(--d)) calc(24 * var(--d));
+  padding: calc(22 * var(--d)) calc(24 * var(--d)) calc(22 * var(--d)) calc(28 * var(--d));
 }
 
 .spotlightCard {
   --ch-border: var(--tier-color);
 }
 
+.spotlightCard .cardInner {
+  background:
+    radial-gradient(62% 110% at 96% 50%, var(--tier-glow) 0%, transparent 64%),
+    linear-gradient(145deg, #09124d 0%, #050b2f 48%, #010615 100%);
+}
+
+.spotlightWatermark {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  width: 148px;
+  height: 148px;
+  margin-top: -74px;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlightWatermark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.desktop .spotlightWatermark {
+  right: calc(18 * var(--d));
+  width: calc(184 * var(--d));
+  height: calc(184 * var(--d));
+  margin-top: calc(-92 * var(--d));
+}
+
 .desktop .spotlightInner {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.38fr);
   align-items: center;
   gap: calc(36 * var(--d));
-  padding: calc(28 * var(--d)) calc(34 * var(--d));
+  padding: calc(30 * var(--d)) calc(36 * var(--d)) calc(30 * var(--d)) calc(38 * var(--d));
 }
 
 .compactInner {
   justify-content: center;
-  padding: 15px 16px;
+  padding: 16px 16px 16px 20px;
 }
 
 .desktop .compactInner {
-  padding: calc(18 * var(--d)) calc(22 * var(--d));
+  padding: calc(20 * var(--d)) calc(22 * var(--d)) calc(20 * var(--d)) calc(26 * var(--d));
 }
 
 .cardTop {
@@ -277,57 +315,65 @@
 }
 
 .desktop .cardTop {
-  gap: calc(16 * var(--d));
+  gap: calc(18 * var(--d));
 }
 
+/* Chamfered Monogram Crest */
 .avatarBox {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #010615;
+  background: radial-gradient(circle at 50% 35%, var(--tier-glow) 0%, #010615 74%);
   border: 1.5px solid var(--tier-color);
-  box-shadow: inset 0 0 14px var(--tier-glow);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% 100%,
+    9px 100%,
+    0 calc(100% - 9px)
+  );
   flex-shrink: 0;
 }
 
+.avatarInnerRing {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(196, 201, 251, 0.16);
+  pointer-events: none;
+}
+
 .desktop .avatarBox {
-  width: calc(56 * var(--d));
-  height: calc(56 * var(--d));
+  width: calc(60 * var(--d));
+  height: calc(60 * var(--d));
 }
 
 .desktop .spotlightCard .avatarBox {
-  width: calc(70 * var(--d));
-  height: calc(70 * var(--d));
+  width: calc(76 * var(--d));
+  height: calc(76 * var(--d));
 }
 
 .avatarInitials {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.08em;
-  color: var(--tier-color);
+  color: #f4f6ff;
+  text-shadow: 0 0 12px var(--tier-glow);
   line-height: 1;
 }
 
 .desktop .avatarInitials {
-  font-size: calc(19 * var(--d));
+  font-size: calc(20 * var(--d));
 }
 
 .desktop .spotlightCard .avatarInitials {
-  font-size: calc(24 * var(--d));
-}
-
-.avatarCorner {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--tier-color);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  font-size: calc(26 * var(--d));
 }
 
 .identity {
@@ -335,21 +381,20 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 5px;
 }
 
-.handleRow {
+.eyebrowRow {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 }
 
 .handle {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.15;
   letter-spacing: 0.04em;
   color: var(--text);
@@ -357,23 +402,23 @@
 }
 
 .desktop .handle {
-  font-size: calc(20 * var(--d));
+  font-size: calc(21 * var(--d));
 }
 
 .desktop .spotlightCard .handle {
-  font-size: calc(26 * var(--d));
+  font-size: calc(28 * var(--d));
 }
 
 .rolePill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 9px;
+  padding: 3px 8px;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 8.5px;
   line-height: 1;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--tier-badge-fg);
   background: var(--tier-badge-bg);
   border: 1px solid var(--tier-color);
@@ -383,13 +428,14 @@
 
 .desktop .rolePill {
   padding: calc(4 * var(--d)) calc(10 * var(--d));
-  font-size: calc(11.5 * var(--d));
+  font-size: calc(11 * var(--d));
 }
 
 .extraTags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 2px;
 }
 
 .extraTag {

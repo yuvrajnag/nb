@@ -1,6 +1,7 @@
 import { useArena } from '../../context/ArenaContext';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
+import { NovaBlazeCrestGroup } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
 import styles from './AboutHeroSection.module.css';
 
@@ -36,11 +37,14 @@ export function AboutHeroSection({ isDesktop, onJumpTo }: AboutHeroSectionProps)
             <line x1="710" y1="0" x2="950" y2="440" />
             <line x1="780" y1="0" x2="1020" y2="440" />
           </g>
-          <polygon
-            points="952,96 882,224 934,224 912,318 1002,184 948,184"
-            fill="#3474F7"
-            opacity="0.16"
-          />
+          <g transform="translate(772, 32) scale(0.328)" opacity="0.24">
+            <NovaBlazeCrestGroup
+              spireFill="#C4C9FB"
+              wingFill="#3474F7"
+              arcFill="#4E4BDD"
+              bladeFill="#2144D2"
+            />
+          </g>
         </svg>
 
         <div className={styles.leftCol}>

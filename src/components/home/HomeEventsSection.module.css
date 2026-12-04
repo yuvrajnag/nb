@@ -79,13 +79,13 @@
 }
 
 .body {
-  padding: calc(24 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p));
+  padding: calc(24 * var(--p)) calc(14 * var(--p)) calc(20 * var(--p));
   display: flex;
   flex-direction: column;
 }
 
 .desktop .body {
-  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(14 * var(--d));
+  padding: calc(24 * var(--d)) calc(16 * var(--d)) calc(22 * var(--d));
 }
 
 .eventTitle {
@@ -121,78 +121,6 @@
   margin-top: calc(10 * var(--d));
 }
 
-.progressTrack {
-  width: 100%;
-  height: calc(5 * var(--p));
-  background: var(--line);
-  margin-top: calc(22 * var(--p));
-  overflow: hidden;
-}
-
-.desktop .progressTrack {
-  height: calc(5 * var(--d));
-  margin-top: calc(18 * var(--d));
-}
-
-.progressFill {
-  height: 100%;
-  background: var(--green);
-}
-
-.progressFillOver {
-  background: var(--muted);
-}
-
-.cardFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(8 * var(--p));
-  margin-top: calc(22 * var(--p));
-}
-
-.desktop .cardFoot {
-  margin-top: calc(20 * var(--d));
-}
-
-.statusNote {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: calc(20 * var(--p));
-  letter-spacing: calc(1.4 * var(--p));
-  color: var(--green);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.desktop .statusNote {
-  font-size: calc(20 * var(--d));
-  letter-spacing: calc(2 * var(--d));
-}
-
-.statusNoteOver {
-  color: var(--muted);
-}
-
-.actionLink {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(20 * var(--p));
-  color: var(--text);
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: transform var(--dur-fast) var(--ease-ui);
-}
-
-.desktop .actionLink {
-  font-size: calc(21 * var(--d));
-}
-
-.actionLink:hover {
-  color: var(--green);
-  transform: translate3d(2px, 0, 0);
-}
-
 /* Phone horizontal OVER card (Squad Siege) */
 .overCard {
   --ch: calc(22 * var(--p));
@@ -226,15 +154,12 @@
 .overMeta {
   display: flex;
   flex-direction: column;
-  gap: calc(12 * var(--p));
+  gap: calc(8 * var(--p));
   min-width: 0;
 }
 
 .overRight {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  align-self: stretch;
-  padding: calc(10 * var(--p)) 0;
+  align-items: center;
+  justify-content: flex-end;
 }

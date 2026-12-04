@@ -1,6 +1,7 @@
 import { useArena } from '../../context/ArenaContext';
 import type { StaffMember, StaffTierId } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
+import { NovaBlazeCrest } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
 import styles from './StaffDirectorySection.module.css';
 
@@ -49,17 +50,24 @@ function StaffCard({
       innerClassName={`${styles.cardInner} ${spotlight && hasBio ? styles.spotlightInner : ''} ${!hasBio ? styles.compactInner : ''}`}
       accent={spotlight ? 'both-bevel' : 'top-left'}
     >
+      {spotlight && (
+        <div className={styles.spotlightWatermark} aria-hidden="true">
+          <NovaBlazeCrest variant="etched" />
+        </div>
+      )}
+
       <div className={styles.cardTop}>
         <div className={styles.avatarBox} aria-hidden="true">
+          <span className={styles.avatarInnerRing} />
           <span className={styles.avatarInitials}>{member.initials}</span>
-          <span className={styles.avatarCorner} />
         </div>
 
         <div className={styles.identity}>
-          <div className={styles.handleRow}>
-            <h4 className={styles.handle}>{member.handle}</h4>
+          <div className={styles.eyebrowRow}>
             <span className={styles.rolePill}>{member.roleLabel}</span>
           </div>
+
+          <h4 className={styles.handle}>{member.handle}</h4>
 
           {member.extraTags && member.extraTags.length > 0 && (
             <div className={styles.extraTags}>

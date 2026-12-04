@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useArena } from '../../context/ArenaContext';
-import type { ArenaEvent, EventStatus } from '../../types/arena';
+import type { EventStatus } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
 import { EventEmblem } from '../ui/Icons';
@@ -19,24 +19,13 @@ interface TournamentsEventsSectionProps {
 export function TournamentsEventsSection({
   isDesktop,
 }: TournamentsEventsSectionProps) {
-  const { data, registerForEvent } = useArena();
+  const { data } = useArena();
   const [filter, setFilter] = useState<EventFilter>('ALL');
 
   const visibleEvents =
     filter === 'ALL'
       ? data.events
       : data.events.filter((ev) => ev.status === filter);
-
-  const handleAction = async (ev: ArenaEvent) => {
-    if (ev.status === 'OVER') {
-      const target = document.getElementById('winners');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      return;
-    }
-    await registerForEvent(ev.id);
-  };
 
   const filterControls = (
     <div
@@ -79,8 +68,6 @@ export function TournamentsEventsSection({
         <div className={styles.desktopGrid}>
           {visibleEvents.map((ev) => {
             const isOver = ev.status === 'OVER';
-            const ctaText =
-              ev.registered && !isOver ? 'ENTERED' : `${ev.ctaLabel} >`;
 
             return (
               <ChamferBox
@@ -109,21 +96,6 @@ export function TournamentsEventsSection({
                     {ev.title}
                   </h3>
                   <p className={styles.schedule}>{ev.schedule}</p>
-
-                  <div className={styles.desktopFoot}>
-                    <span
-                      className={`${styles.statusNote} ${isOver ? styles.statusNoteOver : ''}`}
-                    >
-                      {ev.statusNote}
-                    </span>
-                    <button
-                      type="button"
-                      className={`${styles.actionBtn} ${ev.registered && !isOver ? styles.actionDone : ''}`}
-                      onClick={() => handleAction(ev)}
-                    >
-                      {ctaText}
-                    </button>
-                  </div>
                 </div>
               </ChamferBox>
             );
@@ -133,8 +105,6 @@ export function TournamentsEventsSection({
         <div className={styles.phoneList}>
           {visibleEvents.map((ev) => {
             const isOver = ev.status === 'OVER';
-            const ctaText =
-              ev.registered && !isOver ? 'ENTERED' : `${ev.ctaLabel} >`;
 
             return (
               <ChamferBox
@@ -160,21 +130,6 @@ export function TournamentsEventsSection({
                   </div>
 
                   <StatusTag status={ev.status} isDesktop={false} />
-                </div>
-
-                <div className={styles.phoneFootRow}>
-                  <span
-                    className={`${styles.statusNote} ${isOver ? styles.statusNoteOver : ''}`}
-                  >
-                    {ev.statusNote}
-                  </span>
-                  <button
-                    type="button"
-                    className={`${styles.actionBtn} ${ev.registered && !isOver ? styles.actionDone : ''}`}
-                    onClick={() => handleAction(ev)}
-                  >
-                    {ctaText}
-                  </button>
                 </div>
               </ChamferBox>
             );

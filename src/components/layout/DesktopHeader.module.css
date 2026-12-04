@@ -25,10 +25,19 @@
   transform: translate3d(0, -1px, 0);
 }
 
+.brand:hover .logoIcon {
+  filter: drop-shadow(0 0 calc(12 * var(--d)) rgba(52, 116, 247, 0.72));
+  transform: scale(1.05);
+}
+
 .logoIcon {
-  width: calc(56 * var(--d));
+  width: calc(64 * var(--d));
   height: calc(64 * var(--d));
   flex-shrink: 0;
+  filter: drop-shadow(0 0 calc(6 * var(--d)) rgba(52, 116, 247, 0.38));
+  transition:
+    transform var(--dur-fast) var(--ease-ui),
+    filter var(--dur-fast) var(--ease-ui);
 }
 
 .brandText {
