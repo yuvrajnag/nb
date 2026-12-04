@@ -14,9 +14,17 @@
   gap: calc(18 * var(--p)) calc(21 * var(--p));
 }
 
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .desktop .grid {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: calc(10 * var(--d));
+}
+
+.desktop .grid > :last-child:nth-child(odd) {
+  grid-column: auto;
 }
 
 .linkBtn {
@@ -54,9 +62,9 @@
 }
 
 .desktop .inner {
-  gap: calc(14 * var(--d));
-  height: calc(83 * var(--d));
-  padding: 0 calc(20 * var(--d)) 0 calc(18 * var(--d));
+  gap: calc(10 * var(--d));
+  height: calc(80 * var(--d));
+  padding: 0 calc(14 * var(--d)) 0 calc(14 * var(--d));
 }
 
 .logoIcon {
@@ -66,8 +74,8 @@
 }
 
 .desktop .logoIcon {
-  width: calc(26 * var(--d));
-  height: calc(26 * var(--d));
+  width: calc(23 * var(--d));
+  height: calc(23 * var(--d));
 }
 
 .label {
@@ -83,8 +91,8 @@
 }
 
 .desktop .label {
-  font-size: calc(16 * var(--d));
-  letter-spacing: calc(0.8 * var(--d));
+  font-size: calc(14.5 * var(--d));
+  letter-spacing: calc(0.6 * var(--d));
 }
 
 .chevron {

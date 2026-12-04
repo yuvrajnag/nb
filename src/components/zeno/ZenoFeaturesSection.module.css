@@ -308,11 +308,6 @@
   --ch: calc(14 * var(--d));
 }
 
-.roadRowLive {
-  --ch-border: var(--green);
-  --ch-fill: var(--card-top1);
-}
-
 .roadInner {
   display: flex;
   flex-direction: column;
@@ -322,7 +317,7 @@
 
 .desktop .roadInner {
   display: grid;
-  grid-template-columns: calc(74 * var(--d)) calc(390 * var(--d)) 1fr calc(170 * var(--d));
+  grid-template-columns: calc(74 * var(--d)) calc(380 * var(--d)) 1fr auto;
   align-items: center;
   gap: calc(20 * var(--d));
   padding: calc(18 * var(--d)) calc(26 * var(--d));
@@ -369,28 +364,72 @@
   font-size: calc(22 * var(--d));
 }
 
+/* Crisp, unmistakable status badge pills */
 .roadStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 4px 12px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(17 * var(--p));
-  letter-spacing: calc(1 * var(--p));
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
+  flex-shrink: 0;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% 100%,
+    7px 100%,
+    0 calc(100% - 7px)
+  );
 }
 
 .desktop .roadStatus {
-  font-size: calc(17 * var(--d));
-  text-align: right;
+  min-width: calc(168 * var(--d));
+  min-height: calc(36 * var(--d));
+  padding: calc(6 * var(--d)) calc(16 * var(--d));
+  font-size: calc(13.5 * var(--d));
+  justify-self: end;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .stLive {
-  color: var(--green);
+  background: #3474f7;
+  color: #010615;
+  border: 1px solid #3474f7;
+}
+
+.stLive .statusDot {
+  background: #010615;
 }
 
 .stRolling {
-  color: var(--purple);
+  background: rgba(78, 75, 221, 0.28);
+  border: 1.5px solid #8d89f1;
+  color: #f4f6ff;
+}
+
+.stRolling .statusDot {
+  background: #74aef8;
 }
 
 .stHold {
-  color: var(--gold);
+  background: #02071d;
+  border: 1.5px solid #6b7ab0;
+  color: #c4c9fb;
+}
+
+.stHold .statusDot {
+  background: #9ba9d8;
 }

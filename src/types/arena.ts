@@ -111,6 +111,7 @@ export type QuickLinkIconType =
   | 'plato'
   | 'instagram'
   | 'discord'
+  | 'youtube'
   | 'leaderboard'
   | 'rules'
   | 'support';

@@ -113,7 +113,7 @@ export function ZenoFeaturesSection({ isDesktop }: ZenoFeaturesSectionProps) {
             return (
               <ChamferBox
                 key={row.phase}
-                className={`${styles.roadRow} ${row.phase === '01' ? styles.roadRowLive : ''}`}
+                className={styles.roadRow}
                 innerClassName={styles.roadInner}
               >
                 {isDesktop ? (
@@ -122,7 +122,8 @@ export function ZenoFeaturesSection({ isDesktop }: ZenoFeaturesSectionProps) {
                     <span className={styles.roadModule}>{row.module}</span>
                     <span className={styles.roadScope}>{row.scope}</span>
                     <span className={`${styles.roadStatus} ${statusClass}`}>
-                      {row.status}
+                      <span className={styles.statusDot} aria-hidden="true" />
+                      <span>{row.status}</span>
                     </span>
                   </>
                 ) : (
@@ -132,7 +133,8 @@ export function ZenoFeaturesSection({ isDesktop }: ZenoFeaturesSectionProps) {
                         {row.phase} // {row.module}
                       </span>
                       <span className={`${styles.roadStatus} ${statusClass}`}>
-                        {row.status}
+                        <span className={styles.statusDot} aria-hidden="true" />
+                        <span>{row.status}</span>
                       </span>
                     </div>
                     <p className={styles.roadScope}>{row.scope}</p>

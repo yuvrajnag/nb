@@ -310,6 +310,12 @@ export function createSeedSnapshot(): ArenaSnapshot {
         destination: { type: 'external', url: 'https://discord.gg/Bw8byxRn4R' },
       },
       {
+        id: 'ql-youtube',
+        label: 'YOUTUBE',
+        icon: 'youtube',
+        destination: { type: 'external', url: 'https://youtube.com/@blazovas' },
+      },
+      {
         id: 'ql-leaderboard',
         label: 'LEADERBOARD',
         icon: 'leaderboard',
