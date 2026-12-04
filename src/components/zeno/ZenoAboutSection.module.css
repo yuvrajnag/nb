@@ -54,37 +54,24 @@
   gap: calc(44 * var(--d));
 }
 
-/* Dancing Zeno Robot Showcase — visible on BOTH Mobile and Desktop */
+/* Dancing Zeno Robot Showcase — borderless & seamless on BOTH Mobile and Desktop */
 .robotStage {
   width: 100%;
-  max-width: 248px;
+  max-width: 244px;
   aspect-ratio: 1694 / 1330;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(
-    75% 75% at 50% 54%,
-    rgba(52, 116, 247, 0.16) 0%,
-    rgba(5, 11, 47, 0.72) 64%,
-    rgba(1, 6, 21, 0.92) 100%
-  );
-  border: 1px solid rgba(52, 116, 247, 0.34);
-  padding: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
   flex-shrink: 0;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 14px) 0,
-    100% 14px,
-    100% 100%,
-    14px 100%,
-    0 calc(100% - 14px)
-  );
 }
 
 .desktop .robotStage {
-  width: calc(310 * var(--d));
+  width: calc(320 * var(--d));
   max-width: none;
-  padding: calc(10 * var(--d));
+  padding: 0;
 }
 
 .robotSvg {
