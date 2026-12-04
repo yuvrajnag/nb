@@ -93,11 +93,11 @@ export function MiniMap({
       <svg width={MAP_W} height={MAP_H} viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true">
         {layout.rects.map((r) => {
           const m = matchesById.get(r.matchId);
-          let fill = 'rgba(134, 179, 159, 0.25)';
-          if (m?.status === 'done') fill = 'rgba(180, 124, 255, 0.72)';
+          let fill = 'rgba(149, 160, 204, 0.25)';
+          if (m?.status === 'done') fill = 'rgba(125, 136, 243, 0.72)';
           else if (m?.status === 'live') fill = 'rgba(61, 224, 255, 0.85)';
           else if (m?.status === 'ready') fill = 'rgba(255, 184, 77, 0.72)';
-          else if (m?.status === 'bye') fill = 'rgba(134, 179, 159, 0.14)';
+          else if (m?.status === 'bye') fill = 'rgba(149, 160, 204, 0.14)';
           return (
             <rect
               key={r.matchId}
@@ -116,8 +116,8 @@ export function MiniMap({
           y={vpTop}
           width={vpW}
           height={vpH}
-          fill="rgba(180, 124, 255, 0.12)"
-          stroke="#B47CFF"
+          fill="rgba(125, 136, 243, 0.12)"
+          stroke="#7D88F3"
           strokeWidth={1.4}
         />
       </svg>

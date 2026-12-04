@@ -83,7 +83,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(234, 255, 246, 0.42) 50%,
+    rgba(238, 244, 255, 0.42) 50%,
     transparent 100%
   );
   transform: translate3d(-120%, 0, 0) skewX(-22deg);
@@ -92,7 +92,7 @@
 }
 
 .primary:hover:not(:disabled) .inner {
-  background: #4effab;
+  background: #9FA8FF;
 }
 
 .primary:hover:not(:disabled) .inner::after {

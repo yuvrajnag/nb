@@ -1,62 +1,62 @@
 :root {
-  /* Core design palette — Royal Amethyst & Cosmic Obsidian (60/30/10 Color Theory) */
-  --green: #B47CFF;
-  --accent: #B47CFF;
-  --text: #F5F2FF;
-  --muted: #9D91BD;
-  --card: #110E21;
-  --line: #30245C;
-  --bg: #090714;
-  --outer: #05040A;
-  --gold: #F2C97D;
+  /* Core design palette — Exact Nova Blaze × Zeno Poster Palette ONLY
+     Midnight Navy (#0E1026 / #141633), Royal Indigo (#2D3466 / #355EC4),
+     Periwinkle Violet (#6476F2 / #7D88F3), Lavender (#9B84F6),
+     Starlight Ice Cyan (#77E8FE / #BBEDFE), and Ice White (#EEF4FF). */
+  --green: #7D88F3;
+  --accent: #7D88F3;
+  --accent-bright: #BBEDFE;
+  --text: #EEF4FF;
+  --muted: #95A0CC;
+  --card: #141633;
+  --line: #2D3466;
+  --bg: #0E1026;
+  --outer: #080A1A;
+  --gold: #77E8FE;
 
-  /* Supporting surface & harmonious accent tones */
-  --ink-dark: #0A0614;
-  --green-bolt-dark: #8B5CF6;
-  --green-edge-mid: #6D28D9;
-  --frame-stroke: #4F3B94;
-  --bracket-stroke: #7C5CE6;
-  --card-row: #16122A;
-  --card-tile: #1A1533;
-  --card-art: #15102B;
-  --card-top1: #221944;
-  --card-ready: #171230;
-  --card-hex: #201740;
-  --card-upcoming: #120E24;
-  --card-over: #191627;
-  --card-pill: #120E22;
-  --hud-outer: #0B0818;
-  --hud-inner: #100C22;
-  --wheel-bg: #080612;
-  --gold-bg: #292116;
-  --silver: #D4CEEA;
-  --bronze: #E6A57E;
-  --purple: #E879F9;
-  --purple-bg: #281438;
-  --coral: #FF7B9C;
-  --amber: #F5B971;
-  --amber-bg: #281E12;
-  --cyan: #67E8F9;
-  --cyan-bg: #0E2330;
-  --sheet-bg: #0F0B1F;
-  --bracket-glow: rgba(180, 124, 255, 0.38);
-  --disabled-bg: #1A1530;
-  --disabled-text: #675B8A;
-  --disabled-border: #30245C;
+  /* Supporting surfaces & poster harmonies */
+  --ink-dark: #07091A;
+  --green-bolt-dark: #6476F2;
+  --green-edge-mid: #355EC4;
+  --frame-stroke: #435096;
+  --bracket-stroke: #6476F2;
+  --card-row: #181B3E;
+  --card-tile: #1D214A;
+  --card-art: #16193B;
+  --card-top1: #242A60;
+  --card-ready: #191D42;
+  --card-hex: #22285C;
+  --card-upcoming: #151838;
+  --card-over: #1A1C36;
+  --card-pill: #12142F;
+  --hud-outer: #0C0E22;
+  --hud-inner: #121530;
+  --wheel-bg: #0A0C20;
+  --gold-bg: #142545;
+  --silver: #BBEDFE;
+  --bronze: #9B84F6;
+  --purple: #9B84F6;
+  --purple-bg: #211D4A;
+  --coral: #9B84F6;
+  --amber: #BBEDFE;
+  --amber-bg: #18234A;
+  --cyan: #77E8FE;
+  --cyan-bg: #112445;
+  --sheet-bg: #11132D;
+  --bracket-glow: rgba(125, 136, 243, 0.42);
+  --disabled-bg: #1A1D3D;
+  --disabled-text: #5E6896;
+  --disabled-border: #2D3466;
 
-  /* Gradients — velvety deep violet-indigo depth */
-  --grad-ban: linear-gradient(180deg, #16102E 0%, #201545 45%, #0C081B 100%);
-  --grad-hero: linear-gradient(135deg, #0C081B 0%, #24164D 62%, #130D29 100%);
+  /* Gradients — straight from the poster's luminous cosmic indigo stage */
+  --grad-ban: linear-gradient(180deg, #171B44 0%, #242C6B 46%, #0F112A 100%);
+  --grad-hero: linear-gradient(135deg, #0E1028 0%, #252E72 58%, #15183A 100%);
 
   /* Typography */
   --font-display: 'Orbitron', sans-serif;
   --font-body: 'Rajdhani', sans-serif;
 
-  /* Proportional unit scales:
-     --ps: Phone header SVG coordinate unit (tightened bezel viewBox 1013).
-     --p-hud: Phone bottom HUD SVG coordinate unit (1121).
-     --p: Phone content unit (golden-ratio friendly mobile scale).
-     --d: Desktop 1920-unit reference, scaling cleanly down to 1024px. */
+  /* Proportional unit scales */
   --ps: calc(min(100vw, 560px) / 1013);
   --p-hud: calc(min(100vw, 560px) / 1121);
   --p: clamp(0.47px, calc(min(100vw, 560px) / 760), 0.62px);

@@ -23,32 +23,32 @@ export function PhoneHeader() {
         className={styles.frameSvg}
         aria-hidden="true"
       >
-        <rect x="74" y="82" width="973" height="188" fill="#090714" />
+        <rect x="74" y="82" width="973" height="188" fill="#0E1026" />
         <path
           d="M74 146V270M1047 146V270"
           fill="none"
-          stroke="#30245C"
+          stroke="#2D3466"
           strokeWidth="1.5"
         />
         <path
           d="M74 146V82L96 61H171"
           fill="none"
-          stroke="#B47CFF"
+          stroke="#7D88F3"
           strokeWidth="3"
         />
         <path
           d="M171 61H424L447 81H673L696 61H951"
           fill="none"
-          stroke="#30245C"
+          stroke="#2D3466"
           strokeWidth="1.5"
         />
         <path
           d="M951 61H1025L1047 82V146"
           fill="none"
-          stroke="#B47CFF"
+          stroke="#7D88F3"
           strokeWidth="3"
         />
-        <path d="M514 61H608L596 67H526Z" fill="#B47CFF" />
+        <path d="M514 61H608L596 67H526Z" fill="#7D88F3" />
       </svg>
 
       <div className={styles.content}>

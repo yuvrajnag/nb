@@ -131,7 +131,7 @@
 
 .formatCardActive {
   border-color: var(--green);
-  background: linear-gradient(155deg, rgba(180, 124, 255, 0.12), rgba(16, 26, 23, 0.96));
+  background: linear-gradient(155deg, rgba(125, 136, 243, 0.12), rgba(20, 22, 51, 0.96));
 }
 
 .formatCardTop {
@@ -197,7 +197,7 @@
   flex-wrap: wrap;
   gap: 14px;
   padding: 10px 12px;
-  background: rgba(10, 14, 13, 0.72);
+  background: rgba(14, 16, 38, 0.72);
   border: 1px solid var(--line);
 }
 
@@ -304,7 +304,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  background: rgba(10, 14, 13, 0.72);
+  background: rgba(14, 16, 38, 0.72);
   border: 1px solid var(--line-2);
   font-family: var(--font-body);
   font-size: 14px;
@@ -372,7 +372,7 @@
   background: var(--green);
   border: 1px solid var(--green);
   border-radius: 0;
-  color: #05130c;
+  color: #07091A;
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 900;
@@ -387,8 +387,8 @@
 }
 
 .generateBtn:hover:not(:disabled) {
-  background: #6bffba;
-  color: #04100a;
+  background: #BBEDFE;
+  color: #07091A;
   transform: translate3d(0, -1px, 0);
 }
 
@@ -432,7 +432,7 @@
 .phoneRedrawBtn {
   min-height: 46px;
   padding: 0 12px;
-  background: rgba(180, 124, 255, 0.1);
+  background: rgba(125, 136, 243, 0.1);
   border: 1.5px solid var(--green);
   border-radius: 0;
   color: var(--green);
@@ -449,7 +449,7 @@
 
 .phoneRedrawBtn:hover {
   background: var(--green);
-  color: #05130c;
+  color: #07091A;
 }
 
 .phoneOptionsBox {

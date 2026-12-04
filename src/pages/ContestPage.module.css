@@ -196,7 +196,7 @@
 }
 
 .communityWinCard {
-  --ch-border: rgba(180, 124, 255, 0.52);
+  --ch-border: rgba(125, 136, 243, 0.52);
   --accent-color: var(--green);
 }
 
@@ -507,7 +507,7 @@
 .successBanner {
   padding: calc(12 * var(--p)) calc(16 * var(--p));
   border: 1.5px solid var(--green);
-  background: rgba(180, 124, 255, 0.12);
+  background: rgba(125, 136, 243, 0.12);
   color: var(--green);
   font-family: var(--font-display);
   font-weight: 700;
@@ -639,7 +639,7 @@
   align-items: center;
   justify-content: center;
   gap: calc(14 * var(--p));
-  background: radial-gradient(circle at 50% 42%, rgba(180, 124, 255, 0.1), #0F0B20 72%);
+  background: radial-gradient(circle at 50% 42%, rgba(125, 136, 243, 0.1), #121530 72%);
 }
 
 .desktop .profileMockShowcase {
@@ -711,7 +711,7 @@
 }
 
 .badgeCommunity {
-  background: #0d1d17;
+  background: #141736;
   border: 1px solid var(--green);
   color: var(--green);
 }
@@ -861,7 +861,7 @@
   width: 100%;
   min-height: 42px;
   padding: 0 12px 0 36px;
-  background: #0E0B1D;
+  background: #11142E;
   border: 1.5px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -878,7 +878,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1.5px solid var(--line);
-  background: #0E0B1D;
+  background: #11142E;
 }
 
 .viewModeBtn {
@@ -896,14 +896,14 @@
 
 .viewModeActive {
   background: var(--green);
-  color: #05130c;
+  color: #07091A;
 }
 
 .entryVisualBtn {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background: #0b1410;
+  background: #0E1026;
   border: none;
   border-bottom: 1px solid var(--line);
   padding: 0;
@@ -924,7 +924,7 @@
 .voteMeterTrack {
   flex: 1;
   height: 5px;
-  background: #0E0B1E;
+  background: #11142E;
   border: 1px solid var(--line-2);
 }
 
@@ -956,7 +956,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #0E0B1E;
+  background: #11142E;
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 9.5px;
@@ -967,7 +967,7 @@
 
 .swipeStatus {
   padding: 6px 14px;
-  background: rgba(180, 124, 255, 0.14);
+  background: rgba(125, 136, 243, 0.14);
   border: 1px solid var(--green);
   font-family: var(--font-display);
   font-size: 10.5px;
@@ -990,7 +990,7 @@
 .swipeCard {
   position: relative;
   width: 100%;
-  background: #0f1a16;
+  background: #141734;
   border: 1.5px solid var(--line);
   border-top: 3px solid var(--green);
   user-select: none;
@@ -1029,7 +1029,7 @@
   left: 16px;
   border: 2.5px solid var(--green);
   color: var(--green);
-  background: rgba(5, 19, 12, 0.86);
+  background: rgba(10, 12, 30, 0.86);
   transform: rotate(-10deg);
 }
 
@@ -1044,7 +1044,7 @@
 .swipeVisual {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #09110e;
+  background: #0C0E22;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -1082,7 +1082,7 @@
 }
 
 .swipeSkipBtn {
-  background: #141c19;
+  background: #171B3D;
   border: 1.5px solid var(--line);
   color: var(--text);
 }
@@ -1095,7 +1095,7 @@
 .swipeVoteBtn {
   background: var(--green);
   border: 1.5px solid var(--green);
-  color: #05130c;
+  color: #07091A;
 }
 
 .swipeVoteBtn:disabled {
@@ -1109,7 +1109,7 @@
   min-height: 40px;
   padding: 0 18px;
   background: var(--green);
-  color: #05130c;
+  color: #07091A;
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
@@ -1122,7 +1122,7 @@
   position: fixed;
   inset: 0;
   z-index: 240;
-  background: rgba(4, 8, 7, 0.88);
+  background: rgba(8, 10, 26, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1133,7 +1133,7 @@
   width: min(640px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
-  background: #130E27;
+  background: #16193B;
   border: 1.5px solid var(--green);
   padding: 16px;
   display: flex;
@@ -1179,7 +1179,7 @@
 .lightboxVisual {
   width: 100%;
   min-height: 240px;
-  background: #070d0b;
+  background: #090B1C;
   border: 1px solid var(--line);
   display: flex;
   align-items: center;

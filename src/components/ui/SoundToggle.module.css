@@ -31,7 +31,7 @@
 }
 
 .active {
-  background: rgba(180, 124, 255, 0.55);
+  background: rgba(125, 136, 243, 0.55);
   color: var(--green);
 }
 

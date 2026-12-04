@@ -39,7 +39,7 @@
 }
 
 .cardOpen {
-  --ch-border: rgba(180, 124, 255, 0.45);
+  --ch-border: rgba(125, 136, 243, 0.45);
   --ch-fill: var(--card-upcoming);
 }
 

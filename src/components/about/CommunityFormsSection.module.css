@@ -278,11 +278,11 @@
 .select:focus,
 .textarea:focus {
   border-color: var(--green);
-  background: #10201a;
+  background: #161A3B;
 }
 
 .select option {
-  background: #130E27;
+  background: #16193B;
   color: var(--text);
 }
 

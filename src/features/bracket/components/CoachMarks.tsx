@@ -32,7 +32,7 @@ export function CoachMarks() {
         flexWrap: 'wrap',
         gap: 10,
         padding: '10px 14px',
-        background: 'rgba(180, 124, 255, 0.08)',
+        background: 'rgba(125, 136, 243, 0.08)',
         border: '1px solid var(--line)',
         borderLeft: '3px solid var(--green)',
       }}

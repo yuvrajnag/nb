@@ -21,8 +21,8 @@ export function PhoneBottomHud() {
   const clipId = useId();
 
   const { style, color } = currentUser.appliedFrame;
-  const isCustomOrApplied = style !== 'SOLID' || color !== '#B47CFF';
-  const frameStroke = isCustomOrApplied ? color : '#30245C';
+  const isCustomOrApplied = style !== 'SOLID' || color !== '#7D88F3';
+  const frameStroke = isCustomOrApplied ? color : '#2D3466';
   const frameWidth =
     !isCustomOrApplied ? 1.5 : style === 'DOUBLE' ? 10 : 6;
   const frameDash = style === 'TECH' ? '38 18' : undefined;
@@ -49,16 +49,16 @@ export function PhoneBottomHud() {
         {/* Outer chassis */}
         <path
           d="M23 1843H54V1781H179L199 1807H243V1840L1001 1842L1098 1919V1958L1086 1970H23Z"
-          fill="#0F0B20"
-          stroke="#30245C"
+          fill="#121530"
+          stroke="#2D3466"
           strokeWidth="1.5"
         />
 
         {/* Inner illuminated chassis */}
         <path
           d="M31 1850H64V1790H178L198 1811H235V1850H1002L1068 1904H864L791 1963H31Z"
-          fill="#130F28"
-          stroke="#B47CFF"
+          fill="#161A3D"
+          stroke="#7D88F3"
           strokeWidth="2"
         />
 
@@ -67,14 +67,14 @@ export function PhoneBottomHud() {
           <path
             key={t.x}
             d={`M${t.x} 1960l6-7h5l-6 7z`}
-            fill="#B47CFF"
+            fill="#7D88F3"
             opacity={t.opacity}
           />
         ))}
 
         {/* Left edge tab & bottom center notch */}
-        <path d="M31 1885L42 1891V1921L31 1928Z" fill="#B47CFF" />
-        <path d="M539 1963L545 1953H576L582 1963Z" fill="#B47CFF" />
+        <path d="M31 1885L42 1891V1921L31 1928Z" fill="#7D88F3" />
+        <path d="M539 1963L545 1953H576L582 1963Z" fill="#7D88F3" />
 
         {/* Right chevron marks */}
         {CHEVRONS.map((c) => (
@@ -82,7 +82,7 @@ export function PhoneBottomHud() {
             key={c.x}
             d={`M${c.x} 1869l10 10l-10 10`}
             fill="none"
-            stroke="#B47CFF"
+            stroke="#7D88F3"
             strokeWidth="4"
             opacity={c.opacity}
           />
@@ -91,20 +91,20 @@ export function PhoneBottomHud() {
         {/* Right lower angled dark-green wing */}
         <path
           d="M802 1965L868 1912L1076 1910L1092 1921V1956L1083 1965Z"
-          fill="#1C1638"
-          stroke="#30245C"
+          fill="#202658"
+          stroke="#2D3466"
           strokeWidth="1.5"
         />
         <path
           d="M813 1963L869 1919"
           fill="none"
-          stroke="#B47CFF"
+          stroke="#7D88F3"
           strokeWidth="2"
         />
 
         {/* Notched square avatar box */}
-        <path d="M64 1792H177L197 1813H235V1950H64Z" fill="#1C1638" />
-        <g clipPath={`url(#${clipId})`} fill="#B47CFF">
+        <path d="M64 1792H177L197 1813H235V1950H64Z" fill="#202658" />
+        <g clipPath={`url(#${clipId})`} fill="#7D88F3">
           <circle cx="149" cy="1855" r="32" />
           <path d="M85 1950C85 1878 213 1878 213 1950Z" />
         </g>

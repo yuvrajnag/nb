@@ -26,7 +26,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 9px 12px;
-  background: rgba(10, 14, 13, 0.96);
+  background: rgba(14, 16, 38, 0.96);
   border-bottom: 1px solid var(--line);
   z-index: 12;
 }
@@ -68,12 +68,12 @@
 
 .toolBtn:hover {
   border-color: var(--green);
-  background: rgba(180, 124, 255, 0.12);
+  background: rgba(125, 136, 243, 0.12);
   color: var(--green);
 }
 
 .primaryToolBtn {
-  background: rgba(180, 124, 255, 0.12);
+  background: rgba(125, 136, 243, 0.12);
   border: 1px solid var(--green);
   color: var(--green);
 }
@@ -81,22 +81,22 @@
 .primaryToolBtn:hover {
   background: var(--green);
   border-color: var(--green);
-  color: #05130c;
+  color: #07091A;
   transform: translate3d(0, -1px, 0);
 }
 
 .exitFsBtn {
   background: var(--green);
   border: 1px solid var(--green);
-  color: #05130c;
+  color: #07091A;
   min-width: 88px;
   font-weight: 800;
 }
 
 .exitFsBtn:hover {
-  background: #6bffba;
-  border-color: #6bffba;
-  color: #04100a;
+  background: #BBEDFE;
+  border-color: #BBEDFE;
+  color: #07091A;
   transform: translate3d(0, -1px, 0);
 }
 
@@ -138,7 +138,7 @@
 }
 
 .zoomReadout:hover {
-  background: rgba(180, 124, 255, 0.1);
+  background: rgba(125, 136, 243, 0.1);
   color: var(--green);
 }
 
@@ -215,7 +215,7 @@
 
 .clearHlBtn:hover {
   background: var(--gold);
-  color: #09120e;
+  color: #0D0F24;
 }
 
 /* Angular Sci-Fi Round Jump Strip */
@@ -226,7 +226,7 @@
   padding: 6px 10px;
   overflow-x: auto;
   scrollbar-width: none;
-  background: rgba(10, 16, 14, 0.96);
+  background: rgba(14, 16, 38, 0.96);
   border-bottom: 1px solid var(--line-2);
 }
 
@@ -255,7 +255,7 @@
 
 .roundJumpPill:hover {
   border-color: var(--green);
-  background: rgba(180, 124, 255, 0.12);
+  background: rgba(125, 136, 243, 0.12);
   color: var(--green);
 }
 
@@ -274,9 +274,9 @@
   user-select: none;
   cursor: grab;
   background:
-    radial-gradient(circle at 20% 20%, rgba(180, 124, 255, 0.04), transparent 55%),
-    linear-gradient(to right, rgba(48, 36, 92, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48, 36, 92, 0.13) 1px, transparent 1px);
+    radial-gradient(circle at 20% 20%, rgba(125, 136, 243, 0.04), transparent 55%),
+    linear-gradient(to right, rgba(45, 52, 102, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 52, 102, 0.13) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
@@ -323,7 +323,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 10px;
-  background: #111c18;
+  background: #151836;
   border: 1px solid var(--line);
   border-bottom: 2px solid var(--bracket-stroke);
   border-radius: 0;
@@ -373,7 +373,7 @@
   --mc-ch: 10px;
   --mc-bw: 1.5px;
   --mc-in: calc(var(--mc-ch) - 0.9px);
-  --mc-border: #2a5342;
+  --mc-border: #353F78;
   background: var(--mc-border);
   padding: var(--mc-bw);
   clip-path: polygon(
@@ -393,7 +393,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: #101b17;
+  background: #141734;
   clip-path: polygon(
     0 0,
     calc(100% - var(--mc-in)) 0,
@@ -422,7 +422,7 @@
 }
 
 .cardDone {
-  --mc-border: #227a56;
+  --mc-border: #355EC4;
 }
 
 .cardHighlighted {
@@ -435,8 +435,8 @@
   justify-content: space-between;
   padding: 2px 10px 2px 8px;
   height: 22px;
-  background: #0F0B20;
-  border-bottom: 1px solid #1e3d31;
+  background: #121530;
+  border-bottom: 1px solid #293061;
 }
 
 .matchCardCompact .cardMeta {
@@ -483,7 +483,7 @@
 
 .status_pending {
   color: var(--ink-dim);
-  background: rgba(134, 179, 159, 0.08);
+  background: rgba(149, 160, 204, 0.08);
 }
 
 .copyIconBtn {
@@ -517,12 +517,12 @@
 }
 
 .slotRow + .slotRow {
-  border-top: 1px solid #1e3d31;
+  border-top: 1px solid #293061;
 }
 
 .slotWinner {
   border-left-color: var(--green);
-  background: rgba(180, 124, 255, 0.09);
+  background: rgba(125, 136, 243, 0.09);
 }
 
 .slotWinner .playerName {
@@ -531,7 +531,7 @@
 }
 
 .slotWinner .scoreCell {
-  color: #05130c;
+  color: #07091A;
   background: var(--green);
 }
 
@@ -548,8 +548,8 @@
   height: 20px;
   min-width: 24px;
   padding: 0 3px;
-  background: #100C22;
-  border: 1px solid #214436;
+  background: #131632;
+  border: 1px solid #2D3466;
   font-family: var(--font-display);
   font-size: 9px;
   font-weight: 700;
@@ -606,7 +606,7 @@
   align-items: center;
   gap: 6px;
   padding: 0 10px;
-  background: rgba(16, 26, 23, 0.55);
+  background: rgba(20, 22, 51, 0.55);
   border: 1px dashed var(--line);
   box-sizing: border-box;
 }
@@ -641,7 +641,7 @@
   --ch-c: 12px;
   --ch-bw: 1.5px;
   --ch-in: calc(var(--ch-c) - 0.9px);
-  background: #356350;
+  background: #435096;
   padding: var(--ch-bw);
   clip-path: polygon(
     0 0,
@@ -662,7 +662,7 @@
   justify-content: center;
   gap: 4px;
   padding: 10px 14px;
-  background: linear-gradient(135deg, #13201b, #1d2a1d);
+  background: linear-gradient(135deg, #171B3E, #1F2554);
   clip-path: polygon(
     0 0,
     calc(100% - var(--ch-in)) 0,
@@ -706,7 +706,7 @@
   bottom: 14px;
   transform: translate3d(-50%, 0, 0);
   padding: 6px 14px;
-  background: rgba(10, 14, 13, 0.94);
+  background: rgba(14, 16, 38, 0.94);
   border: 1px solid var(--green);
   color: var(--ink);
   font-family: var(--font-body);
@@ -727,7 +727,7 @@
 .miniMap {
   width: 196px;
   height: 112px;
-  background: rgba(10, 14, 13, 0.94);
+  background: rgba(14, 16, 38, 0.94);
   border: 1.5px solid var(--line);
   cursor: crosshair;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);

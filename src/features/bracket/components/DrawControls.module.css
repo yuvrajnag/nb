@@ -62,8 +62,8 @@
 }
 
 .redrawBtn:hover:not(:disabled) {
-  background: #6bffba;
-  color: #04100a;
+  background: #BBEDFE;
+  color: #07091A;
   transform: translate3d(0, -1px, 0);
 }
 
@@ -93,7 +93,7 @@
 .copyBtn:hover {
   transform: translate3d(0, -1px, 0);
   background: var(--green);
-  color: #05130c;
+  color: #07091A;
 }
 
 .metaRow {

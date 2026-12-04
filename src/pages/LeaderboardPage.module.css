@@ -236,7 +236,7 @@
   --ch: calc(16 * var(--p));
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: rgba(16, 26, 23, 0.9);
+  --ch-fill: rgba(20, 22, 51, 0.9);
 }
 
 .desktop .statTile {
@@ -332,15 +332,15 @@
 
 .podiumFirst {
   --ch-border: rgba(255, 209, 102, 0.6);
-  --ch-fill: linear-gradient(145deg, #16221b 0%, #0f1916 100%);
+  --ch-fill: linear-gradient(145deg, #191D44 0%, #131632 100%);
   --accent-color: var(--gold);
   --place-color: var(--gold);
 }
 
 .podiumSecond {
-  --ch-border: rgba(201, 214, 208, 0.45);
-  --accent-color: #c9d6d0;
-  --place-color: #c9d6d0;
+  --ch-border: rgba(187, 237, 254, 0.45);
+  --accent-color: #C8D3F5;
+  --place-color: #C8D3F5;
 }
 
 .podiumThird {
@@ -672,8 +672,8 @@
 }
 
 .tierApex {
-  border-color: rgba(180, 124, 255, 0.55);
-  background: rgba(180, 124, 255, 0.12);
+  border-color: rgba(125, 136, 243, 0.55);
+  background: rgba(125, 136, 243, 0.12);
   color: var(--green);
 }
 

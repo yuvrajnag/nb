@@ -57,15 +57,15 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
                 <g key={node.label}>
                   <path
                     d={`M10 ${node.y}H250L260 ${node.y + 10}V${node.y + 48}H20L10 ${node.y + 38}Z`}
-                    fill="#241A4A"
-                    stroke="#7C5CE6"
+                    fill="#262D66"
+                    stroke="#6476F2"
                     strokeWidth="1.5"
                   />
                   <text
                     x="135"
                     y={node.y + 31}
                     textAnchor="middle"
-                    fill="#F5F2FF"
+                    fill="#EEF4FF"
                     fontFamily="Orbitron, sans-serif"
                     fontWeight="700"
                     fontSize="18"
@@ -83,15 +83,15 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
                 <g key={`sf-${idx}`}>
                   <path
                     d={`M390 ${node.y}H630L640 ${node.y + 10}V${node.y + 48}H400L390 ${node.y + 38}Z`}
-                    fill="#241A4A"
-                    stroke="#7C5CE6"
+                    fill="#262D66"
+                    stroke="#6476F2"
                     strokeWidth="1.5"
                   />
                   <text
                     x="515"
                     y={node.y + 31}
                     textAnchor="middle"
-                    fill="#9D91BD"
+                    fill="#95A0CC"
                     fontFamily="Orbitron, sans-serif"
                     fontWeight="700"
                     fontSize="18"
@@ -105,15 +105,15 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
               <g>
                 <path
                   d="M790 130H1030L1040 140V178H800L790 168Z"
-                  fill="#B47CFF"
-                  stroke="#7C5CE6"
+                  fill="#7D88F3"
+                  stroke="#6476F2"
                   strokeWidth="1.5"
                 />
                 <text
                   x="915"
                   y="161"
                   textAnchor="middle"
-                  fill="#0A0614"
+                  fill="#07091A"
                   fontFamily="Orbitron, sans-serif"
                   fontWeight="700"
                   fontSize="18"
@@ -126,7 +126,7 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
               <path
                 d="M260 30H325V98H260M325 64H390M260 210H325V278H260M325 244H390M640 64H715V244H640M715 154H790"
                 fill="none"
-                stroke="#B47CFF"
+                stroke="#7D88F3"
                 strokeWidth="2.5"
               />
             </svg>
@@ -141,8 +141,8 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
                 <path
                   key={`r1-${y}`}
                   d={`M8 ${y}h88l8 8v23h-88l-8-8Z`}
-                  fill="#241A4A"
-                  stroke="#7C5CE6"
+                  fill="#262D66"
+                  stroke="#6476F2"
                   strokeWidth="1.5"
                 />
               ))}
@@ -150,21 +150,21 @@ export function BracketSection({ isDesktop }: BracketSectionProps) {
                 <path
                   key={`sf-${y}`}
                   d={`M146 ${y}h88l8 8v23h-88l-8-8Z`}
-                  fill="#241A4A"
-                  stroke="#7C5CE6"
+                  fill="#262D66"
+                  stroke="#6476F2"
                   strokeWidth="1.5"
                 />
               ))}
               <path
                 d="M284 128h88l8 8v23h-88l-8-8Z"
-                fill="#B47CFF"
-                stroke="#7C5CE6"
+                fill="#7D88F3"
+                stroke="#6476F2"
                 strokeWidth="1.5"
               />
               <path
                 d="M104 25H126V79H104M126 52H146M104 208H126V262H104M126 235H146M242 52H264V235H242M264 144H284"
                 fill="none"
-                stroke="#B47CFF"
+                stroke="#7D88F3"
                 strokeWidth="2"
               />
             </svg>

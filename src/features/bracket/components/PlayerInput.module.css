@@ -42,8 +42,8 @@
 }
 
 .quickAddBtn:hover:not(:disabled) {
-  background: #6bffba;
-  color: #04100a;
+  background: #BBEDFE;
+  color: #07091A;
   transform: translate3d(0, -1px, 0);
 }
 
@@ -240,7 +240,7 @@
 }
 
 .utilBtnAccent {
-  border-color: rgba(180, 124, 255, 0.55);
+  border-color: rgba(125, 136, 243, 0.55);
   color: var(--green);
 }
 
