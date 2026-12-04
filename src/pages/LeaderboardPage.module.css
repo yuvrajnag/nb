@@ -410,15 +410,20 @@
 }
 
 .podiumMetrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(10 * var(--p));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(14 * var(--p));
   padding-top: calc(16 * var(--p));
   border-top: 1px solid var(--line);
 }
 
+.podiumMetrics > div:last-child {
+  text-align: right;
+}
+
 .desktop .podiumMetrics {
-  gap: calc(12 * var(--d));
+  gap: calc(16 * var(--d));
   padding-top: calc(16 * var(--d));
 }
 
