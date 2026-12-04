@@ -16,13 +16,34 @@ export function TournamentsPage() {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
+    if (!location.hash) return;
+    const id = location.hash.replace('#', '');
+
+    const scrollToTarget = (behavior: ScrollBehavior) => {
       const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!el) return;
+      const scroller = document.getElementById('arena-scroll');
+      if (scroller) {
+        const scrollerRect = scroller.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const targetTop = Math.max(
+          0,
+          scroller.scrollTop + (elRect.top - scrollerRect.top) - 20,
+        );
+        scroller.scrollTo({ top: targetTop, behavior });
+      } else {
+        el.scrollIntoView({ behavior, block: 'start' });
       }
-    }
+    };
+
+    const raf = window.requestAnimationFrame(() => scrollToTarget('smooth'));
+    // Re-align once images/fonts settle so it never lands short (e.g. on Bracket)
+    const settleTimer = window.setTimeout(() => scrollToTarget('smooth'), 220);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(settleTimer);
+    };
   }, [location.hash]);
 
   return (

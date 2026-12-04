@@ -1,12 +1,13 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ArenaRoutes } from '../App';
 import { RoleBadge } from '../components/ui/RoleBadge';
 import { ArenaProvider } from '../context/ArenaContext';
 import { MockArenaService } from '../services/arenaService';
 import type { UserRole } from '../types/arena';
+import { routeLoaders } from '../utils/prefetchRoute';
 
 function mockViewport(isDesktop: boolean) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -35,6 +36,10 @@ function renderArena(initialPath = '/', isDesktop = false) {
 }
 
 describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
+  beforeAll(async () => {
+    await Promise.all(Object.values(routeLoaders).map((load) => load()));
+  });
+
   it('renders phone layout with players count and fixed bottom profile HUD', () => {
     renderArena('/', false);
     expect(screen.getByText('1,248')).toBeInTheDocument();

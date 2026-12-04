@@ -1,43 +1,74 @@
-/* Subtle atmospheric carbon-surface pointer light (no cheap neon blob) */
-.ambient {
+/* High-contrast 0ms precision center diamond dot */
+.dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 440px;
-  height: 440px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f4f6ff;
+  border: 1.5px solid #010615;
+  box-shadow:
+    0 0 0 1px rgba(116, 174, 248, 0.9),
+    0 0 10px rgba(52, 116, 247, 0.85);
   pointer-events: none;
-  z-index: 5;
-  background: radial-gradient(
-    circle,
-    rgba(52, 116, 247, 0.042) 0%,
-    rgba(52, 116, 247, 0.015) 38%,
-    transparent 68%
-  );
+  z-index: 9999;
   transform: translate3d(-999px, -999px, 0);
   will-change: transform;
   display: none;
 }
 
-.ambient[data-visible='true'] {
+.dot[data-visible='true'] {
   display: block;
 }
 
-/* Precision 4-corner minimal HUD target reticle */
+.dot[data-state='hover'] {
+  background: #74aef8;
+  box-shadow:
+    0 0 0 1px #f4f6ff,
+    0 0 14px rgba(116, 174, 248, 0.95);
+}
+
+.dot[data-state='press'] {
+  background: #c4c9fb;
+}
+
+/* Precision HUD targeting reticle — clearly visible over dark & bright surfaces */
 .reticle {
   position: fixed;
   top: 0;
   left: 0;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   pointer-events: none;
-  z-index: 90;
+  z-index: 9998;
   transform: translate3d(-999px, -999px, 0);
   will-change: transform;
   display: none;
+  filter: drop-shadow(0 0 2px rgba(1, 6, 21, 0.95))
+    drop-shadow(0 0 6px rgba(52, 116, 247, 0.55));
 }
 
 .reticle[data-visible='true'] {
   display: block;
+}
+
+.ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 2px;
+  border: 1px solid rgba(196, 201, 251, 0.34);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.reticle[data-state='hover'] .ring {
+  border-color: rgba(116, 174, 248, 0.72);
+  background: rgba(52, 116, 247, 0.14);
+}
+
+.reticle[data-state='press'] .ring {
+  border-color: #f4f6ff;
+  background: rgba(116, 174, 248, 0.24);
 }
 
 .tl,
@@ -45,51 +76,52 @@
 .bl,
 .br {
   position: absolute;
-  width: 5px;
-  height: 5px;
-  border-color: rgba(52, 116, 247, 0.52);
+  width: 7px;
+  height: 7px;
+  border-color: #74aef8;
   border-style: solid;
   border-width: 0;
+  transition: border-color 120ms ease;
 }
 
 .reticle[data-state='hover'] .tl,
 .reticle[data-state='hover'] .tr,
 .reticle[data-state='hover'] .bl,
 .reticle[data-state='hover'] .br {
-  border-color: var(--green);
+  border-color: #f4f6ff;
 }
 
 .reticle[data-state='press'] .tl,
 .reticle[data-state='press'] .tr,
 .reticle[data-state='press'] .bl,
 .reticle[data-state='press'] .br {
-  border-color: var(--text);
+  border-color: #c4c9fb;
 }
 
 .tl {
   top: 0;
   left: 0;
-  border-top-width: 1.5px;
-  border-left-width: 1.5px;
+  border-top-width: 2px;
+  border-left-width: 2px;
 }
 
 .tr {
   top: 0;
   right: 0;
-  border-top-width: 1.5px;
-  border-right-width: 1.5px;
+  border-top-width: 2px;
+  border-right-width: 2px;
 }
 
 .bl {
   bottom: 0;
   left: 0;
-  border-bottom-width: 1.5px;
-  border-left-width: 1.5px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
 }
 
 .br {
   bottom: 0;
   right: 0;
-  border-bottom-width: 1.5px;
-  border-right-width: 1.5px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
 }

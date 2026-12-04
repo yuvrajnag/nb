@@ -203,7 +203,7 @@ export function EventDetailPage() {
             <ChamferButton variant="primary" to="/events" className={styles.actionBtn}>
               &lt; BACK TO ALL EVENTS
             </ChamferButton>
-            <ChamferButton variant="chip" to="/tournaments#frames" className={styles.actionBtn}>
+            <ChamferButton variant="chip" to="/tournaments#frame-creation" className={styles.actionBtn}>
               GET NOVA FRAME
             </ChamferButton>
           </div>
