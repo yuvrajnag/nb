@@ -258,12 +258,6 @@ export function LeaderboardPage() {
                       {entry.points.toLocaleString()}
                     </span>
                   </div>
-                  <div>
-                    <span className={styles.metricLabel}>MESSAGES</span>
-                    <span className={styles.metricVal}>
-                      {(entry.messages ?? 0).toLocaleString()}
-                    </span>
-                  </div>
                 </div>
               </ChamferBox>
             );
@@ -313,7 +307,6 @@ export function LeaderboardPage() {
             <span>PLAYER</span>
             <span className={styles.colTier}>TIER</span>
             <span className={styles.colLevel}>LVL</span>
-            {isDesktop && <span className={styles.colMsgs}>MSGS</span>}
             <span className={styles.colXp}>XP</span>
           </div>
 
@@ -342,11 +335,6 @@ export function LeaderboardPage() {
                         </span>
                       </span>
                       <span className={styles.level}>{row.level}</span>
-                      {isDesktop && (
-                        <span className={styles.msgs}>
-                          {(row.messages ?? 0).toLocaleString()}
-                        </span>
-                      )}
                       <span
                         className={`${styles.xp} ${row.isFirst ? styles.xpFirst : ''}`}
                       >
