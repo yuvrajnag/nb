@@ -9,7 +9,18 @@ import styles from './LeaderboardPage.module.css';
 
 type TierFilter = 'ALL' | RankTierName;
 
-const TIER_FILTERS: TierFilter[] = ['ALL', 'APEX', 'COMMANDER', 'SENTINEL', 'VANGUARD'];
+const TIER_FILTERS: TierFilter[] = [
+  'ALL',
+  'APEX',
+  'COMMANDER',
+  'SENTINEL',
+  'VANGUARD',
+  'OPERATIVE',
+  'INITIATE',
+  'RECRUIT',
+];
+
+const PAGE_SIZE = 50;
 
 function getTierStyle(tier: RankTierName): string {
   switch (tier) {
@@ -21,6 +32,10 @@ function getTierStyle(tier: RankTierName): string {
       return styles.tierSentinel;
     case 'VANGUARD':
       return styles.tierVanguard;
+    case 'OPERATIVE':
+      return styles.tierOperative;
+    case 'INITIATE':
+      return styles.tierInitiate;
     default:
       return styles.tierDefault;
   }
@@ -31,6 +46,8 @@ export function LeaderboardPage() {
   const { data } = useArena();
   const [activeTier, setActiveTier] = useState<TierFilter>('ALL');
   const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [showAll, setShowAll] = useState(false);
 
   const topThree = data.fullLeaderboard.slice(0, 3);
   // Desktop podium order: 2nd, 1st, 3rd
@@ -54,10 +71,32 @@ export function LeaderboardPage() {
       return (
         row.playerName.toLowerCase().includes(clean) ||
         row.rankTitle.toLowerCase().includes(clean) ||
-        row.rankLabel.includes(clean)
+        row.rankLabel.includes(clean) ||
+        String(row.rank) === clean
       );
     });
   }, [data.fullLeaderboard, activeTier, query]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = showAll ? 0 : (safePage - 1) * PAGE_SIZE;
+  const visibleRows = showAll
+    ? filteredRows
+    : filteredRows.slice(startIdx, startIdx + PAGE_SIZE);
+  const showingFrom = filteredRows.length === 0 ? 0 : startIdx + 1;
+  const showingTo = Math.min(filteredRows.length, startIdx + visibleRows.length);
+
+  const handleSelectTier = (tier: TierFilter) => {
+    setActiveTier(tier);
+    setPage(1);
+    setShowAll(false);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setQuery(value);
+    setPage(1);
+    setShowAll(false);
+  };
 
   const topPlayer = data.fullLeaderboard[0];
 
@@ -154,7 +193,9 @@ export function LeaderboardPage() {
             <div className={styles.statsGrid}>
               <ChamferBox className={styles.statTile} innerClassName={styles.statInner}>
                 <span className={styles.statLabel}>RANKED PROFILES</span>
-                <span className={styles.statValue}>498</span>
+                <span className={styles.statValue}>
+                  {data.fullLeaderboard.length.toLocaleString()}
+                </span>
               </ChamferBox>
               <ChamferBox className={styles.statTile} innerClassName={styles.statInner}>
                 <span className={styles.statLabel}>TOP XP</span>
@@ -246,7 +287,7 @@ export function LeaderboardPage() {
                   className={styles.filterBtn}
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveTier(tier)}
+                  onClick={() => handleSelectTier(tier)}
                 >
                   {tier} ({count})
                 </ChamferButton>
@@ -258,7 +299,7 @@ export function LeaderboardPage() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search @player or tier..."
               aria-label="Search leaderboard players"
               className={styles.searchInput}
@@ -281,39 +322,84 @@ export function LeaderboardPage() {
               No players match &ldquo;{query}&rdquo;. Try another Plato handle or switch to ALL.
             </div>
           ) : (
-            <ol className={styles.rows} aria-label="Full Zeno leaderboard">
-              {filteredRows.map((row) => (
-                <li key={row.playerName}>
-                  <ChamferBox
-                    className={`${styles.rowBox} ${row.isFirst ? styles.rowFirst : ''}`}
-                    innerClassName={styles.rowInner}
-                  >
-                    <span
-                      className={`${styles.rank} ${row.isTopThree ? styles.rankTop : ''}`}
+            <>
+              <ol className={styles.rows} aria-label="Full Zeno leaderboard">
+                {visibleRows.map((row) => (
+                  <li key={row.playerName}>
+                    <ChamferBox
+                      className={`${styles.rowBox} ${row.isFirst ? styles.rowFirst : ''}`}
+                      innerClassName={styles.rowInner}
                     >
-                      {row.rankLabel}
-                    </span>
-                    <span className={styles.player}>{row.playerName}</span>
-                    <span className={styles.colTier}>
-                      <span className={`${styles.tierChip} ${getTierStyle(row.rankTitle)}`}>
-                        {row.rankTitle}
+                      <span
+                        className={`${styles.rank} ${row.isTopThree ? styles.rankTop : ''}`}
+                      >
+                        {row.rankLabel}
                       </span>
-                    </span>
-                    <span className={styles.level}>{row.level}</span>
-                    {isDesktop && (
-                      <span className={styles.msgs}>
-                        {(row.messages ?? 0).toLocaleString()}
+                      <span className={styles.player}>{row.playerName}</span>
+                      <span className={styles.colTier}>
+                        <span className={`${styles.tierChip} ${getTierStyle(row.rankTitle)}`}>
+                          {row.rankTitle}
+                        </span>
                       </span>
+                      <span className={styles.level}>{row.level}</span>
+                      {isDesktop && (
+                        <span className={styles.msgs}>
+                          {(row.messages ?? 0).toLocaleString()}
+                        </span>
+                      )}
+                      <span
+                        className={`${styles.xp} ${row.isFirst ? styles.xpFirst : ''}`}
+                      >
+                        {row.points.toLocaleString()}
+                      </span>
+                    </ChamferBox>
+                  </li>
+                ))}
+              </ol>
+
+              {filteredRows.length > PAGE_SIZE && (
+                <div className={styles.paginationBar}>
+                  <span className={styles.paginationInfo}>
+                    SHOWING {showingFrom}–{showingTo} OF {filteredRows.length.toLocaleString()} PLAYERS
+                  </span>
+                  <div className={styles.paginationActions}>
+                    {!showAll && (
+                      <>
+                        <ChamferButton
+                          variant="chip"
+                          className={styles.pageBtn}
+                          disabled={safePage <= 1}
+                          onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        >
+                          &lt; PREV
+                        </ChamferButton>
+                        <span className={styles.pageIndicator}>
+                          PAGE {safePage} / {totalPages}
+                        </span>
+                        <ChamferButton
+                          variant="chip"
+                          className={styles.pageBtn}
+                          disabled={safePage >= totalPages}
+                          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                        >
+                          NEXT &gt;
+                        </ChamferButton>
+                      </>
                     )}
-                    <span
-                      className={`${styles.xp} ${row.isFirst ? styles.xpFirst : ''}`}
+                    <ChamferButton
+                      variant={showAll ? 'chipActive' : 'chip'}
+                      className={styles.pageBtn}
+                      onClick={() => {
+                        setShowAll((prev) => !prev);
+                        setPage(1);
+                      }}
                     >
-                      {row.points.toLocaleString()}
-                    </span>
-                  </ChamferBox>
-                </li>
-              ))}
-            </ol>
+                      {showAll ? 'PAGINATE (50)' : `SHOW ALL (${filteredRows.length})`}
+                    </ChamferButton>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </ChamferBox>
       </section>

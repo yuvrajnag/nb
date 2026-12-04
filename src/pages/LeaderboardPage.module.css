@@ -342,22 +342,22 @@
 }
 
 .podiumFirst {
-  --ch-border: rgba(255, 209, 102, 0.6);
+  --ch-border: rgba(116, 174, 248, 0.65);
   --ch-fill: linear-gradient(145deg, #09124D 0%, #050B2F 100%);
   --accent-color: var(--gold);
   --place-color: var(--gold);
 }
 
 .podiumSecond {
-  --ch-border: rgba(196, 201, 251, 0.45);
+  --ch-border: rgba(196, 201, 251, 0.48);
   --accent-color: #C4C9FB;
   --place-color: #C4C9FB;
 }
 
 .podiumThird {
-  --ch-border: rgba(227, 154, 98, 0.45);
-  --accent-color: #e39a62;
-  --place-color: #e39a62;
+  --ch-border: rgba(111, 119, 240, 0.55);
+  --accent-color: var(--purple);
+  --place-color: var(--purple);
 }
 
 .podiumInner {
@@ -554,7 +554,7 @@
 
 .tableHead {
   display: grid;
-  grid-template-columns: calc(52 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(58 * var(--p)) calc(108 * var(--p));
+  grid-template-columns: calc(64 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(54 * var(--p)) calc(102 * var(--p));
   align-items: center;
   gap: calc(6 * var(--p));
   padding: 0 calc(12 * var(--p)) calc(14 * var(--p));
@@ -617,7 +617,7 @@
 
 .rowInner {
   display: grid;
-  grid-template-columns: calc(52 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(58 * var(--p)) calc(108 * var(--p));
+  grid-template-columns: calc(64 * var(--p)) minmax(0, 1fr) calc(112 * var(--p)) calc(54 * var(--p)) calc(102 * var(--p));
   align-items: center;
   gap: calc(6 * var(--p));
   min-height: calc(66 * var(--p));
@@ -683,32 +683,119 @@
 }
 
 .tierApex {
-  border-color: rgba(52, 116, 247, 0.55);
-  background: rgba(52, 116, 247, 0.12);
-  color: var(--green);
+  border-color: rgba(52, 116, 247, 0.65);
+  background: rgba(52, 116, 247, 0.16);
+  color: #5b91ff;
 }
 
 .tierCommander {
-  border-color: rgba(255, 209, 102, 0.55);
-  background: rgba(255, 209, 102, 0.12);
-  color: var(--gold);
+  border-color: rgba(116, 174, 248, 0.58);
+  background: rgba(116, 174, 248, 0.14);
+  color: #74aef8;
 }
 
 .tierSentinel {
-  border-color: rgba(182, 156, 255, 0.55);
-  background: rgba(182, 156, 255, 0.12);
-  color: var(--purple);
+  border-color: rgba(111, 119, 240, 0.6);
+  background: rgba(111, 119, 240, 0.15);
+  color: #8d89f1;
 }
 
 .tierVanguard {
-  border-color: rgba(76, 232, 255, 0.5);
-  background: rgba(76, 232, 255, 0.12);
-  color: #4ce8ff;
+  border-color: rgba(196, 201, 251, 0.5);
+  background: rgba(196, 201, 251, 0.12);
+  color: #c4c9fb;
+}
+
+.tierOperative {
+  border-color: rgba(78, 75, 221, 0.55);
+  background: rgba(78, 75, 221, 0.14);
+  color: #a9b2f8;
+}
+
+.tierInitiate {
+  border-color: rgba(37, 38, 163, 0.65);
+  background: rgba(37, 38, 163, 0.18);
+  color: #9ba9d8;
 }
 
 .tierDefault {
   border-color: var(--line);
+  background: rgba(6, 12, 55, 0.55);
   color: var(--muted);
+}
+
+/* Pagination */
+.paginationBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(14 * var(--p));
+  margin-top: calc(20 * var(--p));
+  padding-top: calc(18 * var(--p));
+  border-top: 1px solid var(--line);
+}
+
+.desktop .paginationBar {
+  flex-direction: row;
+  gap: calc(18 * var(--d));
+  margin-top: calc(22 * var(--d));
+  padding-top: calc(18 * var(--d));
+}
+
+.paginationInfo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(1.2 * var(--p));
+  color: var(--muted);
+}
+
+.desktop .paginationInfo {
+  font-size: calc(14 * var(--d));
+  letter-spacing: calc(1.4 * var(--d));
+}
+
+.paginationActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--p));
+}
+
+.desktop .paginationActions {
+  gap: calc(10 * var(--d));
+}
+
+.pageIndicator {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  color: var(--text);
+  padding: 0 calc(8 * var(--p));
+}
+
+.desktop .pageIndicator {
+  font-size: calc(14 * var(--d));
+  padding: 0 calc(10 * var(--d));
+}
+
+.pageBtn {
+  --btn-ch: calc(10 * var(--p));
+  --btn-px: calc(16 * var(--p));
+  --btn-py: calc(8 * var(--p));
+  height: calc(44 * var(--p));
+  font-size: calc(15 * var(--p));
+}
+
+.desktop .pageBtn {
+  --btn-ch: calc(11 * var(--d));
+  --btn-px: calc(18 * var(--d));
+  --btn-py: calc(8 * var(--d));
+  height: calc(42 * var(--d));
+  font-size: calc(14 * var(--d));
 }
 
 .level {
