@@ -178,10 +178,35 @@
   margin-top: calc(4 * var(--d));
 }
 
+.actionsRow {
+  position: relative;
+  margin-top: calc(26 * var(--p));
+}
+
+.desktop .actionsRow {
+  display: block;
+  margin-top: 0;
+}
+
+.actionsRow > .actions {
+  margin-top: 0;
+  width: 58%;
+  position: relative;
+  z-index: 2;
+}
+
+.desktop .actionsRow > .actions {
+  width: auto;
+  margin-top: calc(34 * var(--d));
+}
+
 .phoneHeadEmblem {
-  width: 120px;
-  height: 92px;
-  flex-shrink: 0;
+  position: absolute;
+  right: calc(-18 * var(--p));
+  bottom: calc(-26 * var(--p));
+  width: calc(215 * var(--p));
+  height: auto;
+  pointer-events: none;
 }
 
 .rightVisual {

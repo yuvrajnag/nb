@@ -20,14 +20,14 @@ const SLICE_PALETTE = [
 ];
 
 const SAMPLE_NAMES = [
-  '@Sarlix',
-  '@zuriah',
-  '@kithv',
-  '@Dice',
-  '@diviii',
-  '@Viinay',
-  '@elevxn',
-  '@HawtShot',
+  'Demo 1',
+  'Demo 2',
+  'Demo 3',
+  'Demo 4',
+  'Demo 5',
+  'Demo 6',
+  'Demo 7',
+  'Demo 8',
 ];
 
 function buildSlicePath(startDeg: number, endDeg: number, r = 216): string {

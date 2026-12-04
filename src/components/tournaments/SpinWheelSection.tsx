@@ -37,7 +37,7 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
   const previewNames =
     spinWheel.entries.length >= 2
       ? spinWheel.entries.slice(0, 8)
-      : ['@Sarlix', '@zuriah', '@kithv', '@Dice'];
+      : ['Demo 1', 'Demo 2', 'Demo 3', 'Demo 4'];
   const sliceAngle = 360 / previewNames.length;
 
   return (

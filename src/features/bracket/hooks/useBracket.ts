@@ -38,14 +38,14 @@ import type {
 import { soundEngine } from '../../../utils/soundEngine';
 
 export const DEMO_PLAYERS: Participant[] = [
-  { id: 'p-1-sarlix', name: '@Sarlix', seed: 1 },
-  { id: 'p-2-zuriah', name: '@zuriah', seed: 2 },
-  { id: 'p-3-kithv', name: '@kithv', seed: 3 },
-  { id: 'p-4-zeux', name: '@Zeux_', seed: 4 },
-  { id: 'p-5-dice', name: '@Dice', seed: 5 },
-  { id: 'p-6-diviii', name: '@diviii', seed: 6 },
-  { id: 'p-7-viinay', name: '@Viinay', seed: 7 },
-  { id: 'p-8-hawtshot', name: '@HawtShot', seed: 8 },
+  { id: 'p-1-demo1', name: 'Demo 1', seed: 1 },
+  { id: 'p-2-demo2', name: 'Demo 2', seed: 2 },
+  { id: 'p-3-demo3', name: 'Demo 3', seed: 3 },
+  { id: 'p-4-demo4', name: 'Demo 4', seed: 4 },
+  { id: 'p-5-demo5', name: 'Demo 5', seed: 5 },
+  { id: 'p-6-demo6', name: 'Demo 6', seed: 6 },
+  { id: 'p-7-demo7', name: 'Demo 7', seed: 7 },
+  { id: 'p-8-demo8', name: 'Demo 8', seed: 8 },
 ];
 
 export function createDefaultSettings(

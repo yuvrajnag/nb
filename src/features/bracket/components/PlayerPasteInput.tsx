@@ -163,7 +163,7 @@ export function PlayerPasteInput({
           value={quickAdd}
           disabled={disabled || count >= MAX_PARTICIPANTS}
           onChange={(e) => setQuickAdd(e.target.value)}
-          placeholder="Add player + Enter (e.g. @Sarlix)"
+          placeholder="Add player + Enter (e.g. Demo 1)"
           className={styles.quickAddInput}
         />
         <button

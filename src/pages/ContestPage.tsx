@@ -13,6 +13,7 @@ import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
 import { HexAvatar } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { SleepyRobot } from '../components/ui/SleepyRobot';
 import { useArena } from '../context/ArenaContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import type { ProfileContestData } from '../types/arena';
@@ -230,22 +231,26 @@ export function ContestPage() {
             </span>
             <h1 className={styles.titlePrimary}>COMMUNITY SHOWCASE</h1>
             <p className={styles.subtitle}>
-              UPLOAD YOUR IMAGE VIA THE SUBMISSION FORM · EVERYONE CAN VIEW &amp; LIKE · TOP ENTRIES WIN PRIZES ({contest.prizeLabel})
+              {contest.isOpen
+                ? `UPLOAD YOUR IMAGE · EVERYONE CAN VIEW & LIKE · TOP ENTRIES WIN PRIZES (${contest.prizeLabel})`
+                : 'NO CONTEST IS LIVE RIGHT NOW · UPLOADS OPEN WHEN THE NEXT CONTEST STARTS'}
             </p>
           </div>
 
           <div className={styles.bannerActions}>
-            <ChamferButton
-              variant="primary"
-              className={styles.actionBtn}
-              onClick={() =>
-                document
-                  .getElementById('submit')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              }
-            >
-              {userSubmission ? 'UPDATE SUBMISSION' : '+ SUBMIT ENTRY'}
-            </ChamferButton>
+            {contest.isOpen && (
+              <ChamferButton
+                variant="primary"
+                className={styles.actionBtn}
+                onClick={() =>
+                  document
+                    .getElementById('submit')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+              >
+                {userSubmission ? 'UPDATE SUBMISSION' : '+ SUBMIT ENTRY'}
+              </ChamferButton>
+            )}
             <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
               &lt; ARENA
             </ChamferButton>
@@ -253,47 +258,50 @@ export function ContestPage() {
         </ChamferBox>
       </section>
 
-      {/* Dual Winners Spotlight */}
-      <section className={styles.section} aria-label="Current contest winners">
-        <SectionHeader title="DUAL WINNER SPOTLIGHT" isDesktop={isDesktop} />
-        <div className={styles.winnersGrid}>
-          {communityLeader && (
-            <ChamferBox
-              className={`${styles.winnerCard} ${styles.communityWinCard}`}
-              innerClassName={styles.winnerInner}
-              accent="both-bevel"
-            >
-              <span className={styles.winBadgeGreen}>COMMUNITY WINNER · LEADING VOTE</span>
-              <div className={styles.winPlayerRow}>
-                <span className={styles.winName}>{communityLeader.playerName}</span>
-                <span className={styles.winMeta}>{communityLeader.votes} VOTES</span>
-              </div>
-              <p className={styles.winCaption}>
-                {communityLeader.caption ?? 'Voted #1 by Nova Blaze community members.'}
-              </p>
-            </ChamferBox>
-          )}
+      {/* Dual Winners Spotlight — shown once community entries exist */}
+      {(communityLeader || judgeWinner) && (
+        <section className={styles.section} aria-label="Current contest winners">
+          <SectionHeader title="DUAL WINNER SPOTLIGHT" isDesktop={isDesktop} />
+          <div className={styles.winnersGrid}>
+            {communityLeader && (
+              <ChamferBox
+                className={`${styles.winnerCard} ${styles.communityWinCard}`}
+                innerClassName={styles.winnerInner}
+                accent="both-bevel"
+              >
+                <span className={styles.winBadgeGreen}>COMMUNITY WINNER · LEADING VOTE</span>
+                <div className={styles.winPlayerRow}>
+                  <span className={styles.winName}>{communityLeader.playerName}</span>
+                  <span className={styles.winMeta}>{communityLeader.votes} VOTES</span>
+                </div>
+                <p className={styles.winCaption}>
+                  {communityLeader.caption ?? 'Voted #1 by Nova Blaze community members.'}
+                </p>
+              </ChamferBox>
+            )}
 
-          {judgeWinner && (
-            <ChamferBox
-              className={`${styles.winnerCard} ${styles.judgeWinCard}`}
-              innerClassName={styles.winnerInner}
-              accent="both-bevel"
-            >
-              <span className={styles.winBadgeGold}>JUDGE WINNER · STAFF SELECTION</span>
-              <div className={styles.winPlayerRow}>
-                <span className={styles.winName}>{judgeWinner.playerName}</span>
-                <span className={styles.winMeta}>STAFF PICK</span>
-              </div>
-              <p className={styles.winCaption}>
-                {judgeWinner.caption ?? 'Selected by Nova Blaze Owners & Judges for best showcase.'}
-              </p>
-            </ChamferBox>
-          )}
-        </div>
-      </section>
+            {judgeWinner && (
+              <ChamferBox
+                className={`${styles.winnerCard} ${styles.judgeWinCard}`}
+                innerClassName={styles.winnerInner}
+                accent="both-bevel"
+              >
+                <span className={styles.winBadgeGold}>JUDGE WINNER · STAFF SELECTION</span>
+                <div className={styles.winPlayerRow}>
+                  <span className={styles.winName}>{judgeWinner.playerName}</span>
+                  <span className={styles.winMeta}>STAFF PICK</span>
+                </div>
+                <p className={styles.winCaption}>
+                  {judgeWinner.caption ?? 'Selected by Nova Blaze Owners & Judges for best showcase.'}
+                </p>
+              </ChamferBox>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Submit Entry Form (NO Card Accent Colour!) */}
+      {contest.isOpen && (
       <section id="submit" className={styles.section} aria-label="Submit your contest entry">
         <SectionHeader
           title={userSubmission ? 'UPDATE YOUR SUBMISSION' : 'SUBMIT YOUR ENTRY'}
@@ -380,6 +388,7 @@ export function ContestPage() {
           </form>
         </ChamferBox>
       </section>
+      )}
 
       {/* Community Submission Feed — Scroll Mode + Tinder-Style Swipe Mode + Username Search */}
       <section className={styles.section} aria-label="Contest submissions feed">
@@ -464,8 +473,14 @@ export function ContestPage() {
 
         {displayedEntries.length === 0 ? (
           <ChamferBox className={styles.emptyCard} innerClassName={styles.emptyInner}>
+            <SleepyRobot />
+            <p className={styles.emptyHeading}>NOTHING TO SEE YET</p>
             <p className={styles.emptyText}>
-              No matching submissions found. Try clearing your search or submit your entry above!
+              {contest.entries.length === 0
+                ? contest.isOpen
+                  ? 'No submissions yet — upload your image using the form above to kick off the showcase!'
+                  : 'No contest is live right now. Uploads open when the next contest is announced.'
+                : 'No matching submissions found. Try clearing your search or submit your entry above!'}
             </p>
           </ChamferBox>
         ) : viewMode === 'swipe' ? (

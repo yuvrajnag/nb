@@ -265,6 +265,8 @@ export interface ProfileSubmissionInput {
 export interface ProfileContestData {
   description: string;
   prizeLabel: string;
+  /** Uploads & likes are only open while a community contest is live. */
+  isOpen: boolean;
   entries: ContestEntry[];
   votedEntryId: string | null;
   userEntered: boolean;

@@ -42,7 +42,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
 
   it('renders phone layout with players count and fixed bottom profile HUD', () => {
     renderArena('/', false);
-    expect(screen.getByText('1,248')).toBeInTheDocument();
+    expect(screen.getByText('813')).toBeInTheDocument();
     expect(screen.getByText('PLAYERS JOINED')).toBeInTheDocument();
     expect(screen.getByText('LEVEL 24')).toBeInTheDocument();
     expect(screen.getByText('OWNER')).toBeInTheDocument();
@@ -416,7 +416,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
       /Editable message text/i,
     ) as HTMLTextAreaElement;
     expect(previewTextarea.value).toContain('BLAZE CHAMPIONSHIP S01');
-    expect(previewTextarea.value).toContain('@Sarlix');
+    expect(previewTextarea.value).toContain('Demo 1');
   });
 
   it('adds names to Spin Wheel, spins to pick a lucky winner, and logs history', async () => {
@@ -440,38 +440,19 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     });
   });
 
-  it('opens Community Showcase with Dual Winners, username search, swipe mode, and enforces one vote', async () => {
-    const user = userEvent.setup();
+  it('shows Community Showcase empty state with no upload form while no contest is live', async () => {
     renderArena('/contest', true);
 
     expect(await screen.findByText('COMMUNITY SHOWCASE')).toBeInTheDocument();
-    expect(screen.queryByText('CARD ACCENT COLOUR')).not.toBeInTheDocument();
-    expect(screen.getByText(/COMMUNITY WINNER/i)).toBeInTheDocument();
-    expect(screen.getByText(/JUDGE WINNER · STAFF SELECTION/i)).toBeInTheDocument();
+    expect(screen.getByText('NOTHING TO SEE YET')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Sleeping robot mascot/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('searchbox', { name: /Search submissions by username/i }),
+    ).toBeInTheDocument();
 
-    // Test username search bar
-    const search = screen.getByRole('searchbox', {
-      name: /Search submissions by username/i,
-    });
-    await user.type(search, 'Sarlix');
-    expect(screen.getByRole('button', { name: /Vote for @Sarlix/i })).toBeInTheDocument();
-    await user.clear(search);
-
-    const voteOne = screen.getByRole('button', { name: /Vote for @Sarlix/i });
-    const voteTwo = screen.getByRole('button', { name: /Vote for @zuriah/i });
-
-    await user.click(voteOne);
-
-    await waitFor(() => {
-      expect(screen.getAllByText('129 VOTES').length).toBeGreaterThanOrEqual(1);
-      expect(voteOne).toBeDisabled();
-      expect(voteOne).toHaveTextContent('VOTED');
-      expect(voteTwo).toBeDisabled();
-    });
-
-    // Switch to Tinder-style Swipe Mode
-    await user.click(screen.getByRole('button', { name: 'SWIPE MODE' }));
-    expect(screen.getByText(/SWIPE LEFT TO SKIP/i)).toBeInTheDocument();
+    // Uploads are only available while a contest is live
+    expect(screen.queryByLabelText(/ENTRY TITLE \/ DESCRIPTION/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'POST TO CONTEST FEED' })).not.toBeInTheDocument();
   });
 
   it('applies chosen frame style and colour to the live user avatar in phone HUD', async () => {

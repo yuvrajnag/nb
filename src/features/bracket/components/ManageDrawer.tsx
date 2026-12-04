@@ -487,7 +487,7 @@ export function ManageDrawer({
                 <input
                   type="text"
                   value={state.settings.announcementFooter}
-                  placeholder="Optional footer (e.g. Report scores to @Dice)"
+                  placeholder="Optional footer (e.g. Report scores in GC)"
                   className={styles.input}
                   onChange={(e) =>
                     onUpdateSettings({ announcementFooter: e.target.value })

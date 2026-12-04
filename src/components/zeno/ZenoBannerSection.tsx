@@ -42,11 +42,11 @@ export function ZenoBannerSection({ isDesktop }: ZenoBannerSectionProps) {
               <h1 className={styles.titlePrimary}>{zeno.bannerTitlePrimary}</h1>
               <p className={styles.titleAccent}>{zeno.bannerTitleAccent}</p>
             </div>
-            {!isDesktop && <ZenoHeadEmblem className={styles.phoneHeadEmblem} />}
           </div>
 
           <p className={styles.subtitle}>{zeno.bannerSubtitle}</p>
 
+          <div className={styles.actionsRow}>
           <div className={styles.actions}>
             <ChamferButton
               variant="primary"
@@ -62,6 +62,8 @@ export function ZenoBannerSection({ isDesktop }: ZenoBannerSectionProps) {
             >
               GAME GRID
             </ChamferButton>
+          </div>
+            {!isDesktop && <ZenoHeadEmblem className={styles.phoneHeadEmblem} />}
           </div>
         </div>
 
