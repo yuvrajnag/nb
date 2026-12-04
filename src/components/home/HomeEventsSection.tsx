@@ -11,7 +11,13 @@ interface HomeEventsSectionProps {
 export function HomeEventsSection({ isDesktop }: HomeEventsSectionProps) {
   const { data } = useArena();
   const navigate = useNavigate();
-  const featuredEvents = data.events.slice(0, 3);
+
+  const upcomingEvent = data.events.find(
+    (ev) => ev.status === 'UPCOMING' || ev.status === 'COMING SOON',
+  );
+  const latestEvents = data.events
+    .filter((ev) => ev.id !== upcomingEvent?.id)
+    .slice(0, isDesktop ? 3 : 2);
 
   return (
     <section
@@ -26,10 +32,25 @@ export function HomeEventsSection({ isDesktop }: HomeEventsSectionProps) {
       />
 
       <div className={isDesktop ? styles.desktopGrid : styles.phoneGrid}>
-        {featuredEvents.map((ev) => (
-          <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
+        {latestEvents.map((ev) => (
+          <EventCard
+            key={ev.id}
+            event={ev}
+            isDesktop={isDesktop}
+            compact={!isDesktop}
+          />
         ))}
       </div>
+
+      {upcomingEvent && (
+        <div className={styles.upcomingWrap}>
+          <EventCard
+            event={upcomingEvent}
+            isDesktop={isDesktop}
+            variant="wide"
+          />
+        </div>
+      )}
     </section>
   );
 }

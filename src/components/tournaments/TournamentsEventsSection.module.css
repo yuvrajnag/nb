@@ -38,16 +38,30 @@
   font-size: calc(18 * var(--d));
 }
 
-.phoneList {
+.phoneGrid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .desktopGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(25 * var(--d));
+}
+
+.upcomingWrap {
+  margin-top: 12px;
+}
+
+.desktop .upcomingWrap {
+  margin-top: calc(22 * var(--d));
+}
+
+.upcomingStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .emptyBox {

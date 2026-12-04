@@ -9,11 +9,19 @@
   --ch: calc(22 * var(--d));
 }
 
+.compact.card {
+  --ch: 12px;
+}
+
 .cardInner {
   display: flex;
   flex-direction: column;
   padding: 8px;
   height: 100%;
+}
+
+.compact .cardInner {
+  padding: 6px;
 }
 
 .desktop .cardInner {
@@ -42,11 +50,6 @@
   -webkit-user-drag: none;
 }
 
-.coverImgMuted {
-  opacity: 0.72;
-  filter: saturate(0.75);
-}
-
 .placeholderArt {
   position: absolute;
   inset: 0;
@@ -61,19 +64,15 @@
   opacity: 0.36;
 }
 
-.placeholderMuted {
-  opacity: 0.2;
-}
-
 .mediaVignette {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(1, 6, 21, 0.26) 0%,
+    rgba(1, 6, 21, 0.24) 0%,
     transparent 34%,
-    transparent 64%,
-    rgba(1, 6, 21, 0.56) 100%
+    transparent 68%,
+    rgba(1, 6, 21, 0.45) 100%
   );
   pointer-events: none;
   z-index: 1;
@@ -82,9 +81,16 @@
 /* Top-left status tag overlay */
 .statusTag {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 8px;
+  left: 8px;
   z-index: 3;
+}
+
+.compact .statusTag {
+  top: 6px;
+  left: 6px;
+  transform: scale(0.84);
+  transform-origin: top left;
 }
 
 .desktop .statusTag {
@@ -92,36 +98,26 @@
   left: calc(12 * var(--d));
 }
 
-/* Top-right info button overlay */
+/* Top-right info button with complete 6-sided SVG chamfer border */
 .infoBtn {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
   z-index: 4;
   width: 34px;
   height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(1, 6, 21, 0.88);
-  border: 1px solid rgba(116, 174, 248, 0.55);
-  box-shadow: 0 4px 14px rgba(1, 5, 17, 0.68);
-  clip-path: polygon(
-    0 0,
-    calc(100% - 7px) 0,
-    100% 7px,
-    100% 100%,
-    7px 100%,
-    0 calc(100% - 7px)
-  );
-  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+  text-decoration: none;
+  filter: drop-shadow(0 4px 10px rgba(1, 5, 17, 0.72));
 }
 
-.infoBtn:hover,
-.infoBtn:focus-visible {
-  background: rgba(52, 116, 247, 0.92);
-  border-color: #c4c9fb;
-  outline: none;
+.compact .infoBtn {
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
 }
 
 .desktop .infoBtn {
@@ -131,15 +127,47 @@
   height: calc(40 * var(--d));
 }
 
+.infoFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.infoPolygon {
+  fill: rgba(1, 6, 21, 0.88);
+  stroke: rgba(116, 174, 248, 0.82);
+  stroke-width: 1.8;
+  transition: fill var(--dur-fast) var(--ease-ui), stroke var(--dur-fast) var(--ease-ui);
+}
+
+.infoBtn:hover .infoPolygon,
+.infoBtn:focus-visible .infoPolygon {
+  fill: rgba(52, 116, 247, 0.94);
+  stroke: #c4c9fb;
+}
+
+.infoBtn:focus-visible {
+  outline: none;
+}
+
 .infoIcon {
-  width: 19px;
-  height: 19px;
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 
+.compact .infoIcon {
+  width: 15px;
+  height: 15px;
+}
+
 .desktop .infoIcon {
-  width: calc(22 * var(--d));
-  height: calc(22 * var(--d));
+  width: calc(21 * var(--d));
+  height: calc(21 * var(--d));
 }
 
 .titleLink {
@@ -154,48 +182,6 @@
   outline: none;
 }
 
-/* Bottom-right category icon badge */
-.categoryBadge {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 3;
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(1, 6, 21, 0.88);
-  border: 1px solid rgba(116, 174, 248, 0.45);
-  box-shadow: 0 4px 14px rgba(1, 5, 17, 0.65);
-  clip-path: polygon(
-    0 0,
-    calc(100% - 7px) 0,
-    100% 7px,
-    100% 100%,
-    7px 100%,
-    0 calc(100% - 7px)
-  );
-}
-
-.desktop .categoryBadge {
-  right: calc(12 * var(--d));
-  bottom: calc(12 * var(--d));
-  width: calc(44 * var(--d));
-  height: calc(44 * var(--d));
-}
-
-.categoryIcon {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.desktop .categoryIcon {
-  width: calc(24 * var(--d));
-  height: calc(24 * var(--d));
-}
-
 /* Sleek compact metadata strip below image */
 .body {
   padding: 12px 6px 6px;
@@ -203,6 +189,11 @@
   flex-direction: column;
   gap: 6px;
   flex: 1;
+}
+
+.compact .body {
+  padding: 8px 4px 4px;
+  gap: 4px;
 }
 
 .desktop .body {
@@ -213,19 +204,20 @@
 .eventTitle {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.2;
   letter-spacing: 0.04em;
   color: var(--text);
   text-transform: uppercase;
 }
 
-.desktop .eventTitle {
-  font-size: calc(22 * var(--d));
+.compact .eventTitle {
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
 }
 
-.titleMuted {
-  color: var(--muted);
+.desktop .eventTitle {
+  font-size: calc(21 * var(--d));
 }
 
 .metaRow {
@@ -233,17 +225,28 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 12px;
+  gap: 4px 10px;
   margin-top: auto;
+}
+
+.compact .metaRow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .schedule {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 12px;
   letter-spacing: 0.09em;
   color: var(--muted);
   text-transform: uppercase;
+}
+
+.compact .schedule {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
 }
 
 .desktop .schedule {
@@ -254,17 +257,185 @@
 .prizePool {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  letter-spacing: 0.05em;
   color: #74aef8;
   text-transform: uppercase;
-  white-space: nowrap;
+}
+
+.compact .prizePool {
+  font-size: 9.5px;
+  line-height: 1.25;
 }
 
 .desktop .prizePool {
   font-size: calc(15 * var(--d));
 }
 
-.prizeMuted {
+/* =========================================================
+ * Wide Upcoming Showcase Card (full combined width, compact height)
+ * ========================================================= */
+.wideCard {
+  --ch: 18px;
+  --ch-bw: 1.5px;
+  --ch-border: rgba(52, 116, 247, 0.72);
+  --ch-fill: var(--card);
+  --accent-tl-w: 54px;
+  --accent-tl-h: 44px;
+  --accent-br-w: 54px;
+  --accent-br-h: 44px;
+  --accent-bevel: 14px;
+  --accent-bw: 2.2px;
+}
+
+.desktop.wideCard {
+  --ch: calc(24 * var(--d));
+  --accent-tl-w: calc(84 * var(--d));
+  --accent-tl-h: calc(64 * var(--d));
+  --accent-br-w: calc(84 * var(--d));
+  --accent-br-h: calc(64 * var(--d));
+  --accent-bevel: calc(20 * var(--d));
+  --accent-bw: calc(2.6 * var(--d));
+}
+
+.wideInner {
+  padding: 7px;
+}
+
+.desktop .wideInner {
+  padding: calc(10 * var(--d));
+}
+
+.wideMediaBox {
+  position: relative;
+  width: 100%;
+  height: 148px;
+  overflow: hidden;
+  border: 1px solid rgba(52, 116, 247, 0.42);
+  background: #010615;
+}
+
+.desktop .wideMediaBox {
+  height: calc(214 * var(--d));
+}
+
+.wideCoverImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desktop .wideCoverImg {
+  object-position: center 22%;
+}
+
+.wideScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(1, 6, 21, 0.25) 0%,
+    rgba(1, 6, 21, 0.14) 38%,
+    rgba(1, 6, 21, 0.84) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wideOverlayContent {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.desktop .wideOverlayContent {
+  left: calc(22 * var(--d));
+  right: calc(22 * var(--d));
+  bottom: calc(18 * var(--d));
+  gap: calc(20 * var(--d));
+}
+
+.wideLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.desktop .wideLeft {
+  gap: calc(5 * var(--d));
+}
+
+.wideTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  color: #f4f6ff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(1, 5, 17, 0.9);
+}
+
+.desktop .wideTitle {
+  font-size: calc(30 * var(--d));
+}
+
+.wideSchedule {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: #c4c9fb;
+  text-transform: uppercase;
+}
+
+.desktop .wideSchedule {
+  font-size: calc(16 * var(--d));
+  letter-spacing: calc(2 * var(--d));
+}
+
+.wideRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.widePrizeLabel {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   color: #9ba9d8;
+  text-transform: uppercase;
+}
+
+.desktop .widePrizeLabel {
+  font-size: calc(13 * var(--d));
+}
+
+.widePrizeValue {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #74aef8;
+  text-shadow: 0 2px 12px rgba(1, 5, 17, 0.9);
+}
+
+.desktop .widePrizeValue {
+  font-size: calc(28 * var(--d));
 }

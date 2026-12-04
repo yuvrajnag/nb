@@ -284,13 +284,24 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/tournaments', true);
 
+    // ALL shows top 3 latest completed events + wide upcoming mystery card
+    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
+    expect(screen.getByText("HIDEO'S BIRTHDAY")).toBeInTheDocument();
+    expect(screen.getByText('ZENO DROP')).toBeInTheDocument();
+    expect(screen.getByText('#### ###')).toBeInTheDocument();
+
     await user.click(screen.getByRole('tab', { name: 'LIVE' }));
     expect(screen.getByText(/No LIVE events right now/i)).toBeInTheDocument();
 
+    await user.click(screen.getByRole('tab', { name: 'UPCOMING' }));
+    expect(screen.getByText('#### ###')).toBeInTheDocument();
+    expect(screen.getByText('TO BE ANNOUNCED')).toBeInTheDocument();
+    expect(screen.getByText('$$$')).toBeInTheDocument();
+
     await user.click(screen.getByRole('tab', { name: 'OVER' }));
+    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
     expect(screen.getByText("HIDEO'S BIRTHDAY")).toBeInTheDocument();
-    expect(screen.getByText("ALY'S BIRTHDAY")).toBeInTheDocument();
-    expect(screen.getByText('BEEHIDE GLIDE')).toBeInTheDocument();
+    expect(screen.getByText('ZENO DROP')).toBeInTheDocument();
 
     // Open full All Events page via VIEW ALL >
     const eventsRegion = screen.getByRole('region', { name: 'Events' });

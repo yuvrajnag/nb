@@ -1,27 +1,111 @@
 import { Link } from 'react-router-dom';
-import type { ArenaEvent, EventCategory } from '../../types/arena';
+import type { ArenaEvent } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
-import { EventCategoryIcon, InfoIcon, NovaBlazeCrest } from '../ui/Icons';
+import { InfoIcon, NovaBlazeCrest } from '../ui/Icons';
 import { StatusTag } from '../ui/StatusTag';
 import styles from './EventCard.module.css';
 
 interface EventCardProps {
   event: ArenaEvent;
   isDesktop: boolean;
+  variant?: 'default' | 'wide';
+  compact?: boolean;
 }
 
-const CATEGORY_LABEL: Record<EventCategory, string> = {
-  bday: 'Birthday Event',
-  themed: 'Themed Event',
-};
+/**
+ * Sharp chamfered Info button with a complete unbroken 6-sided SVG border
+ * (including the top-right and bottom-left bevel edges).
+ */
+function CardInfoButton({ to, title }: { to: string; title: string }) {
+  return (
+    <Link
+      to={to}
+      className={styles.infoBtn}
+      aria-label={`Event info for ${title}`}
+      title="View event details"
+    >
+      <svg
+        className={styles.infoFrame}
+        viewBox="0 0 40 40"
+        fill="none"
+        aria-hidden="true"
+      >
+        <polygon
+          points="1.5,1.5 31,1.5 38.5,9 38.5,38.5 9,38.5 1.5,31"
+          className={styles.infoPolygon}
+        />
+      </svg>
+      <InfoIcon className={styles.infoIcon} />
+    </Link>
+  );
+}
 
-export function EventCard({ event, isDesktop }: EventCardProps) {
-  const isOver = event.status === 'OVER';
+export function EventCard({
+  event,
+  isDesktop,
+  variant = 'default',
+  compact = false,
+}: EventCardProps) {
+  const isWide = variant === 'wide';
+
+  if (isWide) {
+    return (
+      <ChamferBox
+        as="article"
+        className={`${styles.card} ${styles.wideCard} ${isDesktop ? styles.desktop : ''}`}
+        innerClassName={styles.wideInner}
+        accent="both-bevel"
+      >
+        <div className={styles.wideMediaBox}>
+          {event.image ? (
+            <img
+              src={event.image}
+              alt={event.title}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className={styles.wideCoverImg}
+            />
+          ) : (
+            <div className={styles.placeholderArt} aria-hidden="true">
+              <NovaBlazeCrest variant="etched" className={styles.placeholderCrest} />
+            </div>
+          )}
+
+          <div className={styles.wideScrim} aria-hidden="true" />
+
+          <StatusTag
+            status={event.status}
+            isDesktop={isDesktop}
+            className={styles.statusTag}
+          />
+
+          <CardInfoButton to={`/events/${event.id}`} title={event.title} />
+
+          <div className={styles.wideOverlayContent}>
+            <div className={styles.wideLeft}>
+              <h3 className={styles.wideTitle}>
+                <Link to={`/events/${event.id}`} className={styles.titleLink}>
+                  {event.title}
+                </Link>
+              </h3>
+              <span className={styles.wideSchedule}>{event.schedule}</span>
+            </div>
+
+            <div className={styles.wideRight}>
+              <span className={styles.widePrizeLabel}>PRIZE POOL</span>
+              <span className={styles.widePrizeValue}>{event.prizePool}</span>
+            </div>
+          </div>
+        </div>
+      </ChamferBox>
+    );
+  }
 
   return (
     <ChamferBox
       as="article"
-      className={`${styles.card} ${isDesktop ? styles.desktop : ''} ${isOver ? styles.cardOver : ''}`}
+      className={`${styles.card} ${isDesktop ? styles.desktop : ''} ${compact ? styles.compact : ''}`}
       innerClassName={styles.cardInner}
     >
       <div className={styles.mediaBox}>
@@ -51,25 +135,7 @@ export function EventCard({ event, isDesktop }: EventCardProps) {
           className={styles.statusTag}
         />
 
-        <Link
-          to={`/events/${event.id}`}
-          className={styles.infoBtn}
-          aria-label={`Event info for ${event.title}`}
-          title="View event details"
-        >
-          <InfoIcon className={styles.infoIcon} />
-        </Link>
-
-        <span
-          className={styles.categoryBadge}
-          title={CATEGORY_LABEL[event.category]}
-          aria-label={CATEGORY_LABEL[event.category]}
-        >
-          <EventCategoryIcon
-            category={event.category}
-            className={styles.categoryIcon}
-          />
-        </span>
+        <CardInfoButton to={`/events/${event.id}`} title={event.title} />
       </div>
 
       <div className={styles.body}>
@@ -81,9 +147,7 @@ export function EventCard({ event, isDesktop }: EventCardProps) {
 
         <div className={styles.metaRow}>
           <span className={styles.schedule}>{event.schedule}</span>
-          <span className={styles.prizePool}>
-            {event.prizePool}
-          </span>
+          <span className={styles.prizePool}>{event.prizePool}</span>
         </div>
       </div>
     </ChamferBox>

@@ -21,15 +21,25 @@ export function TournamentsEventsSection({
   const navigate = useNavigate();
   const [filter, setFilter] = useState<EventFilter>('ALL');
 
-  const visibleEvents = (
-    filter === 'ALL'
-      ? data.events
-      : filter === 'UPCOMING'
-        ? data.events.filter(
-            (ev) => ev.status === 'UPCOMING' || ev.status === 'COMING SOON',
-          )
-        : data.events.filter((ev) => ev.status === filter)
-  ).slice(0, 3);
+  const upcomingEvent = data.events.find(
+    (ev) => ev.status === 'UPCOMING' || ev.status === 'COMING SOON',
+  );
+
+  const count = isDesktop ? 3 : 2;
+  const latestNonUpcoming = data.events
+    .filter((ev) => ev.id !== upcomingEvent?.id)
+    .slice(0, count);
+
+  const filteredEvents =
+    filter === 'LIVE'
+      ? data.events.filter((ev) => ev.status === 'LIVE').slice(0, count)
+      : filter === 'OVER'
+        ? data.events.filter((ev) => ev.status === 'OVER').slice(0, count)
+        : filter === 'UPCOMING'
+          ? data.events.filter(
+              (ev) => ev.status === 'UPCOMING' || ev.status === 'COMING SOON',
+            )
+          : latestNonUpcoming;
 
   return (
     <section
@@ -65,7 +75,41 @@ export function TournamentsEventsSection({
         })}
       </div>
 
-      {visibleEvents.length === 0 ? (
+      {filter === 'ALL' ? (
+        <>
+          <div className={isDesktop ? styles.desktopGrid : styles.phoneGrid}>
+            {latestNonUpcoming.map((ev) => (
+              <EventCard
+                key={ev.id}
+                event={ev}
+                isDesktop={isDesktop}
+                compact={!isDesktop}
+              />
+            ))}
+          </div>
+
+          {upcomingEvent && (
+            <div className={styles.upcomingWrap}>
+              <EventCard
+                event={upcomingEvent}
+                isDesktop={isDesktop}
+                variant="wide"
+              />
+            </div>
+          )}
+        </>
+      ) : filter === 'UPCOMING' && filteredEvents.length > 0 ? (
+        <div className={styles.upcomingStack}>
+          {filteredEvents.map((ev) => (
+            <EventCard
+              key={ev.id}
+              event={ev}
+              isDesktop={isDesktop}
+              variant="wide"
+            />
+          ))}
+        </div>
+      ) : filteredEvents.length === 0 ? (
         <div className={styles.emptyBox}>
           <p className={styles.emptyText}>
             No {filter} events right now — check back soon or browse our past events archive.
@@ -79,9 +123,14 @@ export function TournamentsEventsSection({
           </ChamferButton>
         </div>
       ) : (
-        <div className={isDesktop ? styles.desktopGrid : styles.phoneList}>
-          {visibleEvents.map((ev) => (
-            <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
+        <div className={isDesktop ? styles.desktopGrid : styles.phoneGrid}>
+          {filteredEvents.map((ev) => (
+            <EventCard
+              key={ev.id}
+              event={ev}
+              isDesktop={isDesktop}
+              compact={!isDesktop}
+            />
           ))}
         </div>
       )}
