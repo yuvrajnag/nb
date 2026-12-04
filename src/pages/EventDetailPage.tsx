@@ -66,7 +66,16 @@ export function EventDetailPage() {
             {event.image ? (
               <img
                 src={event.image}
+                srcSet={
+                  event.image.endsWith('.webp')
+                    ? `${event.image.replace(/\.webp$/, '-sm.webp')} 640w, ${event.image} 1280w`
+                    : undefined
+                }
+                sizes="(max-width: 899px) 94vw, 1048px"
+                width={1280}
+                height={720}
                 alt={event.title}
+                loading="eager"
                 decoding="async"
                 draggable={false}
                 className={styles.heroImg}

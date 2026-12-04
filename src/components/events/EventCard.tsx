@@ -10,6 +10,13 @@ interface EventCardProps {
   isDesktop: boolean;
   variant?: 'default' | 'wide';
   compact?: boolean;
+  priority?: boolean;
+}
+
+function getSmallEventImage(src: string): string {
+  return src.endsWith('.webp') && !src.endsWith('-sm.webp')
+    ? src.replace(/\.webp$/, '-sm.webp')
+    : src;
 }
 
 /**
@@ -45,8 +52,14 @@ export function EventCard({
   isDesktop,
   variant = 'default',
   compact = false,
+  priority = false,
 }: EventCardProps) {
   const isWide = variant === 'wide';
+  const smallImg = event.image ? getSmallEventImage(event.image) : undefined;
+  const imgSrcSet =
+    event.image && smallImg && smallImg !== event.image
+      ? `${smallImg} 640w, ${event.image} 1280w`
+      : undefined;
 
   if (isWide) {
     return (
@@ -60,8 +73,12 @@ export function EventCard({
           {event.image ? (
             <img
               src={event.image}
+              srcSet={imgSrcSet}
+              sizes="(max-width: 899px) 94vw, 1320px"
+              width={1280}
+              height={720}
               alt={event.title}
-              loading="lazy"
+              loading={priority ? 'eager' : 'lazy'}
               decoding="async"
               draggable={false}
               className={styles.wideCoverImg}
@@ -111,9 +128,17 @@ export function EventCard({
       <div className={styles.mediaBox}>
         {event.image ? (
           <img
-            src={event.image}
+            src={smallImg ?? event.image}
+            srcSet={imgSrcSet}
+            sizes={
+              compact
+                ? '(max-width: 899px) 47vw, 31vw'
+                : '(max-width: 899px) 92vw, 31vw'
+            }
+            width={640}
+            height={360}
             alt={event.title}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             draggable={false}
             className={styles.coverImg}

@@ -66,18 +66,18 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
 
     // Clicking LEARN MORE in Home's About Us card opens /about
     await user.click(screen.getByRole('link', { name: 'LEARN MORE' }));
-    expect(screen.getByText('NOVA BLAZE STAFF')).toBeInTheDocument();
+    expect(await screen.findByText('NOVA BLAZE STAFF')).toBeInTheDocument();
     expect(screen.getByText('STAFF & MEMBERS')).toBeInTheDocument();
     expect(screen.getByText('SPECIAL FEATURES')).toBeInTheDocument();
     expect(screen.getByText('EVENTS & FUN')).toBeInTheDocument();
     expect(screen.getByText('COMMUNITY FORMS')).toBeInTheDocument();
 
     await user.click(within(nav).getByRole('link', { name: 'ARENA' }));
-    expect(screen.getByText('NOVA BLAZE ARENA')).toBeInTheDocument();
+    expect(await screen.findByText('NOVA BLAZE ARENA')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Sponsors' })).not.toBeInTheDocument();
 
     await user.click(within(nav).getByRole('link', { name: 'ZENO' }));
-    expect(screen.getByText('AI BOT')).toBeInTheDocument();
+    expect(await screen.findByText('AI BOT')).toBeInTheDocument();
     expect(screen.getByText('ABOUT ZENO')).toBeInTheDocument();
     expect(screen.getByText('COMMANDS DIRECTORY')).toBeInTheDocument();
     expect(screen.getByText('GAME GRID — IN-CHAT MINI-GAMES')).toBeInTheDocument();
@@ -110,7 +110,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
 
     // Navigate to Leaderboard page
     await user.click(within(quickNav).getByRole('button', { name: 'LEADERBOARD' }));
-    expect(screen.getByText('TOP 3 LEADERS')).toBeInTheDocument();
+    expect(await screen.findByText('TOP 3 LEADERS')).toBeInTheDocument();
     expect(screen.getByText('@HawtShot')).toBeInTheDocument();
 
     // Filter Leaderboard by search
@@ -125,7 +125,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     await user.click(screen.getByRole('link', { name: /BACK TO HOME/i }));
     const quickNav2 = screen.getByRole('navigation', { name: 'Quick links' });
     await user.click(within(quickNav2).getByRole('button', { name: 'RULES' }));
-    expect(screen.getByText('PLATO COMMUNITY RULES')).toBeInTheDocument();
+    expect(await screen.findByText('PLATO COMMUNITY RULES')).toBeInTheDocument();
     expect(screen.getByText('WARNINGS, CHAT JAIL & XP RULES')).toBeInTheDocument();
     expect(screen.getByText('TOURNAMENTS & PRIZE CLAIM RULES')).toBeInTheDocument();
   });
@@ -167,7 +167,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/about', true);
 
-    const staffSection = screen.getByRole('region', {
+    const staffSection = await screen.findByRole('region', {
       name: 'Nova Blaze Staff Directory',
     });
     const tierHeadings = within(staffSection)
@@ -239,7 +239,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/zeno', true);
 
-    const commandsSection = screen.getByRole('region', { name: 'Zeno 2.0 commands' });
+    const commandsSection = await screen.findByRole('region', { name: 'Zeno 2.0 commands' });
     // Defaults to CORE (no ALL tab to avoid long scrolling)
     expect(within(commandsSection).queryByRole('tab', { name: /^ALL/i })).not.toBeInTheDocument();
     expect(within(commandsSection).getByText('/bail [@user]')).toBeInTheDocument();
@@ -285,7 +285,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     renderArena('/tournaments', true);
 
     // ALL shows top 3 latest completed events + wide upcoming mystery card
-    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
+    expect(await screen.findByText("DICE'S BDAY BASH")).toBeInTheDocument();
     expect(screen.getByText("HIDEO'S BIRTHDAY")).toBeInTheDocument();
     expect(screen.getByText('ZENO DROP')).toBeInTheDocument();
     expect(screen.getByText('#### ###')).toBeInTheDocument();
@@ -306,7 +306,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     // Open full All Events page via VIEW ALL >
     const eventsRegion = screen.getByRole('region', { name: 'Events' });
     await user.click(within(eventsRegion).getByRole('button', { name: 'VIEW ALL >' }));
-    expect(screen.getByText('ALL EVENTS')).toBeInTheDocument();
+    expect(await screen.findByText('ALL EVENTS')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'BIRTHDAY EVENTS' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'THEMED EVENTS' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'GIVEAWAYS' })).not.toBeInTheDocument();
@@ -315,7 +315,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
 
     // Click top-right info button on Kurf's Birthday to open detail page
     await user.click(screen.getByRole('link', { name: "Event info for KURF'S BIRTHDAY" }));
-    expect(screen.getByRole('heading', { name: "KURF'S BIRTHDAY" })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: "KURF'S BIRTHDAY" })).toBeInTheDocument();
     expect(screen.getByText('16th September 2026')).toBeInTheDocument();
     expect(screen.getByText('2:00 – 5:00 PM GMT')).toBeInTheDocument();
     expect(screen.getByText('3 Hours')).toBeInTheDocument();
@@ -323,10 +323,10 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.getByText('ABOUT THE EVENT')).toBeInTheDocument();
   });
 
-  it('renders futuristic Member Wallet without ticket controls and displays live balances', () => {
+  it('renders futuristic Member Wallet without ticket controls and displays live balances', async () => {
     renderArena('/tournaments', true);
 
-    const walletSection = screen.getByRole('region', { name: 'Member wallet' });
+    const walletSection = await screen.findByRole('region', { name: 'Member wallet' });
     expect(within(walletSection).getByText('1,500')).toBeInTheDocument();
     expect(within(walletSection).getByText('NOVA BLAZE')).toBeInTheDocument();
     expect(
@@ -338,7 +338,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/tournaments', true);
 
-    const winnersSection = screen.getByRole('region', {
+    const winnersSection = await screen.findByRole('region', {
       name: 'Winners and claims',
     });
     expect(
@@ -359,7 +359,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     await user.click(
       within(winnersSection).getByRole('link', { name: /VIEW ALL 145 WINNERS/i }),
     );
-    expect(screen.getByText('DICE BDAY BASH — ALL WINNERS')).toBeInTheDocument();
+    expect(await screen.findByText('DICE BDAY BASH — ALL WINNERS')).toBeInTheDocument();
 
     // Switch to OCHO tab and verify Ocho winners
     await user.click(screen.getByRole('tab', { name: /OCHO/i }));
@@ -380,7 +380,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/bracket', true);
 
-    expect(screen.getByText('BLAZE CHAMPIONSHIP S01')).toBeInTheDocument();
+    expect(await screen.findByText('BLAZE CHAMPIONSHIP S01')).toBeInTheDocument();
     // Quick Links are intentionally hidden on /bracket
     expect(screen.queryByRole('navigation', { name: 'Quick links' })).not.toBeInTheDocument();
 
@@ -420,7 +420,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.queryByRole('navigation', { name: 'Quick links' })).not.toBeInTheDocument();
 
     await user.type(
-      screen.getByLabelText(/Add participant name/i),
+      await screen.findByLabelText(/Add participant name/i),
       '@LuckyNewPlayer',
     );
     await user.click(screen.getByRole('button', { name: '+ ADD' }));
@@ -439,7 +439,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/contest', true);
 
-    expect(screen.getByText('CREATIVE CONTESTS')).toBeInTheDocument();
+    expect(await screen.findByText('CREATIVE CONTESTS')).toBeInTheDocument();
     expect(screen.queryByText('CARD ACCENT COLOUR')).not.toBeInTheDocument();
     expect(screen.getByText(/COMMUNITY WINNER/i)).toBeInTheDocument();
     expect(screen.getByText(/JUDGE WINNER · STAFF SELECTION/i)).toBeInTheDocument();
@@ -473,7 +473,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     const user = userEvent.setup();
     renderArena('/tournaments', false);
 
-    await user.click(screen.getByRole('radio', { name: 'TECH' }));
+    await user.click(await screen.findByRole('radio', { name: 'TECH' }));
     await user.click(screen.getByRole('radio', { name: 'Champion Gold' }));
     await user.click(screen.getByRole('button', { name: 'USE THIS FRAME' }));
 

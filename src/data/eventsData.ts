@@ -155,6 +155,7 @@ export function createArenaEvents(): ArenaEvent[] {
       ],
       category: 'bday',
       status: 'OVER',
+      image: '/events/kora-bday.webp',
       slotsLeft: 0,
       slotsTotal: 150,
       slotsFilledRatio: 1,
