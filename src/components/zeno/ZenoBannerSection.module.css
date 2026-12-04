@@ -179,12 +179,9 @@
 }
 
 .phoneHeadEmblem {
-  width: 126px;
-  height: 98px;
+  width: 120px;
+  height: 92px;
   flex-shrink: 0;
-  filter:
-    drop-shadow(0 0 18px rgba(52, 116, 247, 0.52))
-    drop-shadow(0 0 5px rgba(116, 174, 248, 0.35));
 }
 
 .rightVisual {
@@ -196,13 +193,10 @@
 }
 
 .desktopHeadEmblem {
-  width: calc(508 * var(--d));
+  width: calc(476 * var(--d));
   max-width: 100%;
   height: auto;
   display: block;
-  filter:
-    drop-shadow(0 0 calc(28 * var(--d)) rgba(52, 116, 247, 0.56))
-    drop-shadow(0 0 calc(8 * var(--d)) rgba(116, 174, 248, 0.36));
 }
 
 .subtitle {

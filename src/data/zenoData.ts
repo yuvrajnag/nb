@@ -13,7 +13,7 @@ export function createZenoData(): ZenoData {
     bannerTag: 'ZENO AI  ·  SYSTEM ONLINE',
     bannerTitlePrimary: 'ZENO',
     bannerTitleAccent: 'AI BOT',
-    bannerSubtitle: "PLATO'S 1ST & MOST ADVANCED AI BOT  ·  ENGINEERED BY HAWTSHOT",
+    bannerSubtitle: "PLATO'S 1ST & MOST ADVANCED AI BOT  ·  ONLY AT NOVA BLAZE",
     aboutHeadline: 'YOUR PLATO GROUP. SUPERCHARGED.',
     aboutLineOne:
       "Built exclusively for Nova Blaze by HawtShot, Zeno is Plato's first and most advanced AI bot — setting the gold standard with 24/7 intelligent @zeno conversations, Sentinel moderation, XP rank tiers, Marriage perks, 15 native stickers, and nonstop in-chat mini-games.",
@@ -26,10 +26,10 @@ export function createZenoData(): ZenoData {
       { label: 'VERSION', value: '2.0', accent: true },
     ],
     patchHighlights: [
-      "Plato's 1st & most advanced AI bot — built from scratch for Nova Blaze",
-      'Smart @zeno <question?> AI replies, 51+ live commands & nonstop mini-games',
-      'Sentinel moderation, XP ranks, Marriage perks (+10% XP) & Chat Jail /bail',
-      'Coming Soon: Official Zeno AI bots for Instagram & Discord',
+      'Added more games and fun commands to make the group more engaging',
+      'Upgraded @zeno <question?> for sharper, smarter AI replies',
+      'Added Marriage perks (+10% XP, 100% ship lock, anti-flirt shield) & Chat Jail /bail',
+      'Rolling out soon: Reworked Bomb game & Zeno inside Plato game tabs',
     ],
     commands: [
       // CORE
