@@ -1,56 +1,62 @@
 :root {
-  /* Core design palette — Exact Nova Blaze × Zeno Poster Palette ONLY
-     Midnight Navy (#0E1026 / #141633), Royal Indigo (#2D3466 / #355EC4),
-     Periwinkle Violet (#6476F2 / #7D88F3), Lavender (#9B84F6),
-     Starlight Ice Cyan (#77E8FE / #BBEDFE), and Ice White (#EEF4FF). */
-  --green: #7D88F3;
-  --accent: #7D88F3;
-  --accent-bright: #BBEDFE;
-  --text: #EEF4FF;
-  --muted: #95A0CC;
-  --card: #141633;
-  --line: #2D3466;
-  --bg: #0E1026;
-  --outer: #080A1A;
-  --gold: #77E8FE;
+  /* Nova Blaze Official Color System (derived from Zeno 2.0 banner)
+     70% Midnight Navy · 17% Electric Blue · 9% Royal Violet · 4% Ice Cyan */
+  --green: #3474F7;
+  --accent: #3474F7;
+  --accent-hover: #5B91FF;
+  --accent-bright: #C4C9FB;
+  --text: #F4F6FF;
+  --muted: #9BA9D8;
+  --card: #060C37;
+  --line: #1B2866;
+  --bg: #010615;
+  --outer: #010511;
+  --gold: #74AEF8;
 
-  /* Supporting surfaces & poster harmonies */
-  --ink-dark: #07091A;
-  --green-bolt-dark: #6476F2;
-  --green-edge-mid: #355EC4;
-  --frame-stroke: #435096;
-  --bracket-stroke: #6476F2;
-  --card-row: #181B3E;
-  --card-tile: #1D214A;
-  --card-art: #16193B;
-  --card-top1: #242A60;
-  --card-ready: #191D42;
-  --card-hex: #22285C;
-  --card-upcoming: #151838;
-  --card-over: #1A1C36;
-  --card-pill: #12142F;
-  --hud-outer: #0C0E22;
-  --hud-inner: #121530;
-  --wheel-bg: #0A0C20;
-  --gold-bg: #142545;
-  --silver: #BBEDFE;
-  --bronze: #9B84F6;
-  --purple: #9B84F6;
-  --purple-bg: #211D4A;
-  --coral: #9B84F6;
-  --amber: #BBEDFE;
-  --amber-bg: #18234A;
-  --cyan: #77E8FE;
-  --cyan-bg: #112445;
-  --sheet-bg: #11132D;
-  --bracket-glow: rgba(125, 136, 243, 0.42);
-  --disabled-bg: #1A1D3D;
-  --disabled-text: #5E6896;
-  --disabled-border: #2D3466;
+  /* Supporting surfaces & accents */
+  --ink-dark: #010615;
+  --green-bolt-dark: #2144D2;
+  --green-edge-mid: #2526A3;
+  --frame-stroke: #2526A3;
+  --bracket-stroke: #2144D2;
+  --card-row: #09124D;
+  --card-tile: #0A1974;
+  --card-art: #060D47;
+  --card-top1: #151B6D;
+  --card-ready: #09124D;
+  --card-hex: #162296;
+  --card-upcoming: #050B2F;
+  --card-over: #020924;
+  --card-pill: #060C37;
+  --hud-outer: #02071D;
+  --hud-inner: #050B2F;
+  --wheel-bg: #01081B;
+  --sheet-bg: #050A28;
+  --gold-bg: #0A1974;
+  --silver: #C4C9FB;
+  --bronze: #6F77F0;
+  --purple: #6F77F0;
+  --purple-bg: #151B6D;
+  --coral: #6F77F0;
+  --amber: #C4C9FB;
+  --amber-bg: #09124D;
+  --cyan: #74AEF8;
+  --cyan-bg: #09124D;
+  --disabled-bg: #050719;
+  --disabled-text: #59658F;
+  --disabled-border: #1B2866;
 
-  /* Gradients — straight from the poster's luminous cosmic indigo stage */
-  --grad-ban: linear-gradient(180deg, #171B44 0%, #242C6B 46%, #0F112A 100%);
-  --grad-hero: linear-gradient(135deg, #0E1028 0%, #252E72 58%, #15183A 100%);
+  /* Subtle glows */
+  --bracket-glow: rgba(52, 116, 247, 0.42);
+  --glow-blue: rgba(52, 116, 247, 0.35);
+  --glow-violet: rgba(78, 75, 221, 0.30);
+  --glow-cyan: rgba(116, 174, 248, 0.25);
+
+  /* Hero & card gradients */
+  --grad-hero: linear-gradient(135deg, #010615 0%, #09124D 48%, #2526A3 100%);
+  --grad-ban: linear-gradient(180deg, #09124D 0%, #151B6D 46%, #010615 100%);
+  --wallet-gradient: linear-gradient(140deg, #151B6D 0%, #060C37 46%, #010615 74%, #09124D 100%);
+  --wallet-chip: linear-gradient(135deg, #C4C9FB 0%, #4E4BDD 35%, #74AEF8 70%, #2144D2 100%);
 
   /* Typography */
   --font-display: 'Orbitron', sans-serif;

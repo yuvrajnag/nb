@@ -73,7 +73,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             <div
               className={styles.specularLayer}
               style={{
-                background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(125, 136, 243, 0.14), rgba(187, 237, 254, 0.04) 36%, transparent 72%)`,
+                background: `radial-gradient(420px circle at ${tilt.gx}% ${tilt.gy}%, rgba(52, 116, 247, 0.14), rgba(196, 201, 251, 0.04) 36%, transparent 72%)`,
               }}
               aria-hidden="true"
             />
@@ -90,35 +90,35 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             >
               <polygon
                 points="110,12 195,61 195,159 110,208 25,159 25,61"
-                stroke="#7D88F3"
+                stroke="#3474F7"
                 strokeOpacity="0.14"
                 strokeWidth="1"
               />
               <polygon
                 points="110,30 179,70 179,150 110,190 41,150 41,70"
-                stroke="#77E8FE"
+                stroke="#74AEF8"
                 strokeOpacity="0.1"
                 strokeWidth="0.9"
               />
               <polygon
                 points="110,50 162,80 162,140 110,170 58,140 58,80"
-                stroke="#7D88F3"
+                stroke="#3474F7"
                 strokeOpacity="0.12"
                 strokeWidth="0.8"
                 strokeDasharray="6 4"
               />
               <polygon
                 points="118,68 86,118 110,118 102,152 134,102 110,102"
-                fill="#7D88F3"
+                fill="#3474F7"
                 fillOpacity="0.06"
-                stroke="#7D88F3"
+                stroke="#3474F7"
                 strokeOpacity="0.18"
                 strokeWidth="1"
               />
               {/* Precision compass ticks */}
               <path
                 d="M110 2V12M110 208V218M12 110H24M196 110H208"
-                stroke="#7D88F3"
+                stroke="#3474F7"
                 strokeOpacity="0.22"
                 strokeWidth="1"
               />
@@ -137,12 +137,12 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                   >
                     <polygon
                       points="12,2 21,7 21,17 12,22 3,17 3,7"
-                      stroke="#7D88F3"
+                      stroke="#3474F7"
                       strokeWidth="1.6"
                     />
                     <polygon
                       points="13,6 8.5,13 12,13 11,18 15.5,11 12,11"
-                      fill="#7D88F3"
+                      fill="#3474F7"
                     />
                   </svg>
                 </div>
@@ -164,19 +164,19 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 >
                   <path
                     d="M8.5 8.5C10.5 10.5 10.5 13.5 8.5 15.5"
-                    stroke="#95A0CC"
+                    stroke="#9BA9D8"
                     strokeWidth="1.6"
                     strokeLinecap="square"
                   />
                   <path
                     d="M12 6C15.5 9.5 15.5 14.5 12 18"
-                    stroke="#95A0CC"
+                    stroke="#9BA9D8"
                     strokeWidth="1.6"
                     strokeLinecap="square"
                   />
                   <path
                     d="M15.5 3.5C20.5 8.5 20.5 15.5 15.5 20.5"
-                    stroke="#7D88F3"
+                    stroke="#3474F7"
                     strokeOpacity="0.7"
                     strokeWidth="1.6"
                     strokeLinecap="square"
@@ -194,22 +194,22 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 >
                   <defs>
                     <linearGradient id="nbGoldChip" x1="0" y1="0" x2="44" y2="32" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#BBEDFE" />
-                      <stop offset="45%" stopColor="#6476F2" />
-                      <stop offset="78%" stopColor="#77E8FE" />
-                      <stop offset="100%" stopColor="#355EC4" />
+                      <stop offset="0%" stopColor="#C4C9FB" />
+                      <stop offset="35%" stopColor="#4E4BDD" />
+                      <stop offset="70%" stopColor="#74AEF8" />
+                      <stop offset="100%" stopColor="#2144D2" />
                     </linearGradient>
                   </defs>
                   <polygon
                     points="4,1 40,1 43,4 43,28 40,31 4,31 1,28 1,4"
                     fill="url(#nbGoldChip)"
-                    stroke="#EEF4FF"
+                    stroke="#F4F6FF"
                     strokeOpacity="0.55"
                     strokeWidth="1"
                   />
                   <path
                     d="M1 11H15M29 11H43M1 21H15M29 21H43M15 1V31M29 1V31M15 16H29"
-                    stroke="#0E1026"
+                    stroke="#010615"
                     strokeOpacity="0.58"
                     strokeWidth="1"
                   />
@@ -219,7 +219,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                     width="8"
                     height="8"
                     fill="none"
-                    stroke="#0E1026"
+                    stroke="#010615"
                     strokeOpacity="0.45"
                     strokeWidth="0.9"
                   />

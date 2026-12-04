@@ -29,7 +29,7 @@ export function AboutHeroSection({ isDesktop, onJumpTo }: AboutHeroSectionProps)
           preserveAspectRatio="xMaxYMid slice"
           aria-hidden="true"
         >
-          <g fill="none" stroke="#2D3466" strokeWidth="1.5" opacity="0.55">
+          <g fill="none" stroke="#1B2866" strokeWidth="1.5" opacity="0.55">
             <polygon points="940,30 1090,115 1090,285 940,370 790,285 790,115" />
             <polygon points="940,72 1054,136 1054,264 940,328 826,264 826,136" />
             <line x1="640" y1="0" x2="880" y2="440" />
@@ -38,7 +38,7 @@ export function AboutHeroSection({ isDesktop, onJumpTo }: AboutHeroSectionProps)
           </g>
           <polygon
             points="952,96 882,224 934,224 912,318 1002,184 948,184"
-            fill="#7D88F3"
+            fill="#3474F7"
             opacity="0.16"
           />
         </svg>

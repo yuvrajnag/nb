@@ -47,29 +47,29 @@ function buildPrintableBracketSvg(state: TournamentState): {
 
   const lines: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`,
-    `<rect width="${w}" height="${h}" fill="#0E1026"/>`,
-    `<text x="36" y="34" fill="#7D88F3" font-family="Orbitron, sans-serif" font-size="20" font-weight="800">${escapeXml(state.name)}</text>`,
-    `<text x="${w - 36}" y="34" text-anchor="end" fill="#95A0CC" font-family="Rajdhani, sans-serif" font-size="14">NOVA BLAZE ARENA · ${state.participants.length} PLAYERS</text>`,
+    `<rect width="${w}" height="${h}" fill="#010615"/>`,
+    `<text x="36" y="34" fill="#3474F7" font-family="Orbitron, sans-serif" font-size="20" font-weight="800">${escapeXml(state.name)}</text>`,
+    `<text x="${w - 36}" y="34" text-anchor="end" fill="#9BA9D8" font-family="Rajdhani, sans-serif" font-size="14">NOVA BLAZE ARENA · ${state.participants.length} PLAYERS</text>`,
     `<g transform="translate(0, ${headerH})">`,
   ];
 
   // Connectors
   for (const c of layout.connectors) {
     lines.push(
-      `<path d="${c.path}" fill="none" stroke="${c.active ? '#7D88F3' : '#6476F2'}" stroke-width="${c.active ? 2.4 : 1.75}"/>`,
+      `<path d="${c.path}" fill="none" stroke="${c.active ? '#3474F7' : '#2144D2'}" stroke-width="${c.active ? 2.4 : 1.75}"/>`,
     );
   }
   if (layout.championNode?.connectorPath) {
     lines.push(
-      `<path d="${layout.championNode.connectorPath}" fill="none" stroke="${layout.championNode.championId ? '#F2C94C' : '#6476F2'}" stroke-width="2.2"/>`,
+      `<path d="${layout.championNode.connectorPath}" fill="none" stroke="${layout.championNode.championId ? '#F2C94C' : '#2144D2'}" stroke-width="2.2"/>`,
     );
   }
 
   // Round headers
   for (const rh of layout.roundHeaders) {
     lines.push(
-      `<rect x="${rh.x}" y="${rh.y}" width="${rh.w}" height="26" fill="#141633" stroke="#2D3466"/>`,
-      `<text x="${rh.x + 8}" y="${rh.y + 17}" fill="#EEF4FF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">${escapeXml(rh.label)}</text>`,
+      `<rect x="${rh.x}" y="${rh.y}" width="${rh.w}" height="26" fill="#060C37" stroke="#1B2866"/>`,
+      `<text x="${rh.x + 8}" y="${rh.y + 17}" fill="#F4F6FF" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">${escapeXml(rh.label)}</text>`,
     );
   }
 
@@ -82,19 +82,19 @@ function buildPrintableBracketSvg(state: TournamentState): {
     if (m.status === 'bye') {
       const adv = m.p1 ? p1 : p2;
       lines.push(
-        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#131632" stroke="#2D3466" stroke-dasharray="4 3"/>`,
-        `<text x="${r.x + 10}" y="${r.y + r.h / 2 + 4}" fill="#95A0CC" font-family="Rajdhani, sans-serif" font-size="13">${escapeXml(adv)} (BYE)</text>`,
+        `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#050B2F" stroke="#1B2866" stroke-dasharray="4 3"/>`,
+        `<text x="${r.x + 10}" y="${r.y + r.h / 2 + 4}" fill="#9BA9D8" font-family="Rajdhani, sans-serif" font-size="13">${escapeXml(adv)} (BYE)</text>`,
       );
       continue;
     }
 
     lines.push(
-      `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#141633" stroke="${m.status === 'done' ? '#6476F2' : '#2D3466'}"/>`,
-      `<line x1="${r.x}" y1="${r.y + r.h / 2}" x2="${r.x + r.w}" y2="${r.y + r.h / 2}" stroke="#252B57"/>`,
-      `<text x="${r.x + 10}" y="${r.y + r.h * 0.34}" fill="${m.winnerId === m.p1 ? '#7D88F3' : '#EEF4FF'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p1)}</text>`,
-      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.34}" text-anchor="end" fill="#7D88F3" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score1 : ''}</text>`,
-      `<text x="${r.x + 10}" y="${r.y + r.h * 0.78}" fill="${m.winnerId === m.p2 ? '#7D88F3' : '#EEF4FF'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p2)}</text>`,
-      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.78}" text-anchor="end" fill="#7D88F3" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score2 : ''}</text>`,
+      `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#060C37" stroke="${m.status === 'done' ? '#2144D2' : '#1B2866'}"/>`,
+      `<line x1="${r.x}" y1="${r.y + r.h / 2}" x2="${r.x + r.w}" y2="${r.y + r.h / 2}" stroke="#151B6D"/>`,
+      `<text x="${r.x + 10}" y="${r.y + r.h * 0.34}" fill="${m.winnerId === m.p1 ? '#3474F7' : '#F4F6FF'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p1)}</text>`,
+      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.34}" text-anchor="end" fill="#3474F7" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score1 : ''}</text>`,
+      `<text x="${r.x + 10}" y="${r.y + r.h * 0.78}" fill="${m.winnerId === m.p2 ? '#3474F7' : '#F4F6FF'}" font-family="Rajdhani, sans-serif" font-size="13" font-weight="700">${escapeXml(p2)}</text>`,
+      `<text x="${r.x + r.w - 10}" y="${r.y + r.h * 0.78}" text-anchor="end" fill="#3474F7" font-family="Orbitron, sans-serif" font-size="12">${m.status === 'done' ? m.score2 : ''}</text>`,
     );
   }
 
@@ -103,9 +103,9 @@ function buildPrintableBracketSvg(state: TournamentState): {
     const cn = layout.championNode;
     const cName = cn.championId ? byId.get(cn.championId)?.name ?? 'TBD' : 'TBD';
     lines.push(
-      `<rect x="${cn.x}" y="${cn.y}" width="${cn.w}" height="${cn.h}" fill="#181C40" stroke="#F2C94C" stroke-width="2"/>`,
+      `<rect x="${cn.x}" y="${cn.y}" width="${cn.w}" height="${cn.h}" fill="#09124D" stroke="#F2C94C" stroke-width="2"/>`,
       `<text x="${cn.x + 12}" y="${cn.y + 24}" fill="#F2C94C" font-family="Orbitron, sans-serif" font-size="10" font-weight="800">CHAMPION</text>`,
-      `<text x="${cn.x + 12}" y="${cn.y + 50}" fill="#EEF4FF" font-family="Orbitron, sans-serif" font-size="15" font-weight="800">${escapeXml(cName)}</text>`,
+      `<text x="${cn.x + 12}" y="${cn.y + 50}" fill="#F4F6FF" font-family="Orbitron, sans-serif" font-size="15" font-weight="800">${escapeXml(cName)}</text>`,
     );
   }
 

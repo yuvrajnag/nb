@@ -44,7 +44,7 @@
   --ch: 16px;
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: #080a1a;
+  --ch-fill: #010511;
   --accent-tl-w: 44px;
   --accent-tl-h: 36px;
   --accent-br-w: 44px;
@@ -68,7 +68,7 @@
   width: 100%;
   aspect-ratio: 1024 / 372;
   padding: 0;
-  background: #080a1a;
+  background: #010511;
   overflow: hidden;
 }
 
@@ -92,7 +92,7 @@
   align-items: center;
   justify-content: center;
   padding: 3px 10px 3px 8px;
-  background: rgba(8, 10, 26, 0.9);
+  background: rgba(1, 6, 21, 0.9);
   border: 1px solid var(--muted);
   color: var(--text);
   font-family: var(--font-display);
@@ -147,7 +147,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: rgba(14, 16, 38, 0.88);
+  background: rgba(1, 6, 21, 0.88);
   --ar-ch-in: max(0px, calc(var(--ar-ch) - 0.9px));
   clip-path: polygon(
     0 0,

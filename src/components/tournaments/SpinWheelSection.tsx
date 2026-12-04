@@ -8,8 +8,8 @@ interface SpinWheelSectionProps {
   isDesktop: boolean;
 }
 
-const SLICE_FILLS = ['#7D88F3', '#262D66', '#6476F2', '#1D224E'];
-const SLICE_TEXTS = ['#07091A', '#EEF4FF', '#07091A', '#EEF4FF'];
+const SLICE_FILLS = ['#3474F7', '#060C37', '#2526A3', '#09124D'];
+const SLICE_TEXTS = ['#010615', '#F4F6FF', '#F4F6FF', '#C4C9FB'];
 
 function buildSlicePath(startAngleDeg: number, endAngleDeg: number, r = 215): string {
   const startRad = ((startAngleDeg - 90) * Math.PI) / 180;
@@ -54,8 +54,8 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
               cx="250"
               cy="250"
               r="217"
-              fill="#0E1026"
-              stroke="#7D88F3"
+              fill="#010615"
+              stroke="#3474F7"
               strokeWidth="4"
             />
             <g transform="translate(250, 250)">
@@ -73,7 +73,7 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
                     <path
                       d={buildSlicePath(start, end)}
                       fill={fill}
-                      stroke="#0E1026"
+                      stroke="#010615"
                       strokeWidth="3"
                     />
                     <g transform={`rotate(${mid}) translate(0, -142)`}>
@@ -99,16 +99,16 @@ export function SpinWheelSection({ isDesktop }: SpinWheelSectionProps) {
               cx="250"
               cy="250"
               r="52"
-              fill="#0E1026"
-              stroke="#7D88F3"
+              fill="#010615"
+              stroke="#3474F7"
               strokeWidth="3.5"
             />
             <polygon
               points="256,222 232,253 248,253 242,278 268,247 252,247"
-              fill="#7D88F3"
+              fill="#3474F7"
             />
             {/* Top pointer */}
-            <polygon points="250,52 230,18 270,18" fill="#EEF4FF" />
+            <polygon points="250,52 230,18 270,18" fill="#F4F6FF" />
           </svg>
         </div>
 

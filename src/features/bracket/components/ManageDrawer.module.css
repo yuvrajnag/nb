@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 220;
-  background: rgba(8, 10, 26, 0.84);
+  background: rgba(1, 6, 21, 0.84);
   display: flex;
   justify-content: flex-end;
 }
@@ -40,7 +40,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 14px 14px 10px;
-  background: #11142E;
+  background: #050A28;
   border-bottom: 1px solid var(--line);
 }
 
@@ -101,7 +101,7 @@
 .tabGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: #0E1026;
+  background: #010615;
   border-bottom: 1px solid var(--line);
 }
 
@@ -131,7 +131,7 @@
 }
 
 .tabActive {
-  background: rgba(125, 136, 243, 0.09);
+  background: rgba(52, 116, 247, 0.09);
   border-bottom-color: var(--green);
   color: var(--green);
 }
@@ -268,7 +268,7 @@
   letter-spacing: 0.06em;
   padding: 2px 5px;
   color: var(--ink-dim);
-  background: rgba(149, 160, 204, 0.08);
+  background: rgba(155, 169, 216, 0.08);
 }
 
 .st_ready {
@@ -335,7 +335,7 @@
 
 .pOut {
   color: var(--ink-dim);
-  background: rgba(149, 160, 204, 0.1);
+  background: rgba(155, 169, 216, 0.1);
 }
 
 .pChamp {
@@ -378,7 +378,7 @@
 .primaryBtn {
   background: var(--green);
   border: 1px solid var(--green);
-  color: #07091A;
+  color: #010615;
 }
 
 .secondaryBtn {

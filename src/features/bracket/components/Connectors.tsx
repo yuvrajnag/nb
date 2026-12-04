@@ -31,7 +31,7 @@ export const Connectors = memo(function Connectors({
             dx="0"
             dy="0"
             stdDeviation="2.5"
-            floodColor="#7D88F3"
+            floodColor="#3474F7"
             floodOpacity="0.45"
           />
         </filter>

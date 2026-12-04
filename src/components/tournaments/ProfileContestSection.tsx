@@ -44,7 +44,7 @@ export function ProfileContestSection({
                   frameStyle="SOLID"
                   frameColor={entry.accentColor}
                   avatarColor={entry.accentColor}
-                  bgColor="#202658"
+                  bgColor="#151B6D"
                   strokeWidth={9}
                   className={styles.avatar}
                 />

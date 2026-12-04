@@ -46,7 +46,7 @@ export const DICE_BDAY_PODIUM: DicePodiumSpot[] = [
     coins: 3000,
     prizeLabel: '30 PIPS · 3,000 COINS',
     claimFrom: '@Dice',
-    accentColor: '#BBEDFE',
+    accentColor: '#C4C9FB',
   },
   {
     place: 1,
@@ -57,7 +57,7 @@ export const DICE_BDAY_PODIUM: DicePodiumSpot[] = [
     coins: 4000,
     prizeLabel: '40 PIPS · 4,000 COINS',
     claimFrom: '@Zuriah',
-    accentColor: '#77E8FE',
+    accentColor: '#74AEF8',
   },
   {
     place: 3,
@@ -68,7 +68,7 @@ export const DICE_BDAY_PODIUM: DicePodiumSpot[] = [
     coins: 2000,
     prizeLabel: '20 PIPS · 2,000 COINS',
     claimFrom: '@Dice',
-    accentColor: '#9B84F6',
+    accentColor: '#6F77F0',
   },
 ];
 

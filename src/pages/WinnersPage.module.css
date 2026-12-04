@@ -85,7 +85,7 @@
 
 .filteredBadge {
   padding: 6px 11px;
-  background: #11142E;
+  background: #050A28;
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 10px;
@@ -104,7 +104,7 @@
 .catTab {
   min-height: 36px;
   padding: 0 11px;
-  background: #121530;
+  background: #050B2F;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -125,7 +125,7 @@
 
 .catTabActive {
   border-color: var(--green);
-  background: rgba(125, 136, 243, 0.16);
+  background: rgba(52, 116, 247, 0.16);
   color: var(--green);
 }
 
@@ -166,7 +166,7 @@
   width: 100%;
   min-height: 42px;
   padding: 0 12px 0 36px;
-  background: #11142E;
+  background: #050A28;
   border: 1.5px solid var(--line);
   color: var(--text);
   font-family: var(--font-body);
@@ -186,7 +186,7 @@
   gap: 8px;
   padding: 0 12px;
   min-height: 42px;
-  background: #11142E;
+  background: #050A28;
   border: 1.5px solid var(--line);
 }
 
@@ -209,7 +209,7 @@
 }
 
 .sortSelect option {
-  background: #141633;
+  background: #060C37;
   color: var(--text);
 }
 
@@ -233,7 +233,7 @@
 .filterBtn {
   min-height: 32px;
   padding: 0 11px;
-  background: #121530;
+  background: #050B2F;
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -243,7 +243,7 @@
 }
 
 .filterBtnActive {
-  background: rgba(125, 136, 243, 0.16);
+  background: rgba(52, 116, 247, 0.16);
   border-color: var(--green);
   color: var(--green);
 }
@@ -268,7 +268,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
-  background: linear-gradient(90deg, rgba(125, 136, 243, 0.1) 0%, #171B3F 70%);
+  background: linear-gradient(90deg, rgba(52, 116, 247, 0.1) 0%, #09124D 70%);
   border: 1px solid var(--line);
   border-left: 3px solid var(--green);
 }
@@ -311,7 +311,7 @@
 .eventStatChip,
 .eventStatChipAccent {
   padding: 4px 9px;
-  background: #0D0F24;
+  background: #02071D;
   border: 1px solid var(--line);
   font-family: var(--font-display);
   font-size: 9.5px;
@@ -321,7 +321,7 @@
 }
 
 .eventStatChipAccent {
-  border-color: rgba(125, 136, 243, 0.45);
+  border-color: rgba(52, 116, 247, 0.45);
   color: var(--green);
 }
 
@@ -329,7 +329,7 @@
   width: 100%;
   overflow-x: auto;
   border: 1.5px solid var(--line);
-  background: #131632;
+  background: #050B2F;
 }
 
 .table {
@@ -347,7 +347,7 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   color: var(--green);
-  background: #0C0E22;
+  background: #02071D;
   border-bottom: 1.5px solid var(--line);
   white-space: nowrap;
 }
@@ -358,7 +358,7 @@
 
 .table tbody td {
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(45, 52, 102, 0.55);
+  border-bottom: 1px solid rgba(27, 40, 102, 0.55);
   color: var(--text);
   font-weight: 600;
   vertical-align: middle;
@@ -369,11 +369,11 @@
 }
 
 .table tbody tr:hover {
-  background: rgba(125, 136, 243, 0.06);
+  background: rgba(52, 116, 247, 0.06);
 }
 
 .topRow {
-  background: rgba(125, 136, 243, 0.08);
+  background: rgba(52, 116, 247, 0.08);
 }
 
 .winnerName {
@@ -411,7 +411,7 @@
   padding: 28px 16px;
   text-align: center;
   border: 1px dashed var(--line);
-  background: #11142E;
+  background: #050A28;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
@@ -441,7 +441,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
     padding: 13px 14px;
-    background: #16193B;
+    background: #060D47;
     border: 1px solid var(--line);
     border-left: 3px solid var(--green);
   }

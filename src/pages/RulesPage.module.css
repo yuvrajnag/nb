@@ -246,7 +246,7 @@
   --ch: calc(16 * var(--p));
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: rgba(20, 22, 51, 0.9);
+  --ch-fill: rgba(6, 12, 55, 0.9);
 }
 
 .desktop .statTile {
@@ -302,8 +302,8 @@
 /* Accents per section */
 .accentGreen {
   --sec-accent: var(--green);
-  --sec-border: rgba(125, 136, 243, 0.35);
-  --sec-pill-bg: rgba(125, 136, 243, 0.12);
+  --sec-border: rgba(52, 116, 247, 0.35);
+  --sec-pill-bg: rgba(52, 116, 247, 0.12);
 }
 
 .accentPurple {

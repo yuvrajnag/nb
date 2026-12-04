@@ -26,8 +26,8 @@
   inset: 14px 18px -10px;
   background: radial-gradient(
     75% 65% at 50% 60%,
-    rgba(125, 136, 243, 0.16) 0%,
-    rgba(119, 232, 254, 0.06) 45%,
+    rgba(52, 116, 247, 0.16) 0%,
+    rgba(116, 174, 248, 0.06) 45%,
     transparent 80%
   );
   filter: blur(18px);
@@ -41,8 +41,8 @@
   width: 100%;
   --ch: 22px;
   --ch-bw: 1.5px;
-  --ch-border: #3B4685;
-  --ch-fill: #0A0C1E;
+  --ch-border: #2526A3;
+  --ch-fill: #010615;
   --accent-tl-w: 58px;
   --accent-tl-h: 44px;
   --accent-br-w: 58px;
@@ -54,7 +54,7 @@
 }
 
 .card:hover {
-  --ch-border: #6476F2;
+  --ch-border: #2144D2;
 }
 
 .cardInner {
@@ -65,9 +65,9 @@
   min-height: 238px;
   padding: 22px 22px 18px;
   background:
-    radial-gradient(95% 80% at 88% 12%, rgba(125, 136, 243, 0.11) 0%, transparent 52%),
-    radial-gradient(70% 65% at 8% 92%, rgba(119, 232, 254, 0.08) 0%, transparent 55%),
-    linear-gradient(140deg, #1E2352 0%, #0E1026 46%, #090B1C 74%, #171B3F 100%);
+    radial-gradient(95% 80% at 88% 12%, rgba(52, 116, 247, 0.14) 0%, transparent 52%),
+    radial-gradient(70% 65% at 8% 92%, rgba(78, 75, 221, 0.12) 0%, transparent 55%),
+    var(--wallet-gradient);
   overflow: hidden;
 }
 
@@ -110,8 +110,8 @@
     105deg,
     transparent 0%,
     rgba(255, 255, 255, 0.03) 44%,
-    rgba(125, 136, 243, 0.06) 50%,
-    rgba(187, 237, 254, 0.04) 55%,
+    rgba(52, 116, 247, 0.06) 50%,
+    rgba(196, 201, 251, 0.04) 55%,
     transparent 100%
   );
   transform: translate3d(-120%, 0, 0) skewX(-18deg);
@@ -136,7 +136,7 @@
 .engravedFrame {
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(168, 179, 222, 0.12);
+  border: 1px solid rgba(155, 169, 216, 0.12);
   clip-path: polygon(
     0 0,
     calc(100% - 14px) 0,
@@ -186,8 +186,8 @@
 .brandBadge {
   width: 34px;
   height: 34px;
-  background: rgba(14, 16, 38, 0.85);
-  border: 1px solid rgba(125, 136, 243, 0.32);
+  background: rgba(1, 6, 21, 0.85);
+  border: 1px solid rgba(52, 116, 247, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -205,7 +205,7 @@
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #EEF4FF;
+  color: #F4F6FF;
   line-height: 1.1;
 }
 
@@ -214,7 +214,7 @@
   font-size: 7.5px;
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: #77E8FE;
+  color: #74AEF8;
   line-height: 1.1;
 }
 
@@ -255,7 +255,7 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.24em;
-  color: #8E99C7;
+  color: #8E9CCF;
 }
 
 .eyeBtn {
@@ -264,9 +264,9 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  background: rgba(20, 22, 51, 0.8);
-  border: 1px solid rgba(149, 160, 204, 0.24);
-  color: #95A0CC;
+  background: rgba(6, 12, 55, 0.8);
+  border: 1px solid rgba(155, 169, 216, 0.24);
+  color: #9BA9D8;
   cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-ui), border-color var(--dur-fast), color var(--dur-fast);
 }
@@ -293,7 +293,7 @@
   letter-spacing: 0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #ffffff 0%, #DCE8FF 58%, #B5C0EA 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #E3EAFF 58%, #B5C0EE 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -303,8 +303,8 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  background: rgba(125, 136, 243, 0.1);
-  border: 1px solid rgba(125, 136, 243, 0.4);
+  background: rgba(52, 116, 247, 0.1);
+  border: 1px solid rgba(52, 116, 247, 0.4);
   font-family: var(--font-display);
   font-size: 10.5px;
   font-weight: 800;
@@ -327,7 +327,7 @@
   grid-template-columns: 1.3fr 0.85fr 0.85fr;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid rgba(119, 232, 254, 0.2);
+  border-top: 1px solid rgba(116, 174, 248, 0.2);
 }
 
 .metaCol {
@@ -346,7 +346,7 @@
   font-size: 7.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #808CB8;
+  color: #7D8BBE;
 }
 
 .metaValue,
@@ -355,24 +355,24 @@
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #E8F0FF;
+  color: #F4F6FF;
   line-height: 1.1;
 }
 
 .metaValueGold {
-  color: #77E8FE;
+  color: #74AEF8;
 }
 
 .levelRail {
   width: 100%;
   height: 2px;
-  background: rgba(149, 160, 204, 0.16);
+  background: rgba(155, 169, 216, 0.16);
   overflow: hidden;
 }
 
 .levelRailFill {
   height: 100%;
-  background: linear-gradient(90deg, #6476F2 0%, #7D88F3 70%, #77E8FE 100%);
+  background: linear-gradient(90deg, #2144D2 0%, #3474F7 70%, #74AEF8 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

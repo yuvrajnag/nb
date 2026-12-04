@@ -53,8 +53,8 @@ export function DesktopHeader() {
             alt={currentUser.avatarAlt}
             frameStyle={currentUser.appliedFrame.style}
             frameColor={currentUser.appliedFrame.color}
-            avatarColor="#7D88F3"
-            bgColor="#262D66"
+            avatarColor="#3474F7"
+            bgColor="#151B6D"
             className={styles.profileAvatar}
           />
           <div className={styles.profileInfo}>
