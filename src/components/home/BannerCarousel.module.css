@@ -39,221 +39,79 @@
   min-width: 100%;
 }
 
-/* Phone banner card */
+/* Pure Image Banner Card — matched to 1024x372 natural banner aspect ratio */
 .card {
-  --ch: calc(37 * var(--p));
+  --ch: 16px;
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: var(--grad-ban);
-  --accent-tl-w: calc(77 * var(--p));
-  --accent-tl-h: calc(76 * var(--p));
-  --accent-br-w: calc(77 * var(--p));
-  --accent-br-h: calc(76 * var(--p));
-  --accent-bevel: calc(19 * var(--p));
-  --accent-bw: calc(2.5 * var(--p));
-  min-height: calc(545 * var(--p));
+  --ch-fill: #080a1a;
+  --accent-tl-w: 44px;
+  --accent-tl-h: 36px;
+  --accent-br-w: 44px;
+  --accent-br-h: 36px;
+  --accent-bevel: 14px;
+  --accent-bw: 2px;
+  width: 100%;
 }
 
 .desktop .card {
-  --ch: calc(40 * var(--d));
-  --ch-fill: var(--grad-hero);
-  --accent-tl-w: calc(120 * var(--d));
-  --accent-tl-h: calc(90 * var(--d));
+  --ch: calc(36 * var(--d));
+  --accent-tl-w: calc(110 * var(--d));
+  --accent-tl-h: calc(84 * var(--d));
   --accent-br-w: calc(110 * var(--d));
-  --accent-br-h: calc(90 * var(--d));
+  --accent-br-h: calc(84 * var(--d));
   --accent-bw: calc(3 * var(--d));
-  min-height: calc(480 * var(--d));
 }
 
 .cardInner {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: calc(542 * var(--p));
-  padding: calc(40 * var(--p)) calc(38 * var(--p)) calc(26 * var(--p));
+  width: 100%;
+  aspect-ratio: 1024 / 372;
+  padding: 0;
+  background: #080a1a;
   overflow: hidden;
 }
 
-.desktop .cardInner {
-  min-height: calc(477 * var(--d));
-  padding: calc(56 * var(--d)) calc(84 * var(--d)) calc(30 * var(--d)) calc(88 * var(--d));
-  justify-content: flex-start;
-}
-
-.bgArt {
-  position: absolute;
-  inset: 0;
+.bannerImg {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
   pointer-events: none;
-  z-index: 0;
 }
 
-.content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  justify-content: space-between;
-}
-
-.desktop .content {
-  justify-content: flex-start;
-  max-width: 64%;
-}
-
-.tag {
-  align-self: flex-start;
+/* Top-left OVER tag for completed event banners (Dice Birthday Bash) */
+.overBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
-  height: calc(35 * var(--p));
-  padding: 0 calc(28 * var(--p)) 0 calc(16 * var(--p));
-  background: var(--green);
-  color: var(--ink-dark);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(19 * var(--p));
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  clip-path: polygon(0 0, 100% 0, calc(100% - calc(13 * var(--p))) 100%, 0 100%);
-}
-
-.desktop .tag {
-  height: calc(38 * var(--d));
-  padding: 0 calc(32 * var(--d)) 0 calc(20 * var(--d));
-  font-size: calc(19 * var(--d));
-  letter-spacing: calc(1 * var(--d));
-  clip-path: polygon(0 0, 100% 0, calc(100% - calc(14 * var(--d))) 100%, 0 100%);
-}
-
-.lower {
-  display: flex;
-  flex-direction: column;
-  margin-top: calc(108 * var(--p));
-}
-
-.desktop .lower {
-  margin-top: calc(42 * var(--d));
-}
-
-.titlePrimary {
+  justify-content: center;
+  padding: 3px 10px 3px 8px;
+  background: rgba(8, 10, 26, 0.9);
+  border: 1px solid var(--muted);
+  color: var(--text);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(56 * var(--p));
-  line-height: 1.04;
-  color: var(--text);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.desktop .titlePrimary {
-  font-size: calc(88 * var(--d));
-  letter-spacing: calc(2 * var(--d));
-}
-
-.titleAccent {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(38 * var(--p));
-  line-height: 1.16;
-  color: var(--green);
-  text-transform: uppercase;
-  margin-top: calc(6 * var(--p));
-}
-
-.desktop .titleAccent {
-  font-size: calc(60 * var(--d));
-  letter-spacing: calc(2 * var(--d));
-  margin-top: calc(4 * var(--d));
-}
-
-.subtitle {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: calc(23 * var(--p));
-  letter-spacing: calc(2 * var(--p));
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-top: calc(14 * var(--p));
-}
-
-.desktop .subtitle {
-  font-size: calc(26 * var(--d));
-  letter-spacing: calc(4 * var(--d));
-  margin-top: calc(16 * var(--d));
-}
-
-.footerRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: calc(24 * var(--p));
-  margin-top: calc(24 * var(--p));
-}
-
-.desktop .footerRow {
-  justify-content: flex-start;
-  align-items: center;
-  gap: calc(54 * var(--d));
-  margin-top: calc(34 * var(--d));
-}
-
-.ctaBtn {
-  --btn-ch: calc(14 * var(--p));
-  --btn-px: calc(28 * var(--p));
-  --btn-py: calc(14 * var(--p));
-  min-width: calc(210 * var(--p));
-  height: calc(70 * var(--p));
-  font-size: calc(22 * var(--p));
-}
-
-.desktop .ctaBtn {
-  --btn-ch: calc(16 * var(--d));
-  --btn-px: calc(44 * var(--d));
-  --btn-py: calc(16 * var(--d));
-  min-width: calc(260 * var(--d));
-  height: calc(66 * var(--d));
-  font-size: calc(24 * var(--d));
-}
-
-.statBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: calc(4 * var(--p));
-}
-
-.desktop .statBlock {
-  align-items: flex-start;
-  gap: calc(4 * var(--d));
-}
-
-.statLabel {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: calc(18 * var(--p));
   line-height: 1;
-  letter-spacing: calc(2 * var(--p));
-  color: var(--muted);
-  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
 }
 
-.desktop .statLabel {
-  font-size: calc(19 * var(--d));
-  letter-spacing: calc(3 * var(--d));
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: calc(35 * var(--p));
-  line-height: 1;
-  color: var(--text);
-}
-
-.desktop .statValue {
-  font-size: calc(36 * var(--d));
+.desktop .overBadge {
+  top: calc(22 * var(--d));
+  left: calc(26 * var(--d));
+  padding: calc(9 * var(--d)) calc(24 * var(--d)) calc(9 * var(--d)) calc(18 * var(--d));
+  font-size: calc(18 * var(--d));
+  letter-spacing: 0.18em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - calc(12 * var(--d))) 100%, 0 100%);
 }
 
 /* Desktop edge < / > navigation buttons */
@@ -289,7 +147,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: var(--card-upcoming);
+  background: rgba(14, 16, 38, 0.88);
   --ar-ch-in: max(0px, calc(var(--ar-ch) - 0.9px));
   clip-path: polygon(
     0 0,
@@ -336,25 +194,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(22 * var(--p));
-  margin-top: calc(18 * var(--p));
+  gap: 14px;
+  margin-top: 12px;
 }
 
 .desktop .controlsBar {
   gap: calc(10 * var(--d));
-  margin-top: calc(22 * var(--d));
+  margin-top: calc(18 * var(--d));
 }
 
 .phoneArrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: calc(54 * var(--p));
-  height: calc(40 * var(--p));
+  width: 34px;
+  height: 26px;
   padding: 1.5px;
   background: var(--line);
   color: var(--green);
-  --par-ch: calc(8 * var(--p));
+  --par-ch: 6px;
   clip-path: polygon(
     0 0,
     calc(100% - var(--par-ch)) 0,
@@ -394,8 +252,8 @@
 }
 
 .phoneArrowIcon {
-  width: calc(14 * var(--p));
-  height: calc(22 * var(--p));
+  width: 9px;
+  height: 14px;
   color: var(--green);
 }
 
@@ -404,7 +262,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(10 * var(--p));
+  gap: 8px;
 }
 
 .desktop .dots {
@@ -420,8 +278,8 @@
 
 .dotBar {
   display: block;
-  width: calc(24 * var(--p));
-  height: calc(6 * var(--p));
+  width: 18px;
+  height: 4px;
   background: var(--line);
   transition: transform var(--dur-fast) var(--ease-ui);
 }
