@@ -21,33 +21,15 @@ interface CategoryMeta {
 const EVENT_CATEGORIES: CategoryMeta[] = [
   {
     id: 'bday',
-    tabLabel: 'BDAY',
+    tabLabel: 'BIRTHDAY EVENTS',
     title: 'BIRTHDAY EVENTS',
-    subtitle: 'Community birthday bashes, milestone celebrations & massive coin drops.',
-  },
-  {
-    id: 'tournament',
-    tabLabel: 'TOURNAMENTS',
-    title: 'TOURNAMENTS',
-    subtitle: 'Competitive solo, duo, and squad brackets across flagship Plato games.',
+    subtitle: 'Community birthday bashes, themed celebrations & special giveaways.',
   },
   {
     id: 'themed',
-    tabLabel: 'THEMED TOURS',
-    title: 'THEMED TOURS',
-    subtitle: 'Special-edition aesthetic tours with custom themes and seasonal prizes.',
-  },
-  {
-    id: 'giveaway',
-    tabLabel: 'GIVEAWAYS',
-    title: 'GIVEAWAYS',
-    subtitle: 'Plato, Instagram & Discord coin drops and lucky community rewards.',
-  },
-  {
-    id: 'contest',
-    tabLabel: 'CONTESTS',
-    title: 'CONTESTS',
-    subtitle: 'Creative showcases, profile contests, and community art challenges.',
+    tabLabel: 'THEMED EVENTS',
+    title: 'THEMED EVENTS',
+    subtitle: 'Signature Nova Blaze themed events, faction battles & marathon showdowns.',
   },
 ];
 
@@ -85,7 +67,7 @@ export function EventsDirectoryPage() {
             </span>
             <h1 className={styles.heroTitle}>ALL EVENTS</h1>
             <p className={styles.heroSub}>
-              BROWSE EVERY BIRTHDAY BASH, TOURNAMENT, THEMED TOUR, GIVEAWAY &amp; CONTEST
+              BROWSE EVERY NOVA BLAZE BIRTHDAY CELEBRATION &amp; THEMED EVENT
             </p>
           </div>
 

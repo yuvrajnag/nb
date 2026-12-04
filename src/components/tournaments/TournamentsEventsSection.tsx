@@ -65,11 +65,26 @@ export function TournamentsEventsSection({
         })}
       </div>
 
-      <div className={isDesktop ? styles.desktopGrid : styles.phoneList}>
-        {visibleEvents.map((ev) => (
-          <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
-        ))}
-      </div>
+      {visibleEvents.length === 0 ? (
+        <div className={styles.emptyBox}>
+          <p className={styles.emptyText}>
+            No {filter} events right now — check back soon or browse our past events archive.
+          </p>
+          <ChamferButton
+            variant="chip"
+            className={styles.emptyBtn}
+            onClick={() => setFilter('ALL')}
+          >
+            SHOW ALL EVENTS
+          </ChamferButton>
+        </div>
+      ) : (
+        <div className={isDesktop ? styles.desktopGrid : styles.phoneList}>
+          {visibleEvents.map((ev) => (
+            <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

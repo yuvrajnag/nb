@@ -49,3 +49,34 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(25 * var(--d));
 }
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 20px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  text-align: center;
+}
+
+.emptyText {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.desktop .emptyText {
+  font-size: calc(19 * var(--d));
+}
+
+.emptyBtn {
+  --btn-ch: 11px;
+  --btn-px: 18px;
+  --btn-py: 8px;
+  height: 40px;
+  font-size: 13px;
+}

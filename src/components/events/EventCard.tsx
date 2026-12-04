@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import type { ArenaEvent, EventCategory } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
-import { EventCategoryIcon, NovaBlazeCrest } from '../ui/Icons';
+import { EventCategoryIcon, InfoIcon, NovaBlazeCrest } from '../ui/Icons';
 import { StatusTag } from '../ui/StatusTag';
 import styles from './EventCard.module.css';
 
@@ -11,10 +12,7 @@ interface EventCardProps {
 
 const CATEGORY_LABEL: Record<EventCategory, string> = {
   bday: 'Birthday Event',
-  tournament: 'Tournament',
-  themed: 'Themed Tour',
-  giveaway: 'Giveaway',
-  contest: 'Contest',
+  themed: 'Themed Event',
 };
 
 export function EventCard({ event, isDesktop }: EventCardProps) {
@@ -34,13 +32,13 @@ export function EventCard({ event, isDesktop }: EventCardProps) {
             loading="lazy"
             decoding="async"
             draggable={false}
-            className={`${styles.coverImg} ${isOver ? styles.coverImgMuted : ''}`}
+            className={styles.coverImg}
           />
         ) : (
           <div className={styles.placeholderArt} aria-hidden="true">
             <NovaBlazeCrest
               variant="etched"
-              className={`${styles.placeholderCrest} ${isOver ? styles.placeholderMuted : ''}`}
+              className={styles.placeholderCrest}
             />
           </div>
         )}
@@ -52,6 +50,15 @@ export function EventCard({ event, isDesktop }: EventCardProps) {
           isDesktop={isDesktop}
           className={styles.statusTag}
         />
+
+        <Link
+          to={`/events/${event.id}`}
+          className={styles.infoBtn}
+          aria-label={`Event info for ${event.title}`}
+          title="View event details"
+        >
+          <InfoIcon className={styles.infoIcon} />
+        </Link>
 
         <span
           className={styles.categoryBadge}
@@ -66,13 +73,15 @@ export function EventCard({ event, isDesktop }: EventCardProps) {
       </div>
 
       <div className={styles.body}>
-        <h3 className={`${styles.eventTitle} ${isOver ? styles.titleMuted : ''}`}>
-          {event.title}
+        <h3 className={styles.eventTitle}>
+          <Link to={`/events/${event.id}`} className={styles.titleLink}>
+            {event.title}
+          </Link>
         </h3>
 
         <div className={styles.metaRow}>
           <span className={styles.schedule}>{event.schedule}</span>
-          <span className={`${styles.prizePool} ${isOver ? styles.prizeMuted : ''}`}>
+          <span className={styles.prizePool}>
             {event.prizePool}
           </span>
         </div>

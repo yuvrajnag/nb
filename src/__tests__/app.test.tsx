@@ -280,34 +280,36 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     ).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('filters tournament events by ALL, LIVE, UPCOMING, and OVER and opens full categorized /events page', async () => {
+  it('filters arena events, opens Bday & Themed /events directory, and navigates via card info button to event detail page', async () => {
     const user = userEvent.setup();
     renderArena('/tournaments', true);
 
     await user.click(screen.getByRole('tab', { name: 'LIVE' }));
-    expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
-    expect(screen.queryByText('DUO CLASH')).not.toBeInTheDocument();
-    expect(screen.queryByText("DICE'S BDAY BASH")).not.toBeInTheDocument();
+    expect(screen.getByText(/No LIVE events right now/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: 'OVER' }));
-    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
-    expect(screen.getByText('SQUAD SIEGE')).toBeInTheDocument();
-    expect(screen.queryByText('SOLO RUSH')).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole('tab', { name: 'ALL' }));
-    expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
-    expect(screen.getByText('DUO CLASH')).toBeInTheDocument();
-    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
+    expect(screen.getByText("HIDEO'S BIRTHDAY")).toBeInTheDocument();
+    expect(screen.getByText("ALY'S BIRTHDAY")).toBeInTheDocument();
+    expect(screen.getByText('BEEHIDE GLIDE')).toBeInTheDocument();
 
     // Open full All Events page via VIEW ALL >
     const eventsRegion = screen.getByRole('region', { name: 'Events' });
     await user.click(within(eventsRegion).getByRole('button', { name: 'VIEW ALL >' }));
     expect(screen.getByText('ALL EVENTS')).toBeInTheDocument();
-    expect(screen.getByText('BIRTHDAY EVENTS')).toBeInTheDocument();
-    expect(screen.getByText('TOURNAMENTS')).toBeInTheDocument();
-    expect(screen.getByText('THEMED TOURS')).toBeInTheDocument();
-    expect(screen.getByText('GIVEAWAYS')).toBeInTheDocument();
-    expect(screen.getByText('CONTESTS')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'BIRTHDAY EVENTS' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'THEMED EVENTS' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'GIVEAWAYS' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'CONTESTS' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'TOURNAMENTS' })).not.toBeInTheDocument();
+
+    // Click top-right info button on Kurf's Birthday to open detail page
+    await user.click(screen.getByRole('link', { name: "Event info for KURF'S BIRTHDAY" }));
+    expect(screen.getByRole('heading', { name: "KURF'S BIRTHDAY" })).toBeInTheDocument();
+    expect(screen.getByText('16th September 2026')).toBeInTheDocument();
+    expect(screen.getByText('2:00 – 5:00 PM GMT')).toBeInTheDocument();
+    expect(screen.getByText('3 Hours')).toBeInTheDocument();
+    expect(screen.getByText('600 PIPS')).toBeInTheDocument();
+    expect(screen.getByText('ABOUT THE EVENT')).toBeInTheDocument();
   });
 
   it('renders futuristic Member Wallet without ticket controls and displays live balances', () => {
