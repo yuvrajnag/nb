@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#010615" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
@@ -21,8 +22,59 @@
       fetchpriority="high"
     />
     <title>Nova Blaze — Plato Gaming Community</title>
+    <style>
+      #nb-boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: radial-gradient(60% 50% at 50% 42%, #09124d 0%, #010615 72%);
+        color: #f4f6ff;
+        font-family: system-ui, -apple-system, sans-serif;
+        transition: opacity 240ms ease;
+      }
+      #nb-boot-loader.nb-boot-hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .nb-boot-title {
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: 0.28em;
+        color: #f4f6ff;
+      }
+      .nb-boot-track {
+        width: min(240px, 68vw);
+        height: 4px;
+        background: #0f1d62;
+        overflow: hidden;
+        position: relative;
+      }
+      .nb-boot-bar {
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, #2144d2, #3474f7, #74aef8);
+        animation: nbBootSlide 1s ease-in-out infinite;
+      }
+      @keyframes nbBootSlide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nb-boot-bar { animation: none; width: 100%; }
+      }
+    </style>
   </head>
   <body>
+    <div id="nb-boot-loader" role="status" aria-label="Loading Nova Blaze">
+      <div class="nb-boot-title">NOVA BLAZE</div>
+      <div class="nb-boot-track"><span class="nb-boot-bar"></span></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -87,10 +87,10 @@ export function ProfileContestSection({
   return (
     <section
       className={`${styles.section} ${isDesktop ? styles.desktop : ''}`}
-      aria-label="Creative contests"
+      aria-label="Community showcase"
     >
       <SectionHeader
-        title="CREATIVE CONTESTS"
+        title="COMMUNITY SHOWCASE"
         isDesktop={isDesktop}
         showDivider={false}
         viewAllLabel="VIEW ALL >"

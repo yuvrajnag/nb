@@ -1,52 +1,53 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { NavigationProgressBar, RouteLoader } from './components/ui/RouteLoader';
 import { ArenaProvider } from './context/ArenaContext';
 import { HomePage } from './pages/HomePage';
 import type { ArenaService } from './services/arenaService';
+import { routeLoaders, warmPrimaryRoutesOnIdle } from './utils/prefetchRoute';
 
 const TournamentsPage = lazy(() =>
-  import('./pages/TournamentsPage').then((m) => ({ default: m.TournamentsPage })),
+  routeLoaders.tournaments().then((m) => ({ default: m.TournamentsPage })),
 );
 const EventsDirectoryPage = lazy(() =>
-  import('./pages/EventsDirectoryPage').then((m) => ({ default: m.EventsDirectoryPage })),
+  routeLoaders.events().then((m) => ({ default: m.EventsDirectoryPage })),
 );
 const EventDetailPage = lazy(() =>
-  import('./pages/EventDetailPage').then((m) => ({ default: m.EventDetailPage })),
+  routeLoaders.eventDetail().then((m) => ({ default: m.EventDetailPage })),
 );
 const ZenoPage = lazy(() =>
-  import('./pages/ZenoPage').then((m) => ({ default: m.ZenoPage })),
+  routeLoaders.zeno().then((m) => ({ default: m.ZenoPage })),
 );
 const AboutPage = lazy(() =>
-  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+  routeLoaders.about().then((m) => ({ default: m.AboutPage })),
 );
 const LeaderboardPage = lazy(() =>
-  import('./pages/LeaderboardPage').then((m) => ({ default: m.LeaderboardPage })),
+  routeLoaders.leaderboard().then((m) => ({ default: m.LeaderboardPage })),
 );
 const RulesPage = lazy(() =>
-  import('./pages/RulesPage').then((m) => ({ default: m.RulesPage })),
+  routeLoaders.rules().then((m) => ({ default: m.RulesPage })),
 );
 const BracketPage = lazy(() =>
-  import('./pages/BracketPage').then((m) => ({ default: m.BracketPage })),
+  routeLoaders.bracket().then((m) => ({ default: m.BracketPage })),
 );
 const SpinPage = lazy(() =>
-  import('./pages/SpinPage').then((m) => ({ default: m.SpinPage })),
+  routeLoaders.spin().then((m) => ({ default: m.SpinPage })),
 );
 const ContestPage = lazy(() =>
-  import('./pages/ContestPage').then((m) => ({ default: m.ContestPage })),
+  routeLoaders.contest().then((m) => ({ default: m.ContestPage })),
 );
 const WinnersPage = lazy(() =>
-  import('./pages/WinnersPage').then((m) => ({ default: m.WinnersPage })),
+  routeLoaders.winners().then((m) => ({ default: m.WinnersPage })),
 );
 
-function RouteFallback() {
-  return <div style={{ minHeight: '60vh' }} aria-busy="true" />;
-}
-
 export function ArenaRoutes() {
+  useEffect(() => warmPrimaryRoutesOnIdle(), []);
+
   return (
     <AppShell>
-      <Suspense fallback={<RouteFallback />}>
+      <NavigationProgressBar />
+      <Suspense fallback={<RouteLoader />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/tournaments" element={<TournamentsPage />} />

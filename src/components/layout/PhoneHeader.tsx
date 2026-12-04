@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
+import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
 import { BrandHexLogo, PlayersIcon } from '../ui/Icons';
 import { SoundToggle } from '../ui/SoundToggle';
@@ -89,6 +90,8 @@ export function PhoneHeader() {
               key={item.to}
               to={item.to}
               end={item.end}
+              onTouchStart={() => prefetchRoute(item.to)}
+              onFocus={() => prefetchRoute(item.to)}
               className={({ isActive }) =>
                 `${styles.tab} ${isActive ? styles.tabActive : ''}`
               }

@@ -334,7 +334,8 @@ export function createSeedSnapshot(): ArenaSnapshot {
       history: [],
     },
     profileContest: {
-      description: 'Submit your Plato profile screenshot. Both Judge & Community Winners win prizes!',
+      description:
+        'Upload your image entry through the submission form so the community can view and like it — top entries are selected to win prizes!',
       prizeLabel: '750 COINS EACH',
       entries: [
         {

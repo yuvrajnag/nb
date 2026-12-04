@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
+import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
 import { BrandHexLogo, SquareAvatar } from '../ui/Icons';
 import { RoleBadge } from '../ui/RoleBadge';
@@ -32,6 +33,8 @@ export function DesktopHeader() {
             key={item.to}
             to={item.to}
             end={item.end}
+            onMouseEnter={() => prefetchRoute(item.to)}
+            onFocus={() => prefetchRoute(item.to)}
             className={({ isActive }) =>
               `${styles.tab} ${isActive ? styles.tabActive : ''}`
             }

@@ -50,6 +50,44 @@
   object-position: center;
   user-select: none;
   -webkit-user-drag: none;
+  transition: opacity 220ms ease-out;
+}
+
+.imgPending {
+  opacity: 0;
+}
+
+.imgReady {
+  opacity: 1;
+}
+
+.imgShimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(6, 12, 55, 0.9) 25%,
+    rgba(52, 116, 247, 0.22) 50%,
+    rgba(6, 12, 55, 0.9) 75%
+  );
+  background-size: 220% 100%;
+  animation: cardShimmer 1.3s linear infinite;
+}
+
+@keyframes cardShimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imgShimmer {
+    animation: none;
+  }
 }
 
 .placeholderArt {
@@ -311,7 +349,7 @@
 .wideMediaBox {
   position: relative;
   width: 100%;
-  height: 148px;
+  height: 112px;
   overflow: hidden;
   border: 1px solid rgba(52, 116, 247, 0.42);
   background: #010615;
@@ -329,10 +367,30 @@
   object-position: center 34%;
   user-select: none;
   -webkit-user-drag: none;
+  transition: opacity 220ms ease-out;
 }
 
 .desktop .wideCoverImg {
   object-position: center 22%;
+}
+
+.wideCard:not(.desktop) .statusTag {
+  top: 7px;
+  left: 7px;
+  transform: scale(0.84);
+  transform-origin: top left;
+}
+
+.wideCard:not(.desktop) .infoBtn {
+  top: 7px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
+}
+
+.wideCard:not(.desktop) .infoIcon {
+  width: 15px;
+  height: 15px;
 }
 
 .wideScrim {
@@ -342,7 +400,7 @@
     180deg,
     rgba(1, 6, 21, 0.25) 0%,
     rgba(1, 6, 21, 0.14) 38%,
-    rgba(1, 6, 21, 0.84) 100%
+    rgba(1, 6, 21, 0.86) 100%
   );
   pointer-events: none;
   z-index: 1;
@@ -350,14 +408,14 @@
 
 .wideOverlayContent {
   position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
   z-index: 3;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .desktop .wideOverlayContent {
@@ -370,7 +428,7 @@
 .wideLeft {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -381,9 +439,9 @@
 .wideTitle {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 15.5px;
   line-height: 1.1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   color: #f4f6ff;
   text-transform: uppercase;
   text-shadow: 0 2px 12px rgba(1, 5, 17, 0.9);
@@ -396,8 +454,8 @@
 .wideSchedule {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
   color: #c4c9fb;
   text-transform: uppercase;
 }
@@ -411,14 +469,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
+  gap: 1px;
   flex-shrink: 0;
 }
 
 .widePrizeLabel {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 0.14em;
   color: #9ba9d8;
   text-transform: uppercase;
@@ -431,7 +489,7 @@
 .widePrizeValue {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.14em;
   color: #74aef8;

@@ -217,7 +217,7 @@ export function ContestPage() {
   return (
     <div className={`${styles.page} ${isDesktop ? styles.desktop : ''}`}>
       {/* Hero Banner */}
-      <section className={styles.section} aria-label="Creative contests overview">
+      <section className={styles.section} aria-label="Community showcase overview">
         <ChamferBox
           className={styles.bannerCard}
           innerClassName={styles.bannerInner}
@@ -226,11 +226,11 @@ export function ContestPage() {
           <div className={styles.bannerLeft}>
             <span className={styles.tag}>
               <span className={styles.tagDot} aria-hidden="true" />
-              NOVA BLAZE · COMMUNITY SHOWCASE
+              NOVA BLAZE · UPLOAD, LIKE &amp; WIN
             </span>
-            <h1 className={styles.titlePrimary}>CREATIVE CONTESTS</h1>
+            <h1 className={styles.titlePrimary}>COMMUNITY SHOWCASE</h1>
             <p className={styles.subtitle}>
-              PROFILE, BOT DESIGN, PHOTOGRAPHY &amp; ART · DUAL WINNERS: JUDGE PICK + COMMUNITY VOTE ({contest.prizeLabel})
+              UPLOAD YOUR IMAGE VIA THE SUBMISSION FORM · EVERYONE CAN VIEW &amp; LIKE · TOP ENTRIES WIN PRIZES ({contest.prizeLabel})
             </p>
           </div>
 

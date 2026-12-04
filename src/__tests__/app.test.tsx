@@ -435,11 +435,11 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     });
   });
 
-  it('opens Creative Contests with Dual Winners, username search, swipe mode, and enforces one vote', async () => {
+  it('opens Community Showcase with Dual Winners, username search, swipe mode, and enforces one vote', async () => {
     const user = userEvent.setup();
     renderArena('/contest', true);
 
-    expect(await screen.findByText('CREATIVE CONTESTS')).toBeInTheDocument();
+    expect(await screen.findByText('COMMUNITY SHOWCASE')).toBeInTheDocument();
     expect(screen.queryByText('CARD ACCENT COLOUR')).not.toBeInTheDocument();
     expect(screen.getByText(/COMMUNITY WINNER/i)).toBeInTheDocument();
     expect(screen.getByText(/JUDGE WINNER · STAFF SELECTION/i)).toBeInTheDocument();

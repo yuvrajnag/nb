@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ArenaEvent } from '../../types/arena';
+import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
 import { InfoIcon, NovaBlazeCrest } from '../ui/Icons';
 import { StatusTag } from '../ui/StatusTag';
@@ -30,6 +32,9 @@ function CardInfoButton({ to, title }: { to: string; title: string }) {
       className={styles.infoBtn}
       aria-label={`Event info for ${title}`}
       title="View event details"
+      onMouseEnter={() => prefetchRoute(to)}
+      onTouchStart={() => prefetchRoute(to)}
+      onFocus={() => prefetchRoute(to)}
     >
       <svg
         className={styles.infoFrame}
@@ -55,6 +60,7 @@ export function EventCard({
   priority = false,
 }: EventCardProps) {
   const isWide = variant === 'wide';
+  const [imgLoaded, setImgLoaded] = useState(false);
   const smallImg = event.image ? getSmallEventImage(event.image) : undefined;
   const imgSrcSet =
     event.image && smallImg && smallImg !== event.image
@@ -71,18 +77,28 @@ export function EventCard({
       >
         <div className={styles.wideMediaBox}>
           {event.image ? (
-            <img
-              src={event.image}
-              srcSet={imgSrcSet}
-              sizes="(max-width: 899px) 94vw, 1320px"
-              width={1280}
-              height={720}
-              alt={event.title}
-              loading={priority ? 'eager' : 'lazy'}
-              decoding="async"
-              draggable={false}
-              className={styles.wideCoverImg}
-            />
+            <>
+              {!imgLoaded && <div className={styles.imgShimmer} aria-hidden="true" />}
+              <img
+                ref={(el) => {
+                  if (el?.complete && el.naturalWidth > 0 && !imgLoaded) {
+                    setImgLoaded(true);
+                  }
+                }}
+                src={event.image}
+                srcSet={imgSrcSet}
+                sizes="(max-width: 899px) 94vw, 1320px"
+                width={1280}
+                height={720}
+                alt={event.title}
+                loading={priority ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable={false}
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgLoaded(true)}
+                className={`${styles.wideCoverImg} ${imgLoaded ? styles.imgReady : styles.imgPending}`}
+              />
+            </>
           ) : (
             <div className={styles.placeholderArt} aria-hidden="true">
               <NovaBlazeCrest variant="etched" className={styles.placeholderCrest} />
@@ -127,22 +143,32 @@ export function EventCard({
     >
       <div className={styles.mediaBox}>
         {event.image ? (
-          <img
-            src={smallImg ?? event.image}
-            srcSet={imgSrcSet}
-            sizes={
-              compact
-                ? '(max-width: 899px) 47vw, 31vw'
-                : '(max-width: 899px) 92vw, 31vw'
-            }
-            width={640}
-            height={360}
-            alt={event.title}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            draggable={false}
-            className={styles.coverImg}
-          />
+          <>
+            {!imgLoaded && <div className={styles.imgShimmer} aria-hidden="true" />}
+            <img
+              ref={(el) => {
+                if (el?.complete && el.naturalWidth > 0 && !imgLoaded) {
+                  setImgLoaded(true);
+                }
+              }}
+              src={smallImg ?? event.image}
+              srcSet={imgSrcSet}
+              sizes={
+                compact
+                  ? '(max-width: 899px) 47vw, 31vw'
+                  : '(max-width: 899px) 92vw, 31vw'
+              }
+              width={640}
+              height={360}
+              alt={event.title}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
+              draggable={false}
+              onLoad={() => setImgLoaded(true)}
+              onError={() => setImgLoaded(true)}
+              className={`${styles.coverImg} ${imgLoaded ? styles.imgReady : styles.imgPending}`}
+            />
+          </>
         ) : (
           <div className={styles.placeholderArt} aria-hidden="true">
             <NovaBlazeCrest
