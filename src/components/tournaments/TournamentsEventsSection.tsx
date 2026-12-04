@@ -1,14 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
-import type { EventStatus } from '../../types/arena';
-import { ChamferBox } from '../ui/ChamferBox';
+import { EventCard } from '../events/EventCard';
 import { ChamferButton } from '../ui/ChamferButton';
-import { EventEmblem } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
-import { StatusTag } from '../ui/StatusTag';
 import styles from './TournamentsEventsSection.module.css';
 
-type EventFilter = 'ALL' | EventStatus;
+type EventFilter = 'ALL' | 'LIVE' | 'UPCOMING' | 'OVER';
 
 const FILTERS: EventFilter[] = ['ALL', 'LIVE', 'UPCOMING', 'OVER'];
 
@@ -20,36 +18,18 @@ export function TournamentsEventsSection({
   isDesktop,
 }: TournamentsEventsSectionProps) {
   const { data } = useArena();
+  const navigate = useNavigate();
   const [filter, setFilter] = useState<EventFilter>('ALL');
 
-  const visibleEvents =
+  const visibleEvents = (
     filter === 'ALL'
       ? data.events
-      : data.events.filter((ev) => ev.status === filter);
-
-  const filterControls = (
-    <div
-      className={isDesktop ? styles.desktopChips : styles.phoneChips}
-      role="tablist"
-      aria-label="Filter events by status"
-    >
-      {FILTERS.map((f) => {
-        const active = filter === f;
-        return (
-          <ChamferButton
-            key={f}
-            role="tab"
-            aria-selected={active}
-            variant={active ? 'chipActive' : 'chip'}
-            className={styles.chipBtn}
-            onClick={() => setFilter(f)}
-          >
-            {f}
-          </ChamferButton>
-        );
-      })}
-    </div>
-  );
+      : filter === 'UPCOMING'
+        ? data.events.filter(
+            (ev) => ev.status === 'UPCOMING' || ev.status === 'COMING SOON',
+          )
+        : data.events.filter((ev) => ev.status === filter)
+  ).slice(0, 3);
 
   return (
     <section
@@ -59,83 +39,37 @@ export function TournamentsEventsSection({
       <SectionHeader
         title="EVENTS"
         isDesktop={isDesktop}
-        rightSlot={isDesktop ? filterControls : undefined}
+        viewAllLabel="VIEW ALL >"
+        onViewAll={() => navigate('/events')}
       />
 
-      {!isDesktop && filterControls}
+      <div
+        className={isDesktop ? styles.desktopChips : styles.phoneChips}
+        role="tablist"
+        aria-label="Filter events by status"
+      >
+        {FILTERS.map((f) => {
+          const active = filter === f;
+          return (
+            <ChamferButton
+              key={f}
+              role="tab"
+              aria-selected={active}
+              variant={active ? 'chipActive' : 'chip'}
+              className={styles.chipBtn}
+              onClick={() => setFilter(f)}
+            >
+              {f}
+            </ChamferButton>
+          );
+        })}
+      </div>
 
-      {isDesktop ? (
-        <div className={styles.desktopGrid}>
-          {visibleEvents.map((ev) => {
-            const isOver = ev.status === 'OVER';
-
-            return (
-              <ChamferBox
-                key={ev.id}
-                as="article"
-                className={styles.desktopCard}
-                innerClassName={styles.desktopInner}
-              >
-                <div className={styles.desktopArt}>
-                  <StatusTag
-                    status={ev.status}
-                    isDesktop
-                    className={styles.desktopArtTag}
-                  />
-                  <EventEmblem
-                    type={ev.emblem}
-                    muted={isOver}
-                    className={styles.desktopEmblem}
-                  />
-                </div>
-
-                <div className={styles.desktopBody}>
-                  <h3
-                    className={`${styles.eventTitle} ${isOver ? styles.titleMuted : ''}`}
-                  >
-                    {ev.title}
-                  </h3>
-                  <p className={styles.schedule}>{ev.schedule}</p>
-                </div>
-              </ChamferBox>
-            );
-          })}
-        </div>
-      ) : (
-        <div className={styles.phoneList}>
-          {visibleEvents.map((ev) => {
-            const isOver = ev.status === 'OVER';
-
-            return (
-              <ChamferBox
-                key={ev.id}
-                as="article"
-                className={styles.phoneCard}
-                innerClassName={styles.phoneInner}
-              >
-                <div className={styles.phoneTopRow}>
-                  <div className={styles.phoneArt}>
-                    <EventEmblem
-                      type={ev.emblem}
-                      muted={isOver}
-                      className={styles.phoneEmblem}
-                    />
-                  </div>
-
-                  <div className={styles.phoneMeta}>
-                    <h3 className={`${styles.eventTitle} ${isOver ? styles.titleMuted : ''}`}>
-                      {ev.title}
-                    </h3>
-                    <p className={styles.schedule}>{ev.schedule}</p>
-                  </div>
-
-                  <StatusTag status={ev.status} isDesktop={false} />
-                </div>
-              </ChamferBox>
-            );
-          })}
-        </div>
-      )}
+      <div className={isDesktop ? styles.desktopGrid : styles.phoneList}>
+        {visibleEvents.map((ev) => (
+          <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
+        ))}
+      </div>
     </section>
   );
 }

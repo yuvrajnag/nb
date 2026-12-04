@@ -41,18 +41,34 @@ export function AboutSection({ isDesktop }: AboutSectionProps) {
               >
                 {about.ctaLabel}
               </ChamferButton>
+              <ChamferButton
+                variant="outline"
+                className={styles.rulesBtn}
+                to="/rules"
+              >
+                RULES
+              </ChamferButton>
             </div>
           )}
         </div>
 
         {isDesktop ? (
-          <ChamferButton
-            variant="primary"
-            className={styles.ctaBtn}
-            to="/about"
-          >
-            {about.ctaLabel}
-          </ChamferButton>
+          <div className={styles.desktopActions}>
+            <ChamferButton
+              variant="primary"
+              className={styles.ctaBtn}
+              to="/about"
+            >
+              {about.ctaLabel}
+            </ChamferButton>
+            <ChamferButton
+              variant="outline"
+              className={styles.rulesBtn}
+              to="/rules"
+            >
+              RULES
+            </ChamferButton>
+          </div>
         ) : (
           <AboutHexBadge doubleRing className={styles.phoneBadge} />
         )}

@@ -1,5 +1,10 @@
 import { useId } from 'react';
-import type { EventEmblemType, FrameStyleId, QuickLinkIconType } from '../../types/arena';
+import type {
+  EventCategory,
+  EventEmblemType,
+  FrameStyleId,
+  QuickLinkIconType,
+} from '../../types/arena';
 
 interface IconSizeProps {
   className?: string;
@@ -693,6 +698,106 @@ export function QuickLinkLogo({
             stroke="#3474F7"
             strokeWidth="1.8"
           />
+        </svg>
+      );
+  }
+}
+
+/** Crisp inline category badge icons overlaid at bottom-right of Event Cards */
+export function EventCategoryIcon({
+  category,
+  className,
+}: {
+  category: EventCategory;
+  className?: string;
+}) {
+  switch (category) {
+    case 'bday':
+      // Precision birthday cake with lit candle
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M12 2.5C13.3 4.2 13.6 5.5 12 6.8C10.4 5.5 10.7 4.2 12 2.5Z"
+            fill="#F4F6FF"
+          />
+          <path d="M12 7V10" stroke="#74AEF8" strokeWidth="2" strokeLinecap="square" />
+          <rect
+            x="4"
+            y="10"
+            width="16"
+            height="10.5"
+            stroke="#74AEF8"
+            strokeWidth="1.9"
+          />
+          <path
+            d="M4 14.2C6 15.6 8 15.6 10 14.2C11.3 13.3 12.7 13.3 14 14.2C16 15.6 18 15.6 20 14.2"
+            stroke="#C4C9FB"
+            strokeWidth="1.7"
+          />
+          <path d="M2.5 20.5H21.5" stroke="#3474F7" strokeWidth="2" strokeLinecap="square" />
+        </svg>
+      );
+    case 'themed':
+      // Celestial star-crest emblem for Themed Tours
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M12 2.5L14.8 8.8L21.5 12L14.8 15.2L12 21.5L9.2 15.2L2.5 12L9.2 8.8L12 2.5Z"
+            stroke="#C4C9FB"
+            strokeWidth="1.8"
+            strokeLinejoin="miter"
+          />
+          <path
+            d="M12 7.5L13.5 10.5L16.5 12L13.5 13.5L12 16.5L10.5 13.5L7.5 12L10.5 10.5L12 7.5Z"
+            fill="#74AEF8"
+          />
+        </svg>
+      );
+    case 'giveaway':
+      // Precision gift box with ribbon bow for Giveaways
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="9" width="17" height="4" stroke="#74AEF8" strokeWidth="1.8" />
+          <rect x="5" y="13" width="14" height="7.5" stroke="#3474F7" strokeWidth="1.8" />
+          <path d="M12 9V20.5" stroke="#C4C9FB" strokeWidth="1.8" />
+          <path
+            d="M12 9C9 9 6.5 7.8 6.8 5.8C7.1 4.1 9.5 4.2 12 9ZM12 9C15 9 17.5 7.8 17.2 5.8C16.9 4.1 14.5 4.2 12 9Z"
+            stroke="#F4F6FF"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'contest':
+      // Creative showcase frame + spark star for Contests
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M4 4H17L20 7V20H7L4 17V4Z"
+            stroke="#74AEF8"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M12 7.2L13.4 10.6L16.8 12L13.4 13.4L12 16.8L10.6 13.4L7.2 12L10.6 10.6L12 7.2Z"
+            fill="#C4C9FB"
+          />
+        </svg>
+      );
+    case 'tournament':
+      // Championship trophy cup for Tournaments
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M7 4H17V10.2C17 13.1 14.8 15.2 12 15.2C9.2 15.2 7 13.1 7 10.2V4Z"
+            stroke="#74AEF8"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M7 6.2H4.2V8.8C4.2 10.5 5.3 11.7 7 11.9M17 6.2H19.8V8.8C19.8 10.5 18.7 11.7 17 11.9"
+            stroke="#3474F7"
+            strokeWidth="1.8"
+          />
+          <path d="M12 15.2V19.5M8.2 20H15.8" stroke="#C4C9FB" strokeWidth="1.9" strokeLinecap="square" />
         </svg>
       );
   }

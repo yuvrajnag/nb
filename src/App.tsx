@@ -4,6 +4,7 @@ import { ArenaProvider } from './context/ArenaContext';
 import { AboutPage } from './pages/AboutPage';
 import { BracketPage } from './pages/BracketPage';
 import { ContestPage } from './pages/ContestPage';
+import { EventsDirectoryPage } from './pages/EventsDirectoryPage';
 import { HomePage } from './pages/HomePage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
 import { RulesPage } from './pages/RulesPage';
@@ -19,6 +20,7 @@ export function ArenaRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/tournaments" element={<TournamentsPage />} />
+        <Route path="/events" element={<EventsDirectoryPage />} />
         <Route path="/zeno" element={<ZenoPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/leaderboard" element={<LeaderboardPage />} />

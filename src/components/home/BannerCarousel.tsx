@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChevronLeftIcon, ChevronRightIcon } from '../ui/Icons';
-import { StatusTag } from '../ui/StatusTag';
 import styles from './BannerCarousel.module.css';
 
 interface BannerCarouselProps {
@@ -16,7 +15,6 @@ interface HomeImageBanner {
   mobileSrc: string;
   width: number;
   height: number;
-  statusTag?: 'OVER';
 }
 
 const HOME_BANNERS: HomeImageBanner[] = [
@@ -37,13 +35,12 @@ const HOME_BANNERS: HomeImageBanner[] = [
     height: 377,
   },
   {
-    id: 'banner-dice',
-    label: 'Happy Birthday Dice — 1 Million Coins (Over)',
-    desktopSrc: '/banners/banner-dice.webp',
-    mobileSrc: '/banners/banner-dice-sm.webp',
+    id: 'banner-events',
+    label: 'Nova Blaze Community — Play. Win. Rise Together. Tournaments, Giveaways & Contests',
+    desktopSrc: '/banners/banner-events.webp',
+    mobileSrc: '/banners/banner-events-sm.webp',
     width: 1024,
-    height: 384,
-    statusTag: 'OVER',
+    height: 352,
   },
 ];
 
@@ -225,14 +222,6 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
                       draggable={false}
                       className={styles.bannerImg}
                     />
-
-                    {slide.statusTag && (
-                      <StatusTag
-                        status={slide.statusTag}
-                        isDesktop={isDesktop}
-                        className={styles.overBadge}
-                      />
-                    )}
                   </ChamferBox>
                 </div>
               );

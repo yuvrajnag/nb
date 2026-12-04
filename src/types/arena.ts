@@ -27,7 +27,14 @@ export interface UserProfile {
   isPlaceholder: true;
 }
 
-export type EventStatus = 'LIVE' | 'UPCOMING' | 'OVER';
+export type EventStatus = 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER';
+
+export type EventCategory =
+  | 'bday'
+  | 'tournament'
+  | 'themed'
+  | 'giveaway'
+  | 'contest';
 
 export type EventEmblemType = 'crosshair' | 'diamonds' | 'combo' | 'bolt';
 
@@ -57,7 +64,10 @@ export interface ArenaEvent {
   id: string;
   title: string;
   schedule: string;
+  prizePool: string;
+  category: EventCategory;
   status: EventStatus;
+  image?: string;
   slotsLeft: number | null;
   slotsTotal: number;
   slotsFilledRatio: number;

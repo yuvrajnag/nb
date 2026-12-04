@@ -13,7 +13,9 @@ export function StatusTag({ status, isDesktop, className = '' }: StatusTagProps)
       ? styles.live
       : status === 'UPCOMING'
         ? styles.upcoming
-        : styles.over;
+        : status === 'COMING SOON'
+          ? styles.comingSoon
+          : styles.over;
 
   return (
     <span

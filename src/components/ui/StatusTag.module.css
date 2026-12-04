@@ -71,6 +71,15 @@
   background: var(--card-upcoming);
 }
 
+.comingSoon {
+  background: #6f77f0;
+  color: #c4c9fb;
+}
+
+.comingSoon .inner {
+  background: #09124d;
+}
+
 .over {
   background: var(--muted);
   color: var(--muted);

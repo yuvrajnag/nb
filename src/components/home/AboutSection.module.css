@@ -101,11 +101,22 @@
 
 .phoneCtaWrap {
   margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
 }
 
-.ctaBtn {
+.desktopActions {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--d));
+  flex-shrink: 0;
+}
+
+.ctaBtn,
+.rulesBtn {
   --btn-ch: 11px;
-  --btn-px: 24px;
+  --btn-px: 20px;
   --btn-py: 12px;
   width: 100%;
   min-width: 0;
@@ -115,10 +126,21 @@
 
 .desktop .ctaBtn {
   --btn-ch: calc(16 * var(--d));
-  --btn-px: calc(42 * var(--d));
+  --btn-px: calc(36 * var(--d));
   --btn-py: calc(16 * var(--d));
   width: auto;
-  min-width: calc(270 * var(--d));
+  min-width: calc(236 * var(--d));
+  height: calc(66 * var(--d));
+  font-size: calc(22 * var(--d));
+  flex-shrink: 0;
+}
+
+.desktop .rulesBtn {
+  --btn-ch: calc(16 * var(--d));
+  --btn-px: calc(28 * var(--d));
+  --btn-py: calc(16 * var(--d));
+  width: auto;
+  min-width: calc(168 * var(--d));
   height: calc(66 * var(--d));
   font-size: calc(22 * var(--d));
   flex-shrink: 0;

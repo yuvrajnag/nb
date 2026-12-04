@@ -73,7 +73,7 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.getByText('COMMUNITY FORMS')).toBeInTheDocument();
 
     await user.click(within(nav).getByRole('link', { name: 'EVENTS' }));
-    expect(screen.getByText('CURRENT TOURNAMENT')).toBeInTheDocument();
+    expect(screen.getByText('NOVA BLAZE ARENA')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Sponsors' })).not.toBeInTheDocument();
 
     await user.click(within(nav).getByRole('link', { name: 'ZENO' }));
@@ -280,23 +280,34 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     ).toHaveAttribute('aria-selected', 'true');
   });
 
-  it('filters tournament events by ALL, LIVE, UPCOMING, and OVER', async () => {
+  it('filters tournament events by ALL, LIVE, UPCOMING, and OVER and opens full categorized /events page', async () => {
     const user = userEvent.setup();
     renderArena('/tournaments', true);
 
     await user.click(screen.getByRole('tab', { name: 'LIVE' }));
     expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
     expect(screen.queryByText('DUO CLASH')).not.toBeInTheDocument();
-    expect(screen.queryByText('SQUAD SIEGE')).not.toBeInTheDocument();
+    expect(screen.queryByText("DICE'S BDAY BASH")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: 'OVER' }));
+    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
     expect(screen.getByText('SQUAD SIEGE')).toBeInTheDocument();
     expect(screen.queryByText('SOLO RUSH')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('tab', { name: 'ALL' }));
     expect(screen.getByText('SOLO RUSH')).toBeInTheDocument();
     expect(screen.getByText('DUO CLASH')).toBeInTheDocument();
-    expect(screen.getByText('SQUAD SIEGE')).toBeInTheDocument();
+    expect(screen.getByText("DICE'S BDAY BASH")).toBeInTheDocument();
+
+    // Open full All Events page via VIEW ALL >
+    const eventsRegion = screen.getByRole('region', { name: 'Events' });
+    await user.click(within(eventsRegion).getByRole('button', { name: 'VIEW ALL >' }));
+    expect(screen.getByText('ALL EVENTS')).toBeInTheDocument();
+    expect(screen.getByText('BIRTHDAY EVENTS')).toBeInTheDocument();
+    expect(screen.getByText('TOURNAMENTS')).toBeInTheDocument();
+    expect(screen.getByText('THEMED TOURS')).toBeInTheDocument();
+    expect(screen.getByText('GIVEAWAYS')).toBeInTheDocument();
+    expect(screen.getByText('CONTESTS')).toBeInTheDocument();
   });
 
   it('renders futuristic Member Wallet without ticket controls and displays live balances', () => {

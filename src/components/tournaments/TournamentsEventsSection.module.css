@@ -11,13 +11,14 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: calc(11 * var(--p));
-  margin-bottom: calc(22 * var(--p));
+  margin-bottom: 18px;
 }
 
 .desktopChips {
   display: flex;
   align-items: center;
-  gap: calc(10 * var(--d));
+  gap: calc(12 * var(--d));
+  margin-bottom: calc(24 * var(--d));
 }
 
 .chipBtn {
@@ -37,132 +38,14 @@
   font-size: calc(18 * var(--d));
 }
 
-/* Phone uncluttered 2-row cards */
 .phoneList {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.phoneCard {
-  --ch: 14px;
-  --ch-bw: 1.5px;
-  --ch-border: var(--line);
-  --ch-fill: var(--card);
-}
-
-.phoneInner {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 14px 10px 10px;
-}
-
-.phoneTopRow {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-.phoneArt {
-  width: 74px;
-  height: 74px;
-  background: var(--card-art);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.phoneEmblem {
-  width: 54px;
-  height: 46px;
-}
-
-.phoneMeta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-}
-
-/* Desktop 3-column grid */
 .desktopGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: calc(25 * var(--d));
-}
-
-.desktopCard {
-  --ch: calc(26 * var(--d));
-  --ch-bw: 1.5px;
-  --ch-border: var(--line);
-  --ch-fill: var(--card);
-}
-
-.desktopInner {
-  display: flex;
-  flex-direction: column;
-  padding: calc(10 * var(--d));
-}
-
-.desktopArt {
-  position: relative;
-  height: calc(272 * var(--d));
-  background: var(--card-art);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.desktopArtTag {
-  position: absolute;
-  top: calc(14 * var(--d));
-  left: calc(14 * var(--d));
-  z-index: 2;
-}
-
-.desktopEmblem {
-  width: calc(226 * var(--d));
-  height: calc(186 * var(--d));
-}
-
-.desktopBody {
-  padding: calc(18 * var(--d)) calc(14 * var(--d)) calc(14 * var(--d));
-  display: flex;
-  flex-direction: column;
-}
-
-.eventTitle {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(22 * var(--p));
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  color: var(--text);
-  text-transform: uppercase;
-}
-
-.desktop .eventTitle {
-  font-size: calc(25 * var(--d));
-}
-
-.titleMuted {
-  color: var(--muted);
-}
-
-.schedule {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: calc(16.5 * var(--p));
-  letter-spacing: calc(1.8 * var(--p));
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.desktop .schedule {
-  font-size: calc(17 * var(--d));
-  letter-spacing: calc(2 * var(--d));
-  margin-top: calc(6 * var(--d));
 }
