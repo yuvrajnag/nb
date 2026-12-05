@@ -139,11 +139,11 @@ button:disabled {
   will-change: transform;
 }
 
-/* Sleek minimal route entry */
+/* Sleek minimal route entry (no blank flash) */
 @keyframes pageStageEnter {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
+    opacity: 0.86;
+    transform: translate3d(0, 5px, 0);
   }
   100% {
     opacity: 1;
@@ -152,7 +152,7 @@ button:disabled {
 }
 
 .page-stage-enter {
-  animation: pageStageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: pageStageEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Pure GPU transform-only scroll settle for below-the-fold sections (NO opacity fades) */

@@ -31,66 +31,66 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 18px;
+        gap: 16px;
         background: #010615;
         color: #f4f6ff;
         font-family: system-ui, -apple-system, sans-serif;
-        transition:
-          opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
-          transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
       }
       #nb-boot-loader.nb-boot-hide {
         opacity: 0;
-        transform: scale(0.985);
         pointer-events: none;
       }
-      .nb-boot-mark {
-        width: 34px;
-        height: 34px;
-        opacity: 0.92;
-        animation: nbBootBreathe 1.8s ease-in-out infinite;
+      .nb-boot-crest {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        animation: nbBootEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .nb-boot-title {
         font-weight: 700;
         font-size: 11px;
-        letter-spacing: 0.34em;
-        color: #c4c9fb;
-        margin-right: -0.34em;
+        letter-spacing: 0.32em;
+        color: #9ba5d8;
+        margin-right: -0.32em;
+        animation: nbBootEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
       }
       .nb-boot-track {
-        width: min(160px, 52vw);
+        width: min(156px, 50vw);
         height: 2px;
         background: rgba(52, 116, 247, 0.16);
         overflow: hidden;
         position: relative;
       }
       .nb-boot-bar {
-        position: absolute;
-        inset: 0;
-        width: 42%;
-        background: linear-gradient(90deg, transparent 0%, #3474f7 45%, #74aef8 85%, transparent 100%);
-        animation: nbBootSlide 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #2144d2, #3474f7, #74aef8);
+        transform-origin: left center;
+        animation: nbBootFill 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       }
-      @keyframes nbBootSlide {
-        0% { transform: translateX(-120%); }
-        100% { transform: translateX(260%); }
+      #nb-boot-loader.nb-boot-hide .nb-boot-bar {
+        transform: scaleX(1);
+        transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
       }
-      @keyframes nbBootBreathe {
-        0%, 100% { opacity: 0.72; }
-        50% { opacity: 1; }
+      @keyframes nbBootEnter {
+        from { opacity: 0; transform: translate3d(0, 6px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      @keyframes nbBootFill {
+        0% { transform: scaleX(0.06); }
+        100% { transform: scaleX(0.88); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .nb-boot-bar { animation: none; width: 100%; background: #3474f7; }
-        .nb-boot-mark { animation: none; opacity: 1; }
+        .nb-boot-bar { animation: none; transform: scaleX(1); }
+        .nb-boot-crest, .nb-boot-title { animation: none; }
       }
     </style>
   </head>
   <body>
     <div id="nb-boot-loader" role="status" aria-label="Loading Nova Blaze">
-      <svg class="nb-boot-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 4L40 24L60 32L40 40L32 60L24 40L4 32L24 24L32 4Z" stroke="#74AEF8" stroke-width="2.5" fill="rgba(52,116,247,0.14)" />
-        <path d="M32 16L36 28L48 32L36 36L32 48L28 36L16 32L28 28L32 16Z" fill="#F4F6FF" />
-      </svg>
+      <img class="nb-boot-crest" src="/favicon.svg" alt="" width="48" height="48" />
       <div class="nb-boot-title">NOVA BLAZE</div>
       <div class="nb-boot-track"><span class="nb-boot-bar"></span></div>
     </div>

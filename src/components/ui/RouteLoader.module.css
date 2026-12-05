@@ -6,9 +6,9 @@
   height: 2px;
   z-index: 9999;
   pointer-events: none;
-  background: rgba(52, 116, 247, 0.12);
+  background: rgba(52, 116, 247, 0.1);
   overflow: hidden;
-  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .topBarDone {
@@ -21,15 +21,16 @@
   width: 100%;
   background: linear-gradient(90deg, #2144d2 0%, #3474f7 55%, #74aef8 100%);
   transform-origin: left center;
-  animation: nbBarSweep 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: nbBarSweep 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .topBarIndeterminate {
   display: block;
   height: 100%;
-  width: 40%;
-  background: linear-gradient(90deg, transparent 0%, #3474f7 45%, #74aef8 80%, transparent 100%);
-  animation: nbIndeterminate 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  width: 100%;
+  background: linear-gradient(90deg, #2144d2 0%, #3474f7 55%, #74aef8 100%);
+  transform-origin: left center;
+  animation: nbRouteFill 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .screen {
@@ -44,14 +45,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  animation: nbLoaderFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  gap: 16px;
+  animation: nbLoaderFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
 .crest {
-  width: 38px;
-  height: 38px;
-  animation: nbCrestBreathe 1.8s ease-in-out infinite;
+  width: 42px;
+  height: 42px;
 }
 
 .barTrack {
@@ -63,11 +63,12 @@
 }
 
 .barPulse {
-  position: absolute;
-  inset: 0;
-  width: 42%;
-  background: linear-gradient(90deg, transparent 0%, #3474f7 45%, #74aef8 85%, transparent 100%);
-  animation: nbIndeterminate 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #2144d2 0%, #3474f7 55%, #74aef8 100%);
+  transform-origin: left center;
+  animation: nbRouteFill 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes nbLoaderFadeIn {
@@ -83,32 +84,19 @@
 
 @keyframes nbBarSweep {
   0% {
-    transform: scaleX(0.08);
-  }
-  70% {
-    transform: scaleX(0.86);
+    transform: scaleX(0.12);
   }
   100% {
     transform: scaleX(1);
   }
 }
 
-@keyframes nbIndeterminate {
+@keyframes nbRouteFill {
   0% {
-    transform: translateX(-120%);
+    transform: scaleX(0.08);
   }
   100% {
-    transform: translateX(260%);
-  }
-}
-
-@keyframes nbCrestBreathe {
-  0%,
-  100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 1;
+    transform: scaleX(0.9);
   }
 }
 
@@ -116,13 +104,11 @@
   .topBarFill,
   .topBarIndeterminate,
   .barPulse,
-  .crest,
   .loaderMinimal {
     animation: none;
   }
   .topBarIndeterminate,
   .barPulse {
-    width: 100%;
-    background: #3474f7;
+    transform: scaleX(1);
   }
 }
