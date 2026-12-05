@@ -29,8 +29,9 @@ export function AboutSection({ isDesktop }: AboutSectionProps) {
 
         <div className={styles.copy}>
           <h3 className={styles.headline}>{about.headline}</h3>
-          <p className={styles.lineOne}>{about.lineOne}</p>
-          <p className={styles.lineTwo}>{about.lineTwo}</p>
+          <p className={styles.subtext}>
+            {about.lineOne} {about.lineTwo}
+          </p>
 
           {!isDesktop && (
             <div className={styles.phoneCtaWrap}>

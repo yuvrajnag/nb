@@ -58,45 +58,37 @@
 
 .headline {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: 800;
+  font-size: 17.5px;
   line-height: 1.25;
   letter-spacing: 0.05em;
-  color: var(--green);
+  color: var(--text);
   text-transform: uppercase;
+  padding-left: 11px;
+  border-left: 3px solid var(--green);
 }
 
 .desktop .headline {
   font-size: calc(34 * var(--d));
   letter-spacing: calc(2 * var(--d));
+  color: var(--green);
+  padding-left: 0;
+  border-left: none;
 }
 
-.lineOne {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: var(--text);
-  margin-top: 12px;
-}
-
-.desktop .lineOne {
-  font-size: calc(29 * var(--d));
-  margin-top: calc(12 * var(--d));
-}
-
-.lineTwo {
+.subtext {
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
-.desktop .lineTwo {
-  font-size: calc(29 * var(--d));
-  margin-top: calc(6 * var(--d));
+.desktop .subtext {
+  font-size: calc(27 * var(--d));
+  line-height: 1.5;
+  margin-top: calc(12 * var(--d));
 }
 
 .phoneCtaWrap {
