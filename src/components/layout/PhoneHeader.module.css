@@ -21,7 +21,7 @@
   z-index: 2;
   height: 100%;
   margin: 0 calc(20 * var(--p));
-  padding: calc(80 * var(--p)) calc(14 * var(--p)) calc(14 * var(--p)) calc(20 * var(--p));
+  padding: calc(72 * var(--p)) calc(20 * var(--p)) calc(14 * var(--p));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -37,13 +37,13 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: calc(13 * var(--p));
+  gap: calc(14 * var(--p));
   min-width: 0;
 }
 
 .logoIcon {
-  width: calc(74 * var(--p));
-  height: calc(74 * var(--p));
+  width: calc(76 * var(--p));
+  height: calc(76 * var(--p));
   flex-shrink: 0;
   filter: drop-shadow(0 0 calc(6 * var(--p)) rgba(52, 116, 247, 0.42));
 }
@@ -51,13 +51,13 @@
 .brandText {
   display: flex;
   flex-direction: column;
-  gap: calc(4 * var(--p));
+  gap: calc(5 * var(--p));
 }
 
 .brandName {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(33 * var(--p));
+  font-size: calc(35 * var(--p));
   line-height: 1;
   color: var(--text);
   white-space: nowrap;
@@ -66,9 +66,9 @@
 .brandSub {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(15 * var(--p));
+  font-size: calc(16.5 * var(--p));
   line-height: 1;
-  letter-spacing: calc(3.1 * var(--p));
+  letter-spacing: calc(3.4 * var(--p));
   color: var(--green);
   white-space: nowrap;
 }
@@ -78,11 +78,10 @@
   align-items: center;
   gap: calc(10 * var(--p));
   flex-shrink: 0;
-  margin-right: calc(-4 * var(--p));
 }
 
 .playersPill {
-  --ch: calc(15 * var(--p));
+  --ch: calc(16 * var(--p));
   --ch-bw: 1.5px;
   --ch-border: var(--line);
   --ch-fill: var(--card-pill);
@@ -92,13 +91,13 @@
 .playersInner {
   display: flex;
   align-items: center;
-  gap: calc(13 * var(--p));
-  padding: calc(9 * var(--p)) calc(16 * var(--p));
+  gap: calc(14 * var(--p));
+  padding: calc(10 * var(--p)) calc(18 * var(--p));
 }
 
 .playersIcon {
-  width: calc(37 * var(--p));
-  height: calc(39 * var(--p));
+  width: calc(40 * var(--p));
+  height: calc(42 * var(--p));
   flex-shrink: 0;
 }
 
@@ -106,13 +105,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: calc(2 * var(--p));
+  gap: calc(3 * var(--p));
 }
 
 .playersCount {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(29 * var(--p));
+  font-size: calc(31 * var(--p));
   line-height: 1;
   color: var(--text);
 }
@@ -120,9 +119,9 @@
 .playersLabel {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(15 * var(--p));
+  font-size: calc(16 * var(--p));
   line-height: 1;
-  letter-spacing: calc(1.1 * var(--p));
+  letter-spacing: calc(1.2 * var(--p));
   color: var(--muted);
   white-space: nowrap;
 }
