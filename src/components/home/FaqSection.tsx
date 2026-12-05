@@ -53,16 +53,19 @@ export function FaqSection({ isDesktop }: FaqSectionProps) {
                 />
               </button>
 
-              {isOpen && (
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className={styles.answerWrap}
-                >
-                  <p className={styles.answer}>{item.answer}</p>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                aria-hidden={!isOpen}
+                className={`${styles.answerCollapse} ${isOpen ? styles.answerCollapseOpen : ''}`}
+              >
+                <div className={styles.answerInner}>
+                  <div className={styles.answerWrap}>
+                    <p className={styles.answer}>{item.answer}</p>
+                  </div>
                 </div>
-              )}
+              </div>
             </ChamferBox>
           );
         })}

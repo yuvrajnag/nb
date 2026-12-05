@@ -139,19 +139,20 @@ button:disabled {
   will-change: transform;
 }
 
-/* Pure GPU transform-only route entry (NO opacity fades) */
+/* Sleek minimal route entry */
 @keyframes pageStageEnter {
   0% {
-    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
   100% {
+    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
 .page-stage-enter {
-  animation: pageStageEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  will-change: transform;
+  animation: pageStageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Pure GPU transform-only scroll settle for below-the-fold sections (NO opacity fades) */

@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ChamferBox } from './ChamferBox';
 import { NovaBlazeCrest } from './Icons';
 import styles from './RouteLoader.module.css';
 
 /**
- * Slim electric-blue top progress bar that sweeps across the viewport on route changes.
+ * Slim hairline progress bar at the top of the viewport on route changes.
  */
 export function NavigationProgressBar() {
   const location = useLocation();
@@ -13,8 +12,8 @@ export function NavigationProgressBar() {
 
   useEffect(() => {
     setPhase('loading');
-    const finishTimer = window.setTimeout(() => setPhase('done'), 220);
-    const hideTimer = window.setTimeout(() => setPhase('idle'), 520);
+    const finishTimer = window.setTimeout(() => setPhase('done'), 180);
+    const hideTimer = window.setTimeout(() => setPhase('idle'), 380);
     return () => {
       window.clearTimeout(finishTimer);
       window.clearTimeout(hideTimer);
@@ -36,7 +35,7 @@ export function NavigationProgressBar() {
 }
 
 /**
- * Chamfered Nova Blaze loading screen shown during lazy route chunk hydration.
+ * Minimal Nova Blaze loading screen shown during lazy route chunk hydration.
  */
 export function RouteLoader() {
   return (
@@ -45,17 +44,13 @@ export function RouteLoader() {
         <span className={styles.topBarIndeterminate} />
       </div>
 
-      <ChamferBox
-        className={styles.loaderCard}
-        innerClassName={styles.loaderInner}
-        accent="both-bevel"
-      >
+      <div className={styles.loaderMinimal}>
         <NovaBlazeCrest variant="metallic" className={styles.crest} />
-        <div className={styles.label}>LOADING NOVA BLAZE</div>
         <div className={styles.barTrack} aria-hidden="true">
           <span className={styles.barPulse} />
         </div>
-      </ChamferBox>
+        <span className="sr-only">Loading Nova Blaze</span>
+      </div>
     </div>
   );
 }
