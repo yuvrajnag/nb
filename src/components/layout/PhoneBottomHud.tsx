@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
 import { useAuth } from '../../context/AuthContext';
 import { RoleBadge } from '../ui/RoleBadge';
@@ -18,7 +19,8 @@ const CHEVRONS = [
 
 export function PhoneBottomHud() {
   const { data } = useArena();
-  const { user: authUser, signOut, openRegistrationModal } = useAuth();
+  const { user: authUser, signOut, openConnectModal } = useAuth();
+  const navigate = useNavigate();
   const { currentUser } = data;
   const clipId = useId();
 
@@ -27,7 +29,7 @@ export function PhoneBottomHud() {
   const displayLevel = authUser ? authUser.level : currentUser.level;
   const levelLabel = displayLevel === null ? 'LEVEL ∞' : `LEVEL ${displayLevel}`;
   const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
-  const isVerified = authUser?.isVerifiedPlato ?? false;
+  const isLinked = authUser?.isLinkedMember ?? false;
 
   const { style, color } = currentUser.appliedFrame;
   const isCustomOrApplied = style !== 'SOLID' || color !== '#3474F7';
@@ -166,12 +168,15 @@ export function PhoneBottomHud() {
       {/* Dedicated bottom-right chamfered HUD pocket -> CREATE ACCOUNT / MANAGE ACCOUNT button */}
       <button
         type="button"
-        className={`${styles.hudAccountPocket} ${isVerified ? styles.hudAccountPocketVerified : ''}`}
-        onClick={openRegistrationModal}
-        aria-label={isVerified ? 'Manage account' : 'Create account'}
+        className={`${styles.hudAccountPocket} ${isLinked ? styles.hudAccountPocketVerified : ''}`}
+        onClick={() => {
+          if (isLinked) navigate('/account');
+          else openConnectModal('connect');
+        }}
+        aria-label={isLinked ? 'Manage account' : 'Create account'}
       >
         <span className={styles.hudAccountLabel}>
-          {isVerified ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
+          {isLinked ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
         </span>
       </button>
     </aside>

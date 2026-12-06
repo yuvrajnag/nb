@@ -1,21 +1,16 @@
-# NOVA BLAZE — System Architecture
+# NOVA BLAZE — System Architecture (V3)
 
-## 1. Frontend Layer (React 18 + TypeScript + Vite)
-- **Entry Gate (`src/pages/IntroGatePage.tsx`)**: Gates application routes behind Google OAuth (`SIGN IN WITH GOOGLE` + `CREATE ACCOUNT`), while keeping legal pages (`/privacy`, `/terms`) and public shared spectator links (`/bracket/:slug`, `/spin/:slug`) directly accessible.
-- **Auth Context (`src/context/AuthContext.tsx`)**:
-  - Uses Supabase Auth PKCE (`flowType: 'pkce'`) when `VITE_SUPABASE_URL` is configured.
-  - Enforces the default **Watcher** identity (`UNKNOWN`, `WATCHER`, `level: null` rendered as `∞`, `0` Coins, `0` Pips, `Unranked`, `UNLINKED`) until a verified Plato binding exists in `plato_identities`.
-  - Never displays Google display name, Google email, or Google profile picture publicly.
-- **Service Boundary (`src/services/arenaService.ts`)**:
-  - Automatically instantiates `SupabaseArenaService` when `VITE_SUPABASE_URL` is configured, separating public community queries from private authenticated user entitlements/submissions.
-  - `MockArenaService` is strictly isolated for unit tests and unconfigured local previews.
+## High-Level Topology
+- **Frontend SPA:** React 18 + TypeScript + Vite + CSS Modules + React Router v6, preserving the NOVA BLAZE blue sci-fi HUD, metallic chamfered frames, `ZenoHeadEmblem` mascot, Bracket Engine, Spin Wheel, and `1254×1254` Frame Studio.
+- **Backend & Persistence:** Supabase PostgreSQL with default-deny RLS, transactional PL/pgSQL RPCs, Supabase Auth (PKCE Google OAuth), Supabase Realtime (live spectator sync), and Supabase Storage (`media`, `contest-entries`).
+- **Serverless Edge Functions (Deno):**
+  - `supabase/functions/resolve-plato-link/index.ts` — SSRF-hardened OpenGraph resolver for `https://platoapp.com/link/...` friend links; persists `LINKED` status without falsely marking accounts `VERIFIED`.
+  - `supabase/functions/zeno-verify-webhook/index.ts` — HMAC-SHA256 authenticated webhook with 120s replay protection and atomic challenge consumption to upgrade verified Plato ownership to `VERIFIED`.
 
-## 2. Backend & Data Layer (Supabase PostgreSQL + Edge Functions)
-- **Migrations (`supabase/migrations/20261206000001_initial_schema.sql`)**: Full schema with default-deny RLS and transactional `SECURITY DEFINER` RPCs for claims, event capacity, slug reservation, and CSPRNG server spins.
-- **Edge Functions**:
-  - `supabase/functions/resolve-plato-link/index.ts` — SSRF-hardened Plato URL validator & authorized resolver contract.
-  - `supabase/functions/zeno-verify-webhook/index.ts` — HMAC-SHA256 + timestamp replay-protected Zeno `/verify <challenge>` webhook contract.
-
-## 3. Live Spectator Sharing
-- Centralized `shared_resources` slug registry enforces reserved routes (`/home`, `/about`, `/zeno`, `/rules`, `/events`, `/bracket`, `/spin`, `/admin`, `/auth`, etc.) and unique slugs (`/:slug`, `/bracket/:slug`, `/spin/:slug`).
-- Creator-only mutations enforced via RLS (`auth.uid() = creator_id`); viewers subscribe via Supabase Realtime in read-only spectator mode.
+## Service & Context Isolation
+- **`AuthContext.tsx`:** Real Supabase PKCE session hydration, server-verified `isAdmin` via `is_super_admin()` RPC (independent of Plato link status), `isLinkedMember` vs `isVerifiedPlato`, `openConnectModal` / `requireMemberAccess` gating, and full session cleanup on sign-out.
+- **`ArenaContext.tsx` & `SupabaseArenaService`:** `SupabaseArenaService` is a standalone production class (does **not** inherit from `MockArenaService` and never silently falls back to mock data). `ArenaContext` resets and re-hydrates account-scoped state whenever `authUser?.id` changes.
+- **Routing (`App.tsx`):**
+  - Unauthenticated: `/`, `/privacy`, `/terms`, `/bracket/:slug`, `/spin/:slug`, and anonymous root `/:slug` (`<SharedResourcePage fallbackToIntro />`).
+  - Authenticated: `/`, `/tournaments`, `/events`, `/events/:eventId`, `/zeno`, `/about`, `/leaderboard`, `/rules`, `/bracket`, `/bracket/:slug`, `/spin`, `/spin/:slug`, `/contest`, `/winners`, `/account`, `/tickets`, `/admin`, `/privacy`, `/terms`, `/:slug`.
+- **Admin Studio (`/admin`):** 19 real no-code operational modules under `src/features/admin/` gated exclusively to the 5 Super Admins in `admin_registry`, with an `EDIT PAGE` shortcut in `DesktopHeader` jumping directly into the Visual Website Editor.

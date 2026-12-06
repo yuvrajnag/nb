@@ -47,6 +47,12 @@ const WinnersPage = lazy(() =>
 const AdminPage = lazy(() =>
   import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })),
 );
+const AccountPage = lazy(() =>
+  import('./pages/AccountPage').then((m) => ({ default: m.AccountPage })),
+);
+const TicketsPage = lazy(() =>
+  import('./pages/TicketsPage').then((m) => ({ default: m.TicketsPage })),
+);
 const SharedResourcePage = lazy(() =>
   import('./pages/SharedResourcePage').then((m) => ({ default: m.SharedResourcePage })),
 );
@@ -63,10 +69,12 @@ export function ArenaRoutes() {
     return (
       <Suspense fallback={<RouteLoader />}>
         <Routes>
+          <Route path="/" element={<IntroGatePage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
           <Route path="/bracket/:slug" element={<SharedResourcePage expectedType="bracket" />} />
           <Route path="/spin/:slug" element={<SharedResourcePage expectedType="spin" />} />
+          <Route path="/:slug" element={<SharedResourcePage fallbackToIntro />} />
           <Route path="*" element={<IntroGatePage />} />
         </Routes>
       </Suspense>
@@ -92,6 +100,8 @@ export function ArenaRoutes() {
           <Route path="/spin/:slug" element={<SharedResourcePage expectedType="spin" />} />
           <Route path="/contest" element={<ContestPage />} />
           <Route path="/winners" element={<WinnersPage />} />
+          <Route path="/account" element={<AccountPage />} />
+          <Route path="/tickets" element={<TicketsPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />

@@ -22,10 +22,12 @@ import type { AnnouncementKind, AnnouncementOptions } from '../features/bracket/
 import type { Match } from '../features/bracket/engine/types';
 import { useBracket } from '../features/bracket/hooks/useBracket';
 import { TutorialButton, ZenoGuideModal } from '../components/ui/ZenoGuideModal';
+import { useAuth } from '../context/AuthContext';
 import styles from './BracketPage.module.css';
 
 export function BracketPage() {
   const isDesktop = useIsDesktop();
+  const { requireMemberAccess } = useAuth();
   const bracket = useBracket();
   const { state } = bracket;
 
@@ -72,18 +74,22 @@ export function BracketPage() {
   };
 
   const handleStart = () => {
-    bracket.startTournament();
-    setViewMode('live');
-    setPhoneLiveTab('canvas');
+    requireMemberAccess(() => {
+      bracket.startTournament();
+      setViewMode('live');
+      setPhoneLiveTab('canvas');
+    });
   };
 
   const handleScoreMatch = (
     matchId: string,
     payload: Parameters<typeof bracket.scoreMatch>[1],
   ) => {
-    const winnerName = participantsById.get(payload.winnerId)?.name ?? 'Winner';
-    bracket.scoreMatch(matchId, payload);
-    setLiveAnnouncement(`${winnerName} wins match and advances.`);
+    requireMemberAccess(() => {
+      const winnerName = participantsById.get(payload.winnerId)?.name ?? 'Winner';
+      bracket.scoreMatch(matchId, payload);
+      setLiveAnnouncement(`${winnerName} wins match and advances.`);
+    });
   };
 
   const championName = bracket.championId

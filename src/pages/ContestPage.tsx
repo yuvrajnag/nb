@@ -15,6 +15,7 @@ import { HexAvatar } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { SleepyRobot } from '../components/ui/SleepyRobot';
 import { useArena } from '../context/ArenaContext';
+import { useAuth } from '../context/AuthContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import type { ProfileContestData } from '../types/arena';
 type ContestEntry = ProfileContestData['entries'][number];
@@ -28,6 +29,7 @@ export function ContestPage() {
   const isDesktop = useIsDesktop();
   const location = useLocation();
   const { data, voteProfileContest, submitProfileEntry } = useArena();
+  const { user: authUser, requireMemberAccess } = useAuth();
   const contest = data.profileContest;
 
   const [filter, setFilter] = useState<FeedFilter>('ALL');
@@ -35,8 +37,7 @@ export function ContestPage() {
   const [viewMode, setViewMode] = useState<ViewMode>('scroll');
   const [inspectEntry, setInspectEntry] = useState<ContestEntry | null>(null);
 
-  // Submission form state
-  const [playerName, setPlayerName] = useState(`@${data.currentUser.username}`);
+  // Submission form state (identity derived from authenticated linked account — never manual input)
   const [caption, setCaption] = useState('');
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const [fileName, setFileName] = useState<string>('');
@@ -70,8 +71,9 @@ export function ContestPage() {
     return [...contest.entries].sort((a, b) => b.votes - a.votes)[0] ?? null;
   }, [contest.entries]);
 
+  // Only explicitly recorded judge selections are displayed — never fabricate a fallback judge winner
   const judgeWinner = useMemo(() => {
-    return contest.entries.find((e) => e.isJudgePick) ?? contest.entries[1] ?? null;
+    return contest.entries.find((e) => e.isJudgePick) ?? null;
   }, [contest.entries]);
 
   const userSubmission = useMemo(() => {
@@ -131,10 +133,7 @@ export function ContestPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const cleanName = playerName.trim();
-    if (!cleanName) {
-      soundEngine.playError();
-      setError('Enter your username.');
+    if (!requireMemberAccess(() => undefined)) {
       return;
     }
     if (!previewUrl) {
@@ -147,7 +146,7 @@ export function ContestPage() {
     const fullCaption = caption.trim() || 'Nova Blaze Showcase Entry';
 
     await submitProfileEntry({
-      playerName: cleanName,
+      playerName: authUser?.platoHandle || data.currentUser.username,
       caption: fullCaption,
       imageUrl: previewUrl,
       accentColor: '#3474F7',
@@ -342,17 +341,10 @@ export function ContestPage() {
 
             <div className={styles.fieldsCol}>
               <div className={styles.field}>
-                <label htmlFor="pc-handle" className={styles.label}>
-                  USERNAME *
-                </label>
-                <input
-                  id="pc-handle"
-                  type="text"
-                  value={playerName}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                  placeholder="@your_username"
-                  className={styles.input}
-                />
+                <span className={styles.label}>SUBMITTING AS</span>
+                <div className={styles.input} aria-label="Authenticated player identity">
+                  @{authUser?.platoHandle ?? 'LINK PLATO ACCOUNT REQUIRED'}
+                </div>
               </div>
 
               <div className={styles.field}>

@@ -1,0 +1,700 @@
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { getSupabaseClient } from '../../lib/supabase';
+import { ChamferBox } from '../../components/ui/ChamferBox';
+import styles from '../../pages/AdminPage.module.css';
+import { logAdminAudit, type AdminModuleProps } from './adminTypes';
+
+interface EventRow {
+  id: string;
+  slug: string;
+  title: string;
+  category: 'bday' | 'themed';
+  status: 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER';
+  starts_at: string | null;
+  ends_at: string | null;
+  registration_deadline: string | null;
+  capacity: number | null;
+  prize_pool_label: string;
+  theme: string | null;
+  requirements: string;
+  about: string;
+  image_url: string | null;
+}
+
+const EMPTY_EVENT = {
+  slug: '',
+  title: '',
+  category: 'themed' as 'bday' | 'themed',
+  status: 'UPCOMING' as 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER',
+  starts_at: '',
+  ends_at: '',
+  registration_deadline: '',
+  capacity: '',
+  prize_pool_label: '',
+  theme: '',
+  requirements: '',
+  about: '',
+  image_url: '',
+};
+
+export function EventsModule({ adminUserId }: AdminModuleProps) {
+  const [events, setEvents] = useState<EventRow[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [form, setForm] = useState(EMPTY_EVENT);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const load = useCallback(async () => {
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('events')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else setEvents((data as EventRow[]) ?? []);
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setMsg({ kind: 'err', text: 'Supabase not configured.' });
+      return;
+    }
+    if (!form.title.trim()) {
+      setMsg({ kind: 'err', text: 'Event title is required.' });
+      return;
+    }
+    const cleanSlug = (form.slug.trim() || form.title.trim())
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+    const payload = {
+      slug: cleanSlug,
+      title: form.title.trim(),
+      category: form.category,
+      status: form.status,
+      starts_at: form.starts_at ? new Date(form.starts_at).toISOString() : null,
+      ends_at: form.ends_at ? new Date(form.ends_at).toISOString() : null,
+      registration_deadline: form.registration_deadline
+        ? new Date(form.registration_deadline).toISOString()
+        : null,
+      capacity: form.capacity ? Math.max(1, Number(form.capacity)) : null,
+      prize_pool_label: form.prize_pool_label.trim(),
+      theme: form.theme.trim() || null,
+      requirements: form.requirements.trim(),
+      about: form.about.trim(),
+      image_url: form.image_url.trim() || null,
+      updated_at: new Date().toISOString(),
+    };
+
+    setSaving(true);
+    setMsg(null);
+    try {
+      if (editingId) {
+        const { error } = await supabase.from('events').update(payload).eq('id', editingId);
+        if (error) throw error;
+        await logAdminAudit(adminUserId, 'event_update', 'events', editingId, { slug: cleanSlug, status: form.status });
+        setMsg({ kind: 'ok', text: `Updated event "${payload.title}".` });
+      } else {
+        const { data, error } = await supabase
+          .from('events')
+          .insert({ ...payload, created_by: adminUserId })
+          .select('id')
+          .single();
+        if (error) throw error;
+        await logAdminAudit(adminUserId, 'event_create', 'events', String(data.id), { slug: cleanSlug });
+        setMsg({ kind: 'ok', text: `Created event "${payload.title}".` });
+      }
+      setEditingId(null);
+      setForm(EMPTY_EVENT);
+      await load();
+    } catch (err) {
+      setMsg({ kind: 'err', text: err instanceof Error ? err.message : 'Unable to save event.' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDuplicate = async (ev: EventRow) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const suffix = Date.now().toString().slice(-4);
+    const { data, error } = await supabase
+      .from('events')
+      .insert({
+        slug: `${ev.slug}-copy-${suffix}`,
+        title: `${ev.title} (Copy)`,
+        category: ev.category,
+        status: 'COMING SOON',
+        capacity: ev.capacity,
+        prize_pool_label: ev.prize_pool_label,
+        theme: ev.theme,
+        requirements: ev.requirements,
+        about: ev.about,
+        image_url: ev.image_url,
+        created_by: adminUserId,
+      })
+      .select('id')
+      .single();
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else {
+      await logAdminAudit(adminUserId, 'event_duplicate', 'events', String(data.id), { source: ev.id });
+      setMsg({ kind: 'ok', text: `Duplicated "${ev.title}".` });
+      await load();
+    }
+  };
+
+  const handleQuickStatus = async (ev: EventRow, status: EventRow['status']) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase.from('events').update({ status }).eq('id', ev.id);
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else {
+      await logAdminAudit(adminUserId, 'event_status_change', 'events', ev.id, { status });
+      await load();
+    }
+  };
+
+  return (
+    <ChamferBox accent="both-bevel">
+      <div className={styles.panel}>
+        {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
+
+        <form className={styles.formGrid} onSubmit={handleSubmit}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-title">Event Title *</label>
+            <input
+              id="ev-title"
+              className={styles.input}
+              required
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+              placeholder="Nova Blaze Summer Cup"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-slug">Custom URL Slug</label>
+            <input
+              id="ev-slug"
+              className={styles.input}
+              value={form.slug}
+              onChange={(e) => setForm({ ...form, slug: e.target.value })}
+              placeholder="summer-cup-2026"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-cat">Category</label>
+            <select
+              id="ev-cat"
+              className={styles.select}
+              value={form.category}
+              onChange={(e) => setForm({ ...form, category: e.target.value as 'bday' | 'themed' })}
+            >
+              <option value="themed">Themed Tournament</option>
+              <option value="bday">Birthday Bash</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-status">Visibility / Status</label>
+            <select
+              id="ev-status"
+              className={styles.select}
+              value={form.status}
+              onChange={(e) => setForm({ ...form, status: e.target.value as EventRow['status'] })}
+            >
+              <option value="COMING SOON">COMING SOON (Draft/Teaser)</option>
+              <option value="UPCOMING">UPCOMING (Registration Open)</option>
+              <option value="LIVE">LIVE (Active)</option>
+              <option value="OVER">OVER (Archived / Completed)</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-prize">Prize Pool Label</label>
+            <input
+              id="ev-prize"
+              className={styles.input}
+              value={form.prize_pool_label}
+              onChange={(e) => setForm({ ...form, prize_pool_label: e.target.value })}
+              placeholder="25,000 PIPS + Exclusive Frame"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-cap">Capacity (optional)</label>
+            <input
+              id="ev-cap"
+              type="number"
+              min={1}
+              className={styles.input}
+              value={form.capacity}
+              onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+              placeholder="64"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-start">Starts At</label>
+            <input
+              id="ev-start"
+              type="datetime-local"
+              className={styles.input}
+              value={form.starts_at}
+              onChange={(e) => setForm({ ...form, starts_at: e.target.value })}
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-deadline">Registration Deadline</label>
+            <input
+              id="ev-deadline"
+              type="datetime-local"
+              className={styles.input}
+              value={form.registration_deadline}
+              onChange={(e) => setForm({ ...form, registration_deadline: e.target.value })}
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-theme">Game / Theme Format</label>
+            <input
+              id="ev-theme"
+              className={styles.input}
+              value={form.theme}
+              onChange={(e) => setForm({ ...form, theme: e.target.value })}
+              placeholder="8-Ball · Single Elimination"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ev-img">Banner / Poster URL</label>
+            <input
+              id="ev-img"
+              className={styles.input}
+              value={form.image_url}
+              onChange={(e) => setForm({ ...form, image_url: e.target.value })}
+              placeholder="https://..."
+            />
+          </div>
+          <div className={`${styles.field} ${styles.fieldFull}`}>
+            <label className={styles.label} htmlFor="ev-req">Eligibility & Rules</label>
+            <textarea
+              id="ev-req"
+              className={styles.textarea}
+              value={form.requirements}
+              onChange={(e) => setForm({ ...form, requirements: e.target.value })}
+              placeholder="Linked Plato account required..."
+            />
+          </div>
+          <div className={`${styles.field} ${styles.fieldFull}`}>
+            <label className={styles.label} htmlFor="ev-about">Event Description</label>
+            <textarea
+              id="ev-about"
+              className={styles.textarea}
+              value={form.about}
+              onChange={(e) => setForm({ ...form, about: e.target.value })}
+            />
+          </div>
+          <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+            <button type="submit" className={styles.btnPrimary} disabled={saving}>
+              {saving ? 'SAVING...' : editingId ? 'UPDATE EVENT' : 'CREATE EVENT'}
+            </button>
+            {editingId && (
+              <button
+                type="button"
+                className={styles.btnSecondary}
+                onClick={() => {
+                  setEditingId(null);
+                  setForm(EMPTY_EVENT);
+                }}
+              >
+                CANCEL EDIT
+              </button>
+            )}
+          </div>
+        </form>
+
+        <div>
+          <span className={styles.label}>MANAGED EVENTS ({events.length})</span>
+          {loading ? (
+            <p className={styles.moduleDesc}>Loading events...</p>
+          ) : events.length === 0 ? (
+            <p className={styles.moduleDesc}>No events in database yet. Create your first event above.</p>
+          ) : (
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Prize</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {events.map((ev) => (
+                    <tr key={ev.id}>
+                      <td>
+                        <strong>{ev.title}</strong>
+                        <div style={{ fontSize: 11, color: 'var(--muted)' }}>/{ev.slug}</div>
+                      </td>
+                      <td><span className={styles.badge}>{ev.status}</span></td>
+                      <td>{ev.prize_pool_label || '—'}</td>
+                      <td>
+                        <div className={styles.btnRow}>
+                          <button
+                            type="button"
+                            className={styles.btnSecondary}
+                            onClick={() => {
+                              setEditingId(ev.id);
+                              setForm({
+                                slug: ev.slug,
+                                title: ev.title,
+                                category: ev.category,
+                                status: ev.status,
+                                starts_at: ev.starts_at ? ev.starts_at.slice(0, 16) : '',
+                                ends_at: ev.ends_at ? ev.ends_at.slice(0, 16) : '',
+                                registration_deadline: ev.registration_deadline
+                                  ? ev.registration_deadline.slice(0, 16)
+                                  : '',
+                                capacity: ev.capacity ? String(ev.capacity) : '',
+                                prize_pool_label: ev.prize_pool_label,
+                                theme: ev.theme ?? '',
+                                requirements: ev.requirements,
+                                about: ev.about,
+                                image_url: ev.image_url ?? '',
+                              });
+                            }}
+                          >
+                            EDIT
+                          </button>
+                          <button
+                            type="button"
+                            className={styles.btnSecondary}
+                            onClick={() => void handleDuplicate(ev)}
+                          >
+                            DUPLICATE
+                          </button>
+                          {ev.status !== 'LIVE' && (
+                            <button
+                              type="button"
+                              className={styles.btnPrimary}
+                              onClick={() => void handleQuickStatus(ev, 'LIVE')}
+                            >
+                              PUBLISH LIVE
+                            </button>
+                          )}
+                          {ev.status !== 'OVER' && (
+                            <button
+                              type="button"
+                              className={styles.btnDanger}
+                              onClick={() => void handleQuickStatus(ev, 'OVER')}
+                            >
+                              ARCHIVE
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+    </ChamferBox>
+  );
+}
+
+interface ContestRow {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  prize_label: string;
+  is_open: boolean;
+}
+
+interface ContestEntryRow {
+  id: string;
+  contest_id: string;
+  user_id: string;
+  caption: string;
+  is_judge_pick: boolean;
+  is_hidden: boolean;
+}
+
+export function ContestsModule({ adminUserId }: AdminModuleProps) {
+  const [contests, setContests] = useState<ContestRow[]>([]);
+  const [selectedContestId, setSelectedContestId] = useState<string>('');
+  const [entries, setEntries] = useState<ContestEntryRow[]>([]);
+  const [title, setTitle] = useState('');
+  const [prizeLabel, setPrizeLabel] = useState('');
+  const [description, setDescription] = useState('');
+  const [isOpen, setIsOpen] = useState(true);
+  const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const load = useCallback(async () => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { data, error } = await supabase
+      .from('contests')
+      .select('id, slug, title, description, prize_label, is_open')
+      .order('created_at', { ascending: false });
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else {
+      const list = (data as ContestRow[]) ?? [];
+      setContests(list);
+      if (!selectedContestId && list[0]) setSelectedContestId(list[0].id);
+    }
+  }, [selectedContestId]);
+
+  const loadEntries = useCallback(async (cid: string) => {
+    const supabase = getSupabaseClient();
+    if (!supabase || !cid) {
+      setEntries([]);
+      return;
+    }
+    const { data } = await supabase
+      .from('contest_entries')
+      .select('id, contest_id, user_id, caption, is_judge_pick, is_hidden')
+      .eq('contest_id', cid)
+      .order('created_at', { ascending: false });
+    setEntries((data as ContestEntryRow[]) ?? []);
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    if (selectedContestId) void loadEntries(selectedContestId);
+  }, [selectedContestId, loadEntries]);
+
+  const handleCreate = async (e: FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase || !title.trim()) return;
+    const slug = `${title.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-')}-${Date.now().toString().slice(-4)}`;
+    const { data, error } = await supabase
+      .from('contests')
+      .insert({
+        slug,
+        title: title.trim(),
+        description: description.trim(),
+        prize_label: prizeLabel.trim(),
+        is_open: isOpen,
+        created_by: adminUserId,
+      })
+      .select('id')
+      .single();
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else {
+      await logAdminAudit(adminUserId, 'contest_create', 'contests', String(data.id), { title: title.trim() });
+      setTitle('');
+      setPrizeLabel('');
+      setDescription('');
+      setMsg({ kind: 'ok', text: 'Creative contest created.' });
+      await load();
+    }
+  };
+
+  const handleToggleOpen = async (c: ContestRow) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase.from('contests').update({ is_open: !c.is_open }).eq('id', c.id);
+    if (error) setMsg({ kind: 'err', text: error.message });
+    else {
+      await logAdminAudit(adminUserId, 'contest_toggle_open', 'contests', c.id, { is_open: !c.is_open });
+      await load();
+    }
+  };
+
+  const handleSetJudgePick = async (entry: ContestEntryRow) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    await supabase
+      .from('contest_entries')
+      .update({ is_judge_pick: false })
+      .eq('contest_id', entry.contest_id);
+    const { error } = await supabase
+      .from('contest_entries')
+      .update({ is_judge_pick: true })
+      .eq('id', entry.id);
+    if (error) {
+      setMsg({ kind: 'err', text: error.message });
+      return;
+    }
+    await supabase.from('contest_judge_decisions').upsert(
+      {
+        contest_id: entry.contest_id,
+        entry_id: entry.id,
+        judge_id: adminUserId,
+        note: 'Official Judge Pick selected via Admin Studio',
+      },
+      { onConflict: 'contest_id' },
+    );
+    await logAdminAudit(adminUserId, 'contest_judge_pick', 'contest_entries', entry.id, {
+      contest_id: entry.contest_id,
+    });
+    setMsg({ kind: 'ok', text: 'Official Judge Pick recorded.' });
+    await loadEntries(entry.contest_id);
+  };
+
+  const handleHideEntry = async (entry: ContestEntryRow) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    await supabase.from('contest_entries').update({ is_hidden: !entry.is_hidden }).eq('id', entry.id);
+    await logAdminAudit(adminUserId, 'contest_moderate_entry', 'contest_entries', entry.id, {
+      is_hidden: !entry.is_hidden,
+    });
+    await loadEntries(entry.contest_id);
+  };
+
+  return (
+    <ChamferBox accent="both-bevel">
+      <div className={styles.panel}>
+        {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
+
+        <form className={styles.formGrid} onSubmit={handleCreate}>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ct-title">Contest Title</label>
+            <input
+              id="ct-title"
+              className={styles.input}
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Best Avatar Frame Design"
+            />
+          </div>
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="ct-prize">Prize Label</label>
+            <input
+              id="ct-prize"
+              className={styles.input}
+              value={prizeLabel}
+              onChange={(e) => setPrizeLabel(e.target.value)}
+              placeholder="5,000 PIPS"
+            />
+          </div>
+          <div className={`${styles.field} ${styles.fieldFull}`}>
+            <label className={styles.label} htmlFor="ct-desc">Prompt / Judging Rules</label>
+            <textarea
+              id="ct-desc"
+              className={styles.textarea}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
+          </div>
+          <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+              <input type="checkbox" checked={isOpen} onChange={(e) => setIsOpen(e.target.checked)} />
+              Open submissions immediately
+            </label>
+            <button type="submit" className={styles.btnPrimary}>CREATE CONTEST</button>
+          </div>
+        </form>
+
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Contest</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {contests.map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <strong>{c.title}</strong>
+                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>{c.prize_label}</div>
+                  </td>
+                  <td><span className={styles.badge}>{c.is_open ? 'OPEN' : 'CLOSED'}</span></td>
+                  <td>
+                    <div className={styles.btnRow}>
+                      <button
+                        type="button"
+                        className={selectedContestId === c.id ? styles.btnPrimary : styles.btnSecondary}
+                        onClick={() => setSelectedContestId(c.id)}
+                      >
+                        INSPECT ENTRIES
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.btnSecondary}
+                        onClick={() => void handleToggleOpen(c)}
+                      >
+                        {c.is_open ? 'CLOSE' : 'REOPEN'}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {selectedContestId && (
+          <div>
+            <span className={styles.label}>ENTRIES &amp; EXPLICIT JUDGE PICK ({entries.length})</span>
+            {entries.length === 0 ? (
+              <p className={styles.moduleDesc}>No submissions in this contest yet.</p>
+            ) : (
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>Caption</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {entries.map((en) => (
+                      <tr key={en.id}>
+                        <td>{en.caption || '(No caption)'}</td>
+                        <td>
+                          {en.is_judge_pick && <span className={styles.badge}>JUDGE PICK</span>}{' '}
+                          {en.is_hidden && <span className={styles.badge}>HIDDEN</span>}
+                        </td>
+                        <td>
+                          <div className={styles.btnRow}>
+                            <button
+                              type="button"
+                              className={styles.btnPrimary}
+                              onClick={() => void handleSetJudgePick(en)}
+                            >
+                              SET JUDGE PICK
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.btnDanger}
+                              onClick={() => void handleHideEntry(en)}
+                            >
+                              {en.is_hidden ? 'UNHIDE' : 'HIDE'}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </ChamferBox>
+  );
+}

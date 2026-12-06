@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useArena } from '../../context/ArenaContext';
 import { useAuth } from '../../context/AuthContext';
 import { useCountUp } from '../../hooks/useCountUp';
@@ -15,15 +15,20 @@ interface WalletSectionProps {
 
 export function WalletSection({ isDesktop }: WalletSectionProps) {
   const { data } = useArena();
-  const { user: authUser, openRegistrationModal } = useAuth();
+  const { user: authUser, openConnectModal } = useAuth();
   const { wallet, currentUser } = data;
   const reducedMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 72, gy: 24 });
-  const [hidden, setHidden] = useState(false);
+  /** Privacy-first default: ALL balances masked on initial load & account changes */
+  const [hidden, setHidden] = useState(true);
 
-  const animCoins = useCountUp(wallet.coinsBalance, sectionRef, 650);
-  const animPips = useCountUp(wallet.pipsBalance, sectionRef, 650);
+  useEffect(() => {
+    setHidden(true);
+  }, [authUser?.id]);
+
+  const animCoins = useCountUp(hidden ? 0 : wallet.coinsBalance, sectionRef, 650);
+  const animPips = useCountUp(hidden ? 0 : wallet.pipsBalance, sectionRef, 650);
 
   const displayName = authUser?.publicDisplayName ?? currentUser.username;
   const displayRole = authUser?.role ?? currentUser.role;
@@ -201,8 +206,8 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                   type="button"
                   className={styles.eyeBtn}
                   onClick={togglePrivacy}
-                  aria-label={hidden ? 'Show wallet balance' : 'Hide wallet balance'}
-                  aria-pressed={hidden}
+                  aria-label={hidden ? 'Show balances' : 'Hide balances'}
+                  aria-pressed={!hidden}
                 >
                   {hidden ? (
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -233,8 +238,18 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
               </div>
 
               <div className={styles.vaultStatusRow}>
-                <span>PENDING: {wallet.pendingPips} PIPS · {wallet.pendingCoins} COINS</span>
-                <span>DELIVERED: {wallet.deliveredPips} PIPS</span>
+                <span>
+                  PENDING:{' '}
+                  {hidden
+                    ? '••••'
+                    : `${wallet.pendingPips.toLocaleString('en-US')} PIPS · ${wallet.pendingCoins.toLocaleString('en-US')} COINS`}
+                </span>
+                <span>
+                  DELIVERED:{' '}
+                  {hidden
+                    ? '••••'
+                    : `${wallet.deliveredPips.toLocaleString('en-US')} PIPS · ${wallet.deliveredCoins.toLocaleString('en-US')} COINS`}
+                </span>
               </div>
             </div>
 
@@ -259,7 +274,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 <button
                   type="button"
                   className={styles.linkWalletCta}
-                  onClick={openRegistrationModal}
+                  onClick={() => openConnectModal('connect')}
                 >
                   LINK PLATO ACCOUNT TO CHECK ELIGIBLE TOURNAMENT REWARDS
                 </button>

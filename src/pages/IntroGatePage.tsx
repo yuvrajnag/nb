@@ -60,12 +60,7 @@ export function IntroGatePage() {
       </header>
 
       <main className={styles.main}>
-        <section className={styles.heroCol} aria-label="Enter Nova Blaze">
-          <div className={`${styles.kicker} ${styles.reveal1}`}>
-            <span className={styles.kickerLine} aria-hidden="true" />
-            <span>THE PLATO COMMUNITY EXPERIENCE</span>
-          </div>
-
+        <section className={styles.heroCol} aria-label="Sign in to Nova Blaze">
           <h1 className={`${styles.title} ${styles.reveal2}`}>
             NOVA <span className={styles.titleAccent}>BLAZE</span>
           </h1>
@@ -75,8 +70,7 @@ export function IntroGatePage() {
           </p>
 
           <p className={`${styles.desc} ${styles.reveal3}`}>
-            Where competition meets community. Enter the arena, challenge the
-            best, and build your legacy alongside Zeno 2.0.
+            Your arena. Your community. Your legacy.
           </p>
 
           <ChamferBox
@@ -84,14 +78,14 @@ export function IntroGatePage() {
             innerClassName={styles.gateInner}
             accent="both-bevel"
           >
-            <div className={styles.gateHeader}>
-              <span className={styles.gateEyebrow}>ENTER THE ARENA</span>
-            </div>
+            <p className={styles.gateHint}>
+              Discover tournaments, explore rankings and connect with the community.
+            </p>
 
             <button
               type="button"
               className={styles.googleBtn}
-              onClick={() => signInWithGoogle(false)}
+              onClick={signInWithGoogle}
               disabled={isSigningIn}
             >
               <span className={styles.googleBtnSheen} aria-hidden="true" />
@@ -101,25 +95,11 @@ export function IntroGatePage() {
               </span>
             </button>
 
-            <button
-              type="button"
-              className={styles.createAccountBtn}
-              onClick={() => signInWithGoogle(true)}
-              disabled={isSigningIn}
-            >
-              CREATE ACCOUNT
-            </button>
-
             {authError && (
               <p className={styles.errorBanner} role="alert">
                 {authError}
               </p>
             )}
-
-            <p className={styles.gateHint}>
-              Explore as a Watcher or link your Plato profile to unlock your
-              player identity.
-            </p>
           </ChamferBox>
         </section>
 

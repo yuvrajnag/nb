@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { createSeedSnapshot } from '../data/seedData';
 import { defaultArenaService, type ArenaService } from '../services/arenaService';
+import { useAuth } from './AuthContext';
 import { soundEngine } from '../utils/soundEngine';
 import type {
   ArenaSnapshot,
@@ -65,13 +66,21 @@ export function ArenaProvider({
   service = defaultArenaService,
   children,
 }: ArenaProviderProps) {
+  const { user: authUser } = useAuth();
   const [data, setData] = useState<ArenaSnapshot>(() => createSeedSnapshot());
   const [loading, setLoading] = useState<boolean>(true);
   const [comingSoon, setComingSoon] = useState<ComingSoonInfo | null>(null);
 
+  // Isolate and refresh account-specific data whenever authenticated user changes or signs out
   useEffect(() => {
     let active = true;
-    service.getSnapshot().then((snapshot) => {
+    setLoading(true);
+    if (!authUser) {
+      setData(createSeedSnapshot());
+      setLoading(false);
+      return;
+    }
+    service.getSnapshot(authUser.id).then((snapshot) => {
       if (active) {
         setData(snapshot);
         setLoading(false);
@@ -80,7 +89,7 @@ export function ArenaProvider({
     return () => {
       active = false;
     };
-  }, [service]);
+  }, [service, authUser?.id]);
 
   const openComingSoon = useCallback((title: string, description?: string) => {
     setComingSoon({ title, description });

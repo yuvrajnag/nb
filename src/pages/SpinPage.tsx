@@ -6,6 +6,7 @@ import { NovaBlazeCrestGroup } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { TutorialButton, ZenoGuideModal } from '../components/ui/ZenoGuideModal';
 import { useArena } from '../context/ArenaContext';
+import { useAuth } from '../context/AuthContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { soundEngine } from '../utils/soundEngine';
@@ -50,6 +51,7 @@ export function SpinPage() {
   const isDesktop = useIsDesktop();
   const reducedMotion = usePrefersReducedMotion();
   const wheelUid = useId().replace(/:/g, '');
+  const { requireMemberAccess } = useAuth();
   const {
     data,
     updateSpinEntries,
@@ -142,6 +144,7 @@ export function SpinPage() {
   };
 
   const handleSpin = async () => {
+    if (!requireMemberAccess(() => {})) return;
     if (entries.length < 2) {
       soundEngine.playError();
       setError('Add at least 2 names to spin the wheel.');

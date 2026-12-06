@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
 import { useAuth } from '../../context/AuthContext';
 import { prefetchRoute } from '../../utils/prefetchRoute';
@@ -16,20 +16,27 @@ const NAV_ITEMS = [
 
 export function DesktopHeader() {
   const { data } = useArena();
-  const { user: authUser, signOut, openRegistrationModal } = useAuth();
+  const { user: authUser, signOut, openConnectModal } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { currentUser, brandName, brandSubtitle } = data;
+
+  const editorPageKey = (() => {
+    if (location.pathname === '/') return 'home';
+    if (location.pathname.startsWith('/tournaments')) return 'tournaments';
+    if (location.pathname.startsWith('/zeno')) return 'zeno';
+    if (location.pathname.startsWith('/about')) return 'about';
+    if (location.pathname.startsWith('/rules')) return 'rules';
+    return 'global';
+  })();
 
   const displayName = authUser?.publicDisplayName ?? currentUser.username;
   const displayRole = authUser?.role ?? currentUser.role;
   const displayLevel = authUser ? authUser.level : currentUser.level;
   const levelLabel = displayLevel === null ? 'LVL ∞' : `LVL ${displayLevel}`;
   const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
-  const isVerified = authUser?.isVerifiedPlato ?? false;
-  const isAdmin =
-    displayRole === 'ADMIN' ||
-    displayRole === 'DEV' ||
-    displayRole === 'OWNER' ||
-    displayRole === 'FOUNDER';
+  const isLinked = authUser?.isLinkedMember ?? false;
+  const isAdmin = authUser?.isAdmin ?? false;
 
   return (
     <header className={styles.header}>
@@ -63,18 +70,32 @@ export function DesktopHeader() {
               `${styles.tab} ${isActive ? styles.tabActive : ''}`
             }
           >
-            ADMIN
+            ADMIN STUDIO
           </NavLink>
         )}
       </nav>
 
       <div className={styles.profileWrap}>
+        {isAdmin && !location.pathname.startsWith('/admin') && (
+          <button
+            type="button"
+            className={styles.editPageBtn}
+            onClick={() => navigate(`/admin?tab=editor&page=${editorPageKey}`)}
+            title="Edit this page in Admin Studio"
+          >
+            EDIT PAGE
+          </button>
+        )}
+
         <button
           type="button"
-          className={`${styles.accountBtn} ${isVerified ? styles.accountBtnVerified : ''}`}
-          onClick={openRegistrationModal}
+          className={`${styles.accountBtn} ${isLinked ? styles.accountBtnVerified : ''}`}
+          onClick={() => {
+            if (isLinked) navigate('/account');
+            else openConnectModal('connect');
+          }}
         >
-          {isVerified ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
+          {isLinked ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
         </button>
 
         <SoundToggle />

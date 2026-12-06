@@ -1,9 +1,9 @@
 const ALLOWED_PLATO_HOSTS = new Set([
   'platoapp.com',
   'www.platoapp.com',
-  'plato.app',
-  'm.platoapp.com',
 ]);
+
+const PLATO_FRIEND_LINK_PATH_RE = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?link\/([a-zA-Z0-9_-]{4,64})\/?$/i;
 
 const PRIVATE_HOST_RE =
   /^(localhost|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|::1|fc|fd|fe80)/i;
@@ -28,6 +28,7 @@ const RESERVED_SLUGS = new Set([
   'terms',
   'account',
   'profile',
+  'tickets',
   'support',
   'api',
   'assets',
@@ -69,15 +70,18 @@ export function validatePlatoProfileUrl(rawUrl: string): PlatoUrlValidation {
   if (PRIVATE_HOST_RE.test(host) || !ALLOWED_PLATO_HOSTS.has(host)) {
     return {
       valid: false,
-      reason: 'Link must point to an official Plato host (platoapp.com or plato.app).',
+      reason: 'Please paste a valid Plato friend link from platoapp.com (e.g., https://platoapp.com/link/...).',
     };
   }
 
-  if (parsed.pathname.length < 3 || parsed.pathname.includes('..')) {
-    return { valid: false, reason: 'This Plato link appears incomplete.' };
+  if (parsed.pathname.includes('..') || !PLATO_FRIEND_LINK_PATH_RE.test(parsed.pathname)) {
+    return {
+      valid: false,
+      reason: 'Please paste your Plato friend link (https://platoapp.com/link/...).',
+    };
   }
 
-  return { valid: true, normalizedUrl: parsed.toString() };
+  return { valid: true, normalizedUrl: `https://${host}${parsed.pathname}` };
 }
 
 /**

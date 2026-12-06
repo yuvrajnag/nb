@@ -12,6 +12,7 @@ import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TutorialButton, ZenoGuideModal } from '../ui/ZenoGuideModal';
+import { getSupabaseClient } from '../../lib/supabase';
 import styles from './FrameCreationSection.module.css';
 
 interface FrameCreationSectionProps {
@@ -94,7 +95,33 @@ function drawComposition(
 }
 
 export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
+  const [templates, setTemplates] = useState<FrameTemplate[]>(FRAME_TEMPLATES);
   const [selectedId, setSelectedId] = useState<string>(FRAME_TEMPLATES[0].id);
+
+  // Load managed frame catalog from Supabase (Admin Studio updates take effect without code changes)
+  useEffect(() => {
+    let active = true;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    void supabase
+      .from('avatar_frames')
+      .select('id, name, asset_path')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true })
+      .then(({ data }) => {
+        if (!active || !data || data.length === 0) return;
+        const loaded = data.map((row) => ({
+          id: String(row.id),
+          name: String(row.name),
+          src: String(row.asset_path),
+        }));
+        setTemplates(loaded);
+        setSelectedId((prev) => (loaded.some((t) => t.id === prev) ? prev : loaded[0].id));
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [pfpUrl, setPfpUrl] = useState<string | null>(null);
   const [transform, setTransform] = useState<PfpTransform>(DEFAULT_TRANSFORM);
   const [isDragging, setIsDragging] = useState(false);
@@ -116,7 +143,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
   } | null>(null);
 
   const selectedTemplate =
-    FRAME_TEMPLATES.find((t) => t.id === selectedId) ?? FRAME_TEMPLATES[0];
+    templates.find((t) => t.id === selectedId) ?? templates[0];
 
   const renderCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -388,7 +415,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
             role="radiogroup"
             aria-labelledby="frame-template-label"
           >
-            {FRAME_TEMPLATES.map((tpl) => {
+            {templates.map((tpl) => {
               const active = tpl.id === selectedId;
               return (
                 <button

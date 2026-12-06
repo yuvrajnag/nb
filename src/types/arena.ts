@@ -11,8 +11,9 @@ export type UserRole =
 
 export type AccountLinkStatus =
   | 'UNLINKED'
-  | 'PENDING_VERIFICATION'
+  | 'LINKED'
   | 'VERIFIED'
+  | 'RESTRICTED'
   | 'SUSPENDED';
 
 export type RewardCurrency = 'PIPS' | 'COINS';

@@ -1,33 +1,45 @@
-# NOVA BLAZE — Deployment & Operations Runbook
+# NOVA BLAZE — Deployment Runbook (V3)
 
-## 1. Rotate Exposed Secrets First
-If a Supabase secret key (`sb_secret_*`) or PostgreSQL database password was shared in chat:
-1. Rotate the secret key in **Supabase → Project Settings → API Keys**.
-2. Reset the database password in **Supabase → Project Settings → Database**.
+## 1. Environment Variables
+Create `.env.local` locally (gitignored) and configure identical **public** variables in Vercel Project Settings:
+```bash
+VITE_SUPABASE_URL=https://wpvprxshpatmmwuliayg.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<your_supabase_publishable_key>
+VITE_GOOGLE_CLIENT_ID=<your_google_oauth_web_client_id>
+```
+> **NEVER** place `sb_secret_*`, `SUPABASE_SERVICE_ROLE_KEY`, or your PostgreSQL password in `.env*`, client code, or Vercel `VITE_*` variables.
 
-## 2. Apply Database Migrations
-1. Open **Supabase → SQL Editor** (or use Supabase CLI: `supabase db push`).
-2. Run [`supabase/migrations/20261206000001_initial_schema.sql`](./supabase/migrations/20261206000001_initial_schema.sql).
-3. Deploy Edge Functions and set server-only secrets:
-   ```bash
-   supabase secrets set ZENO_WEBHOOK_HMAC_SECRET=<random-32-byte-hex>
-   supabase functions deploy resolve-plato-link
-   supabase functions deploy zeno-verify-webhook
-   ```
+## 2. Database Migrations (Supabase SQL Editor)
+Execute in order:
+1. `supabase/migrations/20261206000001_initial_schema.sql`
+2. `supabase/migrations/20261206000002_v3_cms_tickets_security.sql`
+3. `supabase/migrations/20261206000003_seed_verified_content.sql`
 
-## 3. Configure Google OAuth in Supabase & Google Cloud
-1. In **Supabase → Authentication → Providers → Google**: enable Google, paste your Google Client ID and Google Client Secret.
-2. Copy Supabase's callback URL (`https://<project-ref>.supabase.co/auth/v1/callback`) into **Google Cloud Console → OAuth Client → Authorized redirect URIs**.
-3. In **Supabase → Authentication → URL Configuration**: set Site URL and Redirect URLs to your staging & production domains (e.g., `https://your-domain.vercel.app/`).
+Then bootstrap your 1–5 Super Administrators in `public.admin_registry` (see [ADMIN_GUIDE.md](ADMIN_GUIDE.md)).
 
-## 4. Hosting (Vercel)
-Set public environment variables in Vercel Project Settings:
-- `VITE_SUPABASE_URL=https://<project-ref>.supabase.co`
-- `VITE_SUPABASE_PUBLISHABLE_KEY=<your-publishable-key>`
-- `VITE_GOOGLE_CLIENT_ID=<your-google-web-client-id>`
+## 3. Deploy Supabase Edge Functions
+```bash
+supabase login
+supabase link --project-ref wpvprxshpatmmwuliayg
+supabase secrets set ZENO_WEBHOOK_SECRET="<strong-random-32-byte-secret>"
+supabase functions deploy resolve-plato-link
+supabase functions deploy zeno-verify-webhook
+```
 
-`vercel.json` automatically configures SPA rewrites and security headers.
+## 4. Configure Google OAuth
+1. Google Cloud Console → OAuth 2.0 Web Client:
+   - Authorized Redirect URI: `https://wpvprxshpatmmwuliayg.supabase.co/auth/v1/callback`
+   - Authorized JavaScript Origins: `https://<your-vercel-domain>` and `http://localhost:5173`
+2. Supabase Dashboard → Authentication → Providers → Google:
+   - Enable Google provider and save Client ID + Client Secret.
+3. Supabase Dashboard → Authentication → URL Configuration:
+   - Set Site URL to your production Vercel URL and add Redirect URLs.
 
-## 5. Backups & Rollback
-- Enable Point-in-Time Recovery (PITR) or daily automated backups in Supabase.
-- Roll back frontend deployments instantaneously via Vercel Deployments; roll back schema changes using forward-fix SQL migrations.
+## 5. Build & Deploy Frontend
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+Push to `main` (Vercel auto-deploys using `vercel.json` SPA rewrites and strict CSP security headers).

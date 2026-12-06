@@ -35,6 +35,25 @@ function mockViewport(isDesktop: boolean) {
 
 const TEST_WATCHER_USER: AuthUser = createDefaultWatcherUser('00000000-0000-4000-8000-000000000001');
 
+const TEST_LINKED_USER: AuthUser = {
+  ...createDefaultWatcherUser('00000000-0000-4000-8000-000000000002'),
+  publicDisplayName: 'myjuice',
+  platoHandle: 'myjuice',
+  role: 'MEMBER',
+  accountStatus: 'LINKED',
+  isLinkedMember: true,
+  level: 5,
+  xp: 1125,
+  levelProgress: 50,
+  rankTitle: 'Unranked',
+};
+
+const TEST_SUPER_ADMIN_UNLINKED: AuthUser = {
+  ...createDefaultWatcherUser('00000000-0000-4000-8000-000000000003'),
+  isAdmin: true,
+  isLinkedMember: false,
+};
+
 function renderArena(
   initialPath = '/',
   isDesktop = false,
@@ -58,17 +77,19 @@ describe('Nova Blaze — Production Platform Verification', () => {
     await Promise.all(Object.values(routeLoaders).map((load) => load()));
   });
 
-  it('gates unauthenticated visitors on the sci-fi Intro Gate with Sign in with Google and Create Account', () => {
+  it('gates unauthenticated visitors on the sci-fi Intro Gate with ONLY Sign in with Google (no Create Account)', () => {
     renderArena('/', true, null);
-    expect(screen.getByText('THE PLATO COMMUNITY EXPERIENCE')).toBeInTheDocument();
-    expect(screen.getByText('ENTER THE ARENA')).toBeInTheDocument();
+    expect(screen.getByText('REDEFINING THE ART OF GAMING')).toBeInTheDocument();
+    expect(screen.getByText('Your arena. Your community. Your legacy.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /SIGN IN WITH GOOGLE/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /CREATE ACCOUNT/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /CREATE ACCOUNT/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /PRIVACY/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /TERMS/i })).toBeInTheDocument();
     expect(screen.getByText('BUILT FOR PLAYERS. POWERED BY ZENO.')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument();
   });
 
-  it('renders phone layout with default UNKNOWN / WATCHER / LEVEL ∞ identity and bottom-right CREATE ACCOUNT pocket', async () => {
+  it('renders phone layout with default UNKNOWN / WATCHER / LEVEL ∞ identity and single-screen CONNECT PLATO modal', async () => {
     const user = userEvent.setup();
     renderArena('/', false);
     expect(screen.getByText('813')).toBeInTheDocument();
@@ -77,9 +98,14 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.getByText('WATCHER')).toBeInTheDocument();
     expect(screen.getByText('LEVEL ∞')).toBeInTheDocument();
 
-    // Open Plato Account Registration Modal from mobile bottom-right pocket
+    // Open single-screen CONNECT PLATO modal from mobile bottom-right pocket
     await user.click(screen.getByRole('button', { name: /Create account/i }));
-    expect(screen.getByRole('dialog', { name: /Create Nova Blaze Account/i })).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: /Connect Plato/i });
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText('Google account connected.')).toBeInTheDocument();
+    expect(within(dialog).getByPlaceholderText(/Paste your Plato friend link/i)).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: /CONNECT & CREATE ACCOUNT/i })).toBeInTheDocument();
+    expect(within(dialog).queryByText(/STEP 1/i)).not.toBeInTheDocument();
   });
 
   it('renders desktop layout with UNKNOWN / WATCHER / LVL ∞, Create Account button, and zero fake balances', () => {
@@ -362,7 +388,8 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.getByText('ABOUT THE EVENT')).toBeInTheDocument();
   });
 
-  it('renders Member Wallet with zero default Coins & Pips and Watcher identity', async () => {
+  it('renders Member Wallet masked by default with crossed-out eye toggle and Watcher identity', async () => {
+    const user = userEvent.setup();
     renderArena('/tournaments', true);
 
     const walletSection = await screen.findByRole('region', { name: 'Member wallet' });
@@ -373,6 +400,19 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(within(walletSection).getByText('LVL ∞')).toBeInTheDocument();
     expect(within(walletSection).getByText('WATCHER')).toBeInTheDocument();
     expect(within(walletSection).getByText('NOVA BLAZE')).toBeInTheDocument();
+
+    // Default privacy state: hidden = true (masked with • • and ••••)
+    const eyeBtn = within(walletSection).getByRole('button', { name: 'Show balances' });
+    expect(eyeBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(within(walletSection).getAllByText('• •').length).toBe(2);
+    expect(within(walletSection).getAllByText(/••••/).length).toBe(2);
+
+    // Clicking eye toggle reveals real balances and switches label to Hide balances
+    await user.click(eyeBtn);
+    expect(within(walletSection).getByRole('button', { name: 'Hide balances' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   it('shows compact Dice Bday Bash podium + 5 winners on Tournaments and full 145-winner table on /winners', async () => {
@@ -416,10 +456,10 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.queryByText('@wonderfurrday')).not.toBeInTheDocument();
   });
 
-  it('opens Bracket page, parses bulk players, generates live bracket, scores via ScoreSheet, and previews copy message', async () => {
+  it('opens Bracket page for linked member, generates live bracket, scores via ScoreSheet, and previews copy message', async () => {
     window.localStorage.removeItem('nova.bracket.v1');
     const user = userEvent.setup();
-    renderArena('/bracket', true);
+    renderArena('/bracket', true, TEST_LINKED_USER);
 
     expect(await screen.findByText('BLAZE CHAMPIONSHIP S01')).toBeInTheDocument();
     // Quick Links are intentionally hidden on /bracket
@@ -455,9 +495,9 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(previewTextarea.value).toContain('Demo 1');
   });
 
-  it('adds names to Spin Wheel, spins to pick a lucky winner, and logs history', async () => {
+  it('adds names to Spin Wheel for linked member, spins to pick a lucky winner, and logs history', async () => {
     const user = userEvent.setup();
-    renderArena('/spin', true);
+    renderArena('/spin', true, TEST_LINKED_USER);
     expect(screen.queryByRole('navigation', { name: 'Quick links' })).not.toBeInTheDocument();
 
     await user.type(
@@ -575,15 +615,18 @@ describe('Nova Blaze — Production Platform Verification', () => {
     }
   });
 
-  it('enforces security validations for Plato URLs (SSRF), reserved slugs, uploads, Admin 403, and claim lifecycle', async () => {
-    // 1. SSRF & invalid Plato link protection
+  it('enforces security validations for Plato friend links (SSRF), reserved slugs, uploads, Admin 403, /account, /tickets, and 19-module Admin Studio', async () => {
+    // 1. SSRF & strict Plato friend-link protection
     expect(validatePlatoProfileUrl('http://169.254.169.254/latest/meta-data').valid).toBe(false);
-    expect(validatePlatoProfileUrl('https://localhost:3000/profile').valid).toBe(false);
-    expect(validatePlatoProfileUrl('https://evil.example.com/link/abc').valid).toBe(false);
-    expect(validatePlatoProfileUrl('https://platoapp.com/link/abc123').valid).toBe(true);
+    expect(validatePlatoProfileUrl('https://localhost:3000/link/abc123').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://evil.example.com/link/abc123').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://platoapp.com/about').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://platoapp.com/link/279km953iql1d').valid).toBe(true);
+    expect(validatePlatoProfileUrl('https://platoapp.com/en/link/279km953iql1d').valid).toBe(true);
 
     // 2. Reserved custom slug protection
     expect(validateCustomSlug('admin').valid).toBe(false);
+    expect(validateCustomSlug('tickets').valid).toBe(false);
     expect(validateCustomSlug('bracket').valid).toBe(false);
     expect(validateCustomSlug('dice-birthday-tournament').valid).toBe(true);
 
@@ -604,7 +647,31 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(after.wallet.pipsBalance).toBe(0);
 
     // 5. Unauthorized Watcher visiting /admin gets 403 Access Denied
-    renderArena('/admin', true, TEST_WATCHER_USER);
+    const first = renderArena('/admin', true, TEST_WATCHER_USER);
     expect(await screen.findByText('ACCESS DENIED')).toBeInTheDocument();
+    first.unmount();
+
+    // 6. Super Admin accesses all 19 Admin Studio modules even WITHOUT a Plato link
+    const adminView = renderArena('/admin', true, TEST_SUPER_ADMIN_UNLINKED);
+    expect(await screen.findByText('NOVA BLAZE ADMIN STUDIO')).toBeInTheDocument();
+    expect(screen.getByText('19 STUDIO MODULES')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Website Editor' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Ticket Center' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Frame Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Security' })).toBeInTheDocument();
+    adminView.unmount();
+
+    // 7. Dedicated /account and /tickets pages render cleanly (with Refresh Plato Profile + 9 categories)
+    const acctView = renderArena('/account', true, TEST_LINKED_USER);
+    expect(await screen.findByText('MY ACCOUNT')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /REFRESH PLATO PROFILE/i })).toBeInTheDocument();
+    acctView.unmount();
+
+    const ticketsView = renderArena('/tickets', true, TEST_LINKED_USER);
+    expect(await screen.findByText('MY TICKETS & PRIZE CLAIMS')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PRIZE CLAIM' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'BUG REPORT' })).toBeInTheDocument();
+    expect(screen.getByText(/Reward amounts are server-controlled/i)).toBeInTheDocument();
+    ticketsView.unmount();
   });
 });

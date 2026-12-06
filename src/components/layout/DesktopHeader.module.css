@@ -121,6 +121,28 @@
   pointer-events: auto;
 }
 
+.editPageBtn {
+  height: calc(44 * var(--d));
+  padding: 0 calc(14 * var(--d));
+  background: rgba(52, 116, 247, 0.14);
+  border: 1px solid rgba(116, 174, 248, 0.55);
+  color: #74aef8;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(12 * var(--d));
+  letter-spacing: calc(0.9 * var(--d));
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+}
+
+.editPageBtn:hover {
+  background: rgba(52, 116, 247, 0.28);
+  border-color: var(--green);
+  color: #f4f6ff;
+}
+
 .accountBtn {
   height: calc(44 * var(--d));
   padding: 0 calc(16 * var(--d));
