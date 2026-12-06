@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useArena } from '../../context/ArenaContext';
+import { useAuth } from '../../context/AuthContext';
 import type { CommunityFormReceipt, CommunityFormType } from '../../types/arena';
 import { soundEngine } from '../../utils/soundEngine';
 import { ChamferBox } from '../ui/ChamferBox';
@@ -132,14 +133,18 @@ export function CommunityFormsSection({
   initialFormType = 'staff',
 }: CommunityFormsSectionProps) {
   const { submitCommunityForm } = useArena();
+  const { user: authUser, requireMemberAccess } = useAuth();
   const [activeTab, setActiveTab] = useState<CommunityFormType>(initialFormType);
-  const [platoHandle, setPlatoHandle] = useState('');
   const [discordTag, setDiscordTag] = useState('');
   const [topic, setTopic] = useState(FORM_CONFIGS[initialFormType].topicOptions[0]);
   const [details, setDetails] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<CommunityFormReceipt | null>(null);
+
+  const isLinked = authUser?.isLinkedMember ?? false;
+  const lockedPlatoHandle =
+    isLinked && authUser?.platoHandle ? `@${authUser.platoHandle}` : null;
 
   useEffect(() => {
     setActiveTab(initialFormType);
@@ -159,14 +164,11 @@ export function CommunityFormsSection({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const cleanHandle = platoHandle.trim();
-    const cleanDetails = details.trim();
-
-    if (!cleanHandle) {
-      soundEngine.playError();
-      setError('Please enter your Plato username (for example @yourname).');
+    if (!lockedPlatoHandle) {
+      requireMemberAccess(() => {});
       return;
     }
+    const cleanDetails = details.trim();
     if (cleanDetails.length < 10) {
       soundEngine.playError();
       setError('Please add at least 10 characters of details before submitting.');
@@ -178,7 +180,7 @@ export function CommunityFormsSection({
     try {
       const result = await submitCommunityForm({
         type: activeTab,
-        platoUsername: cleanHandle.startsWith('@') ? cleanHandle : `@${cleanHandle}`,
+        platoUsername: lockedPlatoHandle,
         contact: discordTag.trim(),
         selection: topic,
         details: cleanDetails,
@@ -274,17 +276,17 @@ export function CommunityFormsSection({
               <div className={styles.fieldRow}>
                 <div className={styles.field}>
                   <label htmlFor="nb-plato-handle" className={styles.label}>
-                    PLATO USERNAME *
+                    YOUR PLATO ID (LOCKED)
                   </label>
                   <input
                     id="nb-plato-handle"
                     name="platoHandle"
                     type="text"
-                    required
-                    value={platoHandle}
-                    onChange={(e) => setPlatoHandle(e.target.value)}
-                    placeholder="@your_plato_id"
+                    readOnly
+                    disabled
+                    value={lockedPlatoHandle ?? 'Link Plato account to submit'}
                     className={styles.input}
+                    style={{ opacity: 0.85, cursor: 'not-allowed' }}
                   />
                 </div>
 

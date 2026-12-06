@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 
 export function DesktopHeader() {
   const { data } = useArena();
-  const { user: authUser, signOut, openConnectModal } = useAuth();
+  const { user: authUser, openConnectModal } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser, brandName, brandSubtitle } = data;
@@ -30,13 +30,15 @@ export function DesktopHeader() {
     return 'global';
   })();
 
-  const displayName = authUser?.publicDisplayName ?? currentUser.username;
-  const displayRole = authUser?.role ?? currentUser.role;
-  const displayLevel = authUser ? authUser.level : currentUser.level;
-  const levelLabel = displayLevel === null ? 'LVL ∞' : `LVL ${displayLevel}`;
-  const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
   const isLinked = authUser?.isLinkedMember ?? false;
   const isAdmin = authUser?.isAdmin ?? false;
+  const displayName = authUser?.publicDisplayName ?? currentUser.username;
+  const displayRole = authUser?.role ?? currentUser.role;
+  const rawLevel = authUser ? authUser.level : currentUser.level;
+  const effectiveLevel = isLinked ? (rawLevel ?? 1) : null;
+  const levelLabel = effectiveLevel === null ? 'LVL ∞' : `LVL ${effectiveLevel}`;
+  const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
+  const rightMetaLabel = isLinked ? `${progress}%` : 'UNLINKED';
 
   return (
     <header className={styles.header}>
@@ -70,7 +72,7 @@ export function DesktopHeader() {
               `${styles.tab} ${isActive ? styles.tabActive : ''}`
             }
           >
-            ADMIN STUDIO
+            ADMIN
           </NavLink>
         )}
       </nav>
@@ -83,35 +85,35 @@ export function DesktopHeader() {
             onClick={() => navigate(`/admin?tab=editor&page=${editorPageKey}`)}
             title="Edit this page in Admin Studio"
           >
-            EDIT PAGE
+            EDIT
           </button>
         )}
 
-        <button
-          type="button"
-          className={`${styles.accountBtn} ${isLinked ? styles.accountBtnVerified : ''}`}
-          onClick={() => {
-            if (isLinked) navigate('/account');
-            else openConnectModal('connect');
-          }}
-        >
-          {isLinked ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
-        </button>
+        {!isLinked && (
+          <button
+            type="button"
+            className={styles.accountBtn}
+            onClick={() => openConnectModal('connect')}
+          >
+            CREATE ACCOUNT
+          </button>
+        )}
 
         <SoundToggle />
 
         <button
           type="button"
-          className={styles.signOutBtn}
-          onClick={() => void signOut()}
-          title="Sign out"
-          aria-label="Sign out"
+          className={styles.settingsBtn}
+          onClick={() => navigate('/account')}
+          title="Account Settings"
+          aria-label="Account Settings"
         >
-          <svg viewBox="0 0 24 24" fill="none" className={styles.signOutIcon} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" className={styles.settingsIcon} aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.9" />
             <path
-              d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.7"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -126,6 +128,7 @@ export function DesktopHeader() {
         >
           <SquareAvatar
             alt={`${displayName} avatar`}
+            avatarUrl={authUser?.avatarUrl}
             frameStyle={currentUser.appliedFrame.style}
             frameColor={currentUser.appliedFrame.color}
             avatarColor="#3474F7"
@@ -140,15 +143,13 @@ export function DesktopHeader() {
 
             <div className={styles.rankRow}>
               <span className={styles.profileLevel}>{levelLabel}</span>
-              <span className={styles.rankPct}>
-                {displayLevel === null ? 'UNLINKED' : `${progress}%`}
-              </span>
+              <span className={styles.rankPct}>{rightMetaLabel}</span>
             </div>
 
             <div
               className={styles.rankTrack}
               role="progressbar"
-              aria-label={`Rank progress`}
+              aria-label="Rank progress"
               aria-valuenow={progress}
               aria-valuemin={0}
               aria-valuemax={100}

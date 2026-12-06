@@ -67,7 +67,20 @@ export function AccountRegistrationModal() {
       });
 
       if (fnErr) {
-        setError('Unable to connect your Plato profile right now. Please try again later.');
+        let serverMessage: string | null = null;
+        try {
+          const ctx = (fnErr as unknown as { context?: Response }).context;
+          if (ctx && typeof ctx.json === 'function') {
+            const payload = (await ctx.json()) as { error?: string };
+            if (payload?.error) serverMessage = payload.error;
+          }
+        } catch {
+          // fallback below
+        }
+        setError(
+          serverMessage ||
+            'Unable to connect your Plato profile right now. Please try again later.',
+        );
         return;
       }
 
@@ -177,10 +190,10 @@ export function AccountRegistrationModal() {
               className={styles.submitBtn}
             >
               {submitting
-                ? 'CONNECTING YOUR PROFILE...'
+                ? 'CONNECTING...'
                 : isRefresh
-                  ? 'REFRESH PROFILE'
-                  : 'CONNECT & CREATE ACCOUNT'}
+                  ? 'REFRESH PLATO'
+                  : 'CONNECT PLATO'}
             </ChamferButton>
           </form>
         </ChamferBox>

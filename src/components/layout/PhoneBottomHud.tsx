@@ -19,17 +19,23 @@ const CHEVRONS = [
 
 export function PhoneBottomHud() {
   const { data } = useArena();
-  const { user: authUser, signOut, openConnectModal } = useAuth();
+  const { user: authUser, openConnectModal } = useAuth();
   const navigate = useNavigate();
   const { currentUser } = data;
   const clipId = useId();
 
+  const isLinked = authUser?.isLinkedMember ?? false;
   const displayName = authUser?.publicDisplayName ?? currentUser.username;
   const displayRole = authUser?.role ?? currentUser.role;
-  const displayLevel = authUser ? authUser.level : currentUser.level;
-  const levelLabel = displayLevel === null ? 'LEVEL ∞' : `LEVEL ${displayLevel}`;
+  const rawLevel = authUser ? authUser.level : currentUser.level;
+  const effectiveLevel = isLinked ? (rawLevel ?? 1) : null;
+  const levelLabel = effectiveLevel === null ? 'LEVEL ∞' : `LEVEL ${effectiveLevel}`;
   const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
-  const isLinked = authUser?.isLinkedMember ?? false;
+  const rightMetaLabel = isLinked ? `${progress}%` : 'UNLINKED';
+  const safeAvatarUrl =
+    authUser?.avatarUrl && /^https:\/\//i.test(authUser.avatarUrl)
+      ? authUser.avatarUrl
+      : null;
 
   const { style, color } = currentUser.appliedFrame;
   const isCustomOrApplied = style !== 'SOLID' || color !== '#3474F7';
@@ -43,7 +49,7 @@ export function PhoneBottomHud() {
       className={styles.hud}
       aria-label={`Player profile: ${displayName}, ${levelLabel}, ${displayRole}`}
     >
-      {/* Inline SVG sci-fi bottom HUD panel + notched square avatar */}
+      {/* Original inline SVG sci-fi bottom HUD panel + notched square avatar + right angled wing */}
       <svg
         viewBox="0 1775 1121 225"
         preserveAspectRatio="none"
@@ -99,11 +105,35 @@ export function PhoneBottomHud() {
           />
         ))}
 
-        {/* Default NOVA BLAZE square notched avatar */}
+        {/* Original right lower angled wing */}
+        <path
+          d="M802 1965L868 1912L1076 1910L1092 1921V1956L1083 1965Z"
+          fill="#151B6D"
+          stroke="#1B2866"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M813 1963L869 1919"
+          fill="none"
+          stroke="#3474F7"
+          strokeWidth="2"
+        />
+
+        {/* Notched square avatar box with real Plato PFP (fallback to silhouette) */}
         <path d="M64 1792H177L197 1813H235V1950H64Z" fill="#151B6D" />
         <g clipPath={`url(#${clipId})`}>
-          <circle cx="149" cy="1845" r="30" fill="#3474F7" />
-          <path d="M84 1950C84 1892 214 1892 214 1950Z" fill="#3474F7" />
+          <circle cx="149" cy="1855" r="32" fill="#3474F7" />
+          <path d="M85 1950C85 1878 213 1878 213 1950Z" fill="#3474F7" />
+          {safeAvatarUrl && (
+            <image
+              href={safeAvatarUrl}
+              x="64"
+              y="1792"
+              width="171"
+              height="158"
+              preserveAspectRatio="xMidYMid slice"
+            />
+          )}
         </g>
 
         {/* Live applied frame around square notched avatar */}
@@ -127,27 +157,16 @@ export function PhoneBottomHud() {
         )}
       </svg>
 
-      {/* Real HTML user identity, compact role badge & rank progress bar */}
+      {/* Real HTML user identity, compact role badge & rank progress bar (NO OUT button — Sign Out is in Settings) */}
       <div className={styles.overlay}>
         <div className={styles.topRow}>
           <span className={styles.username}>{displayName}</span>
           <RoleBadge role={displayRole} />
-          <button
-            type="button"
-            className={styles.signOutBtn}
-            onClick={() => void signOut()}
-            aria-label="Sign out"
-            title="Sign out"
-          >
-            OUT
-          </button>
         </div>
 
         <div className={styles.rankMeta}>
           <span className={styles.level}>{levelLabel}</span>
-          <span className={styles.rankPct}>
-            {displayLevel === null ? 'UNLINKED' : `${progress}%`}
-          </span>
+          <span className={styles.rankPct}>{rightMetaLabel}</span>
         </div>
 
         <div
@@ -165,18 +184,18 @@ export function PhoneBottomHud() {
         </div>
       </div>
 
-      {/* Dedicated bottom-right chamfered HUD pocket -> CREATE ACCOUNT / MANAGE ACCOUNT button */}
+      {/* Transparent text button fitted directly inside the original SVG bottom-right wing */}
       <button
         type="button"
-        className={`${styles.hudAccountPocket} ${isLinked ? styles.hudAccountPocketVerified : ''}`}
+        className={styles.hudWingBtn}
         onClick={() => {
           if (isLinked) navigate('/account');
           else openConnectModal('connect');
         }}
-        aria-label={isLinked ? 'Manage account' : 'Create account'}
+        aria-label={isLinked ? 'Account settings' : 'Create account'}
       >
-        <span className={styles.hudAccountLabel}>
-          {isLinked ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
+        <span className={styles.hudWingLabel}>
+          {isLinked ? 'SETTINGS' : 'CREATE ACCOUNT'}
         </span>
       </button>
     </aside>

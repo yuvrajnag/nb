@@ -62,9 +62,6 @@ export function SoundToggle({ compact = false }: SoundToggleProps) {
             </>
           )}
         </svg>
-        {!compact && (
-          <span className={styles.label}>{muted ? 'SFX OFF' : 'SFX'}</span>
-        )}
       </span>
     </button>
   );

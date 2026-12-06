@@ -278,17 +278,28 @@ if (denoGlobal) {
       );
     }
 
-    // Guard: never let an unverified link steal an already-VERIFIED Plato identity owned by another user
-    const verifiedRes = await fetch(
-      `${supabaseUrl}/rest/v1/plato_identities?plato_handle_normalized=eq.${encodeURIComponent(handleNorm)}&select=user_id`,
-      { headers: adminHeaders },
-    );
+    // Guard: prevent linking a Plato handle that is ALREADY linked or verified on another Google account!
+    const [verifiedRes, linkedOtherRes] = await Promise.all([
+      fetch(
+        `${supabaseUrl}/rest/v1/plato_identities?plato_handle_normalized=eq.${encodeURIComponent(handleNorm)}&select=user_id`,
+        { headers: adminHeaders },
+      ),
+      fetch(
+        `${supabaseUrl}/rest/v1/linked_identity_claims?plato_handle_normalized=eq.${encodeURIComponent(handleNorm)}&status=neq.REVOKED&select=user_id`,
+        { headers: adminHeaders },
+      ),
+    ]);
     const verifiedOwners = (await verifiedRes.json()) as Array<{ user_id: string }>;
-    if (verifiedOwners.length > 0 && verifiedOwners[0].user_id !== uid) {
+    const linkedOwners = (await linkedOtherRes.json()) as Array<{ user_id: string }>;
+    const takenByOther =
+      verifiedOwners.some((row) => row.user_id !== uid) ||
+      linkedOwners.some((row) => row.user_id !== uid);
+
+    if (takenByOther) {
       return new Response(
         JSON.stringify({
           resolved: false,
-          error: 'This Plato identity is already verified by another account. Open Account Help if you believe this is an error.',
+          error: `This Plato account (@${parsed.platoHandle}) is already linked to another NOVA BLAZE account.`,
         }),
         { status: 409, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
       );
@@ -302,26 +313,37 @@ if (denoGlobal) {
     const lbRows = (await lbRes.json()) as Array<{ xp: number; level: number; rank_position: number; rank_title: string }>;
     const lb = lbRows[0] ?? null;
 
-    // Persist linked claim (separate from verified ownership)
-    await fetch(`${supabaseUrl}/rest/v1/linked_identity_claims`, {
+    // Persist linked claim (enforces unique handle per account in DB as well)
+    const claimWriteRes = await fetch(`${supabaseUrl}/rest/v1/linked_identity_claims?on_conflict=user_id`, {
       method: 'POST',
-      headers: { ...adminHeaders, Prefer: 'resolution=merge-duplicates' },
+      headers: { ...adminHeaders, Prefer: 'resolution=merge-duplicates,return=representation' },
       body: JSON.stringify({
         user_id: uid,
         plato_handle: parsed.platoHandle,
         plato_handle_normalized: handleNorm,
         plato_avatar_url: parsed.avatarUrl ?? null,
+        status: 'LINKED',
         last_refreshed_at: new Date().toISOString(),
       }),
     });
+    if (!claimWriteRes.ok) {
+      return new Response(
+        JSON.stringify({
+          resolved: false,
+          error: `This Plato account (@${parsed.platoHandle}) is already linked to another NOVA BLAZE account.`,
+        }),
+        { status: 409, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
+      );
+    }
 
-    // Update profile as LINKED (preserving VERIFIED if already verified)
+    // Update profile as LINKED (preserving VERIFIED if already verified; default level = 1 once linked)
     const currentProfileRes = await fetch(
       `${supabaseUrl}/rest/v1/profiles?id=eq.${uid}&select=link_status`,
       { headers: adminHeaders },
     );
     const curProfiles = (await currentProfileRes.json()) as Array<{ link_status: string }>;
     const nextStatus = curProfiles[0]?.link_status === 'VERIFIED' ? 'VERIFIED' : 'LINKED';
+    const effectiveLevel = lb ? lb.level : 1;
 
     await fetch(`${supabaseUrl}/rest/v1/profiles?id=eq.${uid}`, {
       method: 'PATCH',
@@ -331,7 +353,7 @@ if (denoGlobal) {
         avatar_url: parsed.avatarUrl ?? null,
         link_status: nextStatus,
         xp: lb ? lb.xp : 0,
-        level: lb ? lb.level : null,
+        level: effectiveLevel,
         rank_title: lb ? lb.rank_title : null,
         updated_at: new Date().toISOString(),
       }),
@@ -365,7 +387,7 @@ if (denoGlobal) {
           linkStatus: nextStatus,
           zenoRank: lb ? lb.rank_position : null,
           xp: lb ? lb.xp : 0,
-          level: lb ? lb.level : null,
+          level: effectiveLevel,
           rankTitle: lb ? lb.rank_title : 'Unranked',
         },
       }),

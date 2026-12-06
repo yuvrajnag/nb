@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import type {
   EventCategory,
   EventEmblemType,
@@ -366,25 +366,32 @@ export function AboutHexBadge({
 /** Square avatar with configurable frame style (SOLID, DOUBLE, TECH) and colour */
 export function SquareAvatar({
   alt,
+  avatarUrl,
   frameStyle = 'SOLID',
   frameColor = '#3474F7',
   avatarColor = '#3474F7',
   bgColor = '#151B6D',
   className,
+  style,
 }: {
   alt: string;
+  avatarUrl?: string | null;
   frameStyle?: FrameStyleId;
   frameColor?: string;
   avatarColor?: string;
   bgColor?: string;
   className?: string;
+  style?: CSSProperties;
 }) {
   const clipId = useId();
+  const safeAvatarUrl =
+    avatarUrl && /^https:\/\//i.test(avatarUrl) ? avatarUrl : null;
   return (
     <svg
       viewBox="0 0 100 100"
       fill="none"
       className={className}
+      style={style}
       role="img"
       aria-label={alt}
       data-testid="desktop-square-avatar"
@@ -398,10 +405,20 @@ export function SquareAvatar({
       </defs>
       {/* Square background */}
       <rect x="8" y="8" width="84" height="84" fill={bgColor} />
-      {/* Player silhouette clipped to square */}
+      {/* Fallback silhouette + real Plato avatar photo clipped to square */}
       <g clipPath={`url(#${clipId})`} fill={avatarColor}>
         <circle cx="50" cy="40" r="16" />
         <path d="M20 94C20 58 80 58 80 94Z" />
+        {safeAvatarUrl && (
+          <image
+            href={safeAvatarUrl}
+            x="8"
+            y="8"
+            width="84"
+            height="84"
+            preserveAspectRatio="xMidYMid slice"
+          />
+        )}
       </g>
       {/* Main square frame */}
       <rect

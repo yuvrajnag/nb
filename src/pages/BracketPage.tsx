@@ -132,53 +132,55 @@ export function BracketPage() {
             </div>
           </div>
 
-          <div className={styles.headerActions}>
-            <div className={styles.modeSwitch} role="tablist" aria-label="Bracket view mode">
+          {!bracket.isViewerMode && (
+            <div className={styles.headerActions}>
+              <div className={styles.modeSwitch} role="tablist" aria-label="Bracket view mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'setup'}
+                  className={`${styles.switchBtn} ${
+                    viewMode === 'setup' ? styles.switchActive : ''
+                  }`}
+                  onClick={() => setViewMode('setup')}
+                >
+                  Setup
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'live'}
+                  className={`${styles.switchBtn} ${
+                    viewMode === 'live' ? styles.switchActive : ''
+                  }`}
+                  onClick={() => setViewMode('live')}
+                >
+                  Live Bracket
+                </button>
+              </div>
+
+              <TutorialButton onClick={() => setTutorialOpen(true)} />
+              <CopyMenu onSelect={(kind) => handleOpenCopy(kind)} />
+
               <button
                 type="button"
-                role="tab"
-                aria-selected={viewMode === 'setup'}
-                className={`${styles.switchBtn} ${
-                  viewMode === 'setup' ? styles.switchActive : ''
-                }`}
-                onClick={() => setViewMode('setup')}
+                className={styles.actionBtn}
+                onClick={() => setShareOpen(true)}
               >
-                Setup
+                <IconShare size={13} />
+                <span>Share</span>
               </button>
+
               <button
                 type="button"
-                role="tab"
-                aria-selected={viewMode === 'live'}
-                className={`${styles.switchBtn} ${
-                  viewMode === 'live' ? styles.switchActive : ''
-                }`}
-                onClick={() => setViewMode('live')}
+                className={styles.actionBtn}
+                onClick={() => setDrawerOpen(true)}
               >
-                Live Bracket
+                <IconSliders size={13} />
+                <span>Manage</span>
               </button>
             </div>
-
-            <TutorialButton onClick={() => setTutorialOpen(true)} />
-            <CopyMenu onSelect={(kind) => handleOpenCopy(kind)} />
-
-            <button
-              type="button"
-              className={styles.actionBtn}
-              onClick={() => setShareOpen(true)}
-            >
-              <IconShare size={13} />
-              <span>Share</span>
-            </button>
-
-            <button
-              type="button"
-              className={styles.actionBtn}
-              onClick={() => setDrawerOpen(true)}
-            >
-              <IconSliders size={13} />
-              <span>Manage</span>
-            </button>
-          </div>
+          )}
         </header>
       ) : (
         <header className={styles.phoneHeader}>
@@ -192,25 +194,29 @@ export function BracketPage() {
             </Link>
             <h1 className={styles.phoneTitle}>{state.name || 'BRACKET'}</h1>
             <span className={styles.phoneCountBadge}>{state.participants.length}P</span>
-            <TutorialButton compact onClick={() => setTutorialOpen(true)} label="Bracket tutorial" />
-            <button
-              type="button"
-              className={styles.phoneIconBtn}
-              aria-label="Copy announcements"
-              title="Copy matchups"
-              onClick={() => handleOpenCopy('matchups')}
-            >
-              <IconCopy size={14} />
-            </button>
-            <button
-              type="button"
-              className={styles.phoneIconBtn}
-              aria-label="Share or export bracket"
-              title="Share / Export"
-              onClick={() => setShareOpen(true)}
-            >
-              <IconShare size={14} />
-            </button>
+            {!bracket.isViewerMode && (
+              <>
+                <TutorialButton compact onClick={() => setTutorialOpen(true)} label="Bracket tutorial" />
+                <button
+                  type="button"
+                  className={styles.phoneIconBtn}
+                  aria-label="Copy announcements"
+                  title="Copy matchups"
+                  onClick={() => handleOpenCopy('matchups')}
+                >
+                  <IconCopy size={14} />
+                </button>
+                <button
+                  type="button"
+                  className={styles.phoneIconBtn}
+                  aria-label="Share or export bracket"
+                  title="Share / Export"
+                  onClick={() => setShareOpen(true)}
+                >
+                  <IconShare size={14} />
+                </button>
+              </>
+            )}
           </div>
 
           <nav className={styles.challongeTabs} aria-label="Bracket tabs">
@@ -242,27 +248,31 @@ export function BracketPage() {
             >
               Matches
             </button>
-            <button
-              type="button"
-              className={`${styles.challongeTab} ${
-                viewMode === 'setup' ? styles.challongeTabActive : ''
-              }`}
-              onClick={() => setViewMode('setup')}
-            >
-              Setup
-            </button>
-            <button
-              type="button"
-              className={styles.challongeTab}
-              onClick={() => setDrawerOpen(true)}
-            >
-              Manage
-            </button>
+            {!bracket.isViewerMode && (
+              <>
+                <button
+                  type="button"
+                  className={`${styles.challongeTab} ${
+                    viewMode === 'setup' ? styles.challongeTabActive : ''
+                  }`}
+                  onClick={() => setViewMode('setup')}
+                >
+                  Setup
+                </button>
+                <button
+                  type="button"
+                  className={styles.challongeTab}
+                  onClick={() => setDrawerOpen(true)}
+                >
+                  Manage
+                </button>
+              </>
+            )}
           </nav>
         </header>
       )}
 
-      {isDesktop && <CoachMarks />}
+      {isDesktop && !bracket.isViewerMode && <CoachMarks />}
 
       {bracket.postGeneratePrompt && viewMode === 'live' && (
         <RoundCompleteBar
@@ -308,7 +318,7 @@ export function BracketPage() {
         </div>
       )}
 
-      {viewMode === 'setup' ? (
+      {viewMode === 'setup' && !bracket.isViewerMode ? (
         <SetupWizard
           state={state}
           isDesktop={isDesktop}
@@ -381,7 +391,9 @@ export function BracketPage() {
           ) : !isDesktop && phoneLiveTab === 'rounds' ? (
             <RoundPager
               state={state}
-              onSelectMatch={(m) => setActiveMatchId(m.id)}
+              onSelectMatch={(m) => {
+                if (!bracket.isViewerMode) setActiveMatchId(m.id);
+              }}
               onCopy={handleOpenCopy}
               onOpenFullBracket={() => {
                 setPhoneLiveTab('canvas');
@@ -395,7 +407,9 @@ export function BracketPage() {
               canUndo={bracket.canUndo}
               canRedo={bracket.canRedo}
               autoFullscreenSignal={fullscreenSignal}
-              onSelectMatch={(m) => setActiveMatchId(m.id)}
+              onSelectMatch={(m) => {
+                if (!bracket.isViewerMode) setActiveMatchId(m.id);
+              }}
               onToggleDensity={(density) => bracket.updateSettings({ density })}
               onUndo={bracket.undo}
               onRedo={bracket.redo}

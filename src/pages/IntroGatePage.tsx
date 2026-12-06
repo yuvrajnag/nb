@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { NovaBlazeCrest } from '../components/ui/Icons';
-import { ZenoHeadEmblem } from '../components/zeno/ZenoHeadEmblem';
 import styles from './IntroGatePage.module.css';
 
 function GoogleMark() {
@@ -159,10 +158,6 @@ export function IntroGatePage() {
 
             <div className={styles.crestCore}>
               <NovaBlazeCrest variant="metallic" className={styles.heroCrest} />
-            </div>
-
-            <div className={styles.zenoDock}>
-              <ZenoHeadEmblem className={styles.zenoFace} />
             </div>
           </div>
         </section>

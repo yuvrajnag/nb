@@ -6,6 +6,7 @@ import { useIsDesktop } from '../hooks/useIsDesktop';
 import { getSupabaseClient } from '../lib/supabase';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
+import { SquareAvatar } from '../components/ui/Icons';
 import { RoleBadge } from '../components/ui/RoleBadge';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
@@ -83,44 +84,63 @@ export function AccountPage() {
       <SectionHeader title="MY ACCOUNT" isDesktop={isDesktop} />
 
       <ChamferBox accent="both-bevel">
-        <div style={{ padding: 24, display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ padding: isDesktop ? 24 : 16, display: 'grid', gap: 18, gridTemplateColumns: isDesktop ? '1.2fr 0.8fr' : '1fr' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, letterSpacing: '0.16em', color: '#74AEF8' }}>
               PUBLIC PLAYER IDENTITY
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 24 }}>
-                {user.publicDisplayName}
-              </strong>
-              <RoleBadge role={user.role} compact />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <SquareAvatar
+                alt={`${user.publicDisplayName} avatar`}
+                avatarUrl={user.avatarUrl}
+                frameStyle={data.currentUser.appliedFrame.style}
+                frameColor={data.currentUser.appliedFrame.color}
+                style={{ width: 60, height: 60, flexShrink: 0 }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <strong style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>
+                    {user.publicDisplayName}
+                  </strong>
+                  <RoleBadge role={user.role} compact />
+                </div>
+                <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 14, margin: 0 }}>
+                  Level: {user.isLinkedMember ? (user.level ?? 1) : '∞'} · Rank: {user.rankTitle} · Status: {user.accountStatus}
+                </p>
+              </div>
             </div>
-            <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 14 }}>
-              Level: {user.level === null ? '∞' : user.level} · Rank: {user.rankTitle} · Status: {user.accountStatus}
-            </p>
-            <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 13 }}>
+            <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 13, margin: 0 }}>
               Your Google email and Google profile remain private and are never shown to other players.
             </p>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
             {user.isLinkedMember ? (
-              <ChamferButton variant="primary" onClick={() => openConnectModal('refresh')}>
-                REFRESH PLATO PROFILE
+              <ChamferButton
+                variant="primary"
+                style={{ fontSize: 12 }}
+                onClick={() => openConnectModal('refresh')}
+              >
+                REFRESH PLATO
               </ChamferButton>
             ) : (
-              <ChamferButton variant="primary" onClick={() => openConnectModal('connect')}>
-                CONNECT PLATO ACCOUNT
+              <ChamferButton
+                variant="primary"
+                style={{ fontSize: 12 }}
+                onClick={() => openConnectModal('connect')}
+              >
+                LINK PLATO
               </ChamferButton>
             )}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <Link to="/tickets" style={{ textDecoration: 'none', flex: 1 }}>
-                <ChamferButton variant="outline" style={{ width: '100%' }}>
+              <Link to="/tickets" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
+                <ChamferButton variant="outline" style={{ width: '100%', fontSize: 12 }}>
                   MY TICKETS
                 </ChamferButton>
               </Link>
               {user.isAdmin && (
-                <Link to="/admin" style={{ textDecoration: 'none', flex: 1 }}>
-                  <ChamferButton variant="outline" style={{ width: '100%' }}>
+                <Link to="/admin" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
+                  <ChamferButton variant="outline" style={{ width: '100%', fontSize: 12 }}>
                     ADMIN STUDIO
                   </ChamferButton>
                 </Link>
@@ -194,23 +214,35 @@ export function AccountPage() {
 
       {/* Privacy & Session Controls */}
       <ChamferBox>
-        <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ padding: isDesktop ? 20 : 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
             PRIVACY &amp; ACCOUNT CONTROLS
           </span>
           {statusNotice && (
-            <p style={{ color: '#74AEF8', fontSize: 13.5 }} role="status">
+            <p style={{ color: '#74AEF8', fontSize: 13.5, margin: 0 }} role="status">
               {statusNotice}
             </p>
           )}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <ChamferButton variant="chip" onClick={() => void requestPrivacyAction('export')}>
-              REQUEST DATA EXPORT
+          <div style={{ display: 'grid', gap: 10, gridTemplateColumns: isDesktop ? 'repeat(3, minmax(0, 1fr))' : '1fr' }}>
+            <ChamferButton
+              variant="chip"
+              style={{ width: '100%', fontSize: 11.5 }}
+              onClick={() => void requestPrivacyAction('export')}
+            >
+              EXPORT DATA
             </ChamferButton>
-            <ChamferButton variant="chip" onClick={() => void requestPrivacyAction('delete')}>
-              REQUEST ACCOUNT DELETION
+            <ChamferButton
+              variant="chip"
+              style={{ width: '100%', fontSize: 11.5 }}
+              onClick={() => void requestPrivacyAction('delete')}
+            >
+              DELETE ACCOUNT
             </ChamferButton>
-            <ChamferButton variant="outline" onClick={() => void signOut()}>
+            <ChamferButton
+              variant="outline"
+              style={{ width: '100%', fontSize: 11.5 }}
+              onClick={() => void signOut()}
+            >
               SIGN OUT
             </ChamferButton>
           </div>

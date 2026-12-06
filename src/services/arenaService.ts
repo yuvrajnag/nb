@@ -277,31 +277,45 @@ export class SupabaseArenaService implements ArenaService {
       }
 
       if (dbEvents && dbEvents.length > 0) {
-        const mapped = dbEvents.map((ev) => ({
-          id: ev.id,
-          title: ev.title,
-          schedule: ev.status,
-          date: ev.status,
-          timings: 'TBA',
-          duration: 'TBA',
-          prizePool: ev.prize_pool_label || 'TBA',
-          prizeBreakdown: [],
-          theme: ev.theme ?? undefined,
-          requirements: ev.requirements || 'Verified NOVA BLAZE member',
-          about: ev.about || '',
-          highlights: [],
-          category: ev.category as 'bday' | 'themed',
-          status: ev.status as 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER',
-          image: ev.image_url ?? undefined,
-          slotsLeft: ev.capacity ?? null,
-          slotsTotal: ev.capacity ?? 0,
-          slotsFilledRatio: 0,
-          statusNote: ev.status,
-          ctaLabel: ev.status === 'OVER' ? 'VIEW DETAILS' : 'REGISTER',
-          emblem: 'crosshair' as const,
-          registered: false,
-        }));
-        base.events = [...mapped, ...base.events];
+        const existingBySlug = new Map(base.events.map((e) => [e.id.toLowerCase(), e]));
+        const extraEvents: typeof base.events = [];
+        for (const ev of dbEvents) {
+          const slugKey = String(ev.slug || ev.id).toLowerCase();
+          const existing = existingBySlug.get(slugKey);
+          if (existing) {
+            // Enrich existing verified event in-place instead of creating a duplicate card
+            if (ev.image_url) existing.image = ev.image_url;
+            if (ev.prize_pool_label && ev.prize_pool_label !== 'VERIFIED HISTORICAL COMMUNITY EVENT') {
+              existing.prizePool = ev.prize_pool_label;
+            }
+            continue;
+          }
+          extraEvents.push({
+            id: ev.slug || ev.id,
+            title: ev.title,
+            schedule: ev.status,
+            date: ev.status,
+            timings: 'TBA',
+            duration: 'TBA',
+            prizePool: ev.prize_pool_label || 'TBA',
+            prizeBreakdown: [],
+            theme: ev.theme ?? undefined,
+            requirements: ev.requirements || 'Linked NOVA BLAZE member',
+            about: ev.about || '',
+            highlights: [],
+            category: ev.category as 'bday' | 'themed',
+            status: ev.status as 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER',
+            image: ev.image_url ?? undefined,
+            slotsLeft: ev.capacity ?? null,
+            slotsTotal: ev.capacity ?? 0,
+            slotsFilledRatio: 0,
+            statusNote: ev.status,
+            ctaLabel: ev.status === 'OVER' ? 'VIEW DETAILS' : 'REGISTER',
+            emblem: 'crosshair' as const,
+            registered: false,
+          });
+        }
+        base.events = [...extraEvents, ...base.events];
       }
     } catch {
       // Public catalog stays intact if tables are not yet seeded

@@ -1,8 +1,10 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useAuth } from '../../../context/AuthContext';
+import { getSupabaseClient } from '../../../lib/supabase';
+import { validateCustomSlug } from '../../../utils/platoValidation';
 import { layoutBracket } from '../engine/layout';
 import {
-  encodeShareHash,
   exportTournamentJson,
   importTournamentJson,
 } from '../engine/serialize';
@@ -114,27 +116,118 @@ function buildPrintableBracketSvg(state: TournamentState): {
 }
 
 export function ShareMenu({ state, onImportBracket, onClose }: ShareMenuProps) {
+  const { user, requireMemberAccess } = useAuth();
+  const defaultSlug = state.name
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40);
+  const [slugInput, setSlugInput] = useState(defaultSlug);
+  const [publishing, setPublishing] = useState(false);
+  const [publishedUrl, setPublishedUrl] = useState<string | null>(null);
+  const [slugError, setSlugError] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [exportingPng, setExportingPng] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  const handleCopyShareLink = async () => {
-    const encoded = encodeShareHash(state);
-    if (!encoded.ok) {
-      setStatusMsg(
-        encoded.tooLong
-          ? 'This bracket is too large for a URL link — use Export JSON instead.'
-          : 'Could not create link. Use Export JSON instead.',
-      );
+  const handlePublishShortLink = async (e: FormEvent) => {
+    e.preventDefault();
+    setSlugError(null);
+    setStatusMsg(null);
+
+    if (!requireMemberAccess(() => {})) {
+      onClose();
       return;
     }
-    const url = `${window.location.origin}${window.location.pathname}${encoded.hash}`;
-    const ok = await safeCopyText(url);
-    if (ok) {
+
+    const check = validateCustomSlug(slugInput);
+    if (!check.valid || !check.slug) {
+      soundEngine.playError();
+      setSlugError(check.reason ?? 'Choose a valid name (4–62 letters, numbers, or hyphens).');
+      return;
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase || !user?.id) {
+      setSlugError('Backend connection is required to publish short custom links.');
+      return;
+    }
+
+    setPublishing(true);
+    try {
+      // Check if slug is already taken before creating a bracket record
+      const { data: existingSlug } = await supabase
+        .from('shared_resources')
+        .select('slug, creator_id, resource_id, resource_type')
+        .eq('slug', check.slug)
+        .maybeSingle();
+
+      if (existingSlug && existingSlug.creator_id !== user.id) {
+        soundEngine.playError();
+        setSlugError(`"/${check.slug}" is already taken. Try another name.`);
+        return;
+      }
+
+      let bracketId: string;
+      if (existingSlug && existingSlug.creator_id === user.id && existingSlug.resource_type === 'bracket') {
+        bracketId = existingSlug.resource_id;
+        const { error: updErr } = await supabase
+          .from('brackets')
+          .update({
+            name: state.name,
+            format: state.settings.format,
+            state_json: state,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', bracketId);
+        if (updErr) throw updErr;
+      } else {
+        const { data: inserted, error: insErr } = await supabase
+          .from('brackets')
+          .insert({
+            creator_id: user.id,
+            name: state.name,
+            format: state.settings.format,
+            visibility: 'public',
+            state_json: state,
+          })
+          .select('id')
+          .single();
+        if (insErr || !inserted?.id) throw insErr ?? new Error('Unable to save bracket.');
+        bracketId = String(inserted.id);
+
+        const { error: slugErr } = await supabase.rpc('reserve_shared_slug', {
+          p_slug: check.slug,
+          p_resource_type: 'bracket',
+          p_resource_id: bracketId,
+          p_visibility: 'public',
+        });
+        if (slugErr) {
+          const msg = slugErr.message.toLowerCase();
+          if (msg.includes('duplicate') || msg.includes('unique') || msg.includes('23505')) {
+            soundEngine.playError();
+            setSlugError(`"/${check.slug}" is already taken. Try another name.`);
+            return;
+          }
+          throw slugErr;
+        }
+      }
+
+      const shortUrl = `${window.location.origin}/${check.slug}`;
+      setPublishedUrl(shortUrl);
+      await safeCopyText(shortUrl);
       soundEngine.playTicket();
-      setStatusMsg('Read-only share link copied! Anyone who opens it sees the live bracket.');
-    } else {
-      setStatusMsg(`Copy this link: ${url.slice(0, 80)}…`);
+      setStatusMsg(`Live short link copied: ${shortUrl}`);
+    } catch (err) {
+      soundEngine.playError();
+      const raw = err instanceof Error ? err.message : 'Unable to publish custom link.';
+      if (/duplicate|unique|already/i.test(raw)) {
+        setSlugError(`"/${check.slug}" is already taken. Try another name.`);
+      } else {
+        setSlugError(raw);
+      }
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -231,18 +324,51 @@ export function ShareMenu({ state, onImportBracket, onClose }: ShareMenuProps) {
           </button>
         </div>
 
-        <div className={styles.actionGrid}>
-          <button
-            type="button"
-            className={styles.actionCard}
-            onClick={() => void handleCopyShareLink()}
-          >
-            <strong className={styles.actionHeading}>
-              <IconLink size={14} /> Copy Read-Only Link
-            </strong>
-            <span>Share a live URL snapshot anyone can view.</span>
-          </button>
+        <form className={styles.slugForm} onSubmit={(e) => void handlePublishShortLink(e)}>
+          <label htmlFor="nb-bracket-slug" className={styles.slugLabel}>
+            <IconLink size={13} /> CREATE SHORT LIVE LINK
+          </label>
+          <div className={styles.slugRow}>
+            <span className={styles.slugPrefix}>/</span>
+            <input
+              id="nb-bracket-slug"
+              type="text"
+              className={styles.slugInput}
+              value={slugInput}
+              disabled={publishing}
+              onChange={(e) => {
+                setSlugInput(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'));
+                setSlugError(null);
+              }}
+              placeholder="my-tournament"
+            />
+            <button type="submit" className={styles.slugBtn} disabled={publishing}>
+              {publishing ? 'SAVING...' : 'SHARE'}
+            </button>
+          </div>
+          {slugError && (
+            <p className={styles.slugError} role="alert">
+              {slugError}
+            </p>
+          )}
+          {publishedUrl && (
+            <div className={styles.publishedBox}>
+              <span>{publishedUrl}</span>
+              <button
+                type="button"
+                className={styles.copyShortBtn}
+                onClick={() => {
+                  void safeCopyText(publishedUrl);
+                  setStatusMsg('Short link copied!');
+                }}
+              >
+                COPY
+              </button>
+            </div>
+          )}
+        </form>
 
+        <div className={styles.actionGrid}>
           <button
             type="button"
             className={styles.actionCard}

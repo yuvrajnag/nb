@@ -30,11 +30,12 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
   const animCoins = useCountUp(hidden ? 0 : wallet.coinsBalance, sectionRef, 650);
   const animPips = useCountUp(hidden ? 0 : wallet.pipsBalance, sectionRef, 650);
 
+  const isLinked = authUser?.isLinkedMember ?? false;
   const displayName = authUser?.publicDisplayName ?? currentUser.username;
   const displayRole = authUser?.role ?? currentUser.role;
-  const displayLevel = authUser ? authUser.level : currentUser.level;
-  const levelLabel = displayLevel === null ? 'LVL ∞' : `LVL ${displayLevel}`;
-  const isVerified = authUser?.isVerifiedPlato ?? false;
+  const rawLevel = authUser ? authUser.level : currentUser.level;
+  const effectiveLevel = isLinked ? (rawLevel ?? 1) : null;
+  const levelLabel = effectiveLevel === null ? 'LVL ∞' : `LVL ${effectiveLevel}`;
 
   const handleCardMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (reducedMotion || !isDesktop || e.pointerType !== 'mouse') return;
@@ -270,13 +271,13 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 </div>
               </div>
 
-              {!isVerified && (
+              {!isLinked && (
                 <button
                   type="button"
                   className={styles.linkWalletCta}
                   onClick={() => openConnectModal('connect')}
                 >
-                  LINK PLATO ACCOUNT TO CHECK ELIGIBLE TOURNAMENT REWARDS
+                  LINK PLATO TO CHECK REWARDS
                 </button>
               )}
 

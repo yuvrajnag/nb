@@ -43,58 +43,38 @@
   color: var(--text);
 }
 
-.signOutBtn {
-  margin-left: auto;
-  padding: calc(4 * var(--p)) calc(12 * var(--p));
-  border: 1px solid rgba(52, 116, 247, 0.45);
-  background: rgba(5, 11, 47, 0.72);
-  color: var(--muted);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: calc(14 * var(--p));
-  letter-spacing: calc(1 * var(--p));
-  cursor: pointer;
-}
-
-/* Exact bottom-right chamfered pocket of the mobile HUD SVG */
-.hudAccountPocket {
+/* Transparent text trigger fitted directly inside the original SVG bottom-right wing */
+.hudWingBtn {
   position: absolute;
-  left: 71.1%;
-  right: 2.3%;
-  top: 57.5%;
-  bottom: 13.5%;
+  left: 73%;
+  right: 2.6%;
+  top: 60%;
+  bottom: 15.5%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-left: calc(44 * var(--p));
-  padding-right: calc(14 * var(--p));
-  background: linear-gradient(135deg, #2144d2 0%, #3474f7 100%);
-  color: #010615;
+  padding-left: calc(30 * var(--p));
+  padding-right: calc(10 * var(--p));
+  background: transparent;
+  border: none;
+  color: #74aef8;
   pointer-events: auto;
   cursor: pointer;
-  clip-path: polygon(22% 0%, 93% 0%, 100% 24%, 100% 82%, 95% 100%, 0% 100%);
-  transition: filter 150ms ease, transform 150ms ease;
+  transition: color 140ms ease, transform 140ms ease;
 }
 
-.hudAccountPocket:hover {
-  filter: brightness(1.1);
-}
-
-.hudAccountPocket:active {
+.hudWingBtn:hover,
+.hudWingBtn:active {
+  color: #f4f6ff;
   transform: scale(0.98);
 }
 
-.hudAccountPocketVerified {
-  background: rgba(10, 25, 116, 0.92);
-  color: #74aef8;
-}
-
-.hudAccountLabel {
+.hudWingLabel {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: calc(19 * var(--p));
-  letter-spacing: calc(1 * var(--p));
-  line-height: 1.05;
+  letter-spacing: calc(1.1 * var(--p));
+  line-height: 1;
   text-align: center;
   white-space: nowrap;
 }

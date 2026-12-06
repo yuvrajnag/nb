@@ -129,14 +129,16 @@ export function Toolbar({
           </button>
         </div>
 
-        <button
-          type="button"
-          className={`${styles.toolBtn} ${styles.hideOnPhone}`}
-          onClick={onToggleDensity}
-          title="Switch compact / comfortable card size"
-        >
-          {density === 'compact' ? 'Compact' : 'Comfort'}
-        </button>
+        {!isViewerMode && (
+          <button
+            type="button"
+            className={`${styles.toolBtn} ${styles.hideOnPhone}`}
+            onClick={onToggleDensity}
+            title="Switch compact / comfortable card size"
+          >
+            {density === 'compact' ? 'Compact' : 'Comfort'}
+          </button>
+        )}
       </div>
 
       <div className={styles.toolbarGroup}>
@@ -230,7 +232,7 @@ export function Toolbar({
           </div>
         )}
 
-        {isFullscreen && <CopyMenu onSelect={onOpenCopy} />}
+        {isFullscreen && !isViewerMode && <CopyMenu onSelect={onOpenCopy} />}
       </div>
     </div>
   );

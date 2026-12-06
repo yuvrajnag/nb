@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-self: center;
-  gap: calc(20 * var(--d));
+  gap: calc(16 * var(--d));
   pointer-events: auto;
 }
 
@@ -77,12 +77,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: calc(176 * var(--d));
+  width: calc(156 * var(--d));
   height: calc(54 * var(--d));
-  padding: 0 calc(26 * var(--d));
+  padding: 0 calc(16 * var(--d));
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(21 * var(--d));
+  font-size: calc(20 * var(--d));
   letter-spacing: calc(1 * var(--d));
   color: var(--muted);
   text-transform: uppercase;
@@ -177,7 +177,7 @@
   border: 1.5px solid rgba(52, 116, 247, 0.55);
 }
 
-.signOutBtn {
+.settingsBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -187,18 +187,26 @@
   background: var(--card-pill);
   color: var(--muted);
   cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(9 * var(--d))) 0,
+    100% calc(9 * var(--d)),
+    100% 100%,
+    calc(9 * var(--d)) 100%,
+    0 calc(100% - calc(9 * var(--d)))
+  );
   transition: border-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui), transform var(--dur-fast) var(--ease-ui);
 }
 
-.signOutBtn:hover {
+.settingsBtn:hover {
   border-color: var(--green);
   color: var(--green);
   transform: translate3d(0, -1px, 0);
 }
 
-.signOutIcon {
-  width: calc(18 * var(--d));
-  height: calc(18 * var(--d));
+.settingsIcon {
+  width: calc(19 * var(--d));
+  height: calc(19 * var(--d));
 }
 
 .profileCard {

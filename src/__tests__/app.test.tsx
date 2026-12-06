@@ -104,8 +104,9 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(dialog).toBeInTheDocument();
     expect(within(dialog).getByText('Google account connected.')).toBeInTheDocument();
     expect(within(dialog).getByPlaceholderText(/Paste your Plato friend link/i)).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: /CONNECT & CREATE ACCOUNT/i })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'CONNECT PLATO' })).toBeInTheDocument();
     expect(within(dialog).queryByText(/STEP 1/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Sign out/i })).not.toBeInTheDocument();
   });
 
   it('renders desktop layout with UNKNOWN / WATCHER / LVL ∞, Create Account button, and zero fake balances', () => {
@@ -228,9 +229,9 @@ describe('Nova Blaze — Production Platform Verification', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders About Us staff hierarchy in exact order and submits community forms', async () => {
+  it('renders About Us staff hierarchy in exact order and submits community forms with locked linked Plato ID', async () => {
     const user = userEvent.setup();
-    renderArena('/about', true);
+    renderArena('/about', true, TEST_LINKED_USER);
 
     const staffSection = await screen.findByRole('region', {
       name: 'Nova Blaze Staff Directory',
@@ -282,10 +283,9 @@ describe('Nova Blaze — Production Platform Verification', () => {
     await user.click(
       within(formsSection).getByRole('tab', { name: 'SUPPORT / REPORT' }),
     );
-    await user.type(
-      within(formsSection).getByLabelText(/PLATO USERNAME/i),
-      'TestPlayer',
-    );
+    const lockedPlatoInput = within(formsSection).getByLabelText(/YOUR PLATO ID/i);
+    expect(lockedPlatoInput).toBeDisabled();
+    expect(lockedPlatoInput).toHaveValue('@myjuice');
     await user.type(
       within(formsSection).getByLabelText(/DESCRIBE THE ISSUE OR REPORT/i),
       'Need help checking my Squad Siege tournament prize claim ticket.',
@@ -661,10 +661,13 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.getByRole('tab', { name: 'Security' })).toBeInTheDocument();
     adminView.unmount();
 
-    // 7. Dedicated /account and /tickets pages render cleanly (with Refresh Plato Profile + 9 categories)
+    // 7. Dedicated /account and /tickets pages render cleanly (with Refresh Plato + 9 categories)
     const acctView = renderArena('/account', true, TEST_LINKED_USER);
     expect(await screen.findByText('MY ACCOUNT')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /REFRESH PLATO PROFILE/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /REFRESH PLATO/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /EXPORT DATA/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /DELETE ACCOUNT/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /SIGN OUT/i })).toBeInTheDocument();
     acctView.unmount();
 
     const ticketsView = renderArena('/tickets', true, TEST_LINKED_USER);

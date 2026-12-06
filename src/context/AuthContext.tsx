@@ -145,7 +145,11 @@ export function AuthProvider({
 
       const role = (roleRow?.role as UserRole | undefined) ?? (isLinked ? 'MEMBER' : 'WATCHER');
       const xp = typeof profile?.xp === 'number' ? profile.xp : 0;
-      const level = isLinked && typeof profile?.level === 'number' ? profile.level : null;
+      const level = isLinked
+        ? typeof profile?.level === 'number'
+          ? profile.level
+          : 1
+        : null;
       const levelProgress =
         isLinked && level !== null ? Math.min(100, Math.round(((xp % 250) / 250) * 100)) : 0;
 
@@ -306,7 +310,10 @@ export function AuthProvider({
       setUser((prev) => {
         if (!prev) return prev;
         const xp = profile.xp ?? prev.xp;
-        const level = profile.level !== undefined ? profile.level : prev.level;
+        const level =
+          typeof profile.level === 'number'
+            ? profile.level
+            : prev.level ?? 1;
         return {
           ...prev,
           publicDisplayName: profile.platoHandle,
@@ -317,7 +324,7 @@ export function AuthProvider({
           isLinkedMember: true,
           xp,
           level,
-          levelProgress: level !== null ? Math.min(100, Math.round(((xp % 250) / 250) * 100)) : 0,
+          levelProgress: Math.min(100, Math.round(((xp % 250) / 250) * 100)),
           rankTitle: profile.rankTitle ?? prev.rankTitle,
         };
       });
