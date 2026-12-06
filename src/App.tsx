@@ -1,11 +1,13 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { NavigationProgressBar, RouteLoader } from './components/ui/RouteLoader';
 import { ArenaProvider } from './context/ArenaContext';
 import { AuthProvider, useAuth, type AuthUser } from './context/AuthContext';
 import { HomePage } from './pages/HomePage';
 import { IntroGatePage } from './pages/IntroGatePage';
+import { LegalPage } from './pages/LegalPage';
+import { StatusPage } from './pages/StatusPage';
 import type { ArenaService } from './services/arenaService';
 import { routeLoaders, warmPrimaryRoutesOnIdle } from './utils/prefetchRoute';
 
@@ -42,13 +44,33 @@ const ContestPage = lazy(() =>
 const WinnersPage = lazy(() =>
   routeLoaders.winners().then((m) => ({ default: m.WinnersPage })),
 );
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })),
+);
+const SharedResourcePage = lazy(() =>
+  import('./pages/SharedResourcePage').then((m) => ({ default: m.SharedResourcePage })),
+);
 
 export function ArenaRoutes() {
-  const { user } = useAuth();
+  const { user, isLoadingSession } = useAuth();
   useEffect(() => warmPrimaryRoutesOnIdle(), []);
 
+  if (isLoadingSession) {
+    return <RouteLoader />;
+  }
+
   if (!user) {
-    return <IntroGatePage />;
+    return (
+      <Suspense fallback={<RouteLoader />}>
+        <Routes>
+          <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+          <Route path="/terms" element={<LegalPage kind="terms" />} />
+          <Route path="/bracket/:slug" element={<SharedResourcePage expectedType="bracket" />} />
+          <Route path="/spin/:slug" element={<SharedResourcePage expectedType="spin" />} />
+          <Route path="*" element={<IntroGatePage />} />
+        </Routes>
+      </Suspense>
+    );
   }
 
   return (
@@ -65,10 +87,25 @@ export function ArenaRoutes() {
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/rules" element={<RulesPage />} />
           <Route path="/bracket" element={<BracketPage />} />
+          <Route path="/bracket/:slug" element={<SharedResourcePage expectedType="bracket" />} />
           <Route path="/spin" element={<SpinPage />} />
+          <Route path="/spin/:slug" element={<SharedResourcePage expectedType="spin" />} />
           <Route path="/contest" element={<ContestPage />} />
           <Route path="/winners" element={<WinnersPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+          <Route path="/terms" element={<LegalPage kind="terms" />} />
+          <Route path="/:slug" element={<SharedResourcePage />} />
+          <Route
+            path="*"
+            element={
+              <StatusPage
+                code="404"
+                title="PAGE NOT FOUND"
+                message="The page you requested does not exist."
+              />
+            }
+          />
         </Routes>
       </Suspense>
     </AppShell>

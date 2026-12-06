@@ -88,3 +88,12 @@
 .member .inner {
   background: var(--card-tile);
 }
+
+.watcher {
+  background: rgba(116, 174, 248, 0.4);
+  color: #74aef8;
+}
+
+.watcher .inner {
+  background: rgba(5, 11, 47, 0.92);
+}

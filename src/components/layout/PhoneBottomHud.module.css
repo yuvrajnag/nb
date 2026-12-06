@@ -56,6 +56,49 @@
   cursor: pointer;
 }
 
+/* Exact bottom-right chamfered pocket of the mobile HUD SVG */
+.hudAccountPocket {
+  position: absolute;
+  left: 71.1%;
+  right: 2.3%;
+  top: 57.5%;
+  bottom: 13.5%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: calc(44 * var(--p));
+  padding-right: calc(14 * var(--p));
+  background: linear-gradient(135deg, #2144d2 0%, #3474f7 100%);
+  color: #010615;
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: polygon(22% 0%, 93% 0%, 100% 24%, 100% 82%, 95% 100%, 0% 100%);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.hudAccountPocket:hover {
+  filter: brightness(1.1);
+}
+
+.hudAccountPocket:active {
+  transform: scale(0.98);
+}
+
+.hudAccountPocketVerified {
+  background: rgba(10, 25, 116, 0.92);
+  color: #74aef8;
+}
+
+.hudAccountLabel {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(19 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .rankMeta {
   display: flex;
   align-items: baseline;

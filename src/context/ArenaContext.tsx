@@ -39,7 +39,7 @@ interface ArenaContextValue {
     amount: number,
     claimRowId?: string,
   ) => Promise<ClaimTicket>;
-  spinDailyWheel: (forcedIndex?: number) => Promise<SpinResult>;
+  spinDailyWheel: () => Promise<SpinResult>;
   updateSpinEntries: (entries: string[]) => Promise<void>;
   setSpinRepeatMode: (allowRepeat: boolean) => Promise<void>;
   setSpinPrizeLabel: (label: string) => Promise<void>;
@@ -128,14 +128,11 @@ export function ArenaProvider({
     [service],
   );
 
-  const spinDailyWheel = useCallback(
-    async (forcedIndex?: number) => {
-      const { snapshot, result } = await service.spinDailyWheel(forcedIndex);
-      setData(snapshot);
-      return result;
-    },
-    [service],
-  );
+  const spinDailyWheel = useCallback(async () => {
+    const { snapshot, result } = await service.spinDailyWheel();
+    setData(snapshot);
+    return result;
+  }, [service]);
 
   const updateSpinEntries = useCallback(
     async (entries: string[]) => {

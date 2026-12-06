@@ -401,3 +401,38 @@
     display: none;
   }
 }
+
+.dualCurrencyRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+}
+
+.vaultStatusRow {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.linkWalletCta {
+  margin-top: 6px;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px solid rgba(52, 116, 247, 0.45);
+  background: rgba(52, 116, 247, 0.12);
+  color: #74aef8;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}

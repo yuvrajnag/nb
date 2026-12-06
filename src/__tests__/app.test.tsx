@@ -5,9 +5,18 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ArenaRoutes } from '../App';
 import { RoleBadge } from '../components/ui/RoleBadge';
 import { ArenaProvider } from '../context/ArenaContext';
-import { AuthProvider, type AuthUser } from '../context/AuthContext';
+import {
+  AuthProvider,
+  createDefaultWatcherUser,
+  type AuthUser,
+} from '../context/AuthContext';
 import { MockArenaService } from '../services/arenaService';
 import type { UserRole } from '../types/arena';
+import {
+  validateCustomSlug,
+  validateImageUpload,
+  validatePlatoProfileUrl,
+} from '../utils/platoValidation';
 import { routeLoaders } from '../utils/prefetchRoute';
 
 function mockViewport(isDesktop: boolean) {
@@ -24,17 +33,12 @@ function mockViewport(isDesktop: boolean) {
   }));
 }
 
-const TEST_AUTH_USER: AuthUser = {
-  sub: 'test-sub-yuv',
-  name: 'YUV',
-  givenName: 'YUV',
-  email: 'yuv@novablaze.gg',
-};
+const TEST_WATCHER_USER: AuthUser = createDefaultWatcherUser('00000000-0000-4000-8000-000000000001');
 
 function renderArena(
   initialPath = '/',
   isDesktop = false,
-  initialUser: AuthUser | null = TEST_AUTH_USER,
+  initialUser: AuthUser | null = TEST_WATCHER_USER,
 ) {
   mockViewport(isDesktop);
   const service = new MockArenaService();
@@ -49,35 +53,44 @@ function renderArena(
   );
 }
 
-describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
+describe('Nova Blaze — Production Platform Verification', () => {
   beforeAll(async () => {
     await Promise.all(Object.values(routeLoaders).map((load) => load()));
   });
 
-  it('gates unauthenticated visitors on the sci-fi Intro Gate with Sign in with Google', () => {
+  it('gates unauthenticated visitors on the sci-fi Intro Gate with Sign in with Google and Create Account', () => {
     renderArena('/', true, null);
-    expect(screen.getByText('ARENA ACCESS GATE')).toBeInTheDocument();
+    expect(screen.getByText('THE PLATO COMMUNITY EXPERIENCE')).toBeInTheDocument();
+    expect(screen.getByText('ENTER THE ARENA')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /SIGN IN WITH GOOGLE/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /CREATE ACCOUNT/i })).toBeInTheDocument();
+    expect(screen.getByText('BUILT FOR PLAYERS. POWERED BY ZENO.')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument();
   });
 
-  it('renders phone layout with players count and fixed bottom profile HUD', () => {
+  it('renders phone layout with default UNKNOWN / WATCHER / LEVEL ∞ identity and bottom-right CREATE ACCOUNT pocket', async () => {
+    const user = userEvent.setup();
     renderArena('/', false);
     expect(screen.getByText('813')).toBeInTheDocument();
     expect(screen.getByText('PLAYERS JOINED')).toBeInTheDocument();
-    expect(screen.getByText('LEVEL 24')).toBeInTheDocument();
-    expect(screen.getByText('OWNER')).toBeInTheDocument();
+    expect(screen.getByText('UNKNOWN')).toBeInTheDocument();
+    expect(screen.getByText('WATCHER')).toBeInTheDocument();
+    expect(screen.getByText('LEVEL ∞')).toBeInTheDocument();
+
+    // Open Plato Account Registration Modal from mobile bottom-right pocket
+    await user.click(screen.getByRole('button', { name: /Create account/i }));
+    expect(screen.getByRole('dialog', { name: /Create Nova Blaze Account/i })).toBeInTheDocument();
   });
 
-  it('renders desktop layout with square avatar, rank progress bar, and no players count', () => {
+  it('renders desktop layout with UNKNOWN / WATCHER / LVL ∞, Create Account button, and zero fake balances', () => {
     renderArena('/', true);
     expect(screen.queryByText('PLAYERS JOINED')).not.toBeInTheDocument();
-    expect(screen.getByText('LVL 24')).toBeInTheDocument();
-    expect(screen.getByText('OWNER')).toBeInTheDocument();
+    expect(screen.getByText('UNKNOWN')).toBeInTheDocument();
+    expect(screen.getByText('LVL ∞')).toBeInTheDocument();
+    expect(screen.getByText('WATCHER')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'CREATE ACCOUNT' })).toBeInTheDocument();
     expect(screen.getByTestId('desktop-square-avatar')).toBeInTheDocument();
-    expect(
-      screen.getByRole('progressbar', { name: /Level 24 rank progress/i }),
-    ).toHaveAttribute('aria-valuenow', '72');
+    expect(screen.queryByText('YUV')).not.toBeInTheDocument();
   });
 
   it('navigates via 3 header tabs and opens About Us via Home LEARN MORE button', async () => {
@@ -349,15 +362,17 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.getByText('ABOUT THE EVENT')).toBeInTheDocument();
   });
 
-  it('renders futuristic Member Wallet without ticket controls and displays live balances', async () => {
+  it('renders Member Wallet with zero default Coins & Pips and Watcher identity', async () => {
     renderArena('/tournaments', true);
 
     const walletSection = await screen.findByRole('region', { name: 'Member wallet' });
-    expect(within(walletSection).getByText('1,500')).toBeInTheDocument();
+    expect(within(walletSection).queryByText('1,500')).not.toBeInTheDocument();
+    expect(within(walletSection).getByText('PIPS')).toBeInTheDocument();
+    expect(within(walletSection).getByText('COINS')).toBeInTheDocument();
+    expect(within(walletSection).getByText('@UNKNOWN')).toBeInTheDocument();
+    expect(within(walletSection).getByText('LVL ∞')).toBeInTheDocument();
+    expect(within(walletSection).getByText('WATCHER')).toBeInTheDocument();
     expect(within(walletSection).getByText('NOVA BLAZE')).toBeInTheDocument();
-    expect(
-      within(walletSection).queryByRole('button', { name: /GENERATE CLAIM TICKET/i }),
-    ).not.toBeInTheDocument();
   });
 
   it('shows compact Dice Bday Bash podium + 5 winners on Tournaments and full 145-winner table on /winners', async () => {
@@ -535,8 +550,17 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     await user.click(sfxBtn);
   });
 
-  it('renders distinct role badges for MEMBER, STAFF, DEV, and OWNER', () => {
-    const roles: UserRole[] = ['MEMBER', 'STAFF', 'DEV', 'OWNER'];
+  it('renders distinct role badges including WATCHER through FOUNDER', () => {
+    const roles: UserRole[] = [
+      'WATCHER',
+      'MEMBER',
+      'VOLUNTEER',
+      'MODERATOR',
+      'ADMIN',
+      'DEV',
+      'OWNER',
+      'FOUNDER',
+    ];
     render(
       <div>
         {roles.map((r) => (
@@ -549,5 +573,38 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
       const badge = screen.getByText(r).parentElement;
       expect(badge).toHaveAttribute('data-role', r);
     }
+  });
+
+  it('enforces security validations for Plato URLs (SSRF), reserved slugs, uploads, Admin 403, and claim lifecycle', async () => {
+    // 1. SSRF & invalid Plato link protection
+    expect(validatePlatoProfileUrl('http://169.254.169.254/latest/meta-data').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://localhost:3000/profile').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://evil.example.com/link/abc').valid).toBe(false);
+    expect(validatePlatoProfileUrl('https://platoapp.com/link/abc123').valid).toBe(true);
+
+    // 2. Reserved custom slug protection
+    expect(validateCustomSlug('admin').valid).toBe(false);
+    expect(validateCustomSlug('bracket').valid).toBe(false);
+    expect(validateCustomSlug('dice-birthday-tournament').valid).toBe(true);
+
+    // 3. Upload MIME & size security
+    const badSvg = new File(['<svg onload=alert(1)>'], 'xss.svg', { type: 'image/svg+xml' });
+    expect(validateImageUpload(badSvg).valid).toBe(false);
+    const goodPng = new File([new Uint8Array(64)], 'pfp.png', { type: 'image/png' });
+    expect(validateImageUpload(goodPng).valid).toBe(true);
+
+    // 4. Claim ticket enters CLAIM_REQUESTED and does not self-credit balance
+    const svc = new MockArenaService();
+    const before = await svc.getSnapshot();
+    expect(before.wallet.coinsBalance).toBe(0);
+    expect(before.wallet.pipsBalance).toBe(0);
+    const { snapshot: after, ticket } = await svc.generateClaimTicket('Test Event', 50, 'ent-1');
+    expect(ticket.status).toBe('CLAIM_REQUESTED');
+    expect(after.wallet.coinsBalance).toBe(0);
+    expect(after.wallet.pipsBalance).toBe(0);
+
+    // 5. Unauthorized Watcher visiting /admin gets 403 Access Denied
+    renderArena('/admin', true, TEST_WATCHER_USER);
+    expect(await screen.findByText('ACCESS DENIED')).toBeInTheDocument();
   });
 });

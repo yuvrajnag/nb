@@ -1,0 +1,30 @@
+name: NOVA BLAZE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Unit & security tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Verify no secret keys leaked into dist bundle
+        run: |
+          if grep -rnE "sb_secret_|SUPABASE_SERVICE_ROLE_KEY|4QpPDhE" dist/ src/; then
+            echo "ERROR: Secret material detected in source or dist bundle!"
+            exit 1
+          fi

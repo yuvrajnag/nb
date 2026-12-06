@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { NovaBlazeCrest } from '../components/ui/Icons';
@@ -6,11 +7,7 @@ import styles from './IntroGatePage.module.css';
 
 function GoogleMark() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className={styles.googleIcon}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" className={styles.googleIcon} aria-hidden="true">
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.85Z"
@@ -36,12 +33,10 @@ export function IntroGatePage() {
 
   return (
     <div className={styles.viewport} data-page="intro-gate">
-      {/* Subtle architectural perspective grid + radial ambient depth */}
       <div className={styles.bgAtmosphere} aria-hidden="true" />
       <div className={styles.bgGrid} aria-hidden="true" />
       <div className={styles.scanLine} aria-hidden="true" />
 
-      {/* Outer HUD precision frame */}
       <div className={styles.hudFrame} aria-hidden="true">
         <span className={styles.cornerTL} />
         <span className={styles.cornerTR} />
@@ -49,25 +44,26 @@ export function IntroGatePage() {
         <span className={styles.cornerBR} />
       </div>
 
-      {/* Top minimal telemetry header */}
       <header className={styles.topBar}>
         <div className={styles.topBrand}>
           <NovaBlazeCrest variant="compact" className={styles.topCrest} />
           <span className={styles.topWordmark}>NOVA BLAZE</span>
         </div>
-        <div className={styles.statusPill}>
-          <span className={`${styles.liveDot} live-dot-pulse`} aria-hidden="true" />
-          <span>ZENO 2.0 · ONLINE</span>
-        </div>
+        <nav className={styles.legalLinks} aria-label="Legal links">
+          <Link to="/privacy" className={styles.legalLink}>
+            PRIVACY
+          </Link>
+          <Link to="/terms" className={styles.legalLink}>
+            TERMS
+          </Link>
+        </nav>
       </header>
 
-      {/* Main split showcase */}
       <main className={styles.main}>
-        {/* Left: Editorial Hero + Google Access Module */}
-        <section className={styles.heroCol} aria-label="Nova Blaze sign in">
+        <section className={styles.heroCol} aria-label="Enter Nova Blaze">
           <div className={`${styles.kicker} ${styles.reveal1}`}>
             <span className={styles.kickerLine} aria-hidden="true" />
-            <span>PLATO GAMING COMMUNITY</span>
+            <span>THE PLATO COMMUNITY EXPERIENCE</span>
           </div>
 
           <h1 className={`${styles.title} ${styles.reveal2}`}>
@@ -75,52 +71,43 @@ export function IntroGatePage() {
           </h1>
 
           <p className={`${styles.tagline} ${styles.reveal3}`}>
-            REDESIGNING THE ART OF GAMING
+            REDEFINING THE ART OF GAMING
           </p>
 
           <p className={`${styles.desc} ${styles.reveal3}`}>
-            Tournaments, live Zeno 2.0 rankings, Frame Studio, and community
-            events — engineered for Plato&apos;s sharpest arena.
+            Where competition meets community. Enter the arena, challenge the
+            best, and build your legacy alongside Zeno 2.0.
           </p>
 
-          <div className={`${styles.metricsRow} ${styles.reveal4}`}>
-            <div className={styles.metric}>
-              <span className={styles.metricVal}>813</span>
-              <span className={styles.metricLabel}>MEMBERS</span>
-            </div>
-            <span className={styles.metricDiv} aria-hidden="true" />
-            <div className={styles.metric}>
-              <span className={styles.metricVal}>459</span>
-              <span className={styles.metricLabel}>RANKED</span>
-            </div>
-            <span className={styles.metricDiv} aria-hidden="true" />
-            <div className={styles.metric}>
-              <span className={styles.metricVal}>ZENO 2.0</span>
-              <span className={styles.metricLabel}>AI ENGINE</span>
-            </div>
-          </div>
-
           <ChamferBox
-            className={`${styles.gateCard} ${styles.reveal5}`}
+            className={`${styles.gateCard} ${styles.reveal4}`}
             innerClassName={styles.gateInner}
             accent="both-bevel"
           >
             <div className={styles.gateHeader}>
-              <span className={styles.gateEyebrow}>ARENA ACCESS GATE</span>
-              <span className={styles.gateCode}>AUTH // GOOGLE</span>
+              <span className={styles.gateEyebrow}>ENTER THE ARENA</span>
             </div>
 
             <button
               type="button"
               className={styles.googleBtn}
-              onClick={signInWithGoogle}
+              onClick={() => signInWithGoogle(false)}
               disabled={isSigningIn}
             >
               <span className={styles.googleBtnSheen} aria-hidden="true" />
               <GoogleMark />
               <span className={styles.googleBtnText}>
-                {isSigningIn ? 'VERIFYING GOOGLE ACCOUNT...' : 'SIGN IN WITH GOOGLE'}
+                {isSigningIn ? 'AUTHENTICATING...' : 'SIGN IN WITH GOOGLE'}
               </span>
+            </button>
+
+            <button
+              type="button"
+              className={styles.createAccountBtn}
+              onClick={() => signInWithGoogle(true)}
+              disabled={isSigningIn}
+            >
+              CREATE ACCOUNT
             </button>
 
             {authError && (
@@ -130,20 +117,15 @@ export function IntroGatePage() {
             )}
 
             <p className={styles.gateHint}>
-              Sign in with Google to unlock Home, Tournaments, Zeno 2.0 &amp; Frame Studio.
+              Explore as a Watcher or link your Plato profile to unlock your
+              player identity.
             </p>
           </ChamferBox>
         </section>
 
-        {/* Right: Precision Orbital Emblem + Official Zeno Mascot */}
         <section className={styles.visualCol} aria-hidden="true">
           <div className={styles.orbitalStage}>
-            <svg
-              viewBox="0 0 420 420"
-              fill="none"
-              className={styles.orbitalSvg}
-            >
-              {/* Outer slow precision arc */}
+            <svg viewBox="0 0 420 420" fill="none" className={styles.orbitalSvg}>
               <g className={styles.orbitOuter}>
                 <circle
                   cx="210"
@@ -167,7 +149,6 @@ export function IntroGatePage() {
                 />
               </g>
 
-              {/* Inner counter-rotating ring */}
               <g className={styles.orbitInner}>
                 <circle
                   cx="210"
@@ -188,7 +169,6 @@ export function IntroGatePage() {
                 />
               </g>
 
-              {/* Cardinal hairline ticks */}
               <path
                 d="M210 6V24M210 396V414M6 210H24M396 210H414"
                 stroke="#3474F7"
@@ -201,22 +181,15 @@ export function IntroGatePage() {
               <NovaBlazeCrest variant="metallic" className={styles.heroCrest} />
             </div>
 
-            {/* Official Zeno Mascot floating dock */}
             <div className={styles.zenoDock}>
               <ZenoHeadEmblem className={styles.zenoFace} />
-              <div className={styles.zenoDockText}>
-                <span className={styles.zenoDockLabel}>POWERED BY</span>
-                <span className={styles.zenoDockTitle}>ZENO 2.0</span>
-              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Bottom minimal footer rail */}
       <footer className={styles.footer}>
-        <span>NOVA BLAZE · EST. PLATO</span>
-        <span>SECURE OAUTH 2.0 ACCESS</span>
+        <span>BUILT FOR PLAYERS. POWERED BY ZENO.</span>
       </footer>
     </div>
   );

@@ -16,9 +16,20 @@ const NAV_ITEMS = [
 
 export function DesktopHeader() {
   const { data } = useArena();
-  const { user: authUser, signOut } = useAuth();
+  const { user: authUser, signOut, openRegistrationModal } = useAuth();
   const { currentUser, brandName, brandSubtitle } = data;
-  const displayName = authUser?.givenName || currentUser.username;
+
+  const displayName = authUser?.publicDisplayName ?? currentUser.username;
+  const displayRole = authUser?.role ?? currentUser.role;
+  const displayLevel = authUser ? authUser.level : currentUser.level;
+  const levelLabel = displayLevel === null ? 'LVL ∞' : `LVL ${displayLevel}`;
+  const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
+  const isVerified = authUser?.isVerifiedPlato ?? false;
+  const isAdmin =
+    displayRole === 'ADMIN' ||
+    displayRole === 'DEV' ||
+    displayRole === 'OWNER' ||
+    displayRole === 'FOUNDER';
 
   return (
     <header className={styles.header}>
@@ -45,14 +56,33 @@ export function DesktopHeader() {
             {item.label}
           </NavLink>
         ))}
+        {isAdmin && (
+          <NavLink
+            to="/admin"
+            className={({ isActive }) =>
+              `${styles.tab} ${isActive ? styles.tabActive : ''}`
+            }
+          >
+            ADMIN
+          </NavLink>
+        )}
       </nav>
 
       <div className={styles.profileWrap}>
+        <button
+          type="button"
+          className={`${styles.accountBtn} ${isVerified ? styles.accountBtnVerified : ''}`}
+          onClick={openRegistrationModal}
+        >
+          {isVerified ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
+        </button>
+
         <SoundToggle />
+
         <button
           type="button"
           className={styles.signOutBtn}
-          onClick={signOut}
+          onClick={() => void signOut()}
           title="Sign out"
           aria-label="Sign out"
         >
@@ -66,14 +96,15 @@ export function DesktopHeader() {
             />
           </svg>
         </button>
+
         <ChamferBox
           className={styles.profileCard}
           innerClassName={styles.profileInner}
           accent="both-square"
-          aria-label={`Player profile: ${displayName}, Level ${currentUser.level} (${currentUser.levelProgress}% to next level), ${currentUser.role}`}
+          aria-label={`Player profile: ${displayName}, ${levelLabel}, ${displayRole}`}
         >
           <SquareAvatar
-            alt={currentUser.avatarAlt}
+            alt={`${displayName} avatar`}
             frameStyle={currentUser.appliedFrame.style}
             frameColor={currentUser.appliedFrame.color}
             avatarColor="#3474F7"
@@ -83,29 +114,27 @@ export function DesktopHeader() {
           <div className={styles.profileInfo}>
             <div className={styles.nameRow}>
               <span className={styles.profileName}>{displayName}</span>
-              <RoleBadge role={currentUser.role} compact />
+              <RoleBadge role={displayRole} compact />
             </div>
 
             <div className={styles.rankRow}>
-              <span className={styles.profileLevel}>
-                LVL {currentUser.level}
-              </span>
+              <span className={styles.profileLevel}>{levelLabel}</span>
               <span className={styles.rankPct}>
-                {currentUser.levelProgress}%
+                {displayLevel === null ? 'UNLINKED' : `${progress}%`}
               </span>
             </div>
 
             <div
               className={styles.rankTrack}
               role="progressbar"
-              aria-label={`Level ${currentUser.level} rank progress`}
-              aria-valuenow={currentUser.levelProgress}
+              aria-label={`Rank progress`}
+              aria-valuenow={progress}
               aria-valuemin={0}
               aria-valuemax={100}
             >
               <div
                 className={styles.rankFill}
-                style={{ width: `${currentUser.levelProgress}%` }}
+                style={{ width: `${progress}%` }}
               />
             </div>
           </div>

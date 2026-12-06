@@ -1,4 +1,30 @@
-export type UserRole = 'MEMBER' | 'STAFF' | 'DEV' | 'OWNER';
+export type UserRole =
+  | 'WATCHER'
+  | 'MEMBER'
+  | 'VOLUNTEER'
+  | 'MODERATOR'
+  | 'STAFF'
+  | 'ADMIN'
+  | 'DEV'
+  | 'OWNER'
+  | 'FOUNDER';
+
+export type AccountLinkStatus =
+  | 'UNLINKED'
+  | 'PENDING_VERIFICATION'
+  | 'VERIFIED'
+  | 'SUSPENDED';
+
+export type RewardCurrency = 'PIPS' | 'COINS';
+
+export type ClaimLifecycleStatus =
+  | 'ELIGIBLE'
+  | 'CLAIM_REQUESTED'
+  | 'APPROVED'
+  | 'DELIVERED'
+  | 'REJECTED'
+  | 'EXPIRED'
+  | 'CANCELLED';
 
 export type FrameStyleId = 'SOLID' | 'DOUBLE' | 'TECH';
 
@@ -16,15 +42,20 @@ export interface AvatarFrameConfig {
 export interface UserProfile {
   id: string;
   username: string;
-  level: number;
+  /** Null for unlinked Watchers (visually rendered as ∞). */
+  level: number | null;
   levelProgress: number;
   xpCurrent: number;
   xpNext: number;
   role: UserRole;
+  rankTitle: RankTierName | 'Unranked';
+  accountStatus: AccountLinkStatus;
+  platoHandle?: string;
   avatarAlt: string;
   appliedFrame: AvatarFrameConfig;
   coins: number;
-  isPlaceholder: true;
+  pips: number;
+  isPlaceholder?: boolean;
 }
 
 export type EventStatus = 'LIVE' | 'UPCOMING' | 'COMING SOON' | 'OVER';
@@ -190,19 +221,43 @@ export interface ClaimRecord {
 
 export interface ClaimTicket {
   id: string;
+  entitlementId?: string;
   ticketCode: string;
   sourceLabel: string;
   amount: number;
+  currency: RewardCurrency;
   holder: string;
   createdAt: string;
+  expiresAtIso?: string;
   expiresLabel: string;
-  status: 'ACTIVE' | 'CLAIMED';
+  status: ClaimLifecycleStatus;
+}
+
+export interface RewardEntitlement {
+  id: string;
+  sourceLabel: string;
+  amount: number;
+  currency: RewardCurrency;
+  claimHost?: string;
+  status: ClaimLifecycleStatus;
+  expiresAtIso?: string;
+  ticketCode?: string;
 }
 
 export interface WalletState {
+  coinsBalance: number;
+  pipsBalance: number;
+  /** Backwards-compatible alias for coinsBalance */
   balance: number;
+  pendingCoins: number;
+  pendingPips: number;
   pendingAmount: number;
+  totalEarnedCoins: number;
+  totalEarnedPips: number;
   totalWon: number;
+  deliveredCoins: number;
+  deliveredPips: number;
+  entitlements: RewardEntitlement[];
   tickets: ClaimTicket[];
 }
 

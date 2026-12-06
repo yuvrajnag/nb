@@ -8,10 +8,15 @@ interface RoleBadgeProps {
 }
 
 const ROLE_CLASS: Record<UserRole, string> = {
+  FOUNDER: styles.owner,
   OWNER: styles.owner,
+  ADMIN: styles.dev,
   DEV: styles.dev,
+  MODERATOR: styles.staff,
   STAFF: styles.staff,
+  VOLUNTEER: styles.staff,
   MEMBER: styles.member,
+  WATCHER: styles.watcher,
 };
 
 export function RoleBadge({

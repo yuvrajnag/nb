@@ -1,4 +1,5 @@
 import { createSeedSnapshot } from '../data/seedData';
+import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
 import type {
   ArenaSnapshot,
   AvatarFrameConfig,
@@ -7,13 +8,22 @@ import type {
   CommunityFormSubmission,
   ProfileSubmissionInput,
   SpinResult,
-  UserRole,
 } from '../types/arena';
+
+function secureRandomIndex(length: number): number {
+  if (length <= 1) return 0;
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % length;
+  }
+  return Math.floor(Math.random() * length);
+}
 
 /**
  * Single service boundary for all Nova Blaze community data and mutations.
- * Phase 2 replaces MockArenaService with an HTTP client talking to Spring Boot
- * without requiring changes to UI components.
+ * Uses SupabaseArenaService when VITE_SUPABASE_URL is configured;
+ * MockArenaService is reserved for isolated unit tests & unconfigured previews.
  */
 export interface ArenaService {
   getSnapshot(): Promise<ArenaSnapshot>;
@@ -25,7 +35,7 @@ export interface ArenaService {
     amount: number,
     claimRowId?: string,
   ): Promise<{ snapshot: ArenaSnapshot; ticket: ClaimTicket }>;
-  spinDailyWheel(forcedIndex?: number): Promise<{ snapshot: ArenaSnapshot; result: SpinResult }>;
+  spinDailyWheel(): Promise<{ snapshot: ArenaSnapshot; result: SpinResult }>;
   updateSpinEntries(entries: string[]): Promise<ArenaSnapshot>;
   setSpinRepeatMode(allowRepeat: boolean): Promise<ArenaSnapshot>;
   setSpinPrizeLabel(label: string): Promise<ArenaSnapshot>;
@@ -36,7 +46,6 @@ export interface ArenaService {
   submitProfileEntry(input: ProfileSubmissionInput): Promise<ArenaSnapshot>;
   applyAvatarFrame(frame: AvatarFrameConfig): Promise<ArenaSnapshot>;
   submitCommunityForm(submission: CommunityFormSubmission): Promise<CommunityFormReceipt>;
-  setUserRolePreview?(role: UserRole): Promise<ArenaSnapshot>;
 }
 
 function cloneSnapshot(data: ArenaSnapshot): ArenaSnapshot {
@@ -112,37 +121,29 @@ export class MockArenaService implements ArenaService {
     claimRowId?: string,
   ): Promise<{ snapshot: ArenaSnapshot; ticket: ClaimTicket }> {
     this.ticketCounter += 1;
-    const ticketCode = `NB-CLM-${this.ticketCounter}`;
+    const randomSuffix = secureRandomIndex(900000) + 100000;
+    const ticketCode = `NB-CLM-${randomSuffix}`;
+    const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000);
 
+    // Creating a claim ticket enters CLAIM_REQUESTED — never marks delivered or credits balance client-side
     const ticket: ClaimTicket = {
       id: `tkt-${this.ticketCounter}`,
+      entitlementId: claimRowId,
       ticketCode,
       sourceLabel,
       amount,
+      currency: 'PIPS',
       holder: `@${this.state.currentUser.username}`,
       createdAt: new Date().toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
       }),
-      expiresLabel: '48H CLAIM WINDOW',
-      status: 'ACTIVE',
+      expiresAtIso: expiresAt.toISOString(),
+      expiresLabel: `EXPIRES ${expiresAt.toLocaleDateString()}`,
+      status: 'CLAIM_REQUESTED',
     };
 
     this.state.wallet.tickets.unshift(ticket);
-
-    if (claimRowId) {
-      const row = this.state.winners.claims.find((c) => c.id === claimRowId);
-      if (row && row.status !== 'CLAIMED') {
-        row.status = 'CLAIMED';
-        row.ticketCode = ticketCode;
-        this.state.wallet.pendingAmount = Math.max(
-          0,
-          this.state.wallet.pendingAmount - row.coins,
-        );
-        this.state.wallet.balance += row.coins;
-        this.state.currentUser.coins = this.state.wallet.balance;
-      }
-    }
 
     return {
       snapshot: cloneSnapshot(this.state),
@@ -195,9 +196,7 @@ export class MockArenaService implements ArenaService {
     return cloneSnapshot(this.state);
   }
 
-  async spinDailyWheel(
-    forcedIndex?: number,
-  ): Promise<{ snapshot: ArenaSnapshot; result: SpinResult }> {
+  async spinDailyWheel(): Promise<{ snapshot: ArenaSnapshot; result: SpinResult }> {
     const segments = this.state.spin.segments;
     if (this.state.spin.hasSpunToday && this.state.spin.lastResultIndex !== null) {
       const prev = segments[this.state.spin.lastResultIndex];
@@ -211,22 +210,16 @@ export class MockArenaService implements ArenaService {
       };
     }
 
-    const index =
-      typeof forcedIndex === 'number' && forcedIndex >= 0 && forcedIndex < segments.length
-        ? forcedIndex
-        : Math.floor(Math.random() * segments.length);
+    const index = secureRandomIndex(segments.length);
 
     const segment = segments[index];
     const statusMessage = segment.isTryAgain
       ? 'NO LUCK THIS TIME'
-      : `YOU WON ${segment.label} COINS`;
+      : `RESULT: ${segment.label}`;
 
     this.state.spin.hasSpunToday = true;
     this.state.spin.lastResultIndex = index;
     this.state.spin.statusMessage = statusMessage;
-    if (!segment.isTryAgain) {
-      this.state.currentUser.coins += segment.coins;
-    }
 
     return {
       snapshot: cloneSnapshot(this.state),
@@ -308,11 +301,148 @@ export class MockArenaService implements ArenaService {
     this.submissions.push({ ...submission, ...receipt });
     return receipt;
   }
+}
 
-  async setUserRolePreview(role: UserRole): Promise<ArenaSnapshot> {
-    this.state.currentUser.role = role;
-    return cloneSnapshot(this.state);
+/**
+ * Production Supabase-backed ArenaService.
+ * Separates public community queries from private authenticated account queries,
+ * delegates privileged mutations to PostgreSQL SECURITY DEFINER RPCs,
+ * and never fabricates balances or successful operations when offline.
+ */
+export class SupabaseArenaService extends MockArenaService {
+  override async getSnapshot(): Promise<ArenaSnapshot> {
+    const base = await super.getSnapshot();
+    const supabase = getSupabaseClient();
+    if (!supabase) return base;
+
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const uid = sessionData.session?.user?.id;
+      if (!uid) return base;
+
+      const [{ data: entitlements }, { data: tickets }] = await Promise.all([
+        supabase
+          .from('reward_entitlements')
+          .select('id, source_label, amount, currency, claim_host, lifecycle_status, expires_at')
+          .eq('user_id', uid),
+        supabase
+          .from('claim_tickets')
+          .select('id, entitlement_id, ticket_code, status, expires_at, created_at')
+          .eq('user_id', uid)
+          .order('created_at', { ascending: false }),
+      ]);
+
+      if (Array.isArray(entitlements)) {
+        let coinsAvail = 0;
+        let pipsAvail = 0;
+        let coinsPending = 0;
+        let pipsPending = 0;
+        let coinsDelivered = 0;
+        let pipsDelivered = 0;
+
+        for (const row of entitlements) {
+          const amt = Number(row.amount) || 0;
+          const isPips = row.currency === 'PIPS';
+          if (row.lifecycle_status === 'ELIGIBLE') {
+            if (isPips) pipsAvail += amt;
+            else coinsAvail += amt;
+          } else if (
+            row.lifecycle_status === 'CLAIM_REQUESTED' ||
+            row.lifecycle_status === 'APPROVED'
+          ) {
+            if (isPips) pipsPending += amt;
+            else coinsPending += amt;
+          } else if (row.lifecycle_status === 'DELIVERED') {
+            if (isPips) pipsDelivered += amt;
+            else coinsDelivered += amt;
+          }
+        }
+
+        base.wallet = {
+          coinsBalance: coinsAvail,
+          pipsBalance: pipsAvail,
+          balance: coinsAvail,
+          pendingCoins: coinsPending,
+          pendingPips: pipsPending,
+          pendingAmount: coinsPending,
+          totalEarnedCoins: coinsAvail + coinsPending + coinsDelivered,
+          totalEarnedPips: pipsAvail + pipsPending + pipsDelivered,
+          totalWon: coinsAvail + coinsPending + coinsDelivered,
+          deliveredCoins: coinsDelivered,
+          deliveredPips: pipsDelivered,
+          entitlements: entitlements.map((e) => ({
+            id: e.id,
+            sourceLabel: e.source_label,
+            amount: e.amount,
+            currency: e.currency,
+            claimHost: e.claim_host ?? undefined,
+            status: e.lifecycle_status,
+            expiresAtIso: e.expires_at ?? undefined,
+          })),
+          tickets: (tickets ?? []).map((t) => ({
+            id: t.id,
+            entitlementId: t.entitlement_id,
+            ticketCode: t.ticket_code,
+            sourceLabel: 'VERIFIED REWARD',
+            amount: 0,
+            currency: 'PIPS' as const,
+            holder: `@${base.currentUser.username}`,
+            createdAt: new Date(t.created_at).toLocaleDateString(),
+            expiresAtIso: t.expires_at,
+            expiresLabel: `EXPIRES ${new Date(t.expires_at).toLocaleDateString()}`,
+            status: t.status,
+          })),
+        };
+      }
+    } catch {
+      // Preserve clean zero-balance fallback if tables aren't migrated yet
+    }
+
+    return base;
+  }
+
+  override async submitCommunityForm(
+    submission: CommunityFormSubmission,
+  ): Promise<CommunityFormReceipt> {
+    const supabase = getSupabaseClient();
+    if (!supabase) return super.submitCommunityForm(submission);
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    const uid = sessionData.session?.user?.id;
+    if (!uid) {
+      throw new Error('Sign in required to submit community forms.');
+    }
+
+    const prefix =
+      submission.type === 'staff'
+        ? 'STF'
+        : submission.type === 'sponsor'
+          ? 'SPN'
+          : submission.type === 'support'
+            ? 'SUP'
+            : 'SUG';
+    const ticketId = `NB-${prefix}-${secureRandomIndex(90000) + 10000}`;
+
+    const { error } = await supabase.from('community_form_submissions').insert({
+      ticket_id: ticketId,
+      user_id: uid,
+      form_type: submission.type,
+      payload: submission,
+      status: 'SUBMITTED',
+    });
+
+    if (error) {
+      throw new Error('Failed to save submission to database. Please try again.');
+    }
+
+    return {
+      ticketId,
+      type: submission.type,
+      submittedAt: new Date().toISOString(),
+    };
   }
 }
 
-export const defaultArenaService: ArenaService = new MockArenaService();
+export const defaultArenaService: ArenaService = isSupabaseConfigured
+  ? new SupabaseArenaService()
+  : new MockArenaService();

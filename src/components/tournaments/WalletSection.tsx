@@ -1,5 +1,6 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useArena } from '../../context/ArenaContext';
+import { useAuth } from '../../context/AuthContext';
 import { useCountUp } from '../../hooks/useCountUp';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { soundEngine } from '../../utils/soundEngine';
@@ -14,13 +15,21 @@ interface WalletSectionProps {
 
 export function WalletSection({ isDesktop }: WalletSectionProps) {
   const { data } = useArena();
+  const { user: authUser, openRegistrationModal } = useAuth();
   const { wallet, currentUser } = data;
   const reducedMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 72, gy: 24 });
   const [hidden, setHidden] = useState(false);
 
-  const animBalance = useCountUp(wallet.balance, sectionRef, 950);
+  const animCoins = useCountUp(wallet.coinsBalance, sectionRef, 650);
+  const animPips = useCountUp(wallet.pipsBalance, sectionRef, 650);
+
+  const displayName = authUser?.publicDisplayName ?? currentUser.username;
+  const displayRole = authUser?.role ?? currentUser.role;
+  const displayLevel = authUser ? authUser.level : currentUser.level;
+  const levelLabel = displayLevel === null ? 'LVL ∞' : `LVL ${displayLevel}`;
+  const isVerified = authUser?.isVerifiedPlato ?? false;
 
   const handleCardMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (reducedMotion || !isDesktop || e.pointerType !== 'mouse') return;
@@ -187,7 +196,7 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
             {/* Centerpiece: Recessed Optical Balance Module with Privacy Mask Toggle */}
             <div className={styles.centerBalance}>
               <div className={styles.balanceHead}>
-                <span className={styles.balanceCaption}>AVAILABLE BALANCE</span>
+                <span className={styles.balanceCaption}>VERIFIED REWARDS VAULT</span>
                 <button
                   type="button"
                   className={styles.eyeBtn}
@@ -208,11 +217,24 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
                 </button>
               </div>
 
-              <div className={styles.balanceRow}>
-                <span className={styles.balanceNum}>
-                  {hidden ? '• • • •' : animBalance.toLocaleString('en-US')}
-                </span>
-                <span className={styles.balanceUnitPill}>COINS</span>
+              <div className={styles.dualCurrencyRow}>
+                <div className={styles.balanceRow}>
+                  <span className={styles.balanceNum}>
+                    {hidden ? '• •' : animPips.toLocaleString('en-US')}
+                  </span>
+                  <span className={styles.balanceUnitPill}>PIPS</span>
+                </div>
+                <div className={styles.balanceRow}>
+                  <span className={styles.balanceNum}>
+                    {hidden ? '• •' : animCoins.toLocaleString('en-US')}
+                  </span>
+                  <span className={styles.balanceUnitPill}>COINS</span>
+                </div>
+              </div>
+
+              <div className={styles.vaultStatusRow}>
+                <span>PENDING: {wallet.pendingPips} PIPS · {wallet.pendingCoins} COINS</span>
+                <span>DELIVERED: {wallet.deliveredPips} PIPS</span>
               </div>
             </div>
 
@@ -221,22 +243,32 @@ export function WalletSection({ isDesktop }: WalletSectionProps) {
               <div className={styles.bottomRow}>
                 <div className={styles.metaCol}>
                   <span className={styles.metaLabel}>CARDHOLDER</span>
-                  <strong className={styles.metaValue}>@{currentUser.username}</strong>
+                  <strong className={styles.metaValue}>@{displayName}</strong>
                 </div>
                 <div className={styles.metaCol}>
                   <span className={styles.metaLabel}>RANK</span>
-                  <strong className={styles.metaValue}>LVL {currentUser.level}</strong>
+                  <strong className={styles.metaValue}>{levelLabel}</strong>
                 </div>
                 <div className={`${styles.metaCol} ${styles.metaRight}`}>
                   <span className={styles.metaLabel}>TIER</span>
-                  <strong className={styles.metaValueGold}>{currentUser.role}</strong>
+                  <strong className={styles.metaValueGold}>{displayRole}</strong>
                 </div>
               </div>
+
+              {!isVerified && (
+                <button
+                  type="button"
+                  className={styles.linkWalletCta}
+                  onClick={openRegistrationModal}
+                >
+                  LINK PLATO ACCOUNT TO CHECK ELIGIBLE TOURNAMENT REWARDS
+                </button>
+              )}
 
               <div className={styles.levelRail} aria-hidden="true">
                 <div
                   className={styles.levelRailFill}
-                  style={{ width: `${currentUser.levelProgress}%` }}
+                  style={{ width: `${authUser ? authUser.levelProgress : currentUser.levelProgress}%` }}
                 />
               </div>
             </div>

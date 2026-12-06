@@ -4,6 +4,7 @@ import { useIsDesktop } from '../../hooks/useIsDesktop';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { soundEngine } from '../../utils/soundEngine';
 import { QuickLinksSection } from '../home/QuickLinksSection';
+import { AccountRegistrationModal } from '../account/AccountRegistrationModal';
 import { ComingSoonModal } from '../ui/ComingSoonModal';
 import { ScrollProgressBar } from '../ui/ScrollProgressBar';
 import { TacticalCursor } from '../ui/TacticalCursor';
@@ -98,6 +99,7 @@ export function AppShell({ children }: AppShellProps) {
         </div>
         <DesktopFrame />
         <TacticalCursor />
+        <AccountRegistrationModal />
         <ComingSoonModal />
       </div>
     );
@@ -127,6 +129,7 @@ export function AppShell({ children }: AppShellProps) {
           </div>
         </div>
         <PhoneBottomHud />
+        <AccountRegistrationModal />
         <ComingSoonModal />
       </div>
     </div>

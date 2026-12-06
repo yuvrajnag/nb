@@ -18,10 +18,16 @@ const CHEVRONS = [
 
 export function PhoneBottomHud() {
   const { data } = useArena();
-  const { user: authUser, signOut } = useAuth();
+  const { user: authUser, signOut, openRegistrationModal } = useAuth();
   const { currentUser } = data;
-  const displayName = authUser?.givenName || currentUser.username;
   const clipId = useId();
+
+  const displayName = authUser?.publicDisplayName ?? currentUser.username;
+  const displayRole = authUser?.role ?? currentUser.role;
+  const displayLevel = authUser ? authUser.level : currentUser.level;
+  const levelLabel = displayLevel === null ? 'LEVEL ∞' : `LEVEL ${displayLevel}`;
+  const progress = authUser ? authUser.levelProgress : currentUser.levelProgress;
+  const isVerified = authUser?.isVerifiedPlato ?? false;
 
   const { style, color } = currentUser.appliedFrame;
   const isCustomOrApplied = style !== 'SOLID' || color !== '#3474F7';
@@ -33,7 +39,7 @@ export function PhoneBottomHud() {
   return (
     <aside
       className={styles.hud}
-      aria-label={`Player profile: ${currentUser.username}, Level ${currentUser.level} (${currentUser.levelProgress}% to next level), ${currentUser.role}`}
+      aria-label={`Player profile: ${displayName}, ${levelLabel}, ${displayRole}`}
     >
       {/* Inline SVG sci-fi bottom HUD panel + notched square avatar */}
       <svg
@@ -41,7 +47,7 @@ export function PhoneBottomHud() {
         preserveAspectRatio="none"
         className={styles.hudSvg}
         role="img"
-        aria-label={currentUser.avatarAlt}
+        aria-label={`${displayName} avatar`}
       >
         <defs>
           <clipPath id={clipId}>
@@ -65,7 +71,7 @@ export function PhoneBottomHud() {
           strokeWidth="2"
         />
 
-        {/* Bottom-left slanted green tick bars */}
+        {/* Bottom-left slanted tick bars */}
         {SLANT_TICKS.map((t) => (
           <path
             key={t.x}
@@ -91,28 +97,14 @@ export function PhoneBottomHud() {
           />
         ))}
 
-        {/* Right lower angled dark-green wing */}
-        <path
-          d="M802 1965L868 1912L1076 1910L1092 1921V1956L1083 1965Z"
-          fill="#151B6D"
-          stroke="#1B2866"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M813 1963L869 1919"
-          fill="none"
-          stroke="#3474F7"
-          strokeWidth="2"
-        />
-
-        {/* Notched square avatar box */}
+        {/* Default NOVA BLAZE square notched avatar */}
         <path d="M64 1792H177L197 1813H235V1950H64Z" fill="#151B6D" />
-        <g clipPath={`url(#${clipId})`} fill="#3474F7">
-          <circle cx="149" cy="1855" r="32" />
-          <path d="M85 1950C85 1878 213 1878 213 1950Z" />
+        <g clipPath={`url(#${clipId})`}>
+          <circle cx="149" cy="1845" r="30" fill="#3474F7" />
+          <path d="M84 1950C84 1892 214 1892 214 1950Z" fill="#3474F7" />
         </g>
 
-        {/* Live applied avatar frame */}
+        {/* Live applied frame around square notched avatar */}
         <path
           d="M64 1792H177L197 1813H235V1950H64Z"
           fill="none"
@@ -137,11 +129,11 @@ export function PhoneBottomHud() {
       <div className={styles.overlay}>
         <div className={styles.topRow}>
           <span className={styles.username}>{displayName}</span>
-          <RoleBadge role={currentUser.role} />
+          <RoleBadge role={displayRole} />
           <button
             type="button"
             className={styles.signOutBtn}
-            onClick={signOut}
+            onClick={() => void signOut()}
             aria-label="Sign out"
             title="Sign out"
           >
@@ -150,24 +142,38 @@ export function PhoneBottomHud() {
         </div>
 
         <div className={styles.rankMeta}>
-          <span className={styles.level}>LEVEL {currentUser.level}</span>
-          <span className={styles.rankPct}>{currentUser.levelProgress}%</span>
+          <span className={styles.level}>{levelLabel}</span>
+          <span className={styles.rankPct}>
+            {displayLevel === null ? 'UNLINKED' : `${progress}%`}
+          </span>
         </div>
 
         <div
           className={styles.rankTrack}
           role="progressbar"
-          aria-label={`Level ${currentUser.level} rank progress`}
-          aria-valuenow={currentUser.levelProgress}
+          aria-label="Rank progress"
+          aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
         >
           <div
             className={styles.rankFill}
-            style={{ width: `${currentUser.levelProgress}%` }}
+            style={{ width: `${progress}%` }}
           />
         </div>
       </div>
+
+      {/* Dedicated bottom-right chamfered HUD pocket -> CREATE ACCOUNT / MANAGE ACCOUNT button */}
+      <button
+        type="button"
+        className={`${styles.hudAccountPocket} ${isVerified ? styles.hudAccountPocketVerified : ''}`}
+        onClick={openRegistrationModal}
+        aria-label={isVerified ? 'Manage account' : 'Create account'}
+      >
+        <span className={styles.hudAccountLabel}>
+          {isVerified ? 'MANAGE ACCOUNT' : 'CREATE ACCOUNT'}
+        </span>
+      </button>
     </aside>
   );
 }
