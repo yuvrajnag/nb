@@ -130,18 +130,14 @@
 }
 
 .mascot {
-  width: 78px;
-  height: 74px;
+  width: 92px;
+  height: auto;
   flex-shrink: 0;
+  display: block;
 }
 
 .mascotSvg {
   animation: zgBob 2.8s ease-in-out infinite;
-}
-
-.waveHand {
-  transform-origin: 106px 76px;
-  animation: zgWave 1.6s ease-in-out infinite;
 }
 
 .speechBubble {
@@ -266,16 +262,8 @@
   50% { transform: translate3d(0, -3px, 0); }
 }
 
-@keyframes zgWave {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-14deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-10deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mascotSvg,
-  .waveHand,
   .backdrop,
   .modalCard {
     animation: none;

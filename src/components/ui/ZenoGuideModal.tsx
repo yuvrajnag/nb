@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ChamferBox } from './ChamferBox';
 import { ChamferButton } from './ChamferButton';
+import { ZenoHeadEmblem } from '../zeno/ZenoHeadEmblem';
 import styles from './ZenoGuideModal.module.css';
 
 export type GuideTopic = 'frame' | 'spin' | 'bracket';
@@ -13,75 +14,9 @@ interface GuideStep {
   renderIllustration: () => ReactNode;
 }
 
-/** Cute mini Zeno mascot SVG with shades, antennas, and friendly wave */
+/** Official Zeno mascot face SVG with gentle guide float */
 export function ZenoGuideMascot({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 120 112"
-      fill="none"
-      className={`${styles.mascotSvg} ${className}`}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="zm-body" x1="60" y1="16" x2="60" y2="104" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#74AEF8" />
-          <stop offset="55%" stopColor="#3474F7" />
-          <stop offset="100%" stopColor="#2144D2" />
-        </linearGradient>
-        <linearGradient id="zm-visor" x1="28" y1="42" x2="92" y2="78" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#09124D" />
-          <stop offset="100%" stopColor="#010615" />
-        </linearGradient>
-      </defs>
-
-      {/* Subtle top glow */}
-      <circle cx="60" cy="58" r="46" fill="#3474F7" fillOpacity="0.12" />
-
-      {/* Left & right ear pods / antennas */}
-      <rect x="16" y="34" width="10" height="24" rx="5" fill="#74AEF8" stroke="#010615" strokeWidth="2.5" />
-      <rect x="94" y="34" width="10" height="24" rx="5" fill="#74AEF8" stroke="#010615" strokeWidth="2.5" />
-      <circle cx="21" cy="30" r="4" fill="#F4F6FF" />
-      <circle cx="99" cy="30" r="4" fill="#F4F6FF" />
-
-      {/* Head shell */}
-      <rect x="22" y="24" width="76" height="62" rx="26" fill="url(#zm-body)" stroke="#010615" strokeWidth="3" />
-      {/* Top highlight */}
-      <path d="M40 31C48 27 72 27 80 31" stroke="#F4F6FF" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.6" />
-
-      {/* Visor */}
-      <rect x="30" y="38" width="60" height="36" rx="15" fill="url(#zm-visor)" stroke="#74AEF8" strokeWidth="2" />
-
-      {/* Cool Zeno Shades */}
-      <path
-        d="M36 48H55L53 59C52 62 49 64 45 64H41C38 64 36 61 36 58V48Z"
-        fill="#3474F7"
-        stroke="#C4C9FB"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M65 48H84V58C84 61 82 64 79 64H75C71 64 68 62 67 59L65 48Z"
-        fill="#3474F7"
-        stroke="#C4C9FB"
-        strokeWidth="1.8"
-      />
-      <path d="M55 50H65" stroke="#C4C9FB" strokeWidth="2.2" strokeLinecap="round" />
-      {/* Lens shine */}
-      <path d="M41 51L39 58M70 51L68 58" stroke="#F4F6FF" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.85" />
-
-      {/* Cute blush marks */}
-      <path d="M35 66L37 64M38 67L40 65" stroke="#74AEF8" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M80 65L82 67M83 64L85 66" stroke="#74AEF8" strokeWidth="1.5" strokeLinecap="round" />
-
-      {/* Cute little waving hand */}
-      <g className={styles.waveHand}>
-        <circle cx="106" cy="76" r="8" fill="#74AEF8" stroke="#010615" strokeWidth="2.5" />
-        <path d="M103 76H109" stroke="#010615" strokeWidth="2" strokeLinecap="round" />
-      </g>
-
-      {/* Tiny sparkle */}
-      <path d="M12 18L14 13L16 18L21 20L16 22L14 27L12 22L7 20L12 18Z" fill="#74AEF8" />
-    </svg>
-  );
+  return <ZenoHeadEmblem className={`${styles.mascotSvg} ${className}`} />;
 }
 
 const GUIDE_DATA: Record<
