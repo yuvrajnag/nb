@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
+import { useAuth } from '../../context/AuthContext';
 import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
 import { BrandHexLogo, SquareAvatar } from '../ui/Icons';
@@ -15,7 +16,9 @@ const NAV_ITEMS = [
 
 export function DesktopHeader() {
   const { data } = useArena();
+  const { user: authUser, signOut } = useAuth();
   const { currentUser, brandName, brandSubtitle } = data;
+  const displayName = authUser?.givenName || currentUser.username;
 
   return (
     <header className={styles.header}>
@@ -46,11 +49,28 @@ export function DesktopHeader() {
 
       <div className={styles.profileWrap}>
         <SoundToggle />
+        <button
+          type="button"
+          className={styles.signOutBtn}
+          onClick={signOut}
+          title="Sign out"
+          aria-label="Sign out"
+        >
+          <svg viewBox="0 0 24 24" fill="none" className={styles.signOutIcon} aria-hidden="true">
+            <path
+              d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
         <ChamferBox
           className={styles.profileCard}
           innerClassName={styles.profileInner}
           accent="both-square"
-          aria-label={`Player profile: ${currentUser.username}, Level ${currentUser.level} (${currentUser.levelProgress}% to next level), ${currentUser.role}`}
+          aria-label={`Player profile: ${displayName}, Level ${currentUser.level} (${currentUser.levelProgress}% to next level), ${currentUser.role}`}
         >
           <SquareAvatar
             alt={currentUser.avatarAlt}
@@ -62,7 +82,7 @@ export function DesktopHeader() {
           />
           <div className={styles.profileInfo}>
             <div className={styles.nameRow}>
-              <span className={styles.profileName}>{currentUser.username}</span>
+              <span className={styles.profileName}>{displayName}</span>
               <RoleBadge role={currentUser.role} compact />
             </div>
 

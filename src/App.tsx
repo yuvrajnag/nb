@@ -3,7 +3,9 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { NavigationProgressBar, RouteLoader } from './components/ui/RouteLoader';
 import { ArenaProvider } from './context/ArenaContext';
+import { AuthProvider, useAuth, type AuthUser } from './context/AuthContext';
 import { HomePage } from './pages/HomePage';
+import { IntroGatePage } from './pages/IntroGatePage';
 import type { ArenaService } from './services/arenaService';
 import { routeLoaders, warmPrimaryRoutesOnIdle } from './utils/prefetchRoute';
 
@@ -42,7 +44,12 @@ const WinnersPage = lazy(() =>
 );
 
 export function ArenaRoutes() {
+  const { user } = useAuth();
   useEffect(() => warmPrimaryRoutesOnIdle(), []);
+
+  if (!user) {
+    return <IntroGatePage />;
+  }
 
   return (
     <AppShell>
@@ -68,13 +75,21 @@ export function ArenaRoutes() {
   );
 }
 
-export function App({ service }: { service?: ArenaService }) {
+export function App({
+  service,
+  initialUser,
+}: {
+  service?: ArenaService;
+  initialUser?: AuthUser | null;
+}) {
   return (
-    <ArenaProvider service={service}>
-      <BrowserRouter>
-        <ArenaRoutes />
-      </BrowserRouter>
-    </ArenaProvider>
+    <AuthProvider initialUser={initialUser}>
+      <ArenaProvider service={service}>
+        <BrowserRouter>
+          <ArenaRoutes />
+        </BrowserRouter>
+      </ArenaProvider>
+    </AuthProvider>
   );
 }
 

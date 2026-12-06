@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { useArena } from '../../context/ArenaContext';
+import { useAuth } from '../../context/AuthContext';
 import { RoleBadge } from '../ui/RoleBadge';
 import styles from './PhoneBottomHud.module.css';
 
@@ -17,7 +18,9 @@ const CHEVRONS = [
 
 export function PhoneBottomHud() {
   const { data } = useArena();
+  const { user: authUser, signOut } = useAuth();
   const { currentUser } = data;
+  const displayName = authUser?.givenName || currentUser.username;
   const clipId = useId();
 
   const { style, color } = currentUser.appliedFrame;
@@ -133,8 +136,17 @@ export function PhoneBottomHud() {
       {/* Real HTML user identity, compact role badge & rank progress bar */}
       <div className={styles.overlay}>
         <div className={styles.topRow}>
-          <span className={styles.username}>{currentUser.username}</span>
+          <span className={styles.username}>{displayName}</span>
           <RoleBadge role={currentUser.role} />
+          <button
+            type="button"
+            className={styles.signOutBtn}
+            onClick={signOut}
+            aria-label="Sign out"
+            title="Sign out"
+          >
+            OUT
+          </button>
         </div>
 
         <div className={styles.rankMeta}>

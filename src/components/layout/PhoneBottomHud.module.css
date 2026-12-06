@@ -43,6 +43,19 @@
   color: var(--text);
 }
 
+.signOutBtn {
+  margin-left: auto;
+  padding: calc(4 * var(--p)) calc(12 * var(--p));
+  border: 1px solid rgba(52, 116, 247, 0.45);
+  background: rgba(5, 11, 47, 0.72);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(14 * var(--p));
+  letter-spacing: calc(1 * var(--p));
+  cursor: pointer;
+}
+
 .rankMeta {
   display: flex;
   align-items: baseline;

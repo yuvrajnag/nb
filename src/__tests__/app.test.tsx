@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ArenaRoutes } from '../App';
 import { RoleBadge } from '../components/ui/RoleBadge';
 import { ArenaProvider } from '../context/ArenaContext';
+import { AuthProvider, type AuthUser } from '../context/AuthContext';
 import { MockArenaService } from '../services/arenaService';
 import type { UserRole } from '../types/arena';
 import { routeLoaders } from '../utils/prefetchRoute';
@@ -23,21 +24,41 @@ function mockViewport(isDesktop: boolean) {
   }));
 }
 
-function renderArena(initialPath = '/', isDesktop = false) {
+const TEST_AUTH_USER: AuthUser = {
+  sub: 'test-sub-yuv',
+  name: 'YUV',
+  givenName: 'YUV',
+  email: 'yuv@novablaze.gg',
+};
+
+function renderArena(
+  initialPath = '/',
+  isDesktop = false,
+  initialUser: AuthUser | null = TEST_AUTH_USER,
+) {
   mockViewport(isDesktop);
   const service = new MockArenaService();
   return render(
-    <ArenaProvider service={service}>
-      <MemoryRouter initialEntries={[initialPath]}>
-        <ArenaRoutes />
-      </MemoryRouter>
-    </ArenaProvider>,
+    <AuthProvider initialUser={initialUser}>
+      <ArenaProvider service={service}>
+        <MemoryRouter initialEntries={[initialPath]}>
+          <ArenaRoutes />
+        </MemoryRouter>
+      </ArenaProvider>
+    </AuthProvider>,
   );
 }
 
 describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
   beforeAll(async () => {
     await Promise.all(Object.values(routeLoaders).map((load) => load()));
+  });
+
+  it('gates unauthenticated visitors on the sci-fi Intro Gate with Sign in with Google', () => {
+    renderArena('/', true, null);
+    expect(screen.getByText('ARENA ACCESS GATE')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /SIGN IN WITH GOOGLE/i })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Primary navigation' })).not.toBeInTheDocument();
   });
 
   it('renders phone layout with players count and fixed bottom profile HUD', () => {

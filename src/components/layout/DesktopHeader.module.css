@@ -117,8 +117,32 @@
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: calc(14 * var(--d));
+  gap: calc(12 * var(--d));
   pointer-events: auto;
+}
+
+.signOutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(44 * var(--d));
+  height: calc(44 * var(--d));
+  border: 1.5px solid var(--line);
+  background: var(--card-pill);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui), transform var(--dur-fast) var(--ease-ui);
+}
+
+.signOutBtn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translate3d(0, -1px, 0);
+}
+
+.signOutIcon {
+  width: calc(18 * var(--d));
+  height: calc(18 * var(--d));
 }
 
 .profileCard {
