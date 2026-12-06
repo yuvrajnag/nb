@@ -455,22 +455,24 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(screen.queryByRole('button', { name: 'POST TO CONTEST FEED' })).not.toBeInTheDocument();
   });
 
-  it('applies chosen frame style and colour to the live user avatar in phone HUD', async () => {
+  it('renders interactive 1254x1254 Frame Studio with templates and photo adjustment controls', async () => {
     const user = userEvent.setup();
     renderArena('/tournaments', false);
 
-    await user.click(await screen.findByRole('radio', { name: 'TECH' }));
-    await user.click(screen.getByRole('radio', { name: 'Champion Gold' }));
-    await user.click(screen.getByRole('button', { name: 'USE THIS FRAME' }));
+    expect(await screen.findByText('FRAME STUDIO')).toBeInTheDocument();
+    const canvas = screen.getByLabelText(/Frame studio live 1254 by 1254 preview/i);
+    expect(canvas).toHaveAttribute('width', '1254');
+    expect(canvas).toHaveAttribute('height', '1254');
 
-    await waitFor(() => {
-      expect(
-        screen.getByRole('button', { name: 'FRAME APPLIED' }),
-      ).toBeInTheDocument();
-      const hudFrame = screen.getByTestId('phone-avatar-frame');
-      expect(hudFrame).toHaveAttribute('data-frame-style', 'TECH');
-      expect(hudFrame).toHaveAttribute('data-frame-color', '#FFD166');
-    });
+    const purpleBtn = screen.getByRole('radio', { name: 'NOVA PURPLE' });
+    await user.click(purpleBtn);
+    expect(purpleBtn).toHaveAttribute('aria-checked', 'true');
+
+    // Download without photo shows validation prompt
+    await user.click(screen.getByRole('button', { name: /DOWNLOAD PNG/i }));
+    expect(
+      screen.getByText(/Upload your profile picture first/i),
+    ).toBeInTheDocument();
   });
 
   it('opens and closes Coming Soon modal via keyboard Escape for undesigned buttons', async () => {
