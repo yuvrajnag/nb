@@ -98,7 +98,8 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.getByText('WATCHER')).toBeInTheDocument();
     expect(screen.getByText('LEVEL ∞')).toBeInTheDocument();
 
-    // Open single-screen CONNECT PLATO modal from mobile bottom-right pocket
+    // Mobile Watcher has BOTH floating CREATE ACCOUNT pill and bottom-right SETTINGS button
+    expect(screen.getByRole('button', { name: /Account settings/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Create account/i }));
     const dialog = screen.getByRole('dialog', { name: /Connect Plato/i });
     expect(dialog).toBeInTheDocument();
@@ -661,13 +662,14 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(screen.getByRole('tab', { name: 'Security' })).toBeInTheDocument();
     adminView.unmount();
 
-    // 7. Dedicated /account and /tickets pages render cleanly (with Refresh Plato + 9 categories)
+    // 7. Dedicated /account and /tickets pages render cleanly (with UPDATE ACCOUNT, no Tournament Tools)
     const acctView = renderArena('/account', true, TEST_LINKED_USER);
     expect(await screen.findByText('MY ACCOUNT')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /REFRESH PLATO/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /UPDATE ACCOUNT/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /EXPORT DATA/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /DELETE ACCOUNT/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /SIGN OUT/i })).toBeInTheDocument();
+    expect(screen.queryByText('TOURNAMENT TOOLS')).not.toBeInTheDocument();
     acctView.unmount();
 
     const ticketsView = renderArena('/tickets', true, TEST_LINKED_USER);

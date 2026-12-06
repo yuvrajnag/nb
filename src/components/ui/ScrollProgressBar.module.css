@@ -15,7 +15,7 @@
 
 .phone {
   position: absolute;
-  top: calc(270 * var(--ps));
+  top: calc(286 * var(--ps));
   left: calc(20 * var(--ps));
   right: calc(20 * var(--ps));
 }

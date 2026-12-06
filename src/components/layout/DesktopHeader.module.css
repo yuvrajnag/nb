@@ -144,14 +144,14 @@
 }
 
 .accountBtn {
-  height: calc(44 * var(--d));
-  padding: 0 calc(16 * var(--d));
+  height: calc(40 * var(--d));
+  padding: 0 calc(13 * var(--d));
   background: var(--green);
   color: var(--ink-dark);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(13 * var(--d));
-  letter-spacing: calc(1 * var(--d));
+  font-size: calc(11.5 * var(--d));
+  letter-spacing: calc(0.8 * var(--d));
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;

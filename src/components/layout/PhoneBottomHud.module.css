@@ -43,6 +43,39 @@
   color: var(--text);
 }
 
+/* Floating CREATE ACCOUNT pill for mobile Watchers — sits above the bottom HUD and follows scroll */
+.floatingCreateBtn {
+  position: absolute;
+  right: calc(28 * var(--p));
+  bottom: calc(210 * var(--p));
+  padding: calc(18 * var(--p)) calc(30 * var(--p));
+  background: linear-gradient(135deg, #2144d2 0%, #3474f7 100%);
+  color: #f4f6ff;
+  border: 1.5px solid #74aef8;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: calc(21 * var(--p));
+  letter-spacing: calc(1.2 * var(--p));
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - calc(16 * var(--p))) 0,
+    100% calc(16 * var(--p)),
+    100% 100%,
+    calc(16 * var(--p)) 100%,
+    0 calc(100% - calc(16 * var(--p)))
+  );
+  box-shadow: 0 6px 20px rgba(52, 116, 247, 0.45);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.floatingCreateBtn:active {
+  transform: scale(0.97);
+}
+
 /* Transparent text trigger fitted directly inside the original SVG bottom-right wing */
 .hudWingBtn {
   position: absolute;

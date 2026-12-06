@@ -258,27 +258,9 @@ if (denoGlobal) {
       Prefer: 'return=representation',
     };
 
-    // Guard: if refreshing an existing linked/verified account, do NOT silently replace with a different handle
-    const existingClaimRes = await fetch(
-      `${supabaseUrl}/rest/v1/linked_identity_claims?user_id=eq.${uid}&select=plato_handle_normalized`,
-      { headers: adminHeaders },
-    );
-    const existingClaims = (await existingClaimRes.json()) as Array<{ plato_handle_normalized: string }>;
-    if (
-      body.mode === 'refresh' &&
-      existingClaims.length > 0 &&
-      existingClaims[0].plato_handle_normalized !== handleNorm
-    ) {
-      return new Response(
-        JSON.stringify({
-          resolved: false,
-          error: 'This link belongs to a different Plato ID. Submit an Account Help ticket to change your linked identity.',
-        }),
-        { status: 409, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
-      );
-    }
-
-    // Guard: prevent linking a Plato handle that is ALREADY linked or verified on another Google account!
+    // Note: The same Google account IS allowed to update its own Plato name, avatar, and ranks
+    // using a newer Plato friend link (players can change their Plato name/pfp anytime).
+    // We only block if that target Plato handle is ALREADY claimed/verified by a DIFFERENT Google account!
     const [verifiedRes, linkedOtherRes] = await Promise.all([
       fetch(
         `${supabaseUrl}/rest/v1/plato_identities?plato_handle_normalized=eq.${encodeURIComponent(handleNorm)}&select=user_id`,

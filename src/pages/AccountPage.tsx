@@ -109,8 +109,10 @@ export function AccountPage() {
                 </p>
               </div>
             </div>
-            <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 13, margin: 0 }}>
-              Your Google email and Google profile remain private and are never shown to other players.
+            <p style={{ fontFamily: 'var(--font-body)', color: 'var(--muted)', fontSize: 13, margin: 0, lineHeight: 1.5 }}>
+              {user.isLinkedMember
+                ? 'To update your profile picture, ranks, and name to the latest, paste your latest Plato friend link using Update Account. Once connected, always sign in with this same Google account.'
+                : 'Connect your Google account with your Plato friend link to create your NOVA BLAZE account. Once connected, you must use this same Google account to log in to this account.'}
             </p>
           </div>
 
@@ -121,7 +123,7 @@ export function AccountPage() {
                 style={{ fontSize: 12 }}
                 onClick={() => openConnectModal('refresh')}
               >
-                REFRESH PLATO
+                UPDATE ACCOUNT
               </ChamferButton>
             ) : (
               <ChamferButton
@@ -129,7 +131,7 @@ export function AccountPage() {
                 style={{ fontSize: 12 }}
                 onClick={() => openConnectModal('connect')}
               >
-                LINK PLATO
+                CONNECT GOOGLE WITH PLATO
               </ChamferButton>
             )}
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -150,30 +152,18 @@ export function AccountPage() {
         </div>
       </ChamferBox>
 
-      {/* Quick Activity & Rewards Summary */}
-      <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-        <ChamferBox>
-          <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: '#74AEF8' }}>MY REWARDS</span>
-            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>
-              {data.wallet.entitlements.length} ENTITLEMENTS
-            </strong>
-            <Link to="/tickets?category=prize-claim" style={{ color: '#74AEF8', fontSize: 13 }}>
-              Open Prize Claim →
-            </Link>
-          </div>
-        </ChamferBox>
-        <ChamferBox>
-          <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: '#74AEF8' }}>TOURNAMENT TOOLS</span>
-            <div style={{ display: 'flex', gap: 12, fontSize: 14 }}>
-              <Link to="/bracket" style={{ color: '#C4C9FB' }}>My Brackets</Link>
-              <Link to="/spin" style={{ color: '#C4C9FB' }}>My Spin Wheels</Link>
-              <Link to="/tournaments#frame-creation" style={{ color: '#C4C9FB' }}>Frame Studio</Link>
-            </div>
-          </div>
-        </ChamferBox>
-      </div>
+      {/* Rewards Summary */}
+      <ChamferBox>
+        <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: '#74AEF8' }}>MY REWARDS</span>
+          <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>
+            {data.wallet.entitlements.length} ENTITLEMENTS
+          </strong>
+          <Link to="/tickets?category=prize-claim" style={{ color: '#74AEF8', fontSize: 13 }}>
+            Open Prize Claim →
+          </Link>
+        </div>
+      </ChamferBox>
 
       {/* Notifications */}
       <ChamferBox accent="top-left">

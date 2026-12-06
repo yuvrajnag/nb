@@ -57,7 +57,7 @@
 .brandName {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(35 * var(--p));
+  font-size: calc(30 * var(--p));
   line-height: 1;
   color: var(--text);
   white-space: nowrap;
@@ -66,9 +66,9 @@
 .brandSub {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: calc(16.5 * var(--p));
+  font-size: calc(14.5 * var(--p));
   line-height: 1;
-  letter-spacing: calc(3.4 * var(--p));
+  letter-spacing: calc(3 * var(--p));
   color: var(--green);
   white-space: nowrap;
 }

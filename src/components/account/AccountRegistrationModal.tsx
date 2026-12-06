@@ -132,7 +132,7 @@ export function AccountRegistrationModal() {
         >
           <div className={styles.topRow}>
             <span className={styles.eyebrow}>
-              {isRefresh ? 'REFRESH PLATO PROFILE' : 'NOVA BLAZE ACCOUNT'}
+              {isRefresh ? 'UPDATE ACCOUNT' : 'NOVA BLAZE ACCOUNT'}
             </span>
             <button
               type="button"
@@ -146,13 +146,13 @@ export function AccountRegistrationModal() {
           </div>
 
           <h2 className={styles.title}>
-            {isRefresh ? 'REFRESH PROFILE' : 'CONNECT PLATO'}
+            {isRefresh ? 'UPDATE ACCOUNT' : 'CONNECT PLATO'}
           </h2>
 
           <p className={styles.lead}>
             {isRefresh
-              ? 'Paste a fresh Plato friend link to update your profile picture and stats.'
-              : 'Paste your Plato friend link to create your NOVA BLAZE account.'}
+              ? 'To update your profile picture, ranks, and name to the latest, paste your latest Plato friend link.'
+              : 'Connect your Google account with your Plato friend link. Once connected, you must use this same Google account to log in.'}
           </p>
 
           <form className={styles.stageBody} onSubmit={(e) => void handleSubmit(e)} noValidate>
@@ -192,7 +192,7 @@ export function AccountRegistrationModal() {
               {submitting
                 ? 'CONNECTING...'
                 : isRefresh
-                  ? 'REFRESH PLATO'
+                  ? 'UPDATE ACCOUNT'
                   : 'CONNECT PLATO'}
             </ChamferButton>
           </form>

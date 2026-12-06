@@ -277,13 +277,22 @@ export class SupabaseArenaService implements ArenaService {
       }
 
       if (dbEvents && dbEvents.length > 0) {
+        const normalizeEventKey = (s: string) =>
+          s
+            .toLowerCase()
+            .replace(/birthday/g, 'bday')
+            .replace(/[^a-z0-9]+/g, '');
         const existingBySlug = new Map(base.events.map((e) => [e.id.toLowerCase(), e]));
+        const existingByTitle = new Map(base.events.map((e) => [normalizeEventKey(e.title), e]));
         const extraEvents: typeof base.events = [];
         for (const ev of dbEvents) {
           const slugKey = String(ev.slug || ev.id).toLowerCase();
-          const existing = existingBySlug.get(slugKey);
+          const titleKey = normalizeEventKey(String(ev.title || ''));
+          const existing =
+            existingBySlug.get(slugKey) ??
+            existingBySlug.get(slugKey.replace(/-bash$/, '')) ??
+            existingByTitle.get(titleKey);
           if (existing) {
-            // Enrich existing verified event in-place instead of creating a duplicate card
             if (ev.image_url) existing.image = ev.image_url;
             if (ev.prize_pool_label && ev.prize_pool_label !== 'VERIFIED HISTORICAL COMMUNITY EVENT') {
               existing.prizePool = ev.prize_pool_label;

@@ -184,19 +184,26 @@ export function PhoneBottomHud() {
         </div>
       </div>
 
-      {/* Transparent text button fitted directly inside the original SVG bottom-right wing */}
+      {/* Floating CREATE ACCOUNT pill for mobile Watchers — follows as user scrolls */}
+      {!isLinked && (
+        <button
+          type="button"
+          className={styles.floatingCreateBtn}
+          onClick={() => openConnectModal('connect')}
+          aria-label="Create account"
+        >
+          CREATE ACCOUNT
+        </button>
+      )}
+
+      {/* Transparent SETTINGS button fitted directly inside the original SVG bottom-right wing */}
       <button
         type="button"
         className={styles.hudWingBtn}
-        onClick={() => {
-          if (isLinked) navigate('/account');
-          else openConnectModal('connect');
-        }}
-        aria-label={isLinked ? 'Account settings' : 'Create account'}
+        onClick={() => navigate('/account')}
+        aria-label="Account settings"
       >
-        <span className={styles.hudWingLabel}>
-          {isLinked ? 'SETTINGS' : 'CREATE ACCOUNT'}
-        </span>
+        <span className={styles.hudWingLabel}>SETTINGS</span>
       </button>
     </aside>
   );
