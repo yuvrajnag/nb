@@ -1,0 +1,283 @@
+.triggerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid rgba(52, 116, 247, 0.55);
+  background: rgba(9, 18, 77, 0.72);
+  color: #74aef8;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.triggerBtn:hover {
+  background: rgba(52, 116, 247, 0.22);
+  border-color: #74aef8;
+  color: #f4f6ff;
+  transform: translate3d(0, -1px, 0);
+}
+
+.triggerCompact {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.triggerIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(1, 6, 21, 0.78);
+  backdrop-filter: blur(6px);
+  animation: zgFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modalCard {
+  --ch: 20px;
+  --ch-bw: 1.5px;
+  --ch-border: rgba(52, 116, 247, 0.65);
+  --ch-fill: linear-gradient(150deg, #060c37 0%, #010615 100%);
+  --accent-tl-w: 44px;
+  --accent-tl-h: 36px;
+  --accent-br-w: 44px;
+  --accent-br-h: 36px;
+  --accent-bevel: 14px;
+  --accent-bw: 2px;
+  width: min(460px, 100%);
+  animation: zgPopIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modalInner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 20px 22px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(52, 116, 247, 0.16);
+  border: 1px solid rgba(52, 116, 247, 0.45);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #74aef8;
+}
+
+.skipBtn {
+  padding: 5px 12px;
+  border: 1px solid rgba(196, 201, 251, 0.25);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.skipBtn:hover {
+  color: var(--text);
+  border-color: #74aef8;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.mascotRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mascot {
+  width: 78px;
+  height: 74px;
+  flex-shrink: 0;
+}
+
+.mascotSvg {
+  animation: zgBob 2.8s ease-in-out infinite;
+}
+
+.waveHand {
+  transform-origin: 106px 76px;
+  animation: zgWave 1.6s ease-in-out infinite;
+}
+
+.speechBubble {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: rgba(9, 18, 77, 0.72);
+  border: 1px solid rgba(52, 116, 247, 0.42);
+  border-left: 3px solid #3474f7;
+}
+
+.zenoName {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: #74aef8;
+  margin-bottom: 4px;
+}
+
+.zenoLine {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.visualCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 14px 14px 16px;
+  background: rgba(2, 7, 29, 0.85);
+  border: 1px solid rgba(52, 116, 247, 0.25);
+}
+
+.stepSvg {
+  width: 210px;
+  height: 104px;
+  display: block;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: #74aef8;
+  text-transform: uppercase;
+}
+
+.stepTip {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(116, 174, 248, 0.25);
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.dotActive {
+  width: 22px;
+  border-radius: 4px;
+  background: #3474f7;
+}
+
+.navBtns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn {
+  height: 38px;
+  font-size: 12px;
+}
+
+.nextBtn {
+  height: 38px;
+  min-width: 108px;
+  font-size: 12px;
+}
+
+@keyframes zgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zgPopIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes zgBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3px, 0); }
+}
+
+@keyframes zgWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascotSvg,
+  .waveHand,
+  .backdrop,
+  .modalCard {
+    animation: none;
+  }
+}

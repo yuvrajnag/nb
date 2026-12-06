@@ -21,6 +21,7 @@ import { StandingsTable } from '../features/bracket/components/StandingsTable';
 import type { AnnouncementKind, AnnouncementOptions } from '../features/bracket/engine/announcements';
 import type { Match } from '../features/bracket/engine/types';
 import { useBracket } from '../features/bracket/hooks/useBracket';
+import { TutorialButton, ZenoGuideModal } from '../components/ui/ZenoGuideModal';
 import styles from './BracketPage.module.css';
 
 export function BracketPage() {
@@ -44,6 +45,7 @@ export function BracketPage() {
   } | null>(null);
   const [fullscreenSignal, setFullscreenSignal] = useState(0);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [tutorialOpen, setTutorialOpen] = useState(false);
 
   const participantsById = useMemo(
     () => new Map(state.participants.map((p) => [p.id, p])),
@@ -150,6 +152,7 @@ export function BracketPage() {
               </button>
             </div>
 
+            <TutorialButton onClick={() => setTutorialOpen(true)} />
             <CopyMenu onSelect={(kind) => handleOpenCopy(kind)} />
 
             <button
@@ -183,6 +186,7 @@ export function BracketPage() {
             </Link>
             <h1 className={styles.phoneTitle}>{state.name || 'BRACKET'}</h1>
             <span className={styles.phoneCountBadge}>{state.participants.length}P</span>
+            <TutorialButton compact onClick={() => setTutorialOpen(true)} label="Bracket tutorial" />
             <button
               type="button"
               className={styles.phoneIconBtn}
@@ -475,6 +479,11 @@ export function BracketPage() {
           onClose={() => setCopyModal(null)}
         />
       )}
+      <ZenoGuideModal
+        topic="bracket"
+        open={tutorialOpen}
+        onClose={() => setTutorialOpen(false)}
+      />
     </div>
   );
 }

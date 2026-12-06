@@ -111,6 +111,13 @@
   margin-top: calc(8 * var(--d));
 }
 
+.bannerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .backBtn {
   --btn-ch: calc(12 * var(--p));
   --btn-px: calc(18 * var(--p));
@@ -120,7 +127,14 @@
   align-self: flex-start;
 }
 
-.desktop .backBtn {
+.desktop .bannerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.backBtn {
   --btn-ch: calc(14 * var(--d));
   --btn-px: calc(24 * var(--d));
   --btn-py: calc(14 * var(--d));

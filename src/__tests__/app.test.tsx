@@ -473,6 +473,15 @@ describe('Nova Blaze — Plato Gaming Community (Phase 1)', () => {
     expect(
       screen.getByText(/Upload your profile picture first/i),
     ).toBeInTheDocument();
+
+    // Open cute Zeno tutorial, advance a step, and skip
+    await user.click(screen.getByRole('button', { name: /Open tutorial/i }));
+    expect(screen.getByRole('dialog', { name: 'FRAME STUDIO GUIDE' })).toBeInTheDocument();
+    expect(screen.getByText('1. UPLOAD YOUR PHOTO')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'NEXT' }));
+    expect(screen.getByText('2. PICK FRAME & ADJUST')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'SKIP' }));
+    expect(screen.queryByRole('dialog', { name: 'FRAME STUDIO GUIDE' })).not.toBeInTheDocument();
   });
 
   it('opens and closes Coming Soon modal via keyboard Escape for undesigned buttons', async () => {

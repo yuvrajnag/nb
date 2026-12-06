@@ -11,6 +11,7 @@ import {
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
 import { SectionHeader } from '../ui/SectionHeader';
+import { TutorialButton, ZenoGuideModal } from '../ui/ZenoGuideModal';
 import styles from './FrameCreationSection.module.css';
 
 interface FrameCreationSectionProps {
@@ -100,6 +101,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
   const [isDragOver, setIsDragOver] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -290,7 +292,11 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
       className={`${styles.section} ${isDesktop ? styles.desktop : ''}`}
       aria-label="Frame studio"
     >
-      <SectionHeader title="FRAME STUDIO" isDesktop={isDesktop} />
+      <SectionHeader
+        title="FRAME STUDIO"
+        isDesktop={isDesktop}
+        rightSlot={<TutorialButton onClick={() => setTutorialOpen(true)} />}
+      />
 
       <ChamferBox
         className={styles.card}
@@ -336,7 +342,6 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
 
           <div className={styles.stageMeta}>
             <span>1254 × 1254 PX</span>
-            <span>TRANSPARENT OUTSIDE FRAME</span>
           </div>
         </div>
 
@@ -575,6 +580,12 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
           </ChamferButton>
         </div>
       </ChamferBox>
+
+      <ZenoGuideModal
+        topic="frame"
+        open={tutorialOpen}
+        onClose={() => setTutorialOpen(false)}
+      />
     </section>
   );
 }

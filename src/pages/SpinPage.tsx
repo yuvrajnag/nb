@@ -4,6 +4,7 @@ import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
 import { NovaBlazeCrestGroup } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { TutorialButton, ZenoGuideModal } from '../components/ui/ZenoGuideModal';
 import { useArena } from '../context/ArenaContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -71,6 +72,7 @@ export function SpinPage() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedWinner, setCopiedWinner] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tutorialOpen, setTutorialOpen] = useState(false);
 
   const rafRef = useRef<number | null>(null);
   const kickTimerRef = useRef<number | null>(null);
@@ -450,11 +452,20 @@ export function SpinPage() {
             </p>
           </div>
 
-          <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
-            &lt; ARENA
-          </ChamferButton>
+          <div className={styles.bannerActions}>
+            <TutorialButton onClick={() => setTutorialOpen(true)} />
+            <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
+              &lt; ARENA
+            </ChamferButton>
+          </div>
         </ChamferBox>
       </section>
+
+      <ZenoGuideModal
+        topic="spin"
+        open={tutorialOpen}
+        onClose={() => setTutorialOpen(false)}
+      />
 
       {/* Main Split: Wheel Left, Controls Right */}
       <section className={styles.section} aria-label="Spin wheel workspace">
