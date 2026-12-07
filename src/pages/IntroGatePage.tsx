@@ -159,53 +159,111 @@ export function IntroGatePage() {
           <div className={styles.orbitalStage}>
             <div className={styles.orbitalAura} />
             <svg viewBox="0 0 420 420" fill="none" className={styles.orbitalSvg}>
-              <g className={styles.orbitOuter}>
+              <defs>
+                <linearGradient id="nbArcGlow1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#D6ECFF" />
+                  <stop offset="50%" stopColor="#60A5FA" />
+                  <stop offset="100%" stopColor="#2563EB" />
+                </linearGradient>
+                <linearGradient id="nbArcGlow2" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#93C5FD" />
+                  <stop offset="100%" stopColor="#1D4ED8" />
+                </linearGradient>
+                <filter id="nbHudGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Precision graduated aerospace degree-tick ring */}
+              <g className={styles.orbitTicks}>
                 <circle
                   cx="210"
                   cy="210"
-                  r="192"
-                  stroke="rgba(116, 174, 248, 0.22)"
-                  strokeWidth="1"
-                  strokeDasharray="3 7"
+                  r="198"
+                  stroke="rgba(147, 197, 253, 0.28)"
+                  strokeWidth="6"
+                  strokeDasharray="1.6 32.95"
                 />
                 <circle
                   cx="210"
                   cy="210"
                   r="192"
-                  stroke="rgba(116, 174, 248, 0.9)"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeDasharray="240 363.18"
-                  strokeDashoffset="40"
+                  stroke="rgba(52, 116, 247, 0.2)"
+                  strokeWidth="1"
                 />
               </g>
 
+              {/* Outer glowing cyber-arc segments (exact circles) */}
+              <g className={styles.orbitOuter} filter="url(#nbHudGlow)">
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="182"
+                  stroke="url(#nbArcGlow1)"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeDasharray="150 421.77"
+                  strokeDashoffset="20"
+                />
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="182"
+                  stroke="rgba(147, 197, 253, 0.55)"
+                  strokeWidth="1.2"
+                  strokeDasharray="24 14 6 527.77"
+                  strokeDashoffset="220"
+                />
+              </g>
+
+              {/* Counter-rotating inner telemetry ring */}
               <g className={styles.orbitInner}>
                 <circle
                   cx="210"
                   cy="210"
-                  r="152"
-                  stroke="rgba(52, 116, 247, 0.26)"
+                  r="156"
+                  stroke="rgba(52, 116, 247, 0.22)"
                   strokeWidth="1"
+                  strokeDasharray="3 8"
                 />
                 <circle
                   cx="210"
                   cy="210"
-                  r="152"
-                  stroke="#74AEF8"
-                  strokeWidth="1.8"
+                  r="148"
+                  stroke="url(#nbArcGlow2)"
+                  strokeWidth="2"
                   strokeLinecap="round"
-                  strokeDasharray="175 302.52"
-                  strokeDashoffset="110"
+                  strokeDasharray="105 359.95"
+                  strokeDashoffset="80"
+                  filter="url(#nbHudGlow)"
+                />
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="134"
+                  stroke="rgba(116, 174, 248, 0.16)"
+                  strokeWidth="1"
                 />
               </g>
 
-              {/* Cardinal reticle ticks */}
+              {/* Static precision crosshair & diagonal lock-on ticks */}
               <path
-                d="M210 4V22M210 398V416M4 210H22M398 210H416"
-                stroke="#74AEF8"
-                strokeWidth="1.8"
-                strokeOpacity="0.8"
+                d="M210 4V20M210 400V416M4 210H20M400 210H416"
+                stroke="#B8E4FF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                opacity="0.88"
+              />
+              <path
+                d="M78 78L88 88M342 78L332 88M78 342L88 332M342 342L332 332"
+                stroke="#60A5FA"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                opacity="0.55"
               />
             </svg>
 

@@ -266,7 +266,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 10px;
-  margin-top: auto;
 }
 
 .compact .metaRow {

@@ -47,7 +47,7 @@
 .floatingCreateBtn {
   position: absolute;
   right: calc(58 * var(--p));
-  bottom: calc(226 * var(--p));
+  bottom: calc(182 * var(--p));
   padding: 2px;
   background: linear-gradient(
     90deg,
