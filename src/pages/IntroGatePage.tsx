@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { NovaBlazeCrest } from '../components/ui/Icons';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
+import { ManagedBrandLogo } from '../components/ui/ManagedBrandLogo';
 import styles from './IntroGatePage.module.css';
 
 function GoogleMark() {
@@ -26,8 +28,10 @@ function GoogleMark() {
   );
 }
 
-export function IntroGatePage() {
+export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?: boolean }) {
   const { isSigningIn, authError, signInWithGoogle } = useAuth();
+  const { site, isPreviewMode, openSheet } = useVisualCms();
+  const intro = site.intro;
 
   return (
     <div className={styles.viewport} data-page="intro-gate">
@@ -39,6 +43,7 @@ export function IntroGatePage() {
       <div className={styles.scanLine} aria-hidden="true" />
 
       {/* Cinematic Deep-Space Planetary Horizon SVG with atmospheric nebula & optical apex flare */}
+      {intro.showPlanet !== false && (
       <div className={styles.planetWrap} aria-hidden="true">
         <svg
           viewBox="0 0 1440 360"
@@ -134,13 +139,14 @@ export function IntroGatePage() {
           <ellipse cx="720" cy="205" rx="54" ry="2.2" fill="#FFFFFF" opacity="0.95" />
         </svg>
       </div>
+      )}
 
       {/* Top HUD Bar */}
       <header className={styles.topBar}>
         <div className={styles.topBrand}>
-          <NovaBlazeCrest variant="compact" className={styles.topCrest} />
+          <ManagedBrandLogo placement="intro" className={styles.topCrest} />
           <span className={styles.brandDivider} aria-hidden="true" />
-          <span className={styles.topWordmark}>NOVA BLAZE</span>
+          <span className={styles.topWordmark}>{site.branding.siteName}</span>
         </div>
 
         <nav className={styles.legalPill} aria-label="Legal links">
@@ -268,19 +274,32 @@ export function IntroGatePage() {
             </svg>
 
             <div className={styles.crestCore}>
-              <NovaBlazeCrest variant="metallic" className={styles.heroCrest} />
+              {intro.artworkUrl ? (
+                <img src={intro.artworkUrl} alt={site.branding.siteName} className={styles.heroCrest} style={{ objectFit: 'contain' }} />
+              ) : (
+                <ManagedBrandLogo placement="intro" className={styles.heroCrest} />
+              )}
             </div>
           </div>
         </section>
 
         <section className={styles.heroCol} aria-label="Sign in to Nova Blaze">
+          {adminEditPreview && !isPreviewMode && (
+            <div style={{ marginBottom: 10 }}>
+              <EditablePencil
+                label="Intro Sign-In Page"
+                onClick={() => openSheet({ kind: 'intro', pageKey: 'intro', label: 'Edit Intro Sign-In Page' })}
+              />
+            </div>
+          )}
+
           <h1 className={`${styles.title} ${styles.reveal1}`}>
-            NOVA <span className={styles.titleAccent}>BLAZE</span>
+            {intro.titleFirst} <span className={styles.titleAccent}>{intro.titleSecond}</span>
           </h1>
 
           <div className={`${styles.taglineRow} ${styles.reveal2}`}>
             <span className={styles.taglineLine} aria-hidden="true" />
-            <p className={styles.tagline}>REDEFINING THE ART OF GAMING</p>
+            <p className={styles.tagline}>{intro.tagline}</p>
             <span className={styles.taglineLine} aria-hidden="true" />
           </div>
 
@@ -288,7 +307,7 @@ export function IntroGatePage() {
 
           <div className={`${styles.subtitleRow} ${styles.reveal3}`}>
             <span className={styles.slashMark} aria-hidden="true">/</span>
-            <p className={styles.desc}>Your arena. Your community. Your legacy.</p>
+            <p className={styles.desc}>{intro.subtitle}</p>
             <span className={styles.slashMark} aria-hidden="true">/</span>
           </div>
 
@@ -299,14 +318,12 @@ export function IntroGatePage() {
             <span className={styles.gateCornerBR} aria-hidden="true" />
 
             <div className={styles.gateInner}>
-              <p className={styles.gateHint}>
-                Discover tournaments, explore rankings and connect with the community.
-              </p>
+              <p className={styles.gateHint}>{intro.gateHint}</p>
 
               <button
                 type="button"
                 className={styles.googleBtn}
-                onClick={signInWithGoogle}
+                onClick={adminEditPreview ? undefined : signInWithGoogle}
                 disabled={isSigningIn}
               >
                 <span className={styles.googleBtnRim} aria-hidden="true" />
@@ -318,7 +335,7 @@ export function IntroGatePage() {
                   <GoogleMark />
                   <span className={styles.googleBtnDiv} aria-hidden="true" />
                   <span className={styles.googleBtnText}>
-                    {isSigningIn ? 'AUTHENTICATING...' : 'SIGN IN WITH GOOGLE'}
+                    {isSigningIn ? 'AUTHENTICATING...' : intro.signInLabel || 'SIGN IN WITH GOOGLE'}
                   </span>
                   <span className={styles.googleBtnArrows} aria-hidden="true">
                     &raquo;
@@ -343,7 +360,7 @@ export function IntroGatePage() {
           <span className={styles.footerTicks}>///</span>
           <span className={styles.footerHairline} />
         </div>
-        <span className={styles.footerText}>BUILT FOR PLAYERS. POWERED BY ZENO.</span>
+        <span className={styles.footerText}>{intro.footerText}</span>
       </footer>
     </div>
   );

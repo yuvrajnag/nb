@@ -1,4 +1,6 @@
 import { useArena } from '../../context/ArenaContext';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
 import type { StaffMember, StaffTierId } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
 import { NovaBlazeCrest } from '../ui/Icons';
@@ -87,6 +89,8 @@ function StaffCard({
   member: StaffMember;
   spotlight: boolean;
 }) {
+  const { openSheet } = useVisualCms();
+  const customAvatar = (member as StaffMember & { avatarUrl?: string }).avatarUrl;
   const tierClass = getTierClass(member.tier);
   const hasBio = Boolean(member.bio && member.bio.trim().length > 0);
   const isDev = member.tier === 'DEV';
@@ -106,10 +110,25 @@ function StaffCard({
         </div>
       )}
 
-      <div className={styles.cardTop}>
+      <div className={styles.cardTop} style={{ position: 'relative' }}>
+        <div style={{ position: 'absolute', top: 0, right: 0, zIndex: 20 }}>
+          <EditablePencil
+            compact
+            label={`Staff ${member.handle}`}
+            onClick={() => openSheet({ kind: 'staff', pageKey: 'about', id: member.id, label: `Edit ${member.handle}` })}
+          />
+        </div>
         <div className={styles.avatarBox} aria-hidden="true">
           <span className={styles.avatarInnerRing} />
-          <span className={styles.avatarInitials}>{member.initials}</span>
+          {customAvatar ? (
+            <img
+              src={customAvatar}
+              alt={member.handle}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }}
+            />
+          ) : (
+            <span className={styles.avatarInitials}>{member.initials}</span>
+          )}
         </div>
 
         <div className={styles.identity}>

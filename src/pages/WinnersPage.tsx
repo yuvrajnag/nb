@@ -12,6 +12,8 @@ import {
   type DiceEventCategory,
 } from '../data/diceBdayBash';
 import { useIsDesktop } from '../hooks/useIsDesktop';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
 import styles from './WinnersPage.module.css';
 
 type SortKey = 'prize_desc' | 'wins_desc' | 'name_asc' | 'name_desc';
@@ -39,6 +41,7 @@ const ALL_TOTAL_PIPS = 300;
 
 export function WinnersPage() {
   const isDesktop = useIsDesktop();
+  const { site, openSheet } = useVisualCms();
   const [category, setCategory] = useState<DiceEventCategory>('all');
   const [search, setSearch] = useState('');
   const [claimFilter, setClaimFilter] = useState<'ALL' | ClaimHost>('ALL');
@@ -118,7 +121,11 @@ export function WinnersPage() {
           </svg>
           <span>BACK TO ARENA</span>
         </Link>
-        <h1 className={styles.pageTitle}>DICE BDAY BASH — ALL WINNERS</h1>
+        <h1 className={styles.pageTitle}>{site.winners.heroTitle || 'DICE BDAY BASH — ALL WINNERS'}</h1>
+        <EditablePencil
+          label="Winners Presentation"
+          onClick={() => openSheet({ kind: 'winners', pageKey: 'winners', label: 'Edit Winners Page' })}
+        />
       </div>
 
       <ChamferBox className={styles.card} innerClassName={styles.cardInner}>

@@ -1,34 +1,28 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
 import { useAuth } from '../../context/AuthContext';
+import { useVisualCms } from '../../context/VisualCmsContext';
 import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
-import { BrandHexLogo, SquareAvatar } from '../ui/Icons';
+import { SquareAvatar } from '../ui/Icons';
+import { ManagedBrandLogo } from '../ui/ManagedBrandLogo';
 import { RoleBadge } from '../ui/RoleBadge';
 import { SoundToggle } from '../ui/SoundToggle';
 import styles from './DesktopHeader.module.css';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'HOME', end: true },
-  { to: '/tournaments', label: 'ARENA', end: false },
-  { to: '/zeno', label: 'ZENO', end: false },
-];
-
 export function DesktopHeader() {
   const { data } = useArena();
   const { user: authUser, openConnectModal } = useAuth();
+  const { site, isEditMode, enterEditMode, exitEditMode, openSheet } = useVisualCms();
   const navigate = useNavigate();
   const location = useLocation();
   const { currentUser, brandName, brandSubtitle } = data;
 
-  const editorPageKey = (() => {
-    if (location.pathname === '/') return 'home';
-    if (location.pathname.startsWith('/tournaments')) return 'tournaments';
-    if (location.pathname.startsWith('/zeno')) return 'zeno';
-    if (location.pathname.startsWith('/about')) return 'about';
-    if (location.pathname.startsWith('/rules')) return 'rules';
-    return 'global';
-  })();
+  const navItems = [
+    { to: '/', label: site.branding.navLabels.home || 'HOME', end: true },
+    { to: '/tournaments', label: site.branding.navLabels.arena || 'ARENA', end: false },
+    { to: '/zeno', label: site.branding.navLabels.zeno || 'ZENO', end: false },
+  ];
 
   const isLinked = authUser?.isLinkedMember ?? false;
   const isAdmin = authUser?.isAdmin ?? false;
@@ -42,8 +36,18 @@ export function DesktopHeader() {
 
   return (
     <header className={styles.header}>
-      <Link to="/" className={styles.brand} aria-label={`${brandName} Home`}>
-        <BrandHexLogo className={styles.logoIcon} />
+      <Link
+        to="/"
+        className={styles.brand}
+        aria-label={`${brandName} Home`}
+        onClick={(e) => {
+          if (isEditMode) {
+            e.preventDefault();
+            openSheet({ kind: 'branding', pageKey: 'global', label: 'Logo & Branding' });
+          }
+        }}
+      >
+        <ManagedBrandLogo className={styles.logoIcon} placement="header" />
         <span className={styles.brandText}>
           <span className={styles.brandName}>{brandName}</span>
           <span className={styles.brandSub}>{brandSubtitle}</span>
@@ -51,7 +55,7 @@ export function DesktopHeader() {
       </Link>
 
       <nav className={styles.nav} aria-label="Primary navigation">
-        {NAV_ITEMS.map((item) => (
+        {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
@@ -82,10 +86,10 @@ export function DesktopHeader() {
           <button
             type="button"
             className={styles.editPageBtn}
-            onClick={() => navigate(`/admin?tab=editor&page=${editorPageKey}`)}
-            title="Edit this page in Admin Studio"
+            onClick={() => (isEditMode ? exitEditMode() : enterEditMode())}
+            title={isEditMode ? 'Exit Visual Edit Mode' : 'Edit this page visually'}
           >
-            EDIT
+            {isEditMode ? 'EXIT EDIT' : '✎ EDIT WEBSITE'}
           </button>
         )}
 

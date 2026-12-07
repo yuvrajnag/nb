@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChevronLeftIcon, ChevronRightIcon } from '../ui/Icons';
@@ -8,64 +11,37 @@ interface BannerCarouselProps {
   isDesktop: boolean;
 }
 
-interface HomeImageBanner {
-  id: string;
-  label: string;
-  desktopSrc: string;
-  mobileSrc: string;
-  width: number;
-  height: number;
-}
-
-const HOME_BANNERS: HomeImageBanner[] = [
-  {
-    id: 'banner-novablaze',
-    label: 'Nova Blaze Community — Play. Compete. Rise Above.',
-    desktopSrc: '/banners/banner-novablaze.webp',
-    mobileSrc: '/banners/banner-novablaze-sm.webp',
-    width: 1024,
-    height: 352,
-  },
-  {
-    id: 'banner-zeno',
-    label: 'Nova Blaze Zeno 2.0 — Bigger. Bolder. Back.',
-    desktopSrc: '/banners/banner-zeno.webp',
-    mobileSrc: '/banners/banner-zeno-sm.webp',
-    width: 1024,
-    height: 377,
-  },
-  {
-    id: 'banner-events',
-    label: 'Nova Blaze Community — Play. Win. Rise Together. Tournaments, Giveaways & Contests',
-    desktopSrc: '/banners/banner-events.webp',
-    mobileSrc: '/banners/banner-events-sm.webp',
-    width: 1024,
-    height: 352,
-  },
-];
-
 export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
   const reducedMotion = usePrefersReducedMotion();
+  const navigate = useNavigate();
+  const { site, isEditMode, isPreviewMode, openSheet } = useVisualCms();
 
-  const slides = HOME_BANNERS;
+  const editingActive = isEditMode && !isPreviewMode;
+  const slides = site.home.banners.filter((s) => (editingActive ? true : !s.hidden));
   const count = slides.length;
-  // Extended track: [clone(last), slide0, slide1, slide2, clone(first)] for seamless infinite looping
-  const extendedSlides = [slides[count - 1], ...slides, slides[0]];
 
-  // trackIndex 1..count correspond to real slides 0..count-1
   const [trackIndex, setTrackIndex] = useState(1);
   const [noTransition, setNoTransition] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [manualTick, setManualTick] = useState(0);
   const pointerStartX = useRef<number | null>(null);
 
-  const activeIndex = ((trackIndex - 1) % count + count) % count;
+  // Keep trackIndex valid if slides are added/removed
+  useEffect(() => {
+    if (count > 0 && trackIndex > count) {
+      setNoTransition(true);
+      setTrackIndex(1);
+    }
+  }, [count, trackIndex]);
+
+  const activeIndex = count > 0 ? ((trackIndex - 1) % count + count) % count : 0;
+  const activeSlide = slides[activeIndex];
 
   const stepBy = useCallback(
     (delta: 1 | -1) => {
+      if (count <= 1) return;
       setNoTransition(false);
       setTrackIndex((curr) => {
-        // Normalize if user clicked rapidly while sitting on a clone sentinel
         if (curr === 0) return count + delta;
         if (curr === count + 1) return 1 + delta;
         return curr + delta;
@@ -82,6 +58,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
   }, []);
 
   const settleLoopClone = useCallback(() => {
+    if (count <= 1) return;
     if (trackIndex === count + 1) {
       setNoTransition(true);
       setTrackIndex(1);
@@ -91,22 +68,43 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
     }
   }, [trackIndex, count]);
 
-  // Safety snap timer in case reduced-motion disables CSS transitionend
   useEffect(() => {
+    if (count <= 1) return;
     if (trackIndex !== 0 && trackIndex !== count + 1) return;
     const t = window.setTimeout(settleLoopClone, reducedMotion ? 10 : 460);
     return () => window.clearTimeout(t);
   }, [trackIndex, count, reducedMotion, settleLoopClone]);
 
-  // Auto-advance continuously forward (right -> right -> right) every 5s
+  // Pause carousel automatically while editing!
   useEffect(() => {
-    if (reducedMotion || isPaused) return;
+    if (reducedMotion || isPaused || editingActive || !site.home.carouselAutoplay || count <= 1) return;
     const timer = window.setInterval(() => {
       setNoTransition(false);
       setTrackIndex((curr) => (curr >= count + 1 ? 2 : curr + 1));
-    }, 5000);
+    }, Math.max(2000, site.home.carouselIntervalMs || 5000));
     return () => window.clearInterval(timer);
-  }, [reducedMotion, isPaused, count, manualTick]);
+  }, [reducedMotion, isPaused, editingActive, site.home.carouselAutoplay, site.home.carouselIntervalMs, count, manualTick]);
+
+  // Zero-banner state (never resurrects hardcoded slides!)
+  if (count === 0) {
+    if (!editingActive) return null;
+    return (
+      <section className={`${styles.section} ${isDesktop ? styles.desktop : ''}`} aria-label="Empty banner carousel">
+        <ChamferBox accent="both-bevel">
+          <div style={{ padding: 24, textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
+            <span style={{ color: 'var(--muted)', fontSize: 14 }}>No banners right now (hidden from visitors).</span>
+            <EditablePencil
+              label="Add Banner Slide"
+              onClick={() => openSheet({ kind: 'banner', pageKey: 'home', label: 'Edit Banner Carousel' })}
+            />
+          </div>
+        </ChamferBox>
+      </section>
+    );
+  }
+
+  const extendedSlides = count > 1 ? [slides[count - 1], ...slides, slides[0]] : [slides[0]];
+  const effectiveIndex = count > 1 ? trackIndex : 0;
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     pointerStartX.current = event.clientX;
@@ -145,8 +143,24 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
       onBlur={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
     >
-      <div className={styles.carouselFrame}>
-        {isDesktop && (
+      <div className={styles.carouselFrame} style={{ position: 'relative' }}>
+        {editingActive && activeSlide && (
+          <div style={{ position: 'absolute', top: 10, right: 12, zIndex: 45 }}>
+            <EditablePencil
+              label="Banner Slide"
+              onClick={() =>
+                openSheet({
+                  kind: 'banner',
+                  pageKey: 'home',
+                  id: activeSlide.id,
+                  label: 'Edit Banner Carousel',
+                })
+              }
+            />
+          </div>
+        )}
+
+        {isDesktop && count > 1 && (
           <>
             <button
               type="button"
@@ -184,13 +198,14 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
           <div
             className={`${styles.track} ${noTransition ? styles.trackInstant : ''}`}
             style={{
-              transform: `translate3d(calc(${-trackIndex * 100}% - ${trackIndex * 24}px), 0, 0)`,
+              transform: `translate3d(calc(${-effectiveIndex * 100}% - ${effectiveIndex * 24}px), 0, 0)`,
             }}
             onTransitionEnd={settleLoopClone}
           >
             {extendedSlides.map((slide, extIdx) => {
-              const isClone = extIdx === 0 || extIdx === count + 1;
-              const realIdx = ((extIdx - 1) % count + count) % count;
+              const isClone = count > 1 && (extIdx === 0 || extIdx === count + 1);
+              const realIdx = count > 1 ? ((extIdx - 1) % count + count) % count : 0;
+              const src = isDesktop ? slide.desktopSrc || slide.mobileSrc : slide.mobileSrc || slide.desktopSrc;
 
               return (
                 <div
@@ -198,29 +213,33 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
                   className={styles.slide}
                   role={isClone ? undefined : 'group'}
                   aria-roledescription={isClone ? undefined : 'slide'}
-                  aria-label={
-                    isClone
-                      ? undefined
-                      : `${realIdx + 1} of ${count}: ${slide.label}`
-                  }
+                  aria-label={isClone ? undefined : `${realIdx + 1} of ${count}: ${slide.label}`}
                   aria-hidden={isClone || realIdx !== activeIndex}
+                  onClick={() => {
+                    if (editingActive || !slide.clickUrl) return;
+                    if (slide.clickUrl.startsWith('/')) navigate(slide.clickUrl);
+                    else if (/^https?:\/\//i.test(slide.clickUrl)) window.open(slide.clickUrl, '_blank', 'noopener,noreferrer');
+                  }}
+                  style={!editingActive && slide.clickUrl ? { cursor: 'pointer' } : undefined}
                 >
                   <ChamferBox
                     className={styles.card}
                     innerClassName={styles.cardInner}
-                    accent={isDesktop ? 'both-square' : 'both-bevel'}
+                    accent="both-bevel"
                   >
                     <img
-                      src={isDesktop ? slide.desktopSrc : slide.mobileSrc}
-                      srcSet={`${slide.mobileSrc} 800w, ${slide.desktopSrc} 1024w`}
-                      sizes="(min-width: 1024px) 92vw, 94vw"
-                      width={slide.width}
-                      height={slide.height}
-                      alt={isClone ? '' : slide.label}
-                      loading="eager"
+                      src={src}
+                      alt={slide.label}
+                      width={1024}
+                      height={352}
+                      loading={realIdx === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       draggable={false}
                       className={styles.bannerImg}
+                      style={{
+                        objectFit: slide.fit ?? 'cover',
+                        objectPosition: `${slide.focalX ?? 50}% ${slide.focalY ?? 50}%`,
+                      }}
                     />
                   </ChamferBox>
                 </div>
@@ -230,20 +249,7 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
         </div>
       </div>
 
-      <div className={styles.controlsBar}>
-        {!isDesktop && (
-          <button
-            type="button"
-            className={styles.phoneArrow}
-            aria-label="Previous slide"
-            onClick={() => stepBy(-1)}
-          >
-            <span className={styles.phoneArrowInner}>
-              <ChevronLeftIcon className={styles.phoneArrowIcon} />
-            </span>
-          </button>
-        )}
-
+      {count > 1 && (
         <div className={styles.dots} role="tablist" aria-label="Banner slides">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -254,28 +260,13 @@ export function BannerCarousel({ isDesktop }: BannerCarouselProps) {
                 role="tab"
                 aria-selected={isActive}
                 aria-label={`Show slide ${idx + 1}: ${slide.label}`}
-                className={`${styles.dotBtn} ${isActive ? styles.dotActive : ''}`}
+                className={`${styles.dot} ${isActive ? styles.dotActive : ''}`}
                 onClick={() => jumpToReal(idx)}
-              >
-                <span className={styles.dotBar} />
-              </button>
+              />
             );
           })}
         </div>
-
-        {!isDesktop && (
-          <button
-            type="button"
-            className={styles.phoneArrow}
-            aria-label="Next slide"
-            onClick={() => stepBy(1)}
-          >
-            <span className={styles.phoneArrowInner}>
-              <ChevronRightIcon className={styles.phoneArrowIcon} />
-            </span>
-          </button>
-        )}
-      </div>
+      )}
     </section>
   );
 }

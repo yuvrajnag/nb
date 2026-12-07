@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
+import type { ManagedEventItem } from '../../features/cms/siteModel';
 import type { ArenaEvent } from '../../types/arena';
 import { prefetchRoute } from '../../utils/prefetchRoute';
 import { ChamferBox } from '../ui/ChamferBox';
@@ -16,7 +19,7 @@ interface EventCardProps {
 }
 
 function getSmallEventImage(src: string): string {
-  return src.endsWith('.webp') && !src.endsWith('-sm.webp')
+  return src.startsWith('/events/') && src.endsWith('.webp') && !src.endsWith('-sm.webp')
     ? src.replace(/\.webp$/, '-sm.webp')
     : src;
 }
@@ -59,6 +62,8 @@ export function EventCard({
   compact = false,
   priority = false,
 }: EventCardProps) {
+  const { isEditMode, isPreviewMode, openSheet } = useVisualCms();
+  const managed = event as Partial<ManagedEventItem>;
   const isWide = variant === 'wide';
   const [imgLoaded, setImgLoaded] = useState(false);
   const smallImg = event.image ? getSmallEventImage(event.image) : undefined;
@@ -66,6 +71,11 @@ export function EventCard({
     event.image && smallImg && smallImg !== event.image
       ? `${smallImg} 640w, ${event.image} 1280w`
       : undefined;
+  const imgPosStyle = {
+    objectFit: managed.imageFit ?? 'cover',
+    objectPosition: `${managed.imageFocalX ?? 50}% ${managed.imageFocalY ?? 50}%`,
+  } as const;
+  const showEditControls = isEditMode && !isPreviewMode;
 
   if (isWide) {
     return (
@@ -97,6 +107,7 @@ export function EventCard({
                 onLoad={() => setImgLoaded(true)}
                 onError={() => setImgLoaded(true)}
                 className={`${styles.wideCoverImg} ${imgLoaded ? styles.imgReady : styles.imgPending}`}
+                style={imgPosStyle}
               />
             </>
           ) : (
@@ -114,6 +125,20 @@ export function EventCard({
           />
 
           <CardInfoButton to={`/events/${event.id}`} title={event.title} />
+
+          {showEditControls && (
+            <div style={{ position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)', zIndex: 45, display: 'flex', gap: 6, alignItems: 'center' }}>
+              {managed.hidden && (
+                <span style={{ padding: '2px 8px', borderRadius: 999, background: 'rgba(245,158,11,0.88)', color: '#010615', fontSize: 10, fontWeight: 800 }}>
+                  HIDDEN
+                </span>
+              )}
+              <EditablePencil
+                label={event.title}
+                onClick={() => openSheet({ kind: 'event', pageKey: 'events', id: event.id, label: `Edit ${event.title}` })}
+              />
+            </div>
+          )}
 
           <div className={styles.wideOverlayContent}>
             <div className={styles.wideLeft}>
@@ -167,6 +192,7 @@ export function EventCard({
               onLoad={() => setImgLoaded(true)}
               onError={() => setImgLoaded(true)}
               className={`${styles.coverImg} ${imgLoaded ? styles.imgReady : styles.imgPending}`}
+              style={imgPosStyle}
             />
           </>
         ) : (
@@ -187,6 +213,21 @@ export function EventCard({
         />
 
         <CardInfoButton to={`/events/${event.id}`} title={event.title} />
+
+        {showEditControls && (
+          <div style={{ position: 'absolute', bottom: 8, right: 8, zIndex: 45, display: 'flex', gap: 6, alignItems: 'center' }}>
+            {managed.hidden && (
+              <span style={{ padding: '2px 7px', borderRadius: 999, background: 'rgba(245,158,11,0.9)', color: '#010615', fontSize: 9.5, fontWeight: 800 }}>
+                HIDDEN
+              </span>
+            )}
+            <EditablePencil
+              compact
+              label={event.title}
+              onClick={() => openSheet({ kind: 'event', pageKey: 'events', id: event.id, label: `Edit ${event.title}` })}
+            />
+          </div>
+        )}
       </div>
 
       <div className={styles.body}>

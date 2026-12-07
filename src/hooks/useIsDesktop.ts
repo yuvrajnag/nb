@@ -1,6 +1,20 @@
-import { useEffect, useState } from 'react';
+import { createContext, createElement, useContext, useEffect, useState, type ReactNode } from 'react';
 
 const DESKTOP_QUERY = '(min-width: 1024px) and (orientation: landscape)';
+
+export type ViewportOverrideMode = 'auto' | 'mobile' | 'desktop';
+
+const ViewportOverrideContext = createContext<ViewportOverrideMode>('auto');
+
+export function ViewportOverrideProvider({
+  mode,
+  children,
+}: {
+  mode: ViewportOverrideMode;
+  children: ReactNode;
+}) {
+  return createElement(ViewportOverrideContext.Provider, { value: mode }, children);
+}
 
 function evaluateIsDesktop(): boolean {
   if (typeof window === 'undefined') {
@@ -16,7 +30,8 @@ function evaluateIsDesktop(): boolean {
 }
 
 export function useIsDesktop(): boolean {
-  const [isDesktop, setIsDesktop] = useState<boolean>(evaluateIsDesktop);
+  const override = useContext(ViewportOverrideContext);
+  const [nativeIsDesktop, setNativeIsDesktop] = useState<boolean>(evaluateIsDesktop);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -26,7 +41,7 @@ export function useIsDesktop(): boolean {
         : null;
 
     const handleChange = () => {
-      setIsDesktop(evaluateIsDesktop());
+      setNativeIsDesktop(evaluateIsDesktop());
     };
 
     handleChange();
@@ -51,5 +66,7 @@ export function useIsDesktop(): boolean {
     };
   }, []);
 
-  return isDesktop;
+  if (override === 'mobile') return false;
+  if (override === 'desktop') return true;
+  return nativeIsDesktop;
 }

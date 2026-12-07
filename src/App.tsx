@@ -1,9 +1,10 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteLoader } from './components/ui/RouteLoader';
 import { ArenaProvider } from './context/ArenaContext';
 import { AuthProvider, useAuth, type AuthUser } from './context/AuthContext';
+import { VisualCmsProvider, useVisualCms } from './context/VisualCmsContext';
 import { HomePage } from './pages/HomePage';
 import { IntroGatePage } from './pages/IntroGatePage';
 import { LegalPage } from './pages/LegalPage';
@@ -57,6 +58,30 @@ const SharedResourcePage = lazy(() =>
   import('./pages/SharedResourcePage').then((m) => ({ default: m.SharedResourcePage })),
 );
 
+/** Protected Visual Edit Route: verifies Super Admin and enters Visual Edit Mode on the real page component */
+function VisualEditRoute({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const { isEditMode, isPreviewMode, enterEditMode } = useVisualCms();
+
+  useEffect(() => {
+    if (user?.isAdmin && !isEditMode && !isPreviewMode) {
+      enterEditMode();
+    }
+  }, [user?.isAdmin, isEditMode, isPreviewMode, enterEditMode]);
+
+  if (!user || !user.isAdmin) {
+    return (
+      <StatusPage
+        code="403"
+        title="ACCESS DENIED"
+        message="This visual website editor is restricted to authorized NOVA BLAZE Super Administrators."
+      />
+    );
+  }
+
+  return <>{children}</>;
+}
+
 export function ArenaRoutes() {
   const { user, isLoadingSession } = useAuth();
   useEffect(() => warmPrimaryRoutesOnIdle(), []);
@@ -101,7 +126,21 @@ export function ArenaRoutes() {
           <Route path="/winners" element={<WinnersPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/tickets" element={<TicketsPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+
+          {/* Simplified 2-Area Admin & Dedicated Protected Visual Edit Routes */}
+          <Route path="/admin" element={<AdminPage defaultArea="edit" />} />
+          <Route path="/admin/manage" element={<AdminPage defaultArea="manage" />} />
+          <Route path="/admin/edit/home" element={<VisualEditRoute><HomePage /></VisualEditRoute>} />
+          <Route path="/admin/edit/arena" element={<VisualEditRoute><TournamentsPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/events" element={<VisualEditRoute><EventsDirectoryPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/events/:eventId" element={<VisualEditRoute><EventDetailPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/zeno" element={<VisualEditRoute><ZenoPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/about" element={<VisualEditRoute><AboutPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/rules" element={<VisualEditRoute><RulesPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/winners" element={<VisualEditRoute><WinnersPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/contests" element={<VisualEditRoute><ContestPage /></VisualEditRoute>} />
+          <Route path="/admin/edit/intro" element={<VisualEditRoute><IntroGatePage adminEditPreview /></VisualEditRoute>} />
+
           <Route path="/privacy" element={<LegalPage kind="privacy" />} />
           <Route path="/terms" element={<LegalPage kind="terms" />} />
           <Route path="/:slug" element={<SharedResourcePage />} />
@@ -130,11 +169,13 @@ export function App({
 }) {
   return (
     <AuthProvider initialUser={initialUser}>
-      <ArenaProvider service={service}>
-        <BrowserRouter>
-          <ArenaRoutes />
-        </BrowserRouter>
-      </ArenaProvider>
+      <VisualCmsProvider>
+        <ArenaProvider service={service}>
+          <BrowserRouter>
+            <ArenaRoutes />
+          </BrowserRouter>
+        </ArenaProvider>
+      </VisualCmsProvider>
     </AuthProvider>
   );
 }

@@ -16,6 +16,8 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { SleepyRobot } from '../components/ui/SleepyRobot';
 import { useArena } from '../context/ArenaContext';
 import { useAuth } from '../context/AuthContext';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import type { ProfileContestData } from '../types/arena';
 type ContestEntry = ProfileContestData['entries'][number];
@@ -30,6 +32,7 @@ export function ContestPage() {
   const location = useLocation();
   const { data, voteProfileContest, submitProfileEntry } = useArena();
   const { user: authUser, requireMemberAccess } = useAuth();
+  const { openSheet } = useVisualCms();
   const contest = data.profileContest;
 
   const [filter, setFilter] = useState<FeedFilter>('ALL');
@@ -253,6 +256,10 @@ export function ContestPage() {
             <ChamferButton variant="chip" className={styles.backBtn} to="/tournaments">
               &lt; ARENA
             </ChamferButton>
+            <EditablePencil
+              label="Creative Contest"
+              onClick={() => openSheet({ kind: 'contest', pageKey: 'contests', label: 'Edit Creative Contests' })}
+            />
           </div>
         </ChamferBox>
       </section>

@@ -5,44 +5,45 @@ import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
 import { EventCategoryIcon } from '../components/ui/Icons';
 import { useArena } from '../context/ArenaContext';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import type { EventCategory } from '../types/arena';
 import styles from './EventsDirectoryPage.module.css';
 
 type CategoryFilter = 'ALL' | EventCategory;
 
-interface CategoryMeta {
-  id: EventCategory;
-  tabLabel: string;
-  title: string;
-  subtitle: string;
-}
-
-const EVENT_CATEGORIES: CategoryMeta[] = [
-  {
-    id: 'bday',
-    tabLabel: 'BIRTHDAY EVENTS',
-    title: 'BIRTHDAY EVENTS',
-    subtitle: 'Community birthday bashes, themed celebrations & special giveaways.',
-  },
-  {
-    id: 'themed',
-    tabLabel: 'THEMED EVENTS',
-    title: 'THEMED EVENTS',
-    subtitle: 'Signature Nova Blaze themed events, faction battles & marathon showdowns.',
-  },
-];
-
 export function EventsDirectoryPage() {
   const isDesktop = useIsDesktop();
   const { data } = useArena();
+  const { site, isEditMode, isPreviewMode, openSheet } = useVisualCms();
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('ALL');
+
+  const editingActive = isEditMode && !isPreviewMode;
+
+  const eventCategories = useMemo(
+    () => [
+      {
+        id: 'bday' as EventCategory,
+        tabLabel: site.eventsPage.bdayTitle || 'BIRTHDAY EVENTS',
+        title: site.eventsPage.bdayTitle || 'BIRTHDAY EVENTS',
+        subtitle: site.eventsPage.bdaySubtitle,
+      },
+      {
+        id: 'themed' as EventCategory,
+        tabLabel: site.eventsPage.themedTitle || 'THEMED EVENTS',
+        title: site.eventsPage.themedTitle || 'THEMED EVENTS',
+        subtitle: site.eventsPage.themedSubtitle,
+      },
+    ],
+    [site.eventsPage],
+  );
 
   const sectionsToRender = useMemo(() => {
     const activeCats =
       selectedCategory === 'ALL'
-        ? EVENT_CATEGORIES
-        : EVENT_CATEGORIES.filter((c) => c.id === selectedCategory);
+        ? eventCategories
+        : eventCategories.filter((c) => c.id === selectedCategory);
 
     return activeCats
       .map((meta) => ({
@@ -50,7 +51,7 @@ export function EventsDirectoryPage() {
         items: data.events.filter((ev) => ev.category === meta.id),
       }))
       .filter((section) => section.items.length > 0);
-  }, [data.events, selectedCategory]);
+  }, [data.events, selectedCategory, eventCategories]);
 
   return (
     <div className={`${styles.page} ${isDesktop ? styles.desktop : ''}`}>
@@ -62,16 +63,26 @@ export function EventsDirectoryPage() {
           accent="both-bevel"
         >
           <div className={styles.heroCopy}>
-            <span className={styles.heroTag}>
-              NOVA BLAZE · EVENTS DIRECTORY
-            </span>
-            <h1 className={styles.heroTitle}>ALL EVENTS</h1>
-            <p className={styles.heroSub}>
-              BROWSE EVERY NOVA BLAZE BIRTHDAY CELEBRATION &amp; THEMED EVENT
-            </p>
+            <span className={styles.heroTag}>{site.eventsPage.heroTag}</span>
+            <h1 className={styles.heroTitle}>{site.eventsPage.heroTitle}</h1>
+            <p className={styles.heroSub}>{site.eventsPage.heroSub}</p>
           </div>
 
           <div className={styles.heroActions}>
+            {editingActive && (
+              <>
+                <EditablePencil
+                  label="Events Header"
+                  onClick={() => openSheet({ kind: 'events-hero', pageKey: 'events', label: 'Edit Events Header' })}
+                />
+                <ChamferButton
+                  variant="primary"
+                  onClick={() => openSheet({ kind: 'event', pageKey: 'events', label: 'Add New Event' })}
+                >
+                  + ADD EVENT
+                </ChamferButton>
+              </>
+            )}
             <Link to="/tournaments" className={styles.backLink}>
               &lt; ARENA
             </Link>
@@ -97,7 +108,7 @@ export function EventsDirectoryPage() {
         >
           ALL ({data.events.length})
         </ChamferButton>
-        {EVENT_CATEGORIES.map((cat) => {
+        {eventCategories.map((cat) => {
           const count = data.events.filter((e) => e.category === cat.id).length;
           if (count === 0) return null;
           const active = selectedCategory === cat.id;
@@ -116,42 +127,59 @@ export function EventsDirectoryPage() {
         })}
       </div>
 
-      {/* Category Sections */}
-      <div className={styles.sectionsStack}>
-        {sectionsToRender.map(({ meta, items }) => (
-          <section
-            key={meta.id}
-            id={`events-${meta.id}`}
-            className={styles.categorySection}
-            aria-label={meta.title}
-          >
-            <div className={styles.categoryHeader}>
-              <div className={styles.categoryHeadingWrap}>
-                <span className={styles.categoryIconBox} aria-hidden="true">
-                  <EventCategoryIcon
-                    category={meta.id}
-                    className={styles.categoryHeaderIcon}
-                  />
-                </span>
-                <div>
-                  <h2 className={styles.categoryTitle}>{meta.title}</h2>
-                  <p className={styles.categorySub}>{meta.subtitle}</p>
+      {/* Category Sections (or genuine empty state when all events removed/archived) */}
+      {sectionsToRender.length === 0 ? (
+        <ChamferBox accent="both-bevel">
+          <div style={{ padding: 28, textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
+            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 16 }}>NO EVENTS PUBLISHED RIGHT NOW</strong>
+            <p style={{ color: 'var(--muted)', fontSize: 14 }}>Check back soon for upcoming community events and tournaments.</p>
+            {editingActive && (
+              <ChamferButton
+                variant="primary"
+                onClick={() => openSheet({ kind: 'event', pageKey: 'events', label: 'Add New Event' })}
+              >
+                + ADD FIRST EVENT
+              </ChamferButton>
+            )}
+          </div>
+        </ChamferBox>
+      ) : (
+        <div className={styles.sectionsStack}>
+          {sectionsToRender.map(({ meta, items }) => (
+            <section
+              key={meta.id}
+              id={`events-${meta.id}`}
+              className={styles.categorySection}
+              aria-label={meta.title}
+            >
+              <div className={styles.categoryHeader}>
+                <div className={styles.categoryHeadingWrap}>
+                  <span className={styles.categoryIconBox} aria-hidden="true">
+                    <EventCategoryIcon
+                      category={meta.id}
+                      className={styles.categoryHeaderIcon}
+                    />
+                  </span>
+                  <div>
+                    <h2 className={styles.categoryTitle}>{meta.title}</h2>
+                    <p className={styles.categorySub}>{meta.subtitle}</p>
+                  </div>
                 </div>
+
+                <span className={styles.categoryCount}>
+                  {String(items.length).padStart(2, '0')}
+                </span>
               </div>
 
-              <span className={styles.categoryCount}>
-                {String(items.length).padStart(2, '0')}
-              </span>
-            </div>
-
-            <div className={isDesktop ? styles.desktopGrid : styles.phoneGrid}>
-              {items.map((ev) => (
-                <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+              <div className={isDesktop ? styles.desktopGrid : styles.phoneGrid}>
+                {items.map((ev) => (
+                  <EventCard key={ev.id} event={ev} isDesktop={isDesktop} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

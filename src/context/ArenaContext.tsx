@@ -10,6 +10,7 @@ import {
 import { createSeedSnapshot } from '../data/seedData';
 import { defaultArenaService, type ArenaService } from '../services/arenaService';
 import { useAuth } from './AuthContext';
+import { useVisualCms } from './VisualCmsContext';
 import { soundEngine } from '../utils/soundEngine';
 import type {
   ArenaSnapshot,
@@ -67,9 +68,53 @@ export function ArenaProvider({
   children,
 }: ArenaProviderProps) {
   const { user: authUser } = useAuth();
-  const [data, setData] = useState<ArenaSnapshot>(() => createSeedSnapshot());
+  const { site, isEditMode, isPreviewMode, notify } = useVisualCms();
+  const [rawData, setData] = useState<ArenaSnapshot>(() => createSeedSnapshot());
   const [loading, setLoading] = useState<boolean>(true);
   const [comingSoon, setComingSoon] = useState<ComingSoonInfo | null>(null);
+
+  // Merge authoritative Visual CMS presentation & managed content onto live operational state
+  const data = useMemo<ArenaSnapshot>(() => {
+    const visibleEvents = site.events
+      .filter((ev) => !ev.archived && (isEditMode && !isPreviewMode ? true : !ev.hidden))
+      .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+
+    const primaryContest = site.contests.find((c) => !c.hidden) ?? site.contests[0];
+
+    return {
+      ...rawData,
+      brandName: site.branding.siteName,
+      brandSubtitle: site.branding.subtitle,
+      playersJoined: site.branding.playersJoined,
+      about: {
+        sectionTitle: site.home.aboutSectionTitle,
+        headline: site.home.aboutHeadline,
+        lineOne: site.home.aboutLineOne,
+        lineTwo: site.home.aboutLineTwo,
+        ctaLabel: site.home.aboutCtaLabel,
+      },
+      events: visibleEvents,
+      updates: site.home.updates,
+      faqs: site.home.faqs,
+      quickLinks: site.quickLinks,
+      aboutPage: site.about,
+      rulesPage: site.rules,
+      zeno: site.zeno,
+      currentTournament: {
+        ...rawData.currentTournament,
+        name: site.arena.currentTournamentName,
+        subtitle: site.arena.currentTournamentNote,
+      },
+      profileContest: primaryContest
+        ? {
+            ...rawData.profileContest,
+            description: primaryContest.description,
+            prizeLabel: primaryContest.prizeLabel,
+            isOpen: primaryContest.isOpen,
+          }
+        : rawData.profileContest,
+    };
+  }, [rawData, site, isEditMode, isPreviewMode]);
 
   // Isolate and refresh account-specific data whenever authenticated user changes or signs out
   useEffect(() => {
@@ -101,11 +146,15 @@ export function ArenaProvider({
 
   const registerForEvent = useCallback(
     async (eventId: string) => {
+      if (isPreviewMode) {
+        notify('Preview Mode — registrations are paused while previewing.');
+        return;
+      }
       const updated = await service.registerForEvent(eventId);
       setData(updated);
       soundEngine.playSuccess();
     },
-    [service],
+    [service, isPreviewMode, notify],
   );
 
   const joinLeaderboard = useCallback(async () => {
@@ -125,6 +174,10 @@ export function ArenaProvider({
 
   const generateClaimTicket = useCallback(
     async (sourceLabel: string, amount: number, claimRowId?: string) => {
+      if (isPreviewMode) {
+        notify('Preview Mode — prize claims are paused while previewing.');
+        throw new Error('Preview Mode is active.');
+      }
       const { snapshot, ticket } = await service.generateClaimTicket(
         sourceLabel,
         amount,
@@ -134,7 +187,7 @@ export function ArenaProvider({
       soundEngine.playTicket();
       return ticket;
     },
-    [service],
+    [service, isPreviewMode, notify],
   );
 
   const spinDailyWheel = useCallback(async () => {
@@ -215,11 +268,19 @@ export function ArenaProvider({
 
   const submitCommunityForm = useCallback(
     async (submission: CommunityFormSubmission) => {
+      if (isPreviewMode) {
+        notify('Preview Mode — form submissions are paused while previewing.');
+        return {
+          ticketId: 'PREVIEW-MODE',
+          type: submission.type,
+          submittedAt: new Date().toLocaleTimeString(),
+        };
+      }
       const receipt = await service.submitCommunityForm(submission);
       soundEngine.playSuccess();
       return receipt;
     },
-    [service],
+    [service, isPreviewMode, notify],
   );
 
   const value = useMemo<ArenaContextValue>(

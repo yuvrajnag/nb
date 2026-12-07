@@ -5,6 +5,8 @@ import { EventCategoryIcon, NovaBlazeCrest } from '../components/ui/Icons';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { StatusTag } from '../components/ui/StatusTag';
 import { useArena } from '../context/ArenaContext';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import styles from './EventDetailPage.module.css';
 
@@ -12,8 +14,16 @@ export function EventDetailPage() {
   const { eventId } = useParams<{ eventId: string }>();
   const isDesktop = useIsDesktop();
   const { data } = useArena();
+  const { site, openSheet } = useVisualCms();
 
-  const event = data.events.find((ev) => ev.id === eventId);
+  // Resolve by immutable ID, active slug, or historical previousSlugs
+  const managedMatch = site.events.find(
+    (ev) =>
+      ev.id === eventId ||
+      ev.slug === eventId ||
+      (Array.isArray(ev.previousSlugs) && eventId ? ev.previousSlugs.includes(eventId) : false),
+  );
+  const event = data.events.find((ev) => ev.id === (managedMatch?.id ?? eventId));
 
   if (!event) {
     return (
@@ -53,6 +63,10 @@ export function EventDetailPage() {
         <Link to="/tournaments" className={styles.backLink}>
           &lt; ARENA
         </Link>
+        <EditablePencil
+          label={`Edit ${event.title}`}
+          onClick={() => openSheet({ kind: 'event', pageKey: 'events', id: event.id, label: `Edit ${event.title}` })}
+        />
       </div>
 
       {/* 1. Event Image Showcase */}
@@ -67,7 +81,7 @@ export function EventDetailPage() {
               <img
                 src={event.image}
                 srcSet={
-                  event.image.endsWith('.webp')
+                  event.image.startsWith('/events/') && event.image.endsWith('.webp')
                     ? `${event.image.replace(/\.webp$/, '-sm.webp')} 640w, ${event.image} 1280w`
                     : undefined
                 }

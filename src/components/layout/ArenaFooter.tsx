@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
 import { soundEngine } from '../../utils/soundEngine';
 import { ZenoHeadEmblem } from '../zeno/ZenoHeadEmblem';
 import styles from './ArenaFooter.module.css';
@@ -35,6 +37,10 @@ function getRankTitle(score: number): string {
 }
 
 export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
+  const { site, openSheet } = useVisualCms();
+  const brandWords = (site.branding.footerBrandText || site.branding.siteName || 'NOVA BLAZE').trim().split(/\s+/);
+  const firstWord = brandWords[0] || 'NOVA';
+  const restWords = brandWords.slice(1).join(' ');
   const [phase, setPhase] = useState<'idle' | 'playing' | 'done'>('idle');
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -273,7 +279,10 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
       aria-label="Nova Blaze interactive footer"
     >
       {/* 2-layer chamfered outer frame so top-left & bottom-right diagonals have complete crisp borders */}
-      <div className={`${styles.arcadeFrame} ${isOverdrive ? styles.arcadeOverdrive : ''}`}>
+      <div
+        className={`${styles.arcadeFrame} ${isOverdrive ? styles.arcadeOverdrive : ''}`}
+        style={site.branding.showFooterGame === false ? { display: 'none' } : undefined}
+      >
         <div className={styles.arcadeCard}>
           <div className={styles.timerRail} aria-hidden="true">
             <div className={styles.timerFill} style={{ width: `${timePct}%` }} />
@@ -372,11 +381,15 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
         </div>
       </div>
 
-      {/* Bigger, bolder NOVA BLAZE wordmark + PRIVACY · TERMS */}
-      <div className={styles.bottomBar}>
+      {/* Bigger, bolder wordmark + PRIVACY · TERMS */}
+      <div className={styles.bottomBar} style={{ position: 'relative' }}>
         <span className={styles.brandCopy}>
-          NOVA <span className={styles.brandAccent}>BLAZE</span>
+          {firstWord} {restWords && <span className={styles.brandAccent}>{restWords}</span>}
         </span>
+        <EditablePencil
+          label="Footer & Branding"
+          onClick={() => openSheet({ kind: 'branding', pageKey: 'global', label: 'Logo, Branding & Footer' })}
+        />
         <div className={styles.legalLinks}>
           <Link to="/privacy" className={styles.legalLink}>PRIVACY</Link>
           <span className={styles.dot} aria-hidden="true">·</span>

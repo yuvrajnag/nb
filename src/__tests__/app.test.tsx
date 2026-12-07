@@ -10,6 +10,7 @@ import {
   createDefaultWatcherUser,
   type AuthUser,
 } from '../context/AuthContext';
+import { VisualCmsProvider } from '../context/VisualCmsContext';
 import { MockArenaService } from '../services/arenaService';
 import type { UserRole } from '../types/arena';
 import {
@@ -63,11 +64,13 @@ function renderArena(
   const service = new MockArenaService();
   return render(
     <AuthProvider initialUser={initialUser}>
-      <ArenaProvider service={service}>
-        <MemoryRouter initialEntries={[initialPath]}>
-          <ArenaRoutes />
-        </MemoryRouter>
-      </ArenaProvider>
+      <VisualCmsProvider>
+        <ArenaProvider service={service}>
+          <MemoryRouter initialEntries={[initialPath]}>
+            <ArenaRoutes />
+          </MemoryRouter>
+        </ArenaProvider>
+      </VisualCmsProvider>
     </AuthProvider>,
   );
 }
@@ -652,15 +655,20 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(await screen.findByText('ACCESS DENIED')).toBeInTheDocument();
     first.unmount();
 
-    // 6. Super Admin accesses all 19 Admin Studio modules even WITHOUT a Plato link
+    // 6. Super Admin accesses the simplified 2-area Visual Editor + 5-tab Manage Community hub WITHOUT needing a Plato link
     const adminView = renderArena('/admin', true, TEST_SUPER_ADMIN_UNLINKED);
-    expect(await screen.findByText('NOVA BLAZE ADMIN STUDIO')).toBeInTheDocument();
-    expect(screen.getByText('19 STUDIO MODULES')).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Website Editor' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Ticket Center' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Frame Studio' })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Security' })).toBeInTheDocument();
+    expect(await screen.findByText('VISUAL WEBSITE BUILDER')).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /EDIT WEBSITE/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /MANAGE COMMUNITY/i })).toBeInTheDocument();
     adminView.unmount();
+
+    const manageView = renderArena('/admin/manage', true, TEST_SUPER_ADMIN_UNLINKED);
+    expect(await screen.findByRole('tab', { name: /Members/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Events & Contests/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Rewards & Tickets/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Website Activity/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Security & Settings/i })).toBeInTheDocument();
+    manageView.unmount();
 
     // 7. Dedicated /account and /tickets pages render cleanly (with UPDATE ACCOUNT, no Tournament Tools)
     const acctView = renderArena('/account', true, TEST_LINKED_USER);

@@ -1,6 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useIsDesktop } from '../../hooks/useIsDesktop';
+import { Suspense, lazy, useEffect, useRef, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import editorStyles from '../../features/cms/VisualEditor.module.css';
+
+const EditorChrome = lazy(() =>
+  import('../../features/cms/EditorChrome').then((m) => ({ default: m.EditorChrome })),
+);
+import { useIsDesktop, ViewportOverrideProvider } from '../../hooks/useIsDesktop';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { soundEngine } from '../../utils/soundEngine';
 import { QuickLinksSection } from '../home/QuickLinksSection';
@@ -23,15 +29,42 @@ interface AppShellProps {
 const INTERACTIVE_SFX_SELECTOR =
   'a, button:not(:disabled), [role="tab"], [role="radio"]';
 
-export function AppShell({ children }: AppShellProps) {
+function GlobalAnnouncementStrip() {
+  const { site } = useVisualCms();
+  const bar = site.branding.announcementBar;
+  if (!bar?.enabled || !bar.text.trim()) return null;
+
+  const isExternal = /^https?:\/\//i.test(bar.linkUrl || '');
+  return (
+    <div className={editorStyles.announcementStrip} role="region" aria-label="Announcement">
+      <span>{bar.text}</span>
+      {bar.linkLabel && bar.linkUrl && (
+        isExternal ? (
+          <a href={bar.linkUrl} target="_blank" rel="noopener noreferrer" className={editorStyles.announcementLink}>
+            {bar.linkLabel}
+          </a>
+        ) : (
+          <Link to={bar.linkUrl} className={editorStyles.announcementLink}>
+            {bar.linkLabel}
+          </Link>
+        )
+      )}
+    </div>
+  );
+}
+
+function AppShellInner({ children }: AppShellProps) {
   const isDesktop = useIsDesktop();
   const location = useLocation();
+  const { isEditMode, isPreviewMode } = useVisualCms();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const lastPathRef = useRef<string>(location.pathname);
 
+  const activeEditorChrome = isEditMode && !isPreviewMode;
+  const isManageRoute = location.pathname.startsWith('/admin/manage') || location.pathname === '/admin';
+
   useScrollReveal(scrollRef, location.pathname);
 
-  // Reset scroll + play subtle route transition snap on navigation
   useEffect(() => {
     if (scrollRef.current && !location.hash) {
       scrollRef.current.scrollTop = 0;
@@ -42,7 +75,6 @@ export function AppShell({ children }: AppShellProps) {
     }
   }, [location.pathname, location.hash]);
 
-  // Global minimal delegated tactical SFX on interactive controls
   useEffect(() => {
     let lastHoveredEl: Element | null = null;
 
@@ -79,11 +111,42 @@ export function AppShell({ children }: AppShellProps) {
   }, []);
 
   const hideQuickLinks =
-    location.pathname === '/bracket' || location.pathname === '/spin';
+    location.pathname === '/bracket' ||
+    location.pathname === '/spin' ||
+    location.pathname.startsWith('/admin/edit/intro') ||
+    isManageRoute;
+
+  // Dedicated independent shell for /admin and /admin/manage (no nested phone HUD constraints or overflow!)
+  if (isManageRoute) {
+    return (
+      <div
+        style={{
+          width: '100%',
+          height: '100dvh',
+          overflowY: 'auto',
+          overflowX: 'hidden',
+          background: 'var(--bg)',
+          color: 'var(--text)',
+          WebkitOverflowScrolling: 'touch',
+        }}
+        id="arena-scroll"
+      >
+        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '16px 14px 48px', width: '100%' }}>
+          {children}
+        </div>
+        <AccountRegistrationModal />
+        <ComingSoonModal />
+      </div>
+    );
+  }
 
   if (isDesktop) {
     return (
-      <div className={styles.desktopShell} data-layout="desktop">
+      <div
+        className={styles.desktopShell}
+        data-layout="desktop"
+        style={activeEditorChrome ? { paddingTop: 56 } : undefined}
+      >
         <DesktopHeader />
         <NavigationProgressBar />
         <div
@@ -92,7 +155,9 @@ export function AppShell({ children }: AppShellProps) {
           id="arena-scroll"
           tabIndex={0}
           aria-label="Page content"
+          style={activeEditorChrome ? { top: 'calc(158 * var(--d) + 56px)' } : undefined}
         >
+          <GlobalAnnouncementStrip />
           <main className={styles.desktopMain}>
             <div key={location.pathname} className="page-stage-enter">
               {children}
@@ -115,7 +180,10 @@ export function AppShell({ children }: AppShellProps) {
 
   return (
     <div className={styles.phoneViewport} data-layout="phone">
-      <div className={styles.phoneShell}>
+      <div
+        className={styles.phoneShell}
+        style={activeEditorChrome ? { paddingTop: 56 } : undefined}
+      >
         <PhoneHeader />
         <ScrollProgressBar
           scrollRef={scrollRef}
@@ -128,8 +196,12 @@ export function AppShell({ children }: AppShellProps) {
           className={styles.phoneScroll}
           id="arena-scroll"
         >
+          <GlobalAnnouncementStrip />
           <div className={styles.phoneRail}>
-            <main className={styles.phoneMain}>
+            <main
+              className={styles.phoneMain}
+              style={activeEditorChrome ? { paddingBottom: 92 } : undefined}
+            >
               <div key={location.pathname} className="page-stage-enter">
                 {children}
                 {!hideQuickLinks && (
@@ -142,10 +214,54 @@ export function AppShell({ children }: AppShellProps) {
             </main>
           </div>
         </div>
-        <PhoneBottomHud />
+        {/* Replace competing bottom HUD while actively editing on mobile; restore in Preview & normal browsing */}
+        {!activeEditorChrome && <PhoneBottomHud />}
         <AccountRegistrationModal />
         <ComingSoonModal />
       </div>
     </div>
+  );
+}
+
+export function AppShell({ children }: AppShellProps) {
+  const { isAdmin, isEditMode, isPreviewMode, previewDevice } = useVisualCms();
+  const nativeDesktop = useIsDesktop();
+  const mountEditorChrome = isAdmin && (isEditMode || isPreviewMode);
+
+  // Desktop Preview Mode with Phone or Tablet viewport simulation using REAL mobile components!
+  if (isAdmin && isPreviewMode && nativeDesktop && (previewDevice === 'mobile' || previewDevice === 'tablet')) {
+    return (
+      <>
+        <div className={editorStyles.previewDeviceStage}>
+          <div
+            className={
+              previewDevice === 'mobile'
+                ? editorStyles.previewDevicePhone
+                : editorStyles.previewDeviceTablet
+            }
+          >
+            <ViewportOverrideProvider mode={previewDevice === 'mobile' ? 'mobile' : 'desktop'}>
+              <AppShellInner>{children}</AppShellInner>
+            </ViewportOverrideProvider>
+          </div>
+        </div>
+        {mountEditorChrome && (
+          <Suspense fallback={null}>
+            <EditorChrome />
+          </Suspense>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <AppShellInner>{children}</AppShellInner>
+      {mountEditorChrome && (
+        <Suspense fallback={null}>
+          <EditorChrome />
+        </Suspense>
+      )}
+    </>
   );
 }

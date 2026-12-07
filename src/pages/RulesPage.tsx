@@ -2,12 +2,15 @@ import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useArena } from '../context/ArenaContext';
+import { useVisualCms } from '../context/VisualCmsContext';
+import { EditablePencil } from '../features/cms/EditableRegion';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import styles from './RulesPage.module.css';
 
 export function RulesPage() {
   const isDesktop = useIsDesktop();
   const { data } = useArena();
+  const { openSheet } = useVisualCms();
   const { rulesPage } = data;
 
   return (
@@ -88,6 +91,10 @@ export function RulesPage() {
               <ChamferButton variant="chip" className={styles.backBtn} to="/">
                 &lt; BACK TO HOME
               </ChamferButton>
+              <EditablePencil
+                label="Rules"
+                onClick={() => openSheet({ kind: 'rules', pageKey: 'rules', label: 'Edit Rules & Categories' })}
+              />
             </div>
           </div>
 

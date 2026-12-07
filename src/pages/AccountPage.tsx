@@ -264,11 +264,18 @@ export function AccountPage() {
                 </ChamferButton>
               </Link>
               {user.isAdmin && (
-                <Link to="/admin" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
-                  <ChamferButton variant="outline" style={{ width: '100%', fontSize: 12 }}>
-                    ADMIN STUDIO
-                  </ChamferButton>
-                </Link>
+                <>
+                  <Link to="/admin/edit/home" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
+                    <ChamferButton variant="primary" style={{ width: '100%', fontSize: 12 }}>
+                      ✎ EDIT WEBSITE
+                    </ChamferButton>
+                  </Link>
+                  <Link to="/admin/manage" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
+                    <ChamferButton variant="outline" style={{ width: '100%', fontSize: 12 }}>
+                      MANAGE COMMUNITY
+                    </ChamferButton>
+                  </Link>
+                </>
               )}
             </div>
           </div>

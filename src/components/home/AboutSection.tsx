@@ -1,4 +1,5 @@
 import { useArena } from '../../context/ArenaContext';
+import { useVisualCms } from '../../context/VisualCmsContext';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
 import { AboutHexBadge } from '../ui/Icons';
@@ -11,7 +12,11 @@ interface AboutSectionProps {
 
 export function AboutSection({ isDesktop }: AboutSectionProps) {
   const { data } = useArena();
+  const { site } = useVisualCms();
   const { about } = data;
+  const ctaUrl = site.home.aboutCtaUrl || '/about';
+  const secUrl = site.home.aboutSecondaryUrl || '/rules';
+  const secLabel = site.home.aboutSecondaryLabel || 'RULES';
 
   return (
     <section
@@ -38,16 +43,16 @@ export function AboutSection({ isDesktop }: AboutSectionProps) {
               <ChamferButton
                 variant="primary"
                 className={styles.ctaBtn}
-                to="/about"
+                to={ctaUrl}
               >
                 {about.ctaLabel}
               </ChamferButton>
               <ChamferButton
                 variant="outline"
                 className={styles.rulesBtn}
-                to="/rules"
+                to={secUrl}
               >
-                RULES
+                {secLabel}
               </ChamferButton>
             </div>
           )}
@@ -58,16 +63,16 @@ export function AboutSection({ isDesktop }: AboutSectionProps) {
             <ChamferButton
               variant="primary"
               className={styles.ctaBtn}
-              to="/about"
+              to={ctaUrl}
             >
               {about.ctaLabel}
             </ChamferButton>
             <ChamferButton
               variant="outline"
               className={styles.rulesBtn}
-              to="/rules"
+              to={secUrl}
             >
-              RULES
+              {secLabel}
             </ChamferButton>
           </div>
         ) : (

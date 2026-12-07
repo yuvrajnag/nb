@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useArena } from '../../context/ArenaContext';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
 import type { QuickLinkItem } from '../../types/arena';
 import { ChamferBox } from '../ui/ChamferBox';
 import { ChevronRightIcon, QuickLinkLogo } from '../ui/Icons';
@@ -12,6 +14,7 @@ interface QuickLinksSectionProps {
 
 export function QuickLinksSection({ isDesktop }: QuickLinksSectionProps) {
   const { data, openComingSoon } = useArena();
+  const { openSheet } = useVisualCms();
   const navigate = useNavigate();
 
   const handleLinkClick = (item: QuickLinkItem) => {
@@ -37,7 +40,16 @@ export function QuickLinksSection({ isDesktop }: QuickLinksSectionProps) {
       className={`${styles.section} ${isDesktop ? styles.desktop : ''}`}
       aria-label="Quick links"
     >
-      <SectionHeader title="QUICK LINKS" isDesktop={isDesktop} />
+      <SectionHeader
+        title="QUICK LINKS"
+        isDesktop={isDesktop}
+        rightSlot={
+          <EditablePencil
+            label="Quick Links"
+            onClick={() => openSheet({ kind: 'quicklinks', pageKey: 'global', label: 'Edit Quick Links' })}
+          />
+        }
+      />
 
       <nav className={styles.grid} aria-label="Quick links">
         {data.quickLinks.map((item) => {

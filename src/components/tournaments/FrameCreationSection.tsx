@@ -12,7 +12,8 @@ import { ChamferBox } from '../ui/ChamferBox';
 import { ChamferButton } from '../ui/ChamferButton';
 import { SectionHeader } from '../ui/SectionHeader';
 import { TutorialButton, ZenoGuideModal } from '../ui/ZenoGuideModal';
-import { getSupabaseClient } from '../../lib/supabase';
+import { useVisualCms } from '../../context/VisualCmsContext';
+import { EditablePencil } from '../../features/cms/EditableRegion';
 import styles from './FrameCreationSection.module.css';
 
 interface FrameCreationSectionProps {
@@ -36,13 +37,6 @@ interface PfpTransform {
 
 const OUTPUT_SIZE = 1254;
 const CLIP_RADIUS = 550;
-
-const FRAME_TEMPLATES: FrameTemplate[] = [
-  { id: 'nova-blue', name: 'NOVA BLUE', src: '/frames/nova-blue.webp' },
-  { id: 'nova-silver', name: 'NOVA SILVER', src: '/frames/nova-silver.webp' },
-  { id: 'nova-purple', name: 'NOVA PURPLE', src: '/frames/nova-purple.webp' },
-  { id: 'nova-crimson', name: 'NOVA CRIMSON', src: '/frames/nova-crimson.webp' },
-];
 
 const DEFAULT_TRANSFORM: PfpTransform = {
   offsetX: 0,
@@ -95,33 +89,21 @@ function drawComposition(
 }
 
 export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
-  const [templates, setTemplates] = useState<FrameTemplate[]>(FRAME_TEMPLATES);
-  const [selectedId, setSelectedId] = useState<string>(FRAME_TEMPLATES[0].id);
+  const { site, openSheet } = useVisualCms();
 
-  // Load managed frame catalog from Supabase (Admin Studio updates take effect without code changes)
+  // Authoritative frame list from Visual CMS (if all hidden/removed -> genuine empty state, ZERO resurrection!)
+  const templates: FrameTemplate[] = site.frames
+    .filter((f) => !f.hidden && Boolean(f.src))
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((f) => ({ id: f.id, name: f.name, src: f.src }));
+
+  const [selectedId, setSelectedId] = useState<string>(templates[0]?.id ?? '');
+
   useEffect(() => {
-    let active = true;
-    const supabase = getSupabaseClient();
-    if (!supabase) return;
-    void supabase
-      .from('avatar_frames')
-      .select('id, name, asset_path')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true })
-      .then(({ data }) => {
-        if (!active || !data || data.length === 0) return;
-        const loaded = data.map((row) => ({
-          id: String(row.id),
-          name: String(row.name),
-          src: String(row.asset_path),
-        }));
-        setTemplates(loaded);
-        setSelectedId((prev) => (loaded.some((t) => t.id === prev) ? prev : loaded[0].id));
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+    if (templates.length > 0 && !templates.some((t) => t.id === selectedId)) {
+      setSelectedId(templates[0].id);
+    }
+  }, [templates, selectedId]);
   const [pfpUrl, setPfpUrl] = useState<string | null>(null);
   const [transform, setTransform] = useState<PfpTransform>(DEFAULT_TRANSFORM);
   const [isDragging, setIsDragging] = useState(false);
@@ -143,7 +125,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
   } | null>(null);
 
   const selectedTemplate =
-    templates.find((t) => t.id === selectedId) ?? templates[0];
+    templates.find((t) => t.id === selectedId) ?? templates[0] ?? null;
 
   const renderCanvas = useCallback(() => {
     const canvas = canvasRef.current;
@@ -155,6 +137,11 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
 
   // Load selected frame template image
   useEffect(() => {
+    if (!selectedTemplate?.src) {
+      frameImgRef.current = null;
+      renderCanvas();
+      return;
+    }
     let active = true;
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -167,7 +154,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
     return () => {
       active = false;
     };
-  }, [selectedTemplate.src, renderCanvas]);
+  }, [selectedTemplate?.src, renderCanvas]);
 
   // Load uploaded user PFP image
   useEffect(() => {
@@ -320,11 +307,27 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
       aria-label="Frame studio"
     >
       <SectionHeader
-        title="FRAME STUDIO"
+        title={site.arena.framesTitle || 'FRAME STUDIO'}
         isDesktop={isDesktop}
-        rightSlot={<TutorialButton onClick={() => setTutorialOpen(true)} />}
+        rightSlot={
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <EditablePencil
+              label="Frame Studio"
+              onClick={() => openSheet({ kind: 'frame', pageKey: 'arena', label: 'Edit Frame Studio' })}
+            />
+            <TutorialButton onClick={() => setTutorialOpen(true)} />
+          </div>
+        }
       />
 
+      {templates.length === 0 ? (
+        <ChamferBox accent="both-bevel">
+          <div style={{ padding: 26, textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'center' }}>
+            <strong style={{ fontFamily: 'var(--font-display)', fontSize: 15 }}>NO FRAMES AVAILABLE RIGHT NOW</strong>
+            <p style={{ color: 'var(--muted)', fontSize: 13.5 }}>Check back soon for new official NOVA BLAZE avatar frames.</p>
+          </div>
+        </ChamferBox>
+      ) : (
       <ChamferBox
         className={styles.card}
         innerClassName={styles.inner}
@@ -607,6 +610,7 @@ export function FrameCreationSection({ isDesktop }: FrameCreationSectionProps) {
           </ChamferButton>
         </div>
       </ChamferBox>
+      )}
 
       <ZenoGuideModal
         topic="frame"
