@@ -920,6 +920,11 @@ export function computeThemeCssVars(tokens: SiteThemeTokens): Record<string, str
   const pRgb = hexToRgb(p);
   const sRgb = hexToRgb(s);
   const hRgb = hexToRgb(h);
+  const bgRgb = hexToRgb(bg);
+  const cardRgb = hexToRgb(card);
+  const hudRgb = hexToRgb(hud);
+  const lineRgb = hexToRgb(line);
+  const textRgb = hexToRgb(text);
 
   const spacingScale =
     tokens.sectionSpacing === 'compact' ? '0.78' : tokens.sectionSpacing === 'spacious' ? '1.24' : '1';
@@ -931,6 +936,14 @@ export function computeThemeCssVars(tokens: SiteThemeTokens): Record<string, str
     '--accent': p,
     '--accent-hover': h,
     '--accent-bright': h,
+    '--accent-rgb': pRgb,
+    '--secondary-rgb': sRgb,
+    '--highlight-rgb': hRgb,
+    '--bg-rgb': bgRgb,
+    '--card-rgb': cardRgb,
+    '--hud-rgb': hudRgb,
+    '--line-rgb': lineRgb,
+    '--text-rgb': textRgb,
     '--text': text,
     '--muted': muted,
     '--card': card,

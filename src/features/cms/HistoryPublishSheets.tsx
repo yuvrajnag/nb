@@ -4,6 +4,7 @@ import { useVisualCms } from '../../context/VisualCmsContext';
 import { getSupabaseClient } from '../../lib/supabase';
 import { formatFileSize, uploadAdminWebPImage } from '../../utils/webpUpload';
 import type { EditablePageKey } from './siteModel';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 export function PublishSheet({
@@ -212,9 +213,9 @@ export function HistorySavepointsSheet({
               savepoints.map((sp) => (
                 <div key={sp.id} className={styles.cardBox}>
                   <div className={styles.listRowMain}>
-                    <span className={styles.listRowTitle}>
-                      {sp.is_baseline ? '🛡 ' : sp.is_auto ? '⏱ ' : '★ '}
-                      {sp.name}
+                    <span className={styles.listRowTitle} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <CmsIcon name={sp.is_baseline ? 'shield' : sp.is_auto ? 'history' : 'star'} size={14} />
+                      <span>{sp.name}</span>
                     </span>
                     <span className={styles.listRowSub}>
                       {new Date(sp.created_at).toLocaleString()} · by {sp.created_by_name}
@@ -462,13 +463,20 @@ export function MediaLibrarySheet({ onClose }: { onClose: () => void }) {
               className={`${styles.miniBtn} ${cat === c ? styles.miniBtnPrimary : ''}`}
               onClick={() => setCat(c)}
             >
-              {c === 'favorites' ? '★ Saved' : c.toUpperCase()}
+              {c === 'favorites' ? (
+                <>
+                  <CmsIcon name="star" size={12} fill="currentColor" />
+                  <span>Saved</span>
+                </>
+              ) : (
+                c.toUpperCase()
+              )}
             </button>
           ))}
         </div>
 
         {editing && (
-          <div className={styles.cardBox} style={{ borderColor: '#60a5fa' }}>
+          <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
             <span className={styles.fieldLabel}>EDIT IMAGE DETAILS</span>
             <input
               className={styles.input}
@@ -524,7 +532,7 @@ export function MediaLibrarySheet({ onClose }: { onClose: () => void }) {
                     await load();
                   }}
                 >
-                  {it.is_favorite ? '★' : '☆'}
+                  <CmsIcon name="star" size={12} fill={it.is_favorite ? 'currentColor' : 'none'} />
                 </button>
                 <button
                   type="button"

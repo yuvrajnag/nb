@@ -9,9 +9,9 @@
 .card {
   --ch: calc(36 * var(--p));
   --ch-bw: 1.5px;
-  --ch-border: #2526a3;
-  --ch-fill: #02071d;
-  --accent-color: #3474f7;
+  --ch-border: var(--frame-stroke);
+  --ch-fill: var(--hud-outer);
+  --accent-color: var(--accent);
   --accent-tl-w: calc(80 * var(--p));
   --accent-tl-h: calc(76 * var(--p));
   --accent-br-w: calc(80 * var(--p));
@@ -20,12 +20,12 @@
   --accent-bw: calc(2.5 * var(--p));
   box-shadow:
     0 20px 54px rgba(1, 5, 17, 0.72),
-    0 0 36px rgba(52, 116, 247, 0.14);
+    0 0 36px rgba(var(--accent-rgb), 0.14);
 }
 
 .desktop .card {
   --ch: calc(40 * var(--d));
-  --ch-fill: #02071d;
+  --ch-fill: var(--hud-outer);
   --accent-tl-w: calc(120 * var(--d));
   --accent-tl-h: calc(90 * var(--d));
   --accent-br-w: calc(110 * var(--d));
@@ -40,9 +40,9 @@
   padding: calc(38 * var(--p)) calc(34 * var(--p)) calc(36 * var(--p));
   overflow: hidden;
   background:
-    radial-gradient(64% 85% at 86% 36%, rgba(52, 116, 247, 0.28) 0%, rgba(78, 75, 221, 0.14) 44%, transparent 74%),
-    radial-gradient(50% 70% at 12% 88%, rgba(33, 68, 210, 0.22) 0%, transparent 66%),
-    linear-gradient(135deg, #010615 0%, #050b2f 46%, #09124d 82%, #151b6d 100%);
+    radial-gradient(64% 85% at 86% 36%, rgba(var(--accent-rgb), 0.28) 0%, rgba(var(--secondary-rgb), 0.14) 44%, transparent 74%),
+    radial-gradient(50% 70% at 12% 88%, rgba(var(--secondary-rgb), 0.22) 0%, transparent 66%),
+    linear-gradient(135deg, var(--bg) 0%, var(--hud-inner) 46%, var(--card-row) 82%, var(--card-top1) 100%);
 }
 
 .inner::before {
@@ -54,9 +54,9 @@
   height: 2px;
   background: linear-gradient(
     90deg,
-    #74aef8 0%,
-    #3474f7 34%,
-    #4e4bdd 68%,
+    var(--gold) 0%,
+    var(--accent) 34%,
+    var(--frame-stroke) 68%,
     transparent 100%
   );
   opacity: 0.78;
@@ -77,8 +77,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(116, 174, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 174, 248, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(var(--highlight-rgb), 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--highlight-rgb), 0.045) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(72% 88% at 74% 50%, #000 0%, rgba(0, 0, 0, 0.35) 56%, transparent 92%);
   -webkit-mask-image: radial-gradient(72% 88% at 74% 50%, #000 0%, rgba(0, 0, 0, 0.35) 56%, transparent 92%);
@@ -164,7 +164,7 @@
   font-weight: 800;
   font-size: calc(38 * var(--p));
   line-height: 1.15;
-  background: linear-gradient(90deg, #74aef8 0%, #3474f7 56%, #8d89f1 100%);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--accent) 56%, #8d89f1 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

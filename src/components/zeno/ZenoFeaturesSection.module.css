@@ -405,29 +405,29 @@
 }
 
 .stLive {
-  background: #3474f7;
-  color: #010615;
-  border: 1px solid #3474f7;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
 }
 
 .stLive .statusDot {
-  background: #010615;
+  background: var(--bg);
 }
 
 .stRolling {
-  background: rgba(78, 75, 221, 0.28);
+  background: rgba(var(--secondary-rgb), 0.28);
   border: 1.5px solid #8d89f1;
   color: #f4f6ff;
 }
 
 .stRolling .statusDot {
-  background: #74aef8;
+  background: var(--gold);
 }
 
 .stHold {
-  background: #02071d;
+  background: var(--hud-outer);
   border: 1.5px solid #6b7ab0;
-  color: #c4c9fb;
+  color: var(--accent-bright);
 }
 
 .stHold .statusDot {

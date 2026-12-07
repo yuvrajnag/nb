@@ -8,6 +8,7 @@ import { SquareAvatar } from '../ui/Icons';
 import { ManagedBrandLogo } from '../ui/ManagedBrandLogo';
 import { RoleBadge } from '../ui/RoleBadge';
 import { SoundToggle } from '../ui/SoundToggle';
+import { CmsIcon } from '../../features/cms/CmsIcons';
 import styles from './DesktopHeader.module.css';
 
 export function DesktopHeader() {
@@ -89,7 +90,17 @@ export function DesktopHeader() {
             onClick={() => (isEditMode ? exitEditMode() : enterEditMode())}
             title={isEditMode ? 'Exit Visual Edit Mode' : 'Edit this page visually'}
           >
-            {isEditMode ? 'EXIT EDIT' : '✎ EDIT WEBSITE'}
+            {isEditMode ? (
+              <>
+                <CmsIcon name="close" size={12} />
+                <span>EXIT EDIT</span>
+              </>
+            ) : (
+              <>
+                <CmsIcon name="pencil" size={12} />
+                <span>EDIT WEBSITE</span>
+              </>
+            )}
           </button>
         )}
 
@@ -105,7 +116,7 @@ export function DesktopHeader() {
               <svg viewBox="0 0 24 24" fill="none" className={styles.accountBtnIcon} aria-hidden="true">
                 <circle cx="10" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M3.5 19c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                <path d="M18.5 8v5M16 10.5h5" stroke="#96cbff" strokeWidth="2" strokeLinecap="round" />
+                <path d="M18.5 8v5M16 10.5h5" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" />
               </svg>
               <span>CREATE ACCOUNT</span>
               <span className={styles.accountBtnArrow} aria-hidden="true">&raquo;</span>
@@ -147,8 +158,8 @@ export function DesktopHeader() {
             avatarUrl={authUser?.avatarUrl}
             frameStyle={currentUser.appliedFrame.style}
             frameColor={currentUser.appliedFrame.color}
-            avatarColor="#3474F7"
-            bgColor="#151B6D"
+            avatarColor="var(--accent)"
+            bgColor="var(--card-top1)"
             className={styles.profileAvatar}
           />
           <div className={styles.profileInfo}>

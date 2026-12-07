@@ -32,6 +32,7 @@ import {
 } from './ContentDomainSheets';
 import { BrandingEditorSheet, ThemeEditorSheet } from './ThemeBrandSheets';
 import { HistorySavepointsSheet, MediaLibrarySheet, PublishSheet } from './HistoryPublishSheets';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 export function resolvePageKeyFromPath(pathname: string): EditablePageKey {
@@ -304,9 +305,9 @@ export function EditorChrome() {
                 onClick={() => openSheet({ kind: 'pages', pageKey: currentPageKey, label: 'Switch Page' })}
                 aria-label="Pages"
               >
-                <span>{currentPageMeta.icon}</span>
+                <CmsIcon name={currentPageMeta.icon} size={15} />
                 <span className={styles.pagePillText}>{currentPageMeta.label}</span>
-                <span aria-hidden="true">▾</span>
+                <CmsIcon name="chevronDown" size={13} />
               </button>
 
               <button
@@ -317,7 +318,7 @@ export function EditorChrome() {
                 title="Undo"
                 aria-label="Undo"
               >
-                ↶
+                <CmsIcon name="undo" size={16} />
               </button>
               <button
                 type="button"
@@ -327,7 +328,7 @@ export function EditorChrome() {
                 title="Redo"
                 aria-label="Redo"
               >
-                ↷
+                <CmsIcon name="redo" size={16} />
               </button>
 
               {isDesktop && (
@@ -345,35 +346,40 @@ export function EditorChrome() {
                   className={styles.barBtn}
                   onClick={() => openSheet({ kind: 'sections', pageKey: currentPageKey, label: 'Page Sections' })}
                 >
-                  ☰ Sections
+                  <CmsIcon name="sections" size={14} />
+                  <span>Sections</span>
                 </button>
                 <button
                   type="button"
                   className={styles.barBtn}
                   onClick={() => openSheet({ kind: 'add-section', pageKey: currentPageKey, label: 'Add Section' })}
                 >
-                  + Add
+                  <CmsIcon name="plus" size={14} />
+                  <span>Add</span>
                 </button>
                 <button
                   type="button"
                   className={styles.barBtn}
                   onClick={() => openSheet({ kind: 'theme', pageKey: currentPageKey, label: 'Colors & Theme' })}
                 >
-                  ◐ Theme
+                  <CmsIcon name="palette" size={14} />
+                  <span>Theme</span>
                 </button>
                 <button
                   type="button"
                   className={styles.barBtn}
                   onClick={() => openSheet({ kind: 'branding', pageKey: 'global', label: 'Logo & Branding' })}
                 >
-                  ✦ Brand
+                  <CmsIcon name="brand" size={14} />
+                  <span>Brand</span>
                 </button>
                 <button
                   type="button"
                   className={styles.barBtn}
                   onClick={() => openSheet({ kind: 'history', pageKey: currentPageKey, label: 'History & Savepoints' })}
                 >
-                  ⏱ History
+                  <CmsIcon name="history" size={14} />
+                  <span>History</span>
                 </button>
               </div>
             )}
@@ -385,14 +391,16 @@ export function EditorChrome() {
                 onClick={togglePreviewMode}
                 aria-label="Preview"
               >
-                {isDesktop ? '👁 Preview' : '👁'}
+                <CmsIcon name="eye" size={15} />
+                {isDesktop && <span>Preview</span>}
               </button>
               <button
                 type="button"
                 className={`${styles.barBtn} ${styles.barBtnPrimary}`}
                 onClick={() => openSheet({ kind: 'publish', pageKey: currentPageKey, label: 'Publish Website' })}
               >
-                Publish{hasPendingChanges ? ` (${pendingChanges.length})` : ''}
+                <CmsIcon name="publish" size={14} />
+                <span>Publish{hasPendingChanges ? ` (${pendingChanges.length})` : ''}</span>
               </button>
               <button
                 type="button"
@@ -400,7 +408,7 @@ export function EditorChrome() {
                 aria-label="More editor options"
                 onClick={() => setMoreOpen((v) => !v)}
               >
-                •••
+                <CmsIcon name="more" size={16} />
               </button>
             </div>
           </div>
@@ -413,7 +421,7 @@ export function EditorChrome() {
                 className={styles.dockBtn}
                 onClick={() => openSheet({ kind: 'sections', pageKey: currentPageKey, label: 'Page Sections' })}
               >
-                <span className={styles.dockIcon}>☰</span>
+                <span className={styles.dockIcon}><CmsIcon name="sections" size={18} /></span>
                 <span>Sections</span>
               </button>
               <button
@@ -421,7 +429,7 @@ export function EditorChrome() {
                 className={styles.dockBtn}
                 onClick={() => openSheet({ kind: 'add-section', pageKey: currentPageKey, label: 'Add Section' })}
               >
-                <span className={styles.dockIcon}>＋</span>
+                <span className={styles.dockIcon}><CmsIcon name="plus" size={18} /></span>
                 <span>Add</span>
               </button>
               <button
@@ -429,7 +437,7 @@ export function EditorChrome() {
                 className={styles.dockBtn}
                 onClick={() => openSheet({ kind: 'theme', pageKey: currentPageKey, label: 'Colors & Theme' })}
               >
-                <span className={styles.dockIcon}>◐</span>
+                <span className={styles.dockIcon}><CmsIcon name="palette" size={18} /></span>
                 <span>Theme</span>
               </button>
               <button
@@ -437,11 +445,11 @@ export function EditorChrome() {
                 className={styles.dockBtn}
                 onClick={() => openSheet({ kind: 'branding', pageKey: 'global', label: 'Logo & Branding' })}
               >
-                <span className={styles.dockIcon}>✦</span>
+                <span className={styles.dockIcon}><CmsIcon name="brand" size={18} /></span>
                 <span>Brand</span>
               </button>
               <button type="button" className={styles.dockBtn} onClick={handleExit}>
-                <span className={styles.dockIcon}>✕</span>
+                <span className={styles.dockIcon}><CmsIcon name="close" size={18} /></span>
                 <span>Exit</span>
               </button>
             </div>
@@ -475,7 +483,8 @@ export function EditorChrome() {
                 openSheet({ kind: 'media', pageKey: currentPageKey, label: 'Media Library' });
               }}
             >
-              ▣ Media Library
+              <CmsIcon name="media" size={16} />
+              <span>Media Library</span>
             </button>
             <button
               type="button"
@@ -485,7 +494,8 @@ export function EditorChrome() {
                 openSheet({ kind: 'history', pageKey: currentPageKey, label: 'History & Savepoints' });
               }}
             >
-              ⏱ History &amp; Savepoints
+              <CmsIcon name="history" size={16} />
+              <span>History &amp; Savepoints</span>
             </button>
             <button
               type="button"
@@ -495,7 +505,8 @@ export function EditorChrome() {
                 openSheet({ kind: 'quicklinks', pageKey: 'global', label: 'Edit Quick Links' });
               }}
             >
-              ↗ Edit Quick Links
+              <CmsIcon name="link" size={16} />
+              <span>Edit Quick Links</span>
             </button>
             <button
               type="button"
@@ -505,7 +516,8 @@ export function EditorChrome() {
                 setShowGuide(true);
               }}
             >
-              ? Quick Guide
+              <CmsIcon name="help" size={16} />
+              <span>Quick Guide</span>
             </button>
             <div className={styles.moreMenuDivider} />
             <button
@@ -517,7 +529,8 @@ export function EditorChrome() {
                 navigate('/admin/manage');
               }}
             >
-              ⚙ Manage Community (Tickets, Users, Prizes)
+              <CmsIcon name="settings" size={16} />
+              <span>Manage Community (Tickets, Users, Prizes)</span>
             </button>
             <button
               type="button"
@@ -528,7 +541,8 @@ export function EditorChrome() {
                 handleExit();
               }}
             >
-              ✕ Exit Edit Mode
+              <CmsIcon name="close" size={16} />
+              <span>Exit Edit Mode</span>
             </button>
           </div>
         </>
@@ -578,11 +592,11 @@ export function EditorChrome() {
                     onClick={() => setSheetExpanded((v) => !v)}
                     aria-label={sheetExpanded ? 'Shrink sheet' : 'Expand full screen'}
                   >
-                    {sheetExpanded ? '↙' : '⤢'}
+                    <CmsIcon name={sheetExpanded ? 'shrink' : 'expand'} size={14} />
                   </button>
                 )}
                 <button type="button" className={styles.miniBtn} onClick={closeSheet} aria-label="Close editor">
-                  ✕
+                  <CmsIcon name="close" size={14} />
                 </button>
               </div>
             </div>
@@ -600,7 +614,7 @@ export function EditorChrome() {
               <button type="button" className={styles.miniBtn} onClick={() => setShowGuide(false)}>Skip</button>
             </div>
             <div className={styles.guideStep}><span className={styles.guideNum}>1</span><span><strong>Open any page</strong> using the top Pages menu.</span></div>
-            <div className={styles.guideStep}><span className={styles.guideNum}>2</span><span><strong>Tap any blue Pencil (✎)</strong> to edit text, images, events, staff, or rules right on the page.</span></div>
+            <div className={styles.guideStep}><span className={styles.guideNum}>2</span><span><strong>Tap any glowing Pencil</strong> to edit text, images, events, staff, or rules right on the page.</span></div>
             <div className={styles.guideStep}><span className={styles.guideNum}>3</span><span><strong>Tap + Add</strong> to insert new banners, cards, galleries, or notices.</span></div>
             <div className={styles.guideStep}><span className={styles.guideNum}>4</span><span><strong>Tap Sections</strong> to rearrange order or hide sections without deleting them.</span></div>
             <div className={styles.guideStep}><span className={styles.guideNum}>5</span><span><strong>Tap Preview &amp; Publish</strong> when you are happy — drafts never change the live site until you publish.</span></div>

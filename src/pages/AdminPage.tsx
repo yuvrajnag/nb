@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useVisualCms } from '../context/VisualCmsContext';
 import { StatusPage } from './StatusPage';
 import { EDITOR_PAGES } from '../features/cms/PageLayoutSheets';
+import { CmsIcon, type CmsIconName } from '../features/cms/CmsIcons';
 import { ContestsModule } from '../features/admin/EventsContestsModules';
 import { TicketsAdminModule, WinnersModule } from '../features/admin/WinnersTicketsModules';
 import {
@@ -24,12 +25,12 @@ import styles from './AdminPage.module.css';
 
 type ManageSection = 'members' | 'events' | 'rewards' | 'activity' | 'security';
 
-const MANAGE_TABS: Array<{ id: ManageSection; icon: string; label: string; desc: string }> = [
-  { id: 'members', icon: '◎', label: 'Members', desc: 'Player accounts, Plato links, and restrictions' },
-  { id: 'events', icon: '★', label: 'Events & Contests', desc: 'Contest judging, community brackets & spin wheels' },
-  { id: 'rewards', icon: '♛', label: 'Rewards & Tickets', desc: 'Ticket inbox, prize claims & official winners' },
-  { id: 'activity', icon: '▤', label: 'Website Activity', desc: 'Live counts, announcements, analytics & Zeno seasons' },
-  { id: 'security', icon: '⛨', label: 'Security & Settings', desc: 'Feature toggles, invite links, audit logs & Super Admins' },
+const MANAGE_TABS: Array<{ id: ManageSection; icon: CmsIconName; label: string; desc: string }> = [
+  { id: 'members', icon: 'users', label: 'Members', desc: 'Player accounts, Plato links, and restrictions' },
+  { id: 'events', icon: 'events', label: 'Events & Contests', desc: 'Contest judging, community brackets & spin wheels' },
+  { id: 'rewards', icon: 'tickets', label: 'Rewards & Tickets', desc: 'Ticket inbox, prize claims & official winners' },
+  { id: 'activity', icon: 'activity', label: 'Website Activity', desc: 'Live counts, announcements, analytics & Zeno seasons' },
+  { id: 'security', icon: 'shield', label: 'Security & Settings', desc: 'Feature toggles, invite links, audit logs & Super Admins' },
 ];
 
 export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) {
@@ -114,7 +115,8 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
           </h1>
         </div>
         <Link to="/" className={styles.viewSiteLink} style={{ width: 'auto', padding: '10px 14px' }}>
-          ← BACK TO WEBSITE
+          <CmsIcon name="arrowLeft" size={14} />
+          <span>BACK TO WEBSITE</span>
         </Link>
       </div>
 
@@ -134,30 +136,32 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
           role="tab"
           aria-selected={area === 'edit'}
           className={area === 'edit' ? styles.btnPrimary : styles.btnSecondary}
-          style={{ minHeight: 48, fontSize: 12.5 }}
+          style={{ minHeight: 48, fontSize: 12 }}
           onClick={() => switchArea('edit')}
         >
-          ✎ EDIT WEBSITE
+          <CmsIcon name="pencil" size={15} />
+          <span>EDIT WEBSITE</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={area === 'manage'}
           className={area === 'manage' ? styles.btnPrimary : styles.btnSecondary}
-          style={{ minHeight: 48, fontSize: 12.5 }}
+          style={{ minHeight: 48, fontSize: 12 }}
           onClick={() => switchArea('manage')}
         >
-          ⚙ MANAGE COMMUNITY
+          <CmsIcon name="settings" size={15} />
+          <span>MANAGE COMMUNITY</span>
         </button>
       </div>
 
       {area === 'edit' ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Primary Visual Builder Callout */}
-          <div className={styles.sectionCard} style={{ borderColor: 'rgba(116, 174, 248, 0.55)' }}>
+          <div className={styles.sectionCard} style={{ borderColor: 'rgba(var(--highlight-rgb), 0.52)' }}>
             <span className={styles.label}>VISUAL WEBSITE BUILDER</span>
             <p className={styles.moduleDesc} style={{ margin: 0 }}>
-              Open any page below, tap a blue <strong>Pencil (✎)</strong> to edit text, images, events, staff, or colors right on the live website, preview your draft, and tap <strong>Publish</strong> when ready.
+              Open any page below, tap a glowing <strong>Edit</strong> pencil to customize text, images, events, staff, or colors right on the live website, preview your draft, and tap <strong>Publish</strong> when ready.
             </p>
             {hasPendingChanges && (
               <div className={styles.bannerInfo}>
@@ -170,35 +174,40 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
                 className={styles.btnPrimary}
                 onClick={() => openVisualEditAt('/admin/edit/home')}
               >
-                ✎ START EDITING HOME PAGE
+                <CmsIcon name="pencil" size={14} />
+                <span>START EDITING HOME PAGE</span>
               </button>
               <button
                 type="button"
                 className={styles.btnSecondary}
                 onClick={() => openVisualEditAt('/admin/edit/home', 'theme')}
               >
-                ◐ COLORS &amp; THEME
+                <CmsIcon name="palette" size={14} />
+                <span>COLORS &amp; THEME</span>
               </button>
               <button
                 type="button"
                 className={styles.btnSecondary}
                 onClick={() => openVisualEditAt('/admin/edit/home', 'branding')}
               >
-                ✦ LOGO &amp; BRANDING
+                <CmsIcon name="brand" size={14} />
+                <span>LOGO &amp; BRANDING</span>
               </button>
               <button
                 type="button"
                 className={styles.btnSecondary}
                 onClick={() => openVisualEditAt('/admin/edit/home', 'media')}
               >
-                ▣ MEDIA LIBRARY
+                <CmsIcon name="media" size={14} />
+                <span>MEDIA LIBRARY</span>
               </button>
               <button
                 type="button"
                 className={styles.btnSecondary}
                 onClick={() => openVisualEditAt('/admin/edit/home', 'history')}
               >
-                ⏱ HISTORY &amp; SAVEPOINTS
+                <CmsIcon name="history" size={14} />
+                <span>HISTORY &amp; SAVEPOINTS</span>
               </button>
             </div>
           </div>
@@ -219,7 +228,7 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
                   }
                 >
                   <span className={styles.actionTileIcon} aria-hidden="true">
-                    {p.icon}
+                    <CmsIcon name={p.icon} size={18} />
                   </span>
                   <span className={styles.actionTileBody}>
                     <span className={styles.actionTileTitle}>{p.label.toUpperCase()}</span>
@@ -243,7 +252,7 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
                 className={`${styles.quickChip} ${manageSection === t.id ? styles.quickChipActive : ''}`}
                 onClick={() => selectManageSection(t.id)}
               >
-                <span aria-hidden="true">{t.icon}</span>
+                <CmsIcon name={t.icon} size={14} />
                 <span>{t.label}</span>
               </button>
             ))}
@@ -280,7 +289,8 @@ export function AdminPage({ defaultArea }: { defaultArea?: 'edit' | 'manage' }) 
                   className={styles.btnSecondary}
                   onClick={() => openVisualEditAt('/admin/edit/events')}
                 >
-                  ✎ Edit Event Cards Visually
+                  <CmsIcon name="pencil" size={13} />
+                  <span>Edit Event Cards Visually</span>
                 </button>
               </div>
               {subPanel === 'primary' && <ContestsModule adminUserId={user.id} />}

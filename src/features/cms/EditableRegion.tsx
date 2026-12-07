@@ -9,6 +9,7 @@ import {
   type EditablePageKey,
   type PageSectionConfig,
 } from './siteModel';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 interface EditablePencilProps {
@@ -39,7 +40,7 @@ export function EditablePencil({
         onClick();
       }}
     >
-      <span aria-hidden="true">✎</span>
+      <CmsIcon name="pencil" size={compact ? 14 : 13} />
       {!compact && <span>Edit</span>}
     </button>
   );
@@ -159,7 +160,8 @@ export function EditableSection({
               onEdit();
             }}
           >
-            ✎ Edit
+            <CmsIcon name="pencil" size={12} />
+            <span>Edit</span>
           </button>
           <button
             type="button"
@@ -171,7 +173,7 @@ export function EditableSection({
               move(-1);
             }}
           >
-            ↑
+            <CmsIcon name="arrowUp" size={13} />
           </button>
           <button
             type="button"
@@ -183,7 +185,7 @@ export function EditableSection({
               move(1);
             }}
           >
-            ↓
+            <CmsIcon name="arrowDown" size={13} />
           </button>
           <button
             type="button"
@@ -194,7 +196,8 @@ export function EditableSection({
               toggleHide();
             }}
           >
-            {section.visibility === 'hidden' ? 'Show' : 'Hide'}
+            <CmsIcon name={section.visibility === 'hidden' ? 'eye' : 'eyeOff'} size={13} />
+            <span>{section.visibility === 'hidden' ? 'Show' : 'Hide'}</span>
           </button>
           {(canDuplicate || isCustom) && (
             <button
@@ -206,7 +209,8 @@ export function EditableSection({
                 duplicate();
               }}
             >
-              Copy
+              <CmsIcon name="copy" size={12} />
+              <span>Copy</span>
             </button>
           )}
           {(canDelete || isCustom) && (
@@ -219,7 +223,7 @@ export function EditableSection({
                 remove();
               }}
             >
-              ✕
+              <CmsIcon name="trash" size={13} />
             </button>
           )}
         </div>
@@ -241,7 +245,8 @@ export function EditableSection({
             });
           }}
         >
-          + Add Section Here
+          <CmsIcon name="plus" size={13} />
+          <span>Add Section Here</span>
         </button>
       </div>
     </div>

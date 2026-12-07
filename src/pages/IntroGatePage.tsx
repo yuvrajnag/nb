@@ -53,36 +53,36 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
         >
           <defs>
             <radialGradient id="nbAtmosCorona" cx="50%" cy="18%" r="55%">
-              <stop offset="0%" stopColor="#A6DCFF" stopOpacity="0.65" />
-              <stop offset="22%" stopColor="#3B82F6" stopOpacity="0.34" />
-              <stop offset="52%" stopColor="#1D4ED8" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#01040D" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--gold)" stopOpacity="0.65" />
+              <stop offset="22%" stopColor="var(--accent)" stopOpacity="0.34" />
+              <stop offset="52%" stopColor="var(--accent-deep)" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="var(--bg)" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="nbPlanetSurface" cx="50%" cy="6%" r="72%">
-              <stop offset="0%" stopColor="#1E4FB8" stopOpacity="0.88" />
-              <stop offset="18%" stopColor="#0C2366" stopOpacity="0.96" />
-              <stop offset="48%" stopColor="#040C29" stopOpacity="1" />
-              <stop offset="100%" stopColor="#01040D" stopOpacity="1" />
+              <stop offset="0%" stopColor="var(--accent-deep)" stopOpacity="0.88" />
+              <stop offset="18%" stopColor="var(--card)" stopOpacity="0.96" />
+              <stop offset="48%" stopColor="var(--outer)" stopOpacity="1" />
+              <stop offset="100%" stopColor="var(--bg)" stopOpacity="1" />
             </radialGradient>
             <linearGradient id="nbRimLaser" x1="12%" y1="0%" x2="88%" y2="0%">
-              <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0" />
-              <stop offset="22%" stopColor="#3474F7" stopOpacity="0.65" />
-              <stop offset="46%" stopColor="#B8E4FF" stopOpacity="0.98" />
+              <stop offset="0%" stopColor="var(--accent-deep)" stopOpacity="0" />
+              <stop offset="22%" stopColor="var(--accent)" stopOpacity="0.65" />
+              <stop offset="46%" stopColor="var(--gold)" stopOpacity="0.98" />
               <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
-              <stop offset="54%" stopColor="#B8E4FF" stopOpacity="0.98" />
-              <stop offset="78%" stopColor="#3474F7" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0" />
+              <stop offset="54%" stopColor="var(--gold)" stopOpacity="0.98" />
+              <stop offset="78%" stopColor="var(--accent)" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="var(--accent-deep)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="nbCloudBand1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
-              <stop offset="35%" stopColor="#93C5FD" stopOpacity="0.22" />
-              <stop offset="65%" stopColor="#3B82F6" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0" />
+              <stop offset="35%" stopColor="var(--gold)" stopOpacity="0.22" />
+              <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="nbCloudBand2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
-              <stop offset="50%" stopColor="#BAE6FD" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--gold)" stopOpacity="0" />
+              <stop offset="50%" stopColor="var(--gold)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="var(--gold)" stopOpacity="0" />
             </linearGradient>
             <filter id="nbSoftBlur" x="-15%" y="-25%" width="130%" height="150%">
               <feGaussianBlur stdDeviation="14" />
@@ -101,7 +101,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
           {/* Faint upper orbital telemetry arc */}
           <path
             d="M190 250 Q720 112 1250 250"
-            stroke="rgba(116, 174, 248, 0.22)"
+            stroke="rgba(var(--highlight-rgb), 0.22)"
             strokeWidth="1"
             strokeDasharray="4 10"
           />
@@ -124,7 +124,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
             />
             <path
               d="M360 310 Q720 225 1090 308"
-              stroke="rgba(96, 165, 250, 0.14)"
+              stroke="rgba(var(--highlight-rgb), 0.14)"
               strokeWidth="10"
               filter="url(#nbSoftBlur)"
             />
@@ -167,13 +167,13 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
             <svg viewBox="0 0 420 420" fill="none" className={styles.orbitalSvg}>
               <defs>
                 <linearGradient id="nbArcGlow1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#D6ECFF" />
-                  <stop offset="50%" stopColor="#60A5FA" />
-                  <stop offset="100%" stopColor="#2563EB" />
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="50%" stopColor="var(--gold)" />
+                  <stop offset="100%" stopColor="var(--accent)" />
                 </linearGradient>
                 <linearGradient id="nbArcGlow2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#93C5FD" />
-                  <stop offset="100%" stopColor="#1D4ED8" />
+                  <stop offset="0%" stopColor="var(--gold)" />
+                  <stop offset="100%" stopColor="var(--accent-deep)" />
                 </linearGradient>
                 <filter id="nbHudGlow" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -190,7 +190,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
                   cx="210"
                   cy="210"
                   r="198"
-                  stroke="rgba(147, 197, 253, 0.28)"
+                  stroke="rgba(var(--highlight-rgb), 0.28)"
                   strokeWidth="6"
                   strokeDasharray="1.6 32.95"
                 />
@@ -198,7 +198,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
                   cx="210"
                   cy="210"
                   r="192"
-                  stroke="rgba(52, 116, 247, 0.2)"
+                  stroke="rgba(var(--accent-rgb), 0.2)"
                   strokeWidth="1"
                 />
               </g>
@@ -219,7 +219,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
                   cx="210"
                   cy="210"
                   r="182"
-                  stroke="rgba(147, 197, 253, 0.55)"
+                  stroke="rgba(var(--highlight-rgb), 0.55)"
                   strokeWidth="1.2"
                   strokeDasharray="24 14 6 527.77"
                   strokeDashoffset="220"
@@ -232,7 +232,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
                   cx="210"
                   cy="210"
                   r="156"
-                  stroke="rgba(52, 116, 247, 0.22)"
+                  stroke="rgba(var(--accent-rgb), 0.22)"
                   strokeWidth="1"
                   strokeDasharray="3 8"
                 />
@@ -251,7 +251,7 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
                   cx="210"
                   cy="210"
                   r="134"
-                  stroke="rgba(116, 174, 248, 0.16)"
+                  stroke="rgba(var(--highlight-rgb), 0.16)"
                   strokeWidth="1"
                 />
               </g>
@@ -259,14 +259,14 @@ export function IntroGatePage({ adminEditPreview = false }: { adminEditPreview?:
               {/* Static precision crosshair & diagonal lock-on ticks */}
               <path
                 d="M210 4V20M210 400V416M4 210H20M400 210H416"
-                stroke="#B8E4FF"
+                stroke="var(--gold)"
                 strokeWidth="2"
                 strokeLinecap="round"
                 opacity="0.88"
               />
               <path
                 d="M78 78L88 88M342 78L332 88M78 342L88 332M342 342L332 332"
-                stroke="#60A5FA"
+                stroke="var(--accent)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 opacity="0.55"

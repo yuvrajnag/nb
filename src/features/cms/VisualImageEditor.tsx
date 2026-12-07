@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
 import { getSupabaseClient } from '../../lib/supabase';
 import { formatFileSize, uploadAdminWebPImage } from '../../utils/webpUpload';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 interface MediaItem {
@@ -251,7 +252,7 @@ export function VisualImageEditor({
 
       {/* Interactive Crop / Zoom / Rotate Panel when a new photo was picked */}
       {pendingFile && pendingPreviewUrl ? (
-        <div className={styles.cardBox} style={{ borderColor: '#74aef8' }}>
+        <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
           <span className={styles.fieldLabel}>ADJUST &amp; CROP PHOTO</span>
           <div className={styles.cropPreviewStage} style={{ height: previewHeight }}>
             <img
@@ -297,7 +298,8 @@ export function VisualImageEditor({
               className={`${styles.btn} ${styles.btnSecondary}`}
               onClick={() => setRotateDeg((d) => (d + 90) % 360)}
             >
-              ↻ Rotate 90°
+              <CmsIcon name="rotate" size={14} />
+              <span>Rotate 90°</span>
             </button>
             <button
               type="button"
@@ -457,12 +459,17 @@ export function VisualImageEditor({
         </details>
       )}
 
-      {statusMsg && <div className={styles.bannerOk}>✓ {statusMsg}</div>}
+      {statusMsg && (
+        <div className={styles.bannerOk} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <CmsIcon name="check" size={14} />
+          <span>{statusMsg}</span>
+        </div>
+      )}
       {errMsg && <div className={styles.bannerErr}>{errMsg}</div>}
 
       {/* Centralized Visual Media Library Drawer */}
       {libraryOpen && (
-        <div className={styles.cardBox} style={{ borderColor: '#60a5fa' }}>
+        <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
           <span className={styles.fieldLabel}>CHOOSE FROM MEDIA LIBRARY</span>
           <input
             type="search"
@@ -479,7 +486,14 @@ export function VisualImageEditor({
                 className={`${styles.miniBtn} ${libCat === c ? styles.miniBtnPrimary : ''}`}
                 onClick={() => setLibCat(c)}
               >
-                {c === 'favorites' ? '★ Saved' : c.toUpperCase()}
+                {c === 'favorites' ? (
+                <>
+                  <CmsIcon name="star" size={12} fill="currentColor" />
+                  <span>Saved</span>
+                </>
+              ) : (
+                c.toUpperCase()
+              )}
               </button>
             ))}
           </div>
@@ -521,7 +535,7 @@ export function VisualImageEditor({
                       title="Favorite"
                       onClick={() => void toggleFavorite(item)}
                     >
-                      {item.is_favorite ? '★' : '☆'}
+                      <CmsIcon name="star" size={12} fill={item.is_favorite ? 'currentColor' : 'none'} />
                     </button>
                   </div>
                 </div>

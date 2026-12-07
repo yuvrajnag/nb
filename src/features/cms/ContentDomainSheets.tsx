@@ -11,6 +11,7 @@ import {
 } from './siteModel';
 import { PAGE_LINK_OPTIONS } from './PageLayoutSheets';
 import { VisualImageEditor } from './VisualImageEditor';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 export function HomeAboutEditorSheet({ onClose }: { onClose: () => void }) {
@@ -373,9 +374,11 @@ export function FramesEditorSheet({ onClose }: { onClose: () => void }) {
               onClick={() => setSelectedId(f.id)}
             >
               {f.src ? (
-                <img src={f.src} alt={f.name} style={{ width: 38, height: 38, objectFit: 'contain', background: '#020617', borderRadius: 6 }} />
+                <img src={f.src} alt={f.name} style={{ width: 38, height: 38, objectFit: 'contain', background: 'var(--bg)', borderRadius: 2 }} />
               ) : (
-                <div style={{ width: 38, height: 38, borderRadius: 6, background: '#0f172a', display: 'grid', placeItems: 'center' }}>⬡</div>
+                <div style={{ width: 38, height: 38, background: 'var(--card-top1)', display: 'grid', placeItems: 'center', color: 'var(--gold)' }}>
+                  <CmsIcon name="intro" size={16} />
+                </div>
               )}
               <div className={styles.listRowMain}>
                 <span className={styles.listRowTitle}>{f.name}</span>
@@ -383,15 +386,15 @@ export function FramesEditorSheet({ onClose }: { onClose: () => void }) {
               </div>
             </button>
             <div className={styles.btnRow} style={{ gap: 4 }}>
-              <button type="button" className={styles.miniBtn} disabled={idx === 0} onClick={() => moveFrame(f.id, -1)}>↑</button>
-              <button type="button" className={styles.miniBtn} disabled={idx === frames.length - 1} onClick={() => moveFrame(f.id, 1)}>↓</button>
-              <button type="button" className={`${styles.miniBtn} ${styles.miniBtnDanger}`} onClick={() => setFrames((p) => p.filter((x) => x.id !== f.id))}>✕</button>
+              <button type="button" className={styles.miniBtn} aria-label="Move frame up" disabled={idx === 0} onClick={() => moveFrame(f.id, -1)}><CmsIcon name="arrowUp" size={13} /></button>
+              <button type="button" className={styles.miniBtn} aria-label="Move frame down" disabled={idx === frames.length - 1} onClick={() => moveFrame(f.id, 1)}><CmsIcon name="arrowDown" size={13} /></button>
+              <button type="button" className={`${styles.miniBtn} ${styles.miniBtnDanger}`} aria-label="Delete frame" onClick={() => setFrames((p) => p.filter((x) => x.id !== f.id))}><CmsIcon name="trash" size={13} /></button>
             </div>
           </div>
         ))}
 
         {selected && (
-          <div className={styles.cardBox} style={{ borderColor: '#60a5fa' }}>
+          <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
             <span className={styles.fieldLabel}>EDITING FRAME: {selected.name}</span>
             <div className={styles.row2}>
               <input
@@ -559,7 +562,7 @@ export function StaffEditorSheet({
         )}
 
         {currentGroup && currentMember && (
-          <div className={styles.cardBox} style={{ borderColor: '#60a5fa' }}>
+          <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
             <div className={styles.field}>
               <label className={styles.fieldLabel}>Plato Handle / Name</label>
               <input

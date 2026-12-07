@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useVisualCms } from '../../context/VisualCmsContext';
 import {
+  applyThemeToElement,
   BUILTIN_THEME_PRESETS,
   ORIGINAL_NOVA_BLAZE_TOKENS,
   replaceMediaUrlEverywhere,
@@ -12,6 +13,7 @@ import {
   type ThemePreset,
 } from './siteModel';
 import { VisualImageEditor } from './VisualImageEditor';
+import { CmsIcon } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
 const COLOR_FIELDS: Array<{ key: keyof SiteThemeTokens; label: string; group: 'main' | 'ui' }> = [
@@ -40,6 +42,14 @@ export function ThemeEditorSheet({ onClose }: { onClose: () => void }) {
   );
   const [newPresetName, setNewPresetName] = useState('');
   const [tab, setTab] = useState<'presets' | 'colors' | 'type'>('presets');
+
+  // Instant live preview of the entire website as you tap presets or pick colors!
+  useEffect(() => {
+    applyThemeToElement(document.documentElement, tokens);
+    return () => {
+      applyThemeToElement(document.documentElement, draftSite.theme.tokens);
+    };
+  }, [tokens, draftSite.theme.tokens]);
 
   const allPresets = [...BUILTIN_THEME_PRESETS, ...customPresets];
 
@@ -142,9 +152,10 @@ export function ThemeEditorSheet({ onClose }: { onClose: () => void }) {
                   <button
                     type="button"
                     className={`${styles.miniBtn} ${styles.miniBtnDanger}`}
+                    aria-label="Delete custom preset"
                     onClick={() => setCustomPresets((p) => p.filter((x) => x.id !== preset.id))}
                   >
-                    ✕
+                    <CmsIcon name="trash" size={13} />
                   </button>
                 )}
               </div>

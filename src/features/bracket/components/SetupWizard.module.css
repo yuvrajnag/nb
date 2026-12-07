@@ -58,8 +58,8 @@
   gap: 6px;
   padding: 11px 13px;
   background: linear-gradient(135deg, rgba(6, 15, 48, 0.92), rgba(2, 7, 26, 0.96));
-  border: 1px solid rgba(52, 116, 247, 0.55);
-  border-left: 3px solid #74aef8;
+  border: 1px solid rgba(var(--accent-rgb), 0.55);
+  border-left: 3px solid var(--gold);
 }
 
 .liveLinkHead {
@@ -75,7 +75,7 @@
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .slugChecking {
@@ -207,7 +207,7 @@
 
 .formatCardActive {
   border-color: var(--green);
-  background: linear-gradient(155deg, rgba(52, 116, 247, 0.12), rgba(6, 12, 55, 0.96));
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.12), rgba(var(--card-rgb), 0.96));
 }
 
 .formatCardTop {
@@ -273,7 +273,7 @@
   flex-wrap: wrap;
   gap: 14px;
   padding: 10px 12px;
-  background: rgba(1, 6, 21, 0.72);
+  background: rgba(var(--bg-rgb), 0.72);
   border: 1px solid var(--line);
 }
 
@@ -380,7 +380,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  background: rgba(1, 6, 21, 0.72);
+  background: rgba(var(--bg-rgb), 0.72);
   border: 1px solid var(--line-2);
   font-family: var(--font-body);
   font-size: 14px;
@@ -448,7 +448,7 @@
   background: var(--green);
   border: 1px solid var(--green);
   border-radius: 0;
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 11.5px;
   font-weight: 900;
@@ -463,8 +463,8 @@
 }
 
 .generateBtn:hover:not(:disabled) {
-  background: #C4C9FB;
-  color: #010615;
+  background: var(--accent-bright);
+  color: var(--bg);
   transform: translate3d(0, -1px, 0);
 }
 
@@ -491,7 +491,7 @@
 .phoneStepPill {
   min-height: 40px;
   padding: 6px 4px;
-  background: rgba(5, 11, 47, 0.85);
+  background: rgba(var(--hud-rgb), 0.85);
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--font-display);
@@ -505,7 +505,7 @@
 .phoneStepActive {
   background: var(--green);
   border-color: #96cbff;
-  color: #010615;
+  color: var(--bg);
 }
 
 .phoneStepCard {
@@ -514,7 +514,7 @@
   gap: 12px;
   padding: 14px 12px;
   background: rgba(4, 10, 38, 0.92);
-  border: 1.5px solid rgba(52, 116, 247, 0.45);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.45);
 }
 
 .phoneStepNavRow {
@@ -527,8 +527,8 @@
   min-height: 44px;
   width: 100%;
   padding: 0 14px;
-  background: rgba(52, 116, 247, 0.16);
-  border: 1.5px solid #74aef8;
+  background: rgba(var(--accent-rgb), 0.16);
+  border: 1.5px solid var(--gold);
   color: #f4f6ff;
   font-family: var(--font-display);
   font-size: 11px;
@@ -563,7 +563,7 @@
 .phoneRedrawBtn {
   min-height: 46px;
   padding: 0 12px;
-  background: rgba(52, 116, 247, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   border: 1.5px solid var(--green);
   border-radius: 0;
   color: var(--green);
@@ -580,7 +580,7 @@
 
 .phoneRedrawBtn:hover {
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .phoneOptionsBox {

@@ -32,7 +32,7 @@
 }
 
 .active {
-  background: rgba(52, 116, 247, 0.55);
+  background: rgba(var(--accent-rgb), 0.55);
   color: var(--green);
 }
 

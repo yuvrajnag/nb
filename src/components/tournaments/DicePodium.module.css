@@ -65,9 +65,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #1B2866 15%,
-    rgba(52, 116, 247, 0.45) 50%,
-    #1B2866 85%,
+    var(--line) 15%,
+    rgba(var(--accent-rgb), 0.45) 50%,
+    var(--line) 85%,
     transparent 100%
   );
   margin-top: 1px;
@@ -120,7 +120,7 @@
   width: 100%;
   --ch: 12px;
   --ch-bw: 1.25px;
-  --ch-fill: #010615;
+  --ch-fill: var(--bg);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
 }
 
@@ -131,13 +131,13 @@
 .pedestalInner {
   position: relative;
   width: 100%;
-  background: linear-gradient(180deg, #09124D 0%, #060C37 62%, #010615 100%);
+  background: linear-gradient(180deg, var(--card-row) 0%, var(--card) 62%, var(--bg) 100%);
   overflow: hidden;
 }
 
 .rank1 .pedestalInner {
   min-height: 184px;
-  background: linear-gradient(180deg, #0A1974 0%, #060C37 52%, #010615 100%);
+  background: linear-gradient(180deg, #0A1974 0%, var(--card) 52%, var(--bg) 100%);
 }
 
 .rank2 .pedestalInner {
@@ -299,7 +299,7 @@
   width: 100%;
   --ch: 14px;
   --ch-bw: 1.5px;
-  --ch-fill: #050B2F;
+  --ch-fill: var(--hud-inner);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
 }
 
@@ -310,7 +310,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 14px 14px 13px;
-  background: linear-gradient(135deg, #0A1974 0%, #060C37 55%, #010615 100%);
+  background: linear-gradient(135deg, #0A1974 0%, var(--card) 55%, var(--bg) 100%);
   overflow: hidden;
 }
 
@@ -421,7 +421,7 @@
   width: 100%;
   --ch: 11px;
   --ch-bw: 1.25px;
-  --ch-fill: #010615;
+  --ch-fill: var(--bg);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
 
@@ -431,7 +431,7 @@
   flex-direction: column;
   gap: 7px;
   padding: 12px 12px 11px;
-  background: linear-gradient(180deg, #09124D 0%, #060C37 65%, #010615 100%);
+  background: linear-gradient(180deg, var(--card-row) 0%, var(--card) 65%, var(--bg) 100%);
   overflow: hidden;
 }
 
@@ -547,7 +547,7 @@
 
 .kpiCardAccent {
   border-top-color: var(--green);
-  background: linear-gradient(180deg, rgba(52, 116, 247, 0.06), #050A28);
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.06), #050A28);
 }
 
 .kpiLabel {
@@ -576,6 +576,6 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #74AEF8;
+  color: var(--gold);
   line-height: 1.1;
 }

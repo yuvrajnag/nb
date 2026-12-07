@@ -252,7 +252,7 @@ export function TicketsPage() {
         {/* Left: Create Ticket / Dedicated Prize Claim Form */}
         <ChamferBox accent="both-bevel">
           <form onSubmit={(e) => void handleSubmitTicket(e)} style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--gold)' }}>
               NEW SUBMISSION · 9 CATEGORIES
             </span>
 
@@ -268,7 +268,7 @@ export function TicketsPage() {
                   }}
                   style={{
                     padding: '6px 10px',
-                    border: '1px solid rgba(52,116,247,0.45)',
+                    border: '1px solid rgba(var(--accent-rgb), 0.45)',
                     background: selectedCategory === cat.slug ? '#3474F7' : 'rgba(5,11,47,0.85)',
                     color: selectedCategory === cat.slug ? '#010615' : '#C4C9FB',
                     fontFamily: 'var(--font-display)',
@@ -289,19 +289,19 @@ export function TicketsPage() {
             {selectedCategory === 'prize-claim' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {eligibleEntitlements.length === 0 ? (
-                  <p style={{ padding: 12, border: '1px solid rgba(52,116,247,0.3)', color: 'var(--muted)', fontSize: 14 }}>
+                  <p style={{ padding: 12, border: '1px solid rgba(var(--accent-rgb), 0.3)', color: 'var(--muted)', fontSize: 14 }}>
                     No eligible official rewards found on your verified account yet. Reward amounts are server-controlled and cannot be manually typed.
                   </p>
                 ) : (
                   <>
-                    <label htmlFor="claim-entitlement" style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: '#74AEF8' }}>
+                    <label htmlFor="claim-entitlement" style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: 'var(--gold)' }}>
                       SELECT ELIGIBLE REWARD (READ-ONLY SERVER AMOUNT)
                     </label>
                     <select
                       id="claim-entitlement"
                       value={selectedEntitlementId || eligibleEntitlements[0].id}
                       onChange={(e) => setSelectedEntitlementId(e.target.value)}
-                      style={{ height: 42, padding: '0 10px', background: '#02071d', color: '#F4F6FF', border: '1px solid #3474F7' }}
+                      style={{ height: 42, padding: '0 10px', background: 'var(--hud-outer)', color: '#F4F6FF', border: '1px solid var(--accent)' }}
                     >
                       {eligibleEntitlements.map((ent) => (
                         <option key={ent.id} value={ent.id}>
@@ -319,7 +319,7 @@ export function TicketsPage() {
                   placeholder="Subject"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  style={{ height: 42, padding: '0 12px', background: '#02071d', color: '#F4F6FF', border: '1px solid rgba(52,116,247,0.45)' }}
+                  style={{ height: 42, padding: '0 12px', background: 'var(--hud-outer)', color: '#F4F6FF', border: '1px solid rgba(var(--accent-rgb), 0.45)' }}
                 />
               </>
             )}
@@ -331,7 +331,7 @@ export function TicketsPage() {
                 placeholder="Add details or notes..."
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                style={{ padding: 12, background: '#02071d', color: '#F4F6FF', border: '1px solid rgba(52,116,247,0.45)', fontFamily: 'var(--font-body)' }}
+                style={{ padding: 12, background: 'var(--hud-outer)', color: '#F4F6FF', border: '1px solid rgba(var(--accent-rgb), 0.45)', fontFamily: 'var(--font-body)' }}
               />
               <span style={{ alignSelf: 'flex-end', fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--font-display)' }}>
                 {details.length} / 2000
@@ -339,12 +339,12 @@ export function TicketsPage() {
             </div>
 
             {openTicketInCategory && (
-              <div style={{ padding: '10px 12px', border: '1px solid rgba(116,174,248,0.45)', background: 'rgba(52,116,247,0.12)', fontSize: 13, color: '#c4c9fb', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <div style={{ padding: '10px 12px', border: '1px solid rgba(var(--highlight-rgb), 0.45)', background: 'rgba(var(--accent-rgb), 0.12)', fontSize: 13, color: 'var(--accent-bright)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                 <span>Active ticket in this category: <strong>{openTicketInCategory.ticket_code}</strong></span>
                 <button
                   type="button"
                   onClick={() => setActiveTicketId(openTicketInCategory.id)}
-                  style={{ color: '#74AEF8', fontFamily: 'var(--font-display)', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}
+                  style={{ color: 'var(--gold)', fontFamily: 'var(--font-display)', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}
                 >
                   OPEN THREAD →
                 </button>
@@ -352,7 +352,7 @@ export function TicketsPage() {
             )}
 
             {error && <p style={{ color: '#ff9a9a', fontSize: 13.5 }} role="alert">{error}</p>}
-            {notice && <p style={{ color: '#74AEF8', fontSize: 13.5 }} role="status">{notice}</p>}
+            {notice && <p style={{ color: 'var(--gold)', fontSize: 13.5 }} role="status">{notice}</p>}
 
             <ChamferButton
               type="submit"
@@ -374,7 +374,7 @@ export function TicketsPage() {
         <ChamferBox accent="top-left">
           <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--gold)' }}>
                 YOUR PRIVATE TICKETS ({filteredTickets.length})
               </span>
               <div style={{ display: 'flex', gap: 4 }}>
@@ -385,7 +385,7 @@ export function TicketsPage() {
                     onClick={() => setStatusFilter(f)}
                     style={{
                       padding: '4px 8px',
-                      border: '1px solid rgba(52,116,247,0.45)',
+                      border: '1px solid rgba(var(--accent-rgb), 0.45)',
                       background: statusFilter === f ? '#3474F7' : 'transparent',
                       color: statusFilter === f ? '#010615' : '#C4C9FB',
                       fontFamily: 'var(--font-display)',
@@ -422,7 +422,7 @@ export function TicketsPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontFamily: 'var(--font-display)', color: '#74AEF8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontFamily: 'var(--font-display)', color: 'var(--gold)' }}>
                       <span>{t.ticket_code}</span>
                       <span>{t.status}</span>
                     </div>
@@ -444,7 +444,7 @@ export function TicketsPage() {
                       fontSize: 13.5,
                     }}
                   >
-                    <strong style={{ fontSize: 10, fontFamily: 'var(--font-display)', color: '#74AEF8' }}>
+                    <strong style={{ fontSize: 10, fontFamily: 'var(--font-display)', color: 'var(--gold)' }}>
                       {m.is_staff_reply ? 'NOVA BLAZE STAFF' : 'YOU'}
                     </strong>
                     <p style={{ marginTop: 4 }}>{m.body}</p>
@@ -456,7 +456,7 @@ export function TicketsPage() {
                     placeholder="Write a reply..."
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    style={{ flex: 1, height: 38, padding: '0 10px', background: '#02071d', color: '#F4F6FF', border: '1px solid rgba(52,116,247,0.45)' }}
+                    style={{ flex: 1, height: 38, padding: '0 10px', background: 'var(--hud-outer)', color: '#F4F6FF', border: '1px solid rgba(var(--accent-rgb), 0.45)' }}
                   />
                   <ChamferButton type="submit" variant="chip">SEND</ChamferButton>
                 </form>

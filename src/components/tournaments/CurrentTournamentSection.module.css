@@ -10,7 +10,7 @@
   --ch: calc(30 * var(--p));
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: #010615;
+  --ch-fill: var(--bg);
   --accent-tl-w: calc(68 * var(--p));
   --accent-tl-h: calc(68 * var(--p));
   --accent-br-w: calc(68 * var(--p));
@@ -35,7 +35,7 @@
   aspect-ratio: 1024 / 352;
   padding: 0;
   overflow: hidden;
-  background: #010615;
+  background: var(--bg);
 }
 
 .bannerImg {

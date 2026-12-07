@@ -7,10 +7,10 @@
   height: 6px;
   border-radius: 50%;
   background: #f4f6ff;
-  border: 1.5px solid #010615;
+  border: 1.5px solid var(--bg);
   box-shadow:
-    0 0 0 1px rgba(116, 174, 248, 0.9),
-    0 0 10px rgba(52, 116, 247, 0.85);
+    0 0 0 1px rgba(var(--highlight-rgb), 0.9),
+    0 0 10px rgba(var(--accent-rgb), 0.85);
   pointer-events: none;
   z-index: 9999;
   transform: translate3d(-999px, -999px, 0);
@@ -23,14 +23,14 @@
 }
 
 .dot[data-state='hover'] {
-  background: #74aef8;
+  background: var(--gold);
   box-shadow:
     0 0 0 1px #f4f6ff,
-    0 0 14px rgba(116, 174, 248, 0.95);
+    0 0 14px rgba(var(--highlight-rgb), 0.95);
 }
 
 .dot[data-state='press'] {
-  background: #c4c9fb;
+  background: var(--accent-bright);
 }
 
 /* Precision HUD targeting reticle — clearly visible over dark & bright surfaces */
@@ -45,8 +45,8 @@
   transform: translate3d(-999px, -999px, 0);
   will-change: transform;
   display: none;
-  filter: drop-shadow(0 0 2px rgba(1, 6, 21, 0.95))
-    drop-shadow(0 0 6px rgba(52, 116, 247, 0.55));
+  filter: drop-shadow(0 0 2px rgba(var(--bg-rgb), 0.95))
+    drop-shadow(0 0 6px rgba(var(--accent-rgb), 0.55));
 }
 
 .reticle[data-visible='true'] {
@@ -62,13 +62,13 @@
 }
 
 .reticle[data-state='hover'] .ring {
-  border-color: rgba(116, 174, 248, 0.72);
-  background: rgba(52, 116, 247, 0.14);
+  border-color: rgba(var(--highlight-rgb), 0.72);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .reticle[data-state='press'] .ring {
   border-color: #f4f6ff;
-  background: rgba(116, 174, 248, 0.24);
+  background: rgba(var(--highlight-rgb), 0.24);
 }
 
 .tl,
@@ -78,7 +78,7 @@
   position: absolute;
   width: 7px;
   height: 7px;
-  border-color: #74aef8;
+  border-color: var(--gold);
   border-style: solid;
   border-width: 0;
   transition: border-color 120ms ease;
@@ -95,7 +95,7 @@
 .reticle[data-state='press'] .tr,
 .reticle[data-state='press'] .bl,
 .reticle[data-state='press'] .br {
-  border-color: #c4c9fb;
+  border-color: var(--accent-bright);
 }
 
 .tl {

@@ -100,14 +100,14 @@ export function NovaBlazeCrest({
       >
         <defs>
           <linearGradient id={spireGrad} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#C4C9FB" stopOpacity="0.85" />
-            <stop offset="0.52" stopColor="#3474F7" stopOpacity="0.65" />
-            <stop offset="1" stopColor="#2526A3" stopOpacity="0.35" />
+            <stop offset="0" stopColor="var(--accent-bright)" stopOpacity="0.85" />
+            <stop offset="0.52" stopColor="var(--accent)" stopOpacity="0.65" />
+            <stop offset="1" stopColor="var(--frame-stroke)" stopOpacity="0.35" />
           </linearGradient>
           <linearGradient id={wingGrad} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#74AEF8" stopOpacity="0.6" />
-            <stop offset="0.55" stopColor="#3474F7" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#4E4BDD" stopOpacity="0.25" />
+            <stop offset="0" stopColor="var(--gold)" stopOpacity="0.6" />
+            <stop offset="0.55" stopColor="var(--accent)" stopOpacity="0.45" />
+            <stop offset="1" stopColor="var(--frame-stroke)" stopOpacity="0.25" />
           </linearGradient>
         </defs>
         <NovaBlazeCrestGroup
@@ -129,38 +129,38 @@ export function NovaBlazeCrest({
     >
       <defs>
         <radialGradient id={auraGrad} cx="50%" cy="48%" r="48%">
-          <stop offset="0" stopColor="#3474F7" stopOpacity={framed ? '0.32' : '0.22'} />
-          <stop offset="0.55" stopColor="#4E4BDD" stopOpacity={framed ? '0.12' : '0.07'} />
-          <stop offset="1" stopColor="#010615" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--accent)" stopOpacity={framed ? '0.32' : '0.22'} />
+          <stop offset="0.55" stopColor="var(--frame-stroke)" stopOpacity={framed ? '0.12' : '0.07'} />
+          <stop offset="1" stopColor="var(--bg)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={coreGrad} cx="50%" cy="50%" r="50%">
           <stop offset="0" stopColor="#F4F6FF" stopOpacity="0.95" />
-          <stop offset="0.38" stopColor="#74AEF8" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#3474F7" stopOpacity="0" />
+          <stop offset="0.38" stopColor="var(--gold)" stopOpacity="0.6" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={spireGrad} x1="511.5" y1="11" x2="511.5" y2="997" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#F4F6FF" />
-          <stop offset="0.22" stopColor="#C4C9FB" />
-          <stop offset="0.48" stopColor="#74AEF8" />
-          <stop offset="0.74" stopColor="#3474F7" />
-          <stop offset="1" stopColor="#2144D2" />
+          <stop offset="0.22" stopColor="var(--accent-bright)" />
+          <stop offset="0.48" stopColor="var(--gold)" />
+          <stop offset="0.74" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="var(--green-bolt-dark)" />
         </linearGradient>
         <linearGradient id={wingGrad} x1="80" y1="220" x2="940" y2="720" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#F4F6FF" />
-          <stop offset="0.2" stopColor="#C4C9FB" />
-          <stop offset="0.5" stopColor="#3474F7" />
-          <stop offset="0.8" stopColor="#C4C9FB" />
+          <stop offset="0.2" stopColor="var(--accent-bright)" />
+          <stop offset="0.5" stopColor="var(--accent)" />
+          <stop offset="0.8" stopColor="var(--accent-bright)" />
           <stop offset="1" stopColor="#F4F6FF" />
         </linearGradient>
         <linearGradient id={arcGrad} x1="193" y1="181" x2="830" y2="414" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#74AEF8" />
-          <stop offset="0.5" stopColor="#4E4BDD" />
-          <stop offset="1" stopColor="#74AEF8" />
+          <stop offset="0" stopColor="var(--gold)" />
+          <stop offset="0.5" stopColor="var(--frame-stroke)" />
+          <stop offset="1" stopColor="var(--gold)" />
         </linearGradient>
         <linearGradient id={bladeGrad} x1="512" y1="436" x2="512" y2="905" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#74AEF8" />
-          <stop offset="0.48" stopColor="#3474F7" />
-          <stop offset="1" stopColor="#2526A3" />
+          <stop offset="0" stopColor="var(--gold)" />
+          <stop offset="0.48" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="var(--frame-stroke)" />
         </linearGradient>
       </defs>
 
@@ -172,7 +172,7 @@ export function NovaBlazeCrest({
             cx="512"
             cy="512"
             r="486"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeOpacity="0.26"
             strokeWidth="8"
             strokeDasharray="64 32"
@@ -181,7 +181,7 @@ export function NovaBlazeCrest({
             cx="512"
             cy="512"
             r="436"
-            stroke="#4E4BDD"
+            stroke="var(--frame-stroke)"
             strokeOpacity="0.34"
             strokeWidth="5"
           />
@@ -209,8 +209,8 @@ export function BrandHexLogo({ className }: IconSizeProps) {
 export function PlayersIcon({ className }: IconSizeProps) {
   return (
     <svg viewBox="0 0 40 42" fill="none" className={className} aria-hidden="true">
-      <circle cx="20" cy="12" r="9" fill="#3474F7" />
-      <path d="M4 38C4 20 36 20 36 38Z" fill="#3474F7" />
+      <circle cx="20" cy="12" r="9" fill="var(--accent)" />
+      <path d="M4 38C4 20 36 20 36 38Z" fill="var(--accent)" />
     </svg>
   );
 }
@@ -235,7 +235,7 @@ export function ChevronRightIcon({ className }: IconSizeProps) {
     <svg viewBox="0 0 22 36" fill="none" className={className} aria-hidden="true">
       <path
         d="M3 2L19 18L3 34"
-        stroke="#3474F7"
+        stroke="var(--accent)"
         strokeWidth="3.2"
         strokeLinecap="square"
       />
@@ -257,11 +257,11 @@ export function CrosshairEmblem({ className }: IconSizeProps) {
       className={className}
       aria-hidden="true"
     >
-      <circle r="62" stroke="#3474F7" strokeWidth="2" strokeOpacity="0.6" />
-      <circle r="40" stroke="#3474F7" strokeWidth="2" strokeOpacity="0.6" />
+      <circle r="62" stroke="var(--accent)" strokeWidth="2" strokeOpacity="0.6" />
+      <circle r="40" stroke="var(--accent)" strokeWidth="2" strokeOpacity="0.6" />
       <path
         d="M-84 0H-26M26 0H84M0 -76V-26M0 26V76"
-        stroke="#3474F7"
+        stroke="var(--accent)"
         strokeWidth="2.5"
       />
       <circle r="7" fill="#F4F6FF" />
@@ -284,13 +284,13 @@ export function DiamondsEmblem({
       <g opacity={muted ? 0.35 : 1}>
         <path
           d="M-46 -60L5 0L-46 60L-97 0Z"
-          stroke="#3474F7"
+          stroke="var(--accent)"
           strokeWidth="3"
           strokeOpacity="0.6"
         />
         <path
           d="M46 -60L97 0L46 60L-5 0Z"
-          stroke="#3474F7"
+          stroke="var(--accent)"
           strokeWidth="3"
         />
         <path d="M0 -16L14 0L0 16L-14 0Z" fill="#F4F6FF" />
@@ -309,12 +309,12 @@ export function SquadComboEmblem({ className }: IconSizeProps) {
       aria-hidden="true"
     >
       <g opacity="0.45">
-        <g transform="translate(61 63) scale(0.5)" stroke="#3474F7" strokeWidth="3">
+        <g transform="translate(61 63) scale(0.5)" stroke="var(--accent)" strokeWidth="3">
           <path d="M-46 -60L5 0L-46 60L-97 0Z" strokeOpacity="0.6" />
           <path d="M46 -60L97 0L46 60L-5 0Z" />
           <path d="M0 -16L14 0L0 16L-14 0Z" fill="#F4F6FF" stroke="none" />
         </g>
-        <g transform="translate(109 63) scale(0.45)" stroke="#3474F7" strokeWidth="2">
+        <g transform="translate(109 63) scale(0.45)" stroke="var(--accent)" strokeWidth="2">
           <circle r="62" strokeOpacity="0.6" />
           <circle r="40" strokeOpacity="0.6" />
           <path d="M-84 0H-26M26 0H84M0 -76V-26M0 26V76" strokeWidth="2.5" />
@@ -369,8 +369,8 @@ export function SquareAvatar({
   avatarUrl,
   frameStyle = 'SOLID',
   frameColor = '#3474F7',
-  avatarColor = '#3474F7',
-  bgColor = '#151B6D',
+  avatarColor = 'var(--accent)',
+  bgColor = 'var(--card-top1)',
   className,
   style,
 }: {
@@ -461,8 +461,8 @@ export function HexAvatar({
   alt,
   frameStyle = 'SOLID',
   frameColor = '#3474F7',
-  avatarColor = '#3474F7',
-  bgColor = '#151B6D',
+  avatarColor = 'var(--accent)',
+  bgColor = 'var(--card-top1)',
   showOuterAmbientDash = false,
   strokeWidth = 6,
   className,
@@ -543,13 +543,13 @@ export function GiftHexIcon({ className }: IconSizeProps) {
     <svg viewBox="0 0 160 180" fill="none" className={className} aria-hidden="true">
       <path
         d="M80 7L152.2 48.5V131.5L80 173L7.8 131.5V48.5Z"
-        fill="#151B6D"
-        stroke="#3474F7"
+        fill="var(--card-top1)"
+        stroke="var(--accent)"
         strokeWidth="2.5"
       />
-      <rect x="47" y="73" width="66" height="19" fill="#3474F7" />
-      <rect x="53" y="97" width="23" height="37" fill="#3474F7" />
-      <rect x="84" y="97" width="23" height="37" fill="#3474F7" />
+      <rect x="47" y="73" width="66" height="19" fill="var(--accent)" />
+      <rect x="53" y="97" width="23" height="37" fill="var(--accent)" />
+      <rect x="84" y="97" width="23" height="37" fill="var(--accent)" />
       <path
         d="M80 72C50 70 50 38 67 42C74 45 78 60 80 72C82 60 86 45 93 42C110 38 110 70 80 72"
         stroke="#F4F6FF"
@@ -632,13 +632,13 @@ export function QuickLinkLogo({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V15.5C20 16.33 19.33 17 18.5 17H10.5L6 20.5V17H5.5C4.67 17 4 16.33 4 15.5V5.5Z"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
             strokeLinejoin="round"
           />
           <path
             d="M9.5 13.5V7.5H13.2C14.75 7.5 15.6 8.35 15.6 9.6C15.6 10.85 14.75 11.7 13.2 11.7H11.2V13.5H9.5ZM11.2 10.3H12.95C13.55 10.3 13.9 10.02 13.9 9.6C13.9 9.18 13.55 8.9 12.95 8.9H11.2V10.3Z"
-            fill="#3474F7"
+            fill="var(--accent)"
           />
         </svg>
       );
@@ -651,11 +651,11 @@ export function QuickLinkLogo({
             width="17"
             height="17"
             rx="4.5"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
           />
-          <circle cx="12" cy="12" r="4.1" stroke="#3474F7" strokeWidth="1.9" />
-          <circle cx="17.2" cy="6.8" r="1.2" fill="#3474F7" />
+          <circle cx="12" cy="12" r="4.1" stroke="var(--accent)" strokeWidth="1.9" />
+          <circle cx="17.2" cy="6.8" r="1.2" fill="var(--accent)" />
         </svg>
       );
     case 'discord':
@@ -663,12 +663,12 @@ export function QuickLinkLogo({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M19.27 5.33A16.5 16.5 0 0 0 15.16 4c-.18.32-.39.75-.53 1.1a15.3 15.3 0 0 0-5.26 0c-.14-.35-.35-.78-.53-1.1a16.4 16.4 0 0 0-4.11 1.33C2.1 9.28 1.39 13.13 1.74 16.92a16.6 16.6 0 0 0 5.04 2.58c.41-.56.77-1.15 1.08-1.78-.59-.22-1.16-.5-1.7-.82.14-.11.28-.22.42-.33 3.28 1.53 6.84 1.53 10.08 0 .14.11.28.22.42.33-.54.32-1.11.6-1.7.82.31.63.67 1.22 1.08 1.78a16.6 16.6 0 0 0 5.04-2.58c.42-4.4-.72-8.21-2.23-11.59Z"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.75"
             strokeLinejoin="round"
           />
-          <circle cx="9.1" cy="13.2" r="1.45" fill="#3474F7" />
-          <circle cx="14.9" cy="13.2" r="1.45" fill="#3474F7" />
+          <circle cx="9.1" cy="13.2" r="1.45" fill="var(--accent)" />
+          <circle cx="14.9" cy="13.2" r="1.45" fill="var(--accent)" />
         </svg>
       );
     case 'youtube':
@@ -680,10 +680,10 @@ export function QuickLinkLogo({
             width="19"
             height="14"
             rx="3.5"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
           />
-          <path d="M10 9.2L15.4 12L10 14.8V9.2Z" fill="#3474F7" />
+          <path d="M10 9.2L15.4 12L10 14.8V9.2Z" fill="var(--accent)" />
         </svg>
       );
     case 'leaderboard':
@@ -691,7 +691,7 @@ export function QuickLinkLogo({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M4 19V11H9V19M9 19V5H15V19M15 19V8.5H20V19M3 19H21"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
             strokeLinecap="square"
             strokeLinejoin="miter"
@@ -703,13 +703,13 @@ export function QuickLinkLogo({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M12 3L19.5 6.2V11.6C19.5 16.2 16.3 19.8 12 21.2C7.7 19.8 4.5 16.2 4.5 11.6V6.2L12 3Z"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
             strokeLinejoin="miter"
           />
           <path
             d="M8.8 12.1L11 14.3L15.6 9.7"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="2"
             strokeLinecap="square"
           />
@@ -720,14 +720,14 @@ export function QuickLinkLogo({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M5 13V11.5C5 7.63 8.13 4.5 12 4.5C15.87 4.5 19 7.63 19 11.5V13"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.9"
           />
-          <rect x="3.5" y="12" width="3.5" height="6" stroke="#3474F7" strokeWidth="1.8" />
-          <rect x="17" y="12" width="3.5" height="6" stroke="#3474F7" strokeWidth="1.8" />
+          <rect x="3.5" y="12" width="3.5" height="6" stroke="var(--accent)" strokeWidth="1.8" />
+          <rect x="17" y="12" width="3.5" height="6" stroke="var(--accent)" strokeWidth="1.8" />
           <path
             d="M19 18V19.2C19 20 18.3 20.5 17.4 20.5H13.5"
-            stroke="#3474F7"
+            stroke="var(--accent)"
             strokeWidth="1.8"
           />
         </svg>
@@ -752,21 +752,21 @@ export function EventCategoryIcon({
             d="M12 2.5C13.3 4.2 13.6 5.5 12 6.8C10.4 5.5 10.7 4.2 12 2.5Z"
             fill="#F4F6FF"
           />
-          <path d="M12 7V10" stroke="#74AEF8" strokeWidth="2" strokeLinecap="square" />
+          <path d="M12 7V10" stroke="var(--gold)" strokeWidth="2" strokeLinecap="square" />
           <rect
             x="4"
             y="10"
             width="16"
             height="10.5"
-            stroke="#74AEF8"
+            stroke="var(--gold)"
             strokeWidth="1.9"
           />
           <path
             d="M4 14.2C6 15.6 8 15.6 10 14.2C11.3 13.3 12.7 13.3 14 14.2C16 15.6 18 15.6 20 14.2"
-            stroke="#C4C9FB"
+            stroke="var(--accent-bright)"
             strokeWidth="1.7"
           />
-          <path d="M2.5 20.5H21.5" stroke="#3474F7" strokeWidth="2" strokeLinecap="square" />
+          <path d="M2.5 20.5H21.5" stroke="var(--accent)" strokeWidth="2" strokeLinecap="square" />
         </svg>
       );
     case 'themed':
@@ -775,13 +775,13 @@ export function EventCategoryIcon({
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path
             d="M12 2.5L14.8 8.8L21.5 12L14.8 15.2L12 21.5L9.2 15.2L2.5 12L9.2 8.8L12 2.5Z"
-            stroke="#C4C9FB"
+            stroke="var(--accent-bright)"
             strokeWidth="1.8"
             strokeLinejoin="miter"
           />
           <path
             d="M12 7.5L13.5 10.5L16.5 12L13.5 13.5L12 16.5L10.5 13.5L7.5 12L10.5 10.5L12 7.5Z"
-            fill="#74AEF8"
+            fill="var(--gold)"
           />
         </svg>
       );
@@ -792,7 +792,7 @@ export function EventCategoryIcon({
 export function InfoIcon({ className }: IconSizeProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="9" stroke="#74AEF8" strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="9" stroke="var(--gold)" strokeWidth="1.9" />
       <rect x="11" y="7" width="2" height="2.2" fill="#F4F6FF" />
       <path d="M12 11.2V16.8" stroke="#F4F6FF" strokeWidth="2.1" strokeLinecap="square" />
     </svg>

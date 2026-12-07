@@ -251,7 +251,7 @@
 
 .cmdCardHold {
   --ch-border: #5a4c22;
-  --ch-fill: #060C37;
+  --ch-fill: var(--card);
 }
 
 .cmdInner {

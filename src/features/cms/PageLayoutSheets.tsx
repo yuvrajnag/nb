@@ -15,19 +15,20 @@ import {
   type SectionVisibility,
 } from './siteModel';
 import { VisualImageEditor } from './VisualImageEditor';
+import { CmsIcon, type CmsIconName } from './CmsIcons';
 import styles from './VisualEditor.module.css';
 
-export const EDITOR_PAGES: Array<{ key: EditablePageKey; label: string; route: string; icon: string; desc: string }> = [
-  { key: 'home', label: 'Home', route: '/admin/edit/home', icon: '⌂', desc: 'Banners, intro, events, updates, FAQ' },
-  { key: 'arena', label: 'Arena', route: '/admin/edit/arena', icon: '⚔', desc: 'Tournaments, bracket, spin, Frame Studio' },
-  { key: 'events', label: 'All Events', route: '/admin/edit/events', icon: '★', desc: 'Edit or add birthday & themed events' },
-  { key: 'contests', label: 'Creative Contests', route: '/admin/edit/contests', icon: '❖', desc: 'Contest rules, prize & submissions' },
-  { key: 'zeno', label: 'Zeno', route: '/admin/edit/zeno', icon: '⚡', desc: 'Bot banner, commands, games & stickers' },
-  { key: 'about', label: 'About & Staff', route: '/admin/edit/about', icon: '✦', desc: 'Bio, staff cards, sponsors & forms' },
-  { key: 'rules', label: 'Rules', route: '/admin/edit/rules', icon: '⚑', desc: 'Rule categories & penalties' },
-  { key: 'winners', label: 'Winners', route: '/admin/edit/winners', icon: '♛', desc: 'Winners hall header & claim guide' },
-  { key: 'intro', label: 'Intro Sign-In', route: '/admin/edit/intro', icon: '◈', desc: 'Welcome gate shown before sign-in' },
-  { key: 'global', label: 'Header & Footer', route: '/admin/edit/home', icon: '⚙', desc: 'Quick links, logo & announcement bar' },
+export const EDITOR_PAGES: Array<{ key: EditablePageKey; label: string; route: string; icon: CmsIconName; desc: string }> = [
+  { key: 'home', label: 'Home', route: '/admin/edit/home', icon: 'home', desc: 'Banners, intro, events, updates, FAQ' },
+  { key: 'arena', label: 'Arena', route: '/admin/edit/arena', icon: 'arena', desc: 'Tournaments, bracket, spin, Frame Studio' },
+  { key: 'events', label: 'All Events', route: '/admin/edit/events', icon: 'events', desc: 'Edit or add birthday & themed events' },
+  { key: 'contests', label: 'Creative Contests', route: '/admin/edit/contests', icon: 'contests', desc: 'Contest rules, prize & submissions' },
+  { key: 'zeno', label: 'Zeno', route: '/admin/edit/zeno', icon: 'zeno', desc: 'Bot banner, commands, games & stickers' },
+  { key: 'about', label: 'About & Staff', route: '/admin/edit/about', icon: 'about', desc: 'Bio, staff cards, sponsors & forms' },
+  { key: 'rules', label: 'Rules', route: '/admin/edit/rules', icon: 'rules', desc: 'Rule categories & penalties' },
+  { key: 'winners', label: 'Winners', route: '/admin/edit/winners', icon: 'winners', desc: 'Winners hall header & claim guide' },
+  { key: 'intro', label: 'Intro Sign-In', route: '/admin/edit/intro', icon: 'intro', desc: 'Welcome gate shown before sign-in' },
+  { key: 'global', label: 'Header & Footer', route: '/admin/edit/home', icon: 'global', desc: 'Quick links, logo & announcement bar' },
 ];
 
 export const PAGE_LINK_OPTIONS = [
@@ -73,7 +74,9 @@ export function PagesNavSheet({
                 onClose();
               }}
             >
-              <span style={{ fontSize: 18 }}>{p.icon}</span>
+              <span className={styles.tileIconBadge}>
+                <CmsIcon name={p.icon} size={17} />
+              </span>
               <span className={styles.listRowTitle}>{p.label}</span>
               <span className={styles.listRowSub}>{p.desc}</span>
             </button>
@@ -153,7 +156,7 @@ export function SectionsOrganizerSheet({
             <div className={styles.listRow} style={{ padding: 0, border: 'none', background: 'transparent' }}>
               <div className={styles.listRowMain}>
                 <span className={styles.listRowTitle}>
-                  ⋮⋮ {idx + 1}. {sec.label}
+                  {idx + 1}. {sec.label}
                 </span>
                 <span className={styles.listRowSub}>
                   {sec.visibility === 'hidden'
@@ -166,16 +169,17 @@ export function SectionsOrganizerSheet({
                 </span>
               </div>
               <div className={styles.btnRow} style={{ gap: 4 }}>
-                <button type="button" className={styles.miniBtn} disabled={idx === 0} onClick={() => move(idx, idx - 1)}>
-                  ↑
+                <button type="button" className={styles.miniBtn} aria-label="Move up" disabled={idx === 0} onClick={() => move(idx, idx - 1)}>
+                  <CmsIcon name="arrowUp" size={13} />
                 </button>
                 <button
                   type="button"
                   className={styles.miniBtn}
+                  aria-label="Move down"
                   disabled={idx === sections.length - 1}
                   onClick={() => move(idx, idx + 1)}
                 >
-                  ↓
+                  <CmsIcon name="arrowDown" size={13} />
                 </button>
               </div>
             </div>
@@ -199,14 +203,15 @@ export function SectionsOrganizerSheet({
                     className={`${styles.miniBtn} ${styles.miniBtnPrimary}`}
                     onClick={() => openSheet({ kind: 'custom-section', pageKey, id: sec.id, label: sec.label })}
                   >
-                    ✎ Edit
+                    <CmsIcon name="pencil" size={12} /> Edit
                   </button>
                   <button
                     type="button"
                     className={`${styles.miniBtn} ${styles.miniBtnDanger}`}
+                    aria-label="Remove section"
                     onClick={() => removeSection(sec)}
                   >
-                    ✕
+                    <CmsIcon name="trash" size={12} />
                   </button>
                 </>
               )}
@@ -232,16 +237,16 @@ export function SectionsOrganizerSheet({
   );
 }
 
-const SECTION_LIBRARY: Array<{ kind: CustomBlockKind; icon: string; title: string; desc: string }> = [
-  { kind: 'custom-banner', icon: '▭', title: 'Banner Block', desc: 'Headline, image & call-to-action button' },
-  { kind: 'custom-text', icon: '¶', title: 'Text Block', desc: 'Title & formatted announcement text' },
-  { kind: 'custom-image-text', icon: '◧', title: 'Image + Text', desc: 'Artwork beside story & button' },
-  { kind: 'custom-cards', icon: '⊞', title: 'Feature Cards', desc: 'Multi-card grid for highlights' },
-  { kind: 'custom-cta', icon: '▶', title: 'Button Group', desc: 'Centered buttons linking to pages' },
-  { kind: 'custom-gallery', icon: '▣', title: 'Image Gallery', desc: 'Showcase artwork or screenshots' },
-  { kind: 'custom-announcement', icon: '⚑', title: 'Notice Strip', desc: 'Highlight an alert or giveaway' },
-  { kind: 'custom-divider', icon: '―', title: 'Divider Line', desc: 'Glowing accent separator' },
-  { kind: 'custom-spacer', icon: '↕', title: 'Spacer', desc: 'Clean breathing room' },
+const SECTION_LIBRARY: Array<{ kind: CustomBlockKind; icon: CmsIconName; title: string; desc: string }> = [
+  { kind: 'custom-banner', icon: 'media', title: 'Banner Block', desc: 'Headline, image & call-to-action button' },
+  { kind: 'custom-text', icon: 'sections', title: 'Text Block', desc: 'Title & formatted announcement text' },
+  { kind: 'custom-image-text', icon: 'brand', title: 'Image + Text', desc: 'Artwork beside story & button' },
+  { kind: 'custom-cards', icon: 'events', title: 'Feature Cards', desc: 'Multi-card grid for highlights' },
+  { kind: 'custom-cta', icon: 'link', title: 'Button Group', desc: 'Centered buttons linking to pages' },
+  { kind: 'custom-gallery', icon: 'media', title: 'Image Gallery', desc: 'Showcase artwork or screenshots' },
+  { kind: 'custom-announcement', icon: 'rules', title: 'Notice Strip', desc: 'Highlight an alert or giveaway' },
+  { kind: 'custom-divider', icon: 'expand', title: 'Divider Line', desc: 'Glowing accent separator' },
+  { kind: 'custom-spacer', icon: 'arrowDown', title: 'Spacer', desc: 'Clean breathing room' },
 ];
 
 export function AddSectionSheet({
@@ -276,7 +281,9 @@ export function AddSectionSheet({
         <div className={styles.chipGrid}>
           {SECTION_LIBRARY.map((item) => (
             <button key={item.kind} type="button" className={styles.tileChoice} onClick={() => handleAdd(item.kind)}>
-              <span style={{ fontSize: 18, color: '#74aef8' }}>{item.icon}</span>
+              <span className={styles.tileIconBadge}>
+                <CmsIcon name={item.icon} size={17} />
+              </span>
               <span className={styles.listRowTitle}>{item.title}</span>
               <span className={styles.listRowSub}>{item.desc}</span>
             </button>
@@ -414,19 +421,20 @@ export function BannerCarouselEditorSheet({
                   </div>
                 </button>
                 <div className={styles.btnRow} style={{ gap: 4 }}>
-                  <button type="button" className={styles.miniBtn} disabled={idx === 0} onClick={() => moveSlide(s.id, -1)}>
-                    ↑
+                  <button type="button" className={styles.miniBtn} aria-label="Move slide up" disabled={idx === 0} onClick={() => moveSlide(s.id, -1)}>
+                    <CmsIcon name="arrowUp" size={13} />
                   </button>
                   <button
                     type="button"
                     className={styles.miniBtn}
+                    aria-label="Move slide down"
                     disabled={idx === slides.length - 1}
                     onClick={() => moveSlide(s.id, 1)}
                   >
-                    ↓
+                    <CmsIcon name="arrowDown" size={13} />
                   </button>
-                  <button type="button" className={`${styles.miniBtn} ${styles.miniBtnDanger}`} onClick={() => removeSlide(s.id)}>
-                    ✕
+                  <button type="button" className={`${styles.miniBtn} ${styles.miniBtnDanger}`} aria-label="Delete slide" onClick={() => removeSlide(s.id)}>
+                    <CmsIcon name="trash" size={13} />
                   </button>
                 </div>
               </div>
@@ -435,7 +443,7 @@ export function BannerCarouselEditorSheet({
         )}
 
         {selected && (
-          <div className={styles.cardBox} style={{ borderColor: '#60a5fa' }}>
+          <div className={styles.cardBox} style={{ borderColor: 'var(--gold)' }}>
             <div className={styles.listRow} style={{ padding: 0, border: 'none', background: 'transparent' }}>
               <span className={styles.fieldLabel}>EDITING SLIDE</span>
               <button type="button" className={styles.miniBtn} onClick={() => duplicateSlide(selected)}>

@@ -198,9 +198,9 @@
   justify-content: space-between;
   gap: calc(14 * var(--p));
   padding: calc(16 * var(--p)) calc(20 * var(--p));
-  border: 1.5px solid #3474f7;
-  border-left: 4px solid #74aef8;
-  background: linear-gradient(125deg, #0a1974 0%, #060c37 52%, #02071d 100%);
+  border: 1.5px solid var(--accent);
+  border-left: 4px solid var(--gold);
+  background: linear-gradient(125deg, #0a1974 0%, var(--card) 52%, var(--hud-outer) 100%);
   box-shadow: 0 10px 28px rgba(1, 5, 17, 0.65), inset 0 1px 0 rgba(196, 201, 251, 0.14);
 }
 
@@ -214,7 +214,7 @@
   font-weight: 700;
   font-size: calc(14 * var(--p));
   letter-spacing: calc(1.2 * var(--p));
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .desktop .winnerEyebrow {
@@ -226,7 +226,7 @@
   font-weight: 800;
   font-size: calc(34 * var(--p));
   color: #f4f6ff;
-  text-shadow: 0 0 18px rgba(116, 174, 248, 0.35);
+  text-shadow: 0 0 18px rgba(var(--highlight-rgb), 0.35);
   margin-top: calc(4 * var(--p));
 }
 
@@ -236,8 +236,8 @@
 
 .copyWinBtn {
   padding: calc(10 * var(--p)) calc(16 * var(--p));
-  background: #3474f7;
-  color: #010615;
+  background: var(--accent);
+  color: var(--bg);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: calc(15 * var(--p));
@@ -253,7 +253,7 @@
 }
 
 .copyWinBtn:hover {
-  background: #5b91ff;
+  background: var(--accent-hover);
   transform: translate3d(0, -1px, 0);
 }
 
@@ -588,9 +588,9 @@
   align-items: center;
   gap: calc(14 * var(--p));
   padding: calc(12 * var(--p)) calc(14 * var(--p));
-  background: linear-gradient(135deg, #060c37 0%, #02071d 100%);
-  border: 1px solid #1b2866;
-  border-left: 3px solid #3474f7;
+  background: linear-gradient(135deg, var(--card) 0%, var(--hud-outer) 100%);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
 }
 
 .desktop .historyRow {
@@ -601,7 +601,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: calc(17 * var(--p));
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .desktop .historyIdx {
@@ -629,7 +629,7 @@
   font-family: var(--font-body);
   font-weight: 600;
   font-size: calc(17 * var(--p));
-  color: #c4c9fb;
+  color: var(--accent-bright);
 }
 
 .desktop .historyPrize {
@@ -670,7 +670,7 @@
 .fsTriggerBtn {
   min-height: 36px;
   padding: 0 12px;
-  background: rgba(52, 116, 247, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   border: 1.5px solid var(--green);
   color: var(--green);
   font-family: var(--font-display);
@@ -686,7 +686,7 @@
 
 .fsTriggerBtn:hover {
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
   transform: translate3d(0, -1px, 0);
 }
 
@@ -696,7 +696,7 @@
   inset: 0;
   z-index: 215;
   background:
-    radial-gradient(circle at 50% 48%, rgba(52, 116, 247, 0.1), rgba(1, 6, 21, 0.99) 62%),
+    radial-gradient(circle at 50% 48%, rgba(var(--accent-rgb), 0.1), rgba(var(--bg-rgb), 0.99) 62%),
     #010511;
   display: flex;
   flex-direction: column;
@@ -740,7 +740,7 @@
   padding: 0 16px;
   background: var(--green);
   border: 1.5px solid var(--green);
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 900;
@@ -752,9 +752,9 @@
 }
 
 .fsExitBtn:hover {
-  background: #C4C9FB;
-  border-color: #C4C9FB;
-  color: #010615;
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  color: var(--bg);
 }
 
 .fsCenter {
@@ -770,7 +770,7 @@
 .fsWheelSvg {
   width: min(68vmin, 540px);
   height: min(68vmin, 540px);
-  filter: drop-shadow(0 0 36px rgba(52, 116, 247, 0.24));
+  filter: drop-shadow(0 0 36px rgba(var(--accent-rgb), 0.24));
 }
 
 .fsSpinBtn {
@@ -784,7 +784,7 @@
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(1, 6, 21, 0.86);
+  background: rgba(var(--bg-rgb), 0.86);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -823,7 +823,7 @@
 }
 
 .burstGold {
-  background: #74aef8;
+  background: var(--gold);
   width: 9px;
   height: 9px;
 }
@@ -843,11 +843,11 @@
   width: min(460px, 100%);
   --ch: 22px;
   --ch-bw: 2px;
-  --ch-border: #74aef8;
-  --ch-fill: #02071d;
-  --accent-color: #74aef8;
+  --ch-border: var(--gold);
+  --ch-fill: var(--hud-outer);
+  --accent-color: var(--gold);
   animation: celebPop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  box-shadow: 0 24px 64px rgba(1, 5, 17, 0.92), 0 0 48px rgba(52, 116, 247, 0.34);
+  box-shadow: 0 24px 64px rgba(1, 5, 17, 0.92), 0 0 48px rgba(var(--accent-rgb), 0.34);
 }
 
 .celebInner {
@@ -858,13 +858,13 @@
   text-align: center;
   gap: 12px;
   background:
-    radial-gradient(85% 65% at 50% 0%, rgba(52, 116, 247, 0.28) 0%, rgba(78, 75, 221, 0.14) 44%, transparent 76%),
-    linear-gradient(165deg, #09124d 0%, #040928 48%, #010615 100%);
+    radial-gradient(85% 65% at 50% 0%, rgba(var(--accent-rgb), 0.28) 0%, rgba(var(--secondary-rgb), 0.14) 44%, transparent 76%),
+    linear-gradient(165deg, var(--card-row) 0%, #040928 48%, var(--bg) 100%);
 }
 
 .celebCrown {
-  color: #74aef8;
-  filter: drop-shadow(0 0 10px rgba(116, 174, 248, 0.55));
+  color: var(--gold);
+  filter: drop-shadow(0 0 10px rgba(var(--highlight-rgb), 0.55));
 }
 
 .celebEyebrow {
@@ -872,7 +872,7 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2em;
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .celebWinnerName {
@@ -881,19 +881,19 @@
   font-weight: 900;
   letter-spacing: 0.05em;
   color: #f4f6ff;
-  text-shadow: 0 0 24px rgba(116, 174, 248, 0.45);
+  text-shadow: 0 0 24px rgba(var(--highlight-rgb), 0.45);
   word-break: break-word;
 }
 
 .celebPrize {
   padding: 6px 16px;
-  background: #09124d;
-  border: 1px solid #4e4bdd;
+  background: var(--card-row);
+  border: 1px solid var(--frame-stroke);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #c4c9fb;
+  color: var(--accent-bright);
 }
 
 .celebActions {
@@ -916,31 +916,31 @@
 }
 
 .celebPrimaryBtn {
-  background: #3474f7;
-  border: 1.5px solid #3474f7;
-  color: #010615;
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  color: var(--bg);
 }
 
 .celebPrimaryBtn:hover {
-  background: #5b91ff;
-  border-color: #5b91ff;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .celebSecondaryBtn {
-  background: #060c37;
-  border: 1.5px solid #2526a3;
+  background: var(--card);
+  border: 1.5px solid var(--frame-stroke);
   color: #f4f6ff;
 }
 
 .celebSecondaryBtn:hover {
-  border-color: #74aef8;
-  color: #74aef8;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .celebCloseBtn {
   grid-column: 1 / -1;
-  background: #02071d;
-  border: 1px solid #1b2866;
+  background: var(--hud-outer);
+  border: 1px solid var(--line);
   color: #9ba9d8;
 }
 

@@ -16,9 +16,9 @@
   padding: 1.5px;
   background: linear-gradient(
     145deg,
-    rgba(116, 174, 248, 0.78) 0%,
-    rgba(52, 116, 247, 0.45) 50%,
-    rgba(116, 174, 248, 0.78) 100%
+    rgba(var(--highlight-rgb), 0.78) 0%,
+    rgba(var(--accent-rgb), 0.45) 50%,
+    rgba(var(--highlight-rgb), 0.78) 100%
   );
   clip-path: polygon(
     14px 0,
@@ -28,18 +28,18 @@
     0 100%,
     0 14px
   );
-  filter: drop-shadow(0 12px 26px rgba(1, 6, 21, 0.78));
+  filter: drop-shadow(0 12px 26px rgba(var(--bg-rgb), 0.78));
   transition: background 220ms ease, filter 220ms ease;
 }
 
 .arcadeOverdrive {
-  background: linear-gradient(145deg, #b8e4ff 0%, #3474f7 50%, #b8e4ff 100%);
-  filter: drop-shadow(0 0 18px rgba(116, 174, 248, 0.55));
+  background: linear-gradient(145deg, #b8e4ff 0%, var(--accent) 50%, #b8e4ff 100%);
+  filter: drop-shadow(0 0 18px rgba(var(--highlight-rgb), 0.55));
 }
 
 .arcadeCard {
   position: relative;
-  background: linear-gradient(160deg, rgba(6, 15, 48, 0.96) 0%, rgba(1, 6, 21, 0.99) 100%);
+  background: linear-gradient(160deg, rgba(6, 15, 48, 0.96) 0%, rgba(var(--bg-rgb), 0.99) 100%);
   padding: 16px 14px 14px;
   display: flex;
   flex-direction: column;
@@ -60,14 +60,14 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: rgba(52, 116, 247, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   overflow: hidden;
 }
 
 .timerFill {
   height: 100%;
-  background: linear-gradient(90deg, #2144d2 0%, #3474f7 55%, #b8e4ff 100%);
-  box-shadow: 0 0 10px #74aef8;
+  background: linear-gradient(90deg, var(--green-bolt-dark) 0%, var(--accent) 55%, #b8e4ff 100%);
+  box-shadow: 0 0 10px var(--gold);
   transition: width 300ms linear;
 }
 
@@ -90,7 +90,7 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .arcadeTitle {
@@ -114,8 +114,8 @@
   align-items: center;
   min-width: 48px;
   padding: 4px 7px;
-  background: rgba(1, 6, 21, 0.88);
-  border: 1px solid rgba(52, 116, 247, 0.36);
+  background: rgba(var(--bg-rgb), 0.88);
+  border: 1px solid rgba(var(--accent-rgb), 0.36);
 }
 
 .statLabel {
@@ -145,15 +145,15 @@
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 800;
-  color: #74aef8;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
 .arena {
   position: relative;
   height: 174px;
-  background: radial-gradient(circle at 50% 50%, rgba(33, 68, 210, 0.28) 0%, rgba(1, 6, 21, 0.98) 76%);
-  border: 1px solid rgba(116, 174, 248, 0.36);
+  background: radial-gradient(circle at 50% 50%, rgba(var(--secondary-rgb), 0.28) 0%, rgba(var(--bg-rgb), 0.98) 76%);
+  border: 1px solid rgba(var(--highlight-rgb), 0.36);
   overflow: hidden;
   user-select: none;
   cursor: crosshair;
@@ -163,8 +163,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(116, 174, 248, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 174, 248, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(var(--highlight-rgb), 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--highlight-rgb), 0.09) 1px, transparent 1px);
   background-size: 24px 24px;
   pointer-events: none;
 }
@@ -176,7 +176,7 @@
   transform: translateX(-50%);
   padding: 4px 12px;
   background: rgba(5, 14, 48, 0.92);
-  border: 1px solid rgba(116, 174, 248, 0.5);
+  border: 1px solid rgba(var(--highlight-rgb), 0.5);
   font-family: var(--font-display);
   font-size: 9.5px;
   font-weight: 700;
@@ -195,7 +195,7 @@
   font-size: 13px;
   letter-spacing: 0.08em;
   color: #96cbff;
-  text-shadow: 0 0 10px rgba(52, 116, 247, 0.9);
+  text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.9);
   pointer-events: none;
   z-index: 6;
   animation: nbPopupFloat 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -204,7 +204,7 @@
 .hitPopupSuper {
   font-size: 15px;
   color: #ffffff;
-  text-shadow: 0 0 14px #74aef8, 0 0 26px #3474f7;
+  text-shadow: 0 0 14px var(--gold), 0 0 26px var(--accent);
 }
 
 .hitPopupPenalty {
@@ -259,11 +259,11 @@
 }
 
 .zenoActive {
-  filter: drop-shadow(0 0 14px rgba(116, 174, 248, 0.9));
+  filter: drop-shadow(0 0 14px rgba(var(--highlight-rgb), 0.9));
 }
 
 .zenoSuper {
-  filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px #74aef8);
+  filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px var(--gold));
   transform: translate(-50%, -50%) scale(1.12);
 }
 
@@ -278,7 +278,7 @@
   inset: -10px;
   border-radius: 50%;
   border: 2px solid #b8e4ff;
-  box-shadow: 0 0 14px #3474f7;
+  box-shadow: 0 0 14px var(--accent);
   pointer-events: none;
   animation: nbHitBurst 360ms ease-out forwards;
 }
@@ -299,13 +299,13 @@
   letter-spacing: 0.14em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(52, 116, 247, 0.45);
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.45);
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
 
 .playOverlayBtn:hover {
   border-color: #ffffff;
-  box-shadow: 0 4px 26px rgba(116, 174, 248, 0.72);
+  box-shadow: 0 4px 26px rgba(var(--highlight-rgb), 0.72);
 }
 
 /* Bigger, bolder NOVA BLAZE wordmark + PRIVACY · TERMS */
@@ -324,11 +324,11 @@
   font-weight: 800;
   letter-spacing: 0.22em;
   color: #f4f6ff;
-  text-shadow: 0 0 24px rgba(116, 174, 248, 0.36);
+  text-shadow: 0 0 24px rgba(var(--highlight-rgb), 0.36);
 }
 
 .brandAccent {
-  background: linear-gradient(95deg, #98c7ff 0%, #4b89ff 52%, #3474f7 100%);
+  background: linear-gradient(95deg, #98c7ff 0%, #4b89ff 52%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -341,7 +341,7 @@
 }
 
 .dot {
-  color: rgba(116, 174, 248, 0.45);
+  color: rgba(var(--highlight-rgb), 0.45);
 }
 
 .legalLink {
@@ -349,7 +349,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #74aef8;
+  color: var(--gold);
   transition: color 150ms ease;
 }
 

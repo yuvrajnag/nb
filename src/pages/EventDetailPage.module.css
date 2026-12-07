@@ -40,7 +40,7 @@
 
 .backLink:hover {
   border-color: var(--green);
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .desktop .backLink {
@@ -104,10 +104,10 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgba(27, 40, 102, 0.78);
+  border: 1px solid rgba(var(--line-rgb), 0.78);
   background:
-    radial-gradient(80% 85% at 50% 45%, rgba(52, 116, 247, 0.16) 0%, transparent 65%),
-    linear-gradient(145deg, #09124d 0%, #050b2f 55%, #010615 100%);
+    radial-gradient(80% 85% at 50% 45%, rgba(var(--accent-rgb), 0.16) 0%, transparent 65%),
+    linear-gradient(145deg, var(--card-row) 0%, var(--hud-inner) 55%, var(--bg) 100%);
 }
 
 .heroImg {
@@ -158,10 +158,10 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(1, 6, 21, 0.3) 0%,
+    rgba(var(--bg-rgb), 0.3) 0%,
     transparent 30%,
     transparent 68%,
-    rgba(1, 6, 21, 0.58) 100%
+    rgba(var(--bg-rgb), 0.58) 100%
   );
   pointer-events: none;
   z-index: 1;
@@ -188,8 +188,8 @@
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
-  background: rgba(1, 6, 21, 0.9);
-  border: 1px solid rgba(116, 174, 248, 0.5);
+  background: rgba(var(--bg-rgb), 0.9);
+  border: 1px solid rgba(var(--highlight-rgb), 0.5);
   color: var(--text);
   font-family: var(--font-display);
   font-weight: 700;
@@ -254,7 +254,7 @@
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.08em;
-  color: #74aef8;
+  color: var(--gold);
   text-transform: uppercase;
 }
 
@@ -303,7 +303,7 @@
   font-weight: 700;
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: #74aef8;
+  color: var(--gold);
   text-transform: uppercase;
 }
 
@@ -327,8 +327,8 @@
 .prizeCard {
   --ch: 20px;
   --ch-bw: 1.5px;
-  --ch-border: rgba(52, 116, 247, 0.55);
-  --ch-fill: linear-gradient(145deg, #09124d 0%, #050b2f 100%);
+  --ch-border: rgba(var(--accent-rgb), 0.55);
+  --ch-fill: linear-gradient(145deg, var(--card-row) 0%, var(--hud-inner) 100%);
   --accent-tl-w: 50px;
   --accent-tl-h: 44px;
   --accent-bw: 2.2px;
@@ -358,7 +358,7 @@
   flex-direction: column;
   gap: 6px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(52, 116, 247, 0.28);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.28);
 }
 
 .desktop .prizeHeadlineRow {
@@ -385,7 +385,7 @@
   font-weight: 800;
   font-size: 24px;
   letter-spacing: 0.05em;
-  color: #74aef8;
+  color: var(--gold);
   text-transform: uppercase;
 }
 
@@ -408,8 +408,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  background: rgba(1, 6, 21, 0.55);
-  border: 1px solid rgba(27, 40, 102, 0.8);
+  background: rgba(var(--bg-rgb), 0.55);
+  border: 1px solid rgba(var(--line-rgb), 0.8);
 }
 
 .desktop .breakdownItem {
@@ -506,7 +506,7 @@
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.14em;
-  color: #74aef8;
+  color: var(--gold);
 }
 
 .desktop .highlightsHeading {

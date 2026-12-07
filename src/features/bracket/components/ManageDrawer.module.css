@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 220;
-  background: rgba(1, 6, 21, 0.84);
+  background: rgba(var(--bg-rgb), 0.84);
   display: flex;
   justify-content: flex-end;
 }
@@ -101,7 +101,7 @@
 .tabGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  background: #010615;
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -131,7 +131,7 @@
 }
 
 .tabActive {
-  background: rgba(52, 116, 247, 0.09);
+  background: rgba(var(--accent-rgb), 0.09);
   border-bottom-color: var(--green);
   color: var(--green);
 }
@@ -378,7 +378,7 @@
 .primaryBtn {
   background: var(--green);
   border: 1px solid var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .secondaryBtn {

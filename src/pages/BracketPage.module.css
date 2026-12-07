@@ -26,7 +26,7 @@
   min-height: 36px;
   padding: 0 14px;
   background: var(--cyan);
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
@@ -141,7 +141,7 @@
 
 .actionBtn:hover {
   border-color: var(--green);
-  background: rgba(52, 116, 247, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--green);
 }
 
@@ -215,7 +215,7 @@
 .challongeTabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #010615;
+  background: var(--bg);
 }
 
 .challongeTab {
@@ -240,7 +240,7 @@
 .challongeTabActive {
   color: var(--green);
   border-bottom-color: var(--green);
-  background: rgba(52, 116, 247, 0.08);
+  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .championBanner {
@@ -250,7 +250,7 @@
   flex-wrap: wrap;
   gap: 10px;
   padding: 12px 16px;
-  background: linear-gradient(90deg, rgba(242, 201, 76, 0.16), rgba(6, 12, 55, 0.94));
+  background: linear-gradient(90deg, rgba(242, 201, 76, 0.16), rgba(var(--card-rgb), 0.94));
   border: 1.5px solid var(--gold);
   font-family: var(--font-body);
   font-size: 15px;
@@ -272,7 +272,7 @@
   min-height: 36px;
   padding: 0 12px;
   background: var(--gold);
-  color: #02071D;
+  color: var(--hud-outer);
   font-family: var(--font-display);
   font-size: 10px;
   font-weight: 900;

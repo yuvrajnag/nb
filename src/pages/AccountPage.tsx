@@ -10,6 +10,7 @@ import { ChamferButton } from '../components/ui/ChamferButton';
 import { SquareAvatar } from '../components/ui/Icons';
 import { RoleBadge } from '../components/ui/RoleBadge';
 import { SectionHeader } from '../components/ui/SectionHeader';
+import { CmsIcon } from '../features/cms/CmsIcons';
 
 interface NotificationRow {
   id: string;
@@ -209,7 +210,7 @@ export function AccountPage() {
       <ChamferBox accent="both-bevel">
         <div style={{ padding: isDesktop ? 24 : 16, display: 'grid', gap: 18, gridTemplateColumns: isDesktop ? '1.2fr 0.8fr' : '1fr' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, letterSpacing: '0.16em', color: '#74AEF8' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, letterSpacing: '0.16em', color: 'var(--gold)' }}>
               PUBLIC PLAYER IDENTITY
             </span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -267,7 +268,8 @@ export function AccountPage() {
                 <>
                   <Link to="/admin/edit/home" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
                     <ChamferButton variant="primary" style={{ width: '100%', fontSize: 12 }}>
-                      ✎ EDIT WEBSITE
+                      <CmsIcon name="pencil" size={13} />
+                      <span>EDIT WEBSITE</span>
                     </ChamferButton>
                   </Link>
                   <Link to="/admin/manage" style={{ textDecoration: 'none', flex: '1 1 130px' }}>
@@ -285,11 +287,11 @@ export function AccountPage() {
       {/* Rewards Summary */}
       <ChamferBox>
         <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: '#74AEF8' }}>MY REWARDS</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 11, color: 'var(--gold)' }}>MY REWARDS</span>
           <strong style={{ fontFamily: 'var(--font-display)', fontSize: 18 }}>
             {data.wallet.entitlements.length} ENTITLEMENTS
           </strong>
-          <Link to="/tickets?category=prize-claim" style={{ color: '#74AEF8', fontSize: 13 }}>
+          <Link to="/tickets?category=prize-claim" style={{ color: 'var(--gold)', fontSize: 13 }}>
             Open Prize Claim →
           </Link>
         </div>
@@ -299,14 +301,14 @@ export function AccountPage() {
       <ChamferBox accent="top-left">
         <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--gold)' }}>
               NOTIFICATIONS ({notifications.filter((n) => !n.is_read).length} UNREAD)
             </span>
             {notifications.some((n) => !n.is_read) && (
               <button
                 type="button"
                 onClick={() => void markAllRead()}
-                style={{ background: 'none', border: 'none', color: '#74AEF8', cursor: 'pointer', fontSize: 12 }}
+                style={{ background: 'none', border: 'none', color: 'var(--gold)', cursor: 'pointer', fontSize: 12 }}
               >
                 MARK ALL READ
               </button>
@@ -320,8 +322,8 @@ export function AccountPage() {
                 key={n.id}
                 style={{
                   padding: '10px 12px',
-                  border: '1px solid rgba(52,116,247,0.28)',
-                  background: n.is_read ? 'transparent' : 'rgba(52,116,247,0.1)',
+                  border: '1px solid rgba(var(--accent-rgb), 0.28)',
+                  background: n.is_read ? 'transparent' : 'rgba(var(--accent-rgb), 0.12)',
                 }}
               >
                 <strong style={{ fontFamily: 'var(--font-display)', fontSize: 12 }}>{n.title}</strong>
@@ -335,12 +337,12 @@ export function AccountPage() {
       {/* Privacy & Session Controls */}
       <ChamferBox>
         <div style={{ padding: isDesktop ? 20 : 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: 'var(--gold)' }}>
             PRIVACY &amp; ACCOUNT CONTROLS
           </span>
 
           {statusNotice && (
-            <p style={{ color: '#74AEF8', fontSize: 13.5, margin: 0 }} role="status">
+            <p style={{ color: 'var(--gold)', fontSize: 13.5, margin: 0 }} role="status">
               {statusNotice}
             </p>
           )}
@@ -410,7 +412,7 @@ export function AccountPage() {
                   style={{
                     width: '100%',
                     padding: '10px 12px',
-                    background: 'rgba(1, 6, 21, 0.9)',
+                    background: 'rgba(var(--bg-rgb), 0.9)',
                     border: '1px solid rgba(239, 68, 68, 0.55)',
                     color: '#f4f6ff',
                     fontSize: 13.5,

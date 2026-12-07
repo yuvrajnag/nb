@@ -90,10 +90,10 @@
 }
 
 .watcher {
-  background: rgba(116, 174, 248, 0.4);
-  color: #74aef8;
+  background: rgba(var(--highlight-rgb), 0.4);
+  color: var(--gold);
 }
 
 .watcher .inner {
-  background: rgba(5, 11, 47, 0.92);
+  background: rgba(var(--hud-rgb), 0.92);
 }

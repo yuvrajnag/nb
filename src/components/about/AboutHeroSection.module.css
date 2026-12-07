@@ -243,7 +243,7 @@
   --ch: calc(16 * var(--p));
   --ch-bw: 1.5px;
   --ch-border: var(--line);
-  --ch-fill: #02071d;
+  --ch-fill: var(--hud-outer);
 }
 
 .desktop .statTile {

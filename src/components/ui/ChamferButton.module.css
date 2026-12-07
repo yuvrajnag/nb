@@ -96,7 +96,7 @@
 }
 
 .primary:hover:not(:disabled) .inner {
-  background: #5B91FF;
+  background: var(--accent-hover);
 }
 
 .primary:hover:not(:disabled) .inner::after {

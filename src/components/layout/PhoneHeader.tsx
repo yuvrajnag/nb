@@ -6,6 +6,7 @@ import { ChamferBox } from '../ui/ChamferBox';
 import { PlayersIcon } from '../ui/Icons';
 import { ManagedBrandLogo } from '../ui/ManagedBrandLogo';
 import { SoundToggle } from '../ui/SoundToggle';
+import { CmsIcon } from '../../features/cms/CmsIcons';
 import styles from './PhoneHeader.module.css';
 
 export function PhoneHeader() {
@@ -86,9 +87,9 @@ export function PhoneHeader() {
                   minWidth: 32,
                   height: 32,
                   padding: '0 8px',
-                  borderRadius: 7,
-                  background: 'linear-gradient(180deg, #4b8bff, #2563eb)',
-                  border: '1px solid #bfdbfe',
+                  clipPath: 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)',
+                  background: 'linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%)',
+                  border: '1px solid var(--gold)',
                   color: '#ffffff',
                   fontFamily: 'var(--font-display)',
                   fontSize: 10,
@@ -98,10 +99,10 @@ export function PhoneHeader() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 3,
-                  boxShadow: '0 0 12px rgba(52, 116, 247, 0.45)',
+                  boxShadow: '0 0 12px rgba(var(--accent-rgb), 0.5)',
                 }}
               >
-                <span aria-hidden="true">✎</span>
+                <CmsIcon name="pencil" size={14} />
               </button>
             )}
             <SoundToggle compact />

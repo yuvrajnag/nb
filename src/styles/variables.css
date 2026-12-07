@@ -13,6 +13,16 @@
   --outer: #010511;
   --gold: #74AEF8;
 
+  /* RGB triplets for dynamic opacity/glow across all components */
+  --accent-rgb: 52, 116, 247;
+  --secondary-rgb: 78, 75, 221;
+  --highlight-rgb: 116, 174, 248;
+  --bg-rgb: 1, 6, 21;
+  --card-rgb: 6, 12, 55;
+  --hud-rgb: 5, 11, 47;
+  --line-rgb: 27, 40, 102;
+  --text-rgb: 244, 246, 255;
+
   /* Supporting surfaces & accents */
   --ink-dark: #010615;
   --green-bolt-dark: #2144D2;

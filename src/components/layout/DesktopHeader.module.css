@@ -26,7 +26,7 @@
 }
 
 .brand:hover .logoIcon {
-  filter: drop-shadow(0 0 calc(12 * var(--d)) rgba(52, 116, 247, 0.72));
+  filter: drop-shadow(0 0 calc(12 * var(--d)) rgba(var(--accent-rgb), 0.72));
   transform: scale(1.05);
 }
 
@@ -34,7 +34,7 @@
   width: calc(64 * var(--d));
   height: calc(64 * var(--d));
   flex-shrink: 0;
-  filter: drop-shadow(0 0 calc(6 * var(--d)) rgba(52, 116, 247, 0.38));
+  filter: drop-shadow(0 0 calc(6 * var(--d)) rgba(var(--accent-rgb), 0.38));
   transition:
     transform var(--dur-fast) var(--ease-ui),
     filter var(--dur-fast) var(--ease-ui);
@@ -123,24 +123,38 @@
 
 .editPageBtn {
   height: calc(44 * var(--d));
-  padding: 0 calc(14 * var(--d));
-  background: rgba(52, 116, 247, 0.14);
-  border: 1px solid rgba(116, 174, 248, 0.55);
-  color: #74aef8;
+  padding: 0 calc(15 * var(--d));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6 * var(--d));
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.24) 0%, rgba(var(--secondary-rgb), 0.22) 100%);
+  border: 1px solid rgba(var(--highlight-rgb), 0.65);
+  color: var(--gold);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(12 * var(--d));
-  letter-spacing: calc(0.9 * var(--d));
+  font-size: calc(11.5 * var(--d));
+  letter-spacing: calc(0.95 * var(--d));
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+  clip-path: polygon(
+    calc(8 * var(--d)) 0,
+    100% 0,
+    100% calc(100% - calc(8 * var(--d))),
+    calc(100% - calc(8 * var(--d))) 100%,
+    0 100%,
+    0 calc(8 * var(--d))
+  );
+  box-shadow: 0 0 calc(14 * var(--d)) rgba(var(--accent-rgb), 0.28);
+  transition: background var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
 }
 
 .editPageBtn:hover {
-  background: rgba(52, 116, 247, 0.28);
-  border-color: var(--green);
-  color: #f4f6ff;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+  border-color: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 0 calc(20 * var(--d)) rgba(var(--accent-rgb), 0.52);
 }
 
 /* Exact same sleek dark-glass neon octagonal CREATE ACCOUNT button as mobile */
@@ -152,9 +166,9 @@
   padding: 1.5px;
   background: linear-gradient(
     90deg,
-    rgba(52, 116, 247, 0.72) 0%,
-    rgba(164, 214, 255, 0.98) 50%,
-    rgba(52, 116, 247, 0.72) 100%
+    rgba(var(--accent-rgb), 0.72) 0%,
+    rgba(var(--highlight-rgb), 0.98) 50%,
+    rgba(var(--accent-rgb), 0.72) 100%
   );
   clip-path: polygon(
     calc(11 * var(--d)) 0,
@@ -167,13 +181,13 @@
     0 calc(11 * var(--d))
   );
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(52, 116, 247, 0.38);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.38);
   transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui);
 }
 
 .accountBtn:hover {
   transform: translate3d(0, -1px, 0);
-  box-shadow: 0 4px 24px rgba(116, 174, 248, 0.62);
+  box-shadow: 0 4px 24px rgba(var(--highlight-rgb), 0.62);
 }
 
 .accountBtnRim {
@@ -201,7 +215,7 @@
   width: 52%;
   height: 1.5px;
   background: linear-gradient(90deg, transparent, #cfe9ff, transparent);
-  box-shadow: 0 0 8px #74aef8;
+  box-shadow: 0 0 8px var(--gold);
   pointer-events: none;
   z-index: 2;
 }
@@ -225,7 +239,7 @@
 .accountBtnIcon {
   width: calc(16 * var(--d));
   height: calc(16 * var(--d));
-  color: #74aef8;
+  color: var(--gold);
   flex-shrink: 0;
 }
 
@@ -242,7 +256,7 @@
   width: calc(44 * var(--d));
   height: calc(44 * var(--d));
   padding: 1.5px;
-  background: rgba(52, 116, 247, 0.55);
+  background: rgba(var(--accent-rgb), 0.55);
   color: var(--green);
   --st-ch: calc(9 * var(--d));
   clip-path: polygon(

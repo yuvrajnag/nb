@@ -74,7 +74,7 @@
 
 .fullBracketBtn:hover {
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .swipeTrack {
@@ -103,7 +103,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 8px 10px;
-  background: rgba(1, 6, 21, 0.9);
+  background: rgba(var(--bg-rgb), 0.9);
   border: 1px solid var(--line);
   border-left: 3px solid var(--green);
 }
@@ -147,8 +147,8 @@
 }
 
 .phoneCard {
-  background: #060C37;
-  border: 1.5px solid #1B2866;
+  background: var(--card);
+  border: 1.5px solid var(--line);
   border-radius: 0;
 }
 
@@ -231,7 +231,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 6px 12px;
-  background: rgba(1, 6, 21, 0.72);
+  background: rgba(var(--bg-rgb), 0.72);
   border-top: 1px solid var(--line-2);
 }
 
@@ -262,7 +262,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: rgba(6, 12, 55, 0.5);
+  background: rgba(var(--card-rgb), 0.5);
   border: 1px dashed var(--line);
 }
 
@@ -277,7 +277,7 @@
   position: fixed;
   inset: 0;
   z-index: 230;
-  background: rgba(1, 6, 21, 0.82);
+  background: rgba(var(--bg-rgb), 0.82);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -424,7 +424,7 @@
 .cascadeConfirm {
   background: var(--amber);
   border: 1px solid var(--amber);
-  color: #010615;
+  color: var(--bg);
 }
 
 .cascadeCancel {
@@ -466,7 +466,7 @@
 
 .bigWinBtn:hover:not(:disabled) {
   border-color: var(--green);
-  background: rgba(52, 116, 247, 0.1);
+  background: rgba(var(--accent-rgb), 0.1);
   transform: translate3d(0, -1px, 0);
 }
 
@@ -554,7 +554,7 @@
   min-height: 48px;
   background: var(--green);
   border: 1px solid var(--green);
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 900;
@@ -626,7 +626,7 @@
   align-items: center;
   gap: 8px;
   padding: 5px 10px;
-  background: rgba(6, 12, 55, 0.96);
+  background: rgba(var(--card-rgb), 0.96);
   border: 1.5px solid var(--green);
 }
 
@@ -648,7 +648,7 @@
   flex-shrink: 0;
   padding: 2px 6px;
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 9px;
   font-weight: 900;

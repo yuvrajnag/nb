@@ -22,7 +22,7 @@
 
 .triggerBtn:hover {
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .dropdown {

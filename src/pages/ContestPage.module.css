@@ -196,7 +196,7 @@
 }
 
 .communityWinCard {
-  --ch-border: rgba(52, 116, 247, 0.52);
+  --ch-border: rgba(var(--accent-rgb), 0.52);
   --accent-color: var(--green);
 }
 
@@ -507,7 +507,7 @@
 .successBanner {
   padding: calc(12 * var(--p)) calc(16 * var(--p));
   border: 1.5px solid var(--green);
-  background: rgba(52, 116, 247, 0.12);
+  background: rgba(var(--accent-rgb), 0.12);
   color: var(--green);
   font-family: var(--font-display);
   font-weight: 700;
@@ -639,7 +639,7 @@
   align-items: center;
   justify-content: center;
   gap: calc(14 * var(--p));
-  background: radial-gradient(circle at 50% 42%, rgba(52, 116, 247, 0.1), #050B2F 72%);
+  background: radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.1), var(--hud-inner) 72%);
 }
 
 .desktop .profileMockShowcase {
@@ -711,7 +711,7 @@
 }
 
 .badgeCommunity {
-  background: #060C37;
+  background: var(--card);
   border: 1px solid var(--green);
   color: var(--green);
 }
@@ -920,14 +920,14 @@
 
 .viewModeActive {
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .entryVisualBtn {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background: #010615;
+  background: var(--bg);
   border: none;
   border-bottom: 1px solid var(--line);
   padding: 0;
@@ -991,7 +991,7 @@
 
 .swipeStatus {
   padding: 6px 14px;
-  background: rgba(52, 116, 247, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
   border: 1px solid var(--green);
   font-family: var(--font-display);
   font-size: 10.5px;
@@ -1014,7 +1014,7 @@
 .swipeCard {
   position: relative;
   width: 100%;
-  background: #060C37;
+  background: var(--card);
   border: 1.5px solid var(--line);
   border-top: 3px solid var(--green);
   user-select: none;
@@ -1053,7 +1053,7 @@
   left: 16px;
   border: 2.5px solid var(--green);
   color: var(--green);
-  background: rgba(2, 7, 29, 0.86);
+  background: rgba(var(--bg-rgb), 0.86);
   transform: rotate(-10deg);
 }
 
@@ -1068,7 +1068,7 @@
 .swipeVisual {
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #02071D;
+  background: var(--hud-outer);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -1106,7 +1106,7 @@
 }
 
 .swipeSkipBtn {
-  background: #09124D;
+  background: var(--card-row);
   border: 1.5px solid var(--line);
   color: var(--text);
 }
@@ -1119,7 +1119,7 @@
 .swipeVoteBtn {
   background: var(--green);
   border: 1.5px solid var(--green);
-  color: #010615;
+  color: var(--bg);
 }
 
 .swipeVoteBtn:disabled {
@@ -1133,7 +1133,7 @@
   min-height: 40px;
   padding: 0 18px;
   background: var(--green);
-  color: #010615;
+  color: var(--bg);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
@@ -1146,7 +1146,7 @@
   position: fixed;
   inset: 0;
   z-index: 240;
-  background: rgba(1, 6, 21, 0.88);
+  background: rgba(var(--bg-rgb), 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1157,7 +1157,7 @@
   width: min(640px, 100%);
   max-height: 90dvh;
   overflow-y: auto;
-  background: #060D47;
+  background: var(--card-art);
   border: 1.5px solid var(--green);
   padding: 16px;
   display: flex;
@@ -1203,7 +1203,7 @@
 .lightboxVisual {
   width: 100%;
   min-height: 240px;
-  background: #010615;
+  background: var(--bg);
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
