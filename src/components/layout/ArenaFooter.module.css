@@ -150,20 +150,6 @@
   pointer-events: none;
 }
 
-.radarSweep {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 280px;
-  height: 280px;
-  margin-left: -140px;
-  margin-top: -140px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(52, 116, 247, 0.24) 0deg, transparent 72deg, transparent 360deg);
-  pointer-events: none;
-  animation: nbRadarSpin 4.5s linear infinite;
-}
-
 .quipBubble {
   position: absolute;
   top: 9px;
@@ -202,19 +188,50 @@
   text-shadow: 0 0 14px #74aef8, 0 0 26px #3474f7;
 }
 
+.hitPopupPenalty {
+  font-size: 13px;
+  color: #fca5a5;
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.85);
+}
+
+.decoyTarget {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, rgba(127, 29, 29, 0.72) 70%);
+  border: 1.5px solid #f87171;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: left 140ms ease, top 140ms ease;
+}
+
+.decoyMark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  color: #fecaca;
+  line-height: 1;
+}
+
 .zenoTarget {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 62px;
-  height: 62px;
+  width: 48px;
+  height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: none;
   cursor: pointer;
-  z-index: 4;
-  transition: left 190ms cubic-bezier(0.16, 1, 0.3, 1), top 190ms cubic-bezier(0.16, 1, 0.3, 1), transform 100ms ease;
+  z-index: 5;
+  transition: left 115ms cubic-bezier(0.16, 1, 0.3, 1), top 115ms cubic-bezier(0.16, 1, 0.3, 1), transform 90ms ease;
 }
 
 .zenoTarget:active {
@@ -227,11 +244,11 @@
 
 .zenoSuper {
   filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px #74aef8);
-  transform: translate(-50%, -50%) scale(1.14);
+  transform: translate(-50%, -50%) scale(1.12);
 }
 
 .zenoIcon {
-  width: 54px;
+  width: 44px;
   height: auto;
   display: block;
 }
@@ -271,28 +288,36 @@
   box-shadow: 0 4px 26px rgba(116, 174, 248, 0.72);
 }
 
-/* Clean minimal footer: NOVA BLAZE + PRIVACY · TERMS */
+/* Bigger, bolder NOVA BLAZE wordmark + PRIVACY · TERMS */
 .bottomBar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
-  padding-top: 4px;
+  padding-top: 6px;
 }
 
 .brandCopy {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: clamp(22px, 5.5vw, 30px);
   font-weight: 800;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   color: #f4f6ff;
+  text-shadow: 0 0 24px rgba(116, 174, 248, 0.36);
+}
+
+.brandAccent {
+  background: linear-gradient(95deg, #98c7ff 0%, #4b89ff 52%, #3474f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .legalLinks {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .dot {
@@ -301,9 +326,9 @@
 
 .legalLink {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   color: #74aef8;
   transition: color 150ms ease;
 }
@@ -320,15 +345,4 @@
 @keyframes nbPopupFloat {
   0% { transform: translate(-50%, -50%) scale(0.85); opacity: 1; }
   100% { transform: translate(-50%, -170%) scale(1.15); opacity: 0; }
-}
-
-@keyframes nbRadarSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .radarSweep {
-    animation: none;
-  }
 }

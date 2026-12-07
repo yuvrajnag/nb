@@ -4,7 +4,7 @@ import { soundEngine } from '../../utils/soundEngine';
 import { ZenoHeadEmblem } from '../zeno/ZenoHeadEmblem';
 import styles from './ArenaFooter.module.css';
 
-const BEST_KEY = 'nb_zeno_footer_best_v2';
+const BEST_KEY = 'nb_zeno_footer_best_v3';
 const ROUND_SECONDS = 15;
 
 const FUNNY_QUIPS = [
@@ -23,15 +23,15 @@ interface HitPopup {
   x: number;
   y: number;
   text: string;
-  superHit: boolean;
+  tone: 'normal' | 'super' | 'penalty';
 }
 
 function getRankTitle(score: number): string {
-  if (score >= 45) return 'NOVA GOD';
-  if (score >= 30) return 'CYBER SNIPER';
-  if (score >= 18) return 'ARENA PRO';
-  if (score >= 8) return 'WARMING UP';
-  return 'ZENO ESCAPED!';
+  if (score >= 40) return 'NOVA GOD';
+  if (score >= 26) return 'CYBER SNIPER';
+  if (score >= 15) return 'ARENA PRO';
+  if (score >= 6) return 'WARMING UP';
+  return 'ZENO DESTROYED YOU!';
 }
 
 export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
@@ -47,18 +47,31 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
     }
   });
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS);
-  const [pos, setPos] = useState({ x: 50, y: 52 });
+  const [pos, setPos] = useState({ x: 50, y: 54 });
+  const [decoyPos, setDecoyPos] = useState<{ x: number; y: number } | null>(null);
   const [quip, setQuip] = useState("BET YOU CAN'T CATCH ME!");
   const [popups, setPopups] = useState<HitPopup[]>([]);
   const [burstKey, setBurstKey] = useState(0);
   const dodgeTimerRef = useRef<number | null>(null);
   const popupIdRef = useRef(1);
 
-  const randomPos = useCallback(() => {
-    const x = 14 + Math.random() * 72;
-    const y = 26 + Math.random() * 52;
+  const randomPos = useCallback((showDecoy: boolean) => {
+    const x = 12 + Math.random() * 76;
+    const y = 26 + Math.random() * 56;
     setPos({ x, y });
-    setIsSuperZeno(Math.random() < 0.25);
+    setIsSuperZeno(Math.random() < 0.22);
+
+    if (showDecoy) {
+      // Spawn decoy away from Zeno
+      let dx = 12 + Math.random() * 76;
+      let dy = 26 + Math.random() * 56;
+      if (Math.hypot(dx - x, dy - y) < 22) {
+        dx = x > 50 ? 22 : 78;
+      }
+      setDecoyPos({ x: dx, y: dy });
+    } else {
+      setDecoyPos(null);
+    }
   }, []);
 
   useEffect(() => {
@@ -67,6 +80,7 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           setPhase('done');
+          setDecoyPos(null);
           soundEngine.playSuccess();
           return 0;
         }
@@ -74,10 +88,10 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
       });
     }, 1000);
 
-    // Zeno dodges faster during high combos!
-    const dodgeMs = combo >= 5 ? 1050 : 1380;
+    // Harder dynamic dodge speed: 820ms base, drops to 520ms under high combo!
+    const dodgeMs = Math.max(520, 820 - combo * 45);
     dodgeTimerRef.current = window.setInterval(() => {
-      randomPos();
+      randomPos(combo >= 2 || timeLeft <= 10);
       setCombo(0);
       setQuip('TOO SLOW! HEHE');
     }, dodgeMs);
@@ -86,7 +100,7 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
       window.clearInterval(countdown);
       if (dodgeTimerRef.current !== null) window.clearInterval(dodgeTimerRef.current);
     };
-  }, [phase, combo, randomPos]);
+  }, [phase, combo, timeLeft, randomPos]);
 
   useEffect(() => {
     if (score > best) {
@@ -109,16 +123,16 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
     setTimeLeft(ROUND_SECONDS);
     setPopups([]);
     setPhase('playing');
-    setQuip('CATCH ME IF YOU CAN!');
-    randomPos();
+    setQuip('HARD MODE — AVOID RED GLITCH!');
+    randomPos(true);
   };
 
-  const spawnPopup = (x: number, y: number, text: string, superHit: boolean) => {
+  const spawnPopup = (x: number, y: number, text: string, tone: HitPopup['tone']) => {
     const id = popupIdRef.current++;
-    setPopups((prev) => [...prev.slice(-4), { id, x, y, text, superHit }]);
+    setPopups((prev) => [...prev.slice(-4), { id, x, y, text, tone }]);
     window.setTimeout(() => {
       setPopups((prev) => prev.filter((p) => p.id !== id));
-    }, 650);
+    }, 620);
   };
 
   const handleCatchZeno = (e: MouseEvent<HTMLButtonElement>) => {
@@ -135,7 +149,12 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
     if (isSuperZeno || nextCombo >= 5) soundEngine.playTicket();
     else soundEngine.playClick();
 
-    spawnPopup(pos.x, pos.y, isSuperZeno ? `+${pts} SUPER!` : `+${pts}`, isSuperZeno || nextMult >= 3);
+    spawnPopup(
+      pos.x,
+      pos.y,
+      isSuperZeno ? `+${pts} SUPER!` : `+${pts}`,
+      isSuperZeno || nextMult >= 3 ? 'super' : 'normal',
+    );
     setScore((s) => s + pts);
     setCombo(nextCombo);
     setBurstKey((k) => k + 1);
@@ -146,13 +165,29 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
           ? `OVERDRIVE x${nextMult}!!`
           : FUNNY_QUIPS[Math.floor(Math.random() * FUNNY_QUIPS.length)],
     );
-    randomPos();
+    randomPos(true);
   };
 
-  const handleArenaMiss = () => {
-    if (phase !== 'playing') return;
+  const handleHitDecoy = (e: MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    if (phase !== 'playing' || !decoyPos) return;
+    soundEngine.playError();
+    spawnPopup(decoyPos.x, decoyPos.y, '-2 TRAP!', 'penalty');
+    setScore((s) => Math.max(0, s - 2));
     setCombo(0);
-    setQuip('MISSED! HAHA!');
+    setQuip('BAITED BY GLITCH TRAP!!');
+    randomPos(true);
+  };
+
+  const handleArenaMiss = (e: MouseEvent<HTMLDivElement>) => {
+    if (phase !== 'playing') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = ((e.clientX - rect.left) / rect.width) * 100;
+    const my = ((e.clientY - rect.top) / rect.height) * 100;
+    spawnPopup(mx, my, '-1 MISS', 'penalty');
+    setScore((s) => Math.max(0, s - 1));
+    setCombo(0);
+    setQuip('MISSED! -1 PT');
     soundEngine.playError();
   };
 
@@ -164,7 +199,6 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
       aria-label="Nova Blaze interactive footer"
     >
       <div className={`${styles.arcadeCard} ${isOverdrive ? styles.arcadeOverdrive : ''}`}>
-        {/* Top draining cyber timer rail */}
         <div className={styles.timerRail} aria-hidden="true">
           <div className={styles.timerFill} style={{ width: `${timePct}%` }} />
         </div>
@@ -172,7 +206,7 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
         <div className={styles.arcadeHeader}>
           <div className={styles.arcadeTitleWrap}>
             <span className={styles.arcadeTag}>
-              {isOverdrive ? `OVERDRIVE x${multiplier} ACTIVE` : 'ARCADE // TAP BLITZ'}
+              {isOverdrive ? `OVERDRIVE x${multiplier} ACTIVE` : 'HARD MODE // TAP BLITZ'}
             </span>
             <h3 className={styles.arcadeTitle}>ZENO OVERDRIVE</h3>
           </div>
@@ -199,7 +233,6 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
 
         <div className={styles.arena} onClick={handleArenaMiss}>
           <div className={styles.arenaGrid} aria-hidden="true" />
-          <div className={styles.radarSweep} aria-hidden="true" />
 
           <span className={styles.quipBubble} key={quip}>
             {phase === 'done'
@@ -210,13 +243,31 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
           {popups.map((p) => (
             <span
               key={p.id}
-              className={`${styles.hitPopup} ${p.superHit ? styles.hitPopupSuper : ''}`}
+              className={`${styles.hitPopup} ${
+                p.tone === 'super'
+                  ? styles.hitPopupSuper
+                  : p.tone === 'penalty'
+                    ? styles.hitPopupPenalty
+                    : ''
+              }`}
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
               aria-hidden="true"
             >
               {p.text}
             </span>
           ))}
+
+          {phase === 'playing' && decoyPos && (
+            <button
+              type="button"
+              className={styles.decoyTarget}
+              style={{ left: `${decoyPos.x}%`, top: `${decoyPos.y}%` }}
+              onClick={handleHitDecoy}
+              aria-label="Glitch trap decoy"
+            >
+              <span className={styles.decoyMark} aria-hidden="true">✕</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -244,9 +295,11 @@ export function ArenaFooter({ isDesktop }: { isDesktop: boolean }) {
         </div>
       </div>
 
-      {/* Ultra-clean Footer: NOVA BLAZE + PRIVACY & TERMS */}
+      {/* Bigger, bolder NOVA BLAZE brand wordmark + PRIVACY · TERMS */}
       <div className={styles.bottomBar}>
-        <span className={styles.brandCopy}>NOVA BLAZE</span>
+        <span className={styles.brandCopy}>
+          NOVA <span className={styles.brandAccent}>BLAZE</span>
+        </span>
         <div className={styles.legalLinks}>
           <Link to="/privacy" className={styles.legalLink}>PRIVACY</Link>
           <span className={styles.dot} aria-hidden="true">·</span>

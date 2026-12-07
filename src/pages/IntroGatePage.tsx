@@ -168,17 +168,15 @@ export function IntroGatePage() {
                   strokeWidth="1"
                   strokeDasharray="3 7"
                 />
-                <path
-                  d="M72 78 A192 192 0 0 1 255 24"
-                  stroke="rgba(116, 174, 248, 0.85)"
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="192"
+                  stroke="rgba(116, 174, 248, 0.9)"
                   strokeWidth="2.2"
                   strokeLinecap="round"
-                />
-                <path
-                  d="M368 258 A192 192 0 0 1 224 401"
-                  stroke="#3474F7"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
+                  strokeDasharray="240 363.18"
+                  strokeDashoffset="40"
                 />
               </g>
 
@@ -187,18 +185,18 @@ export function IntroGatePage() {
                   cx="210"
                   cy="210"
                   r="152"
-                  stroke="rgba(52, 116, 247, 0.25)"
+                  stroke="rgba(52, 116, 247, 0.26)"
                   strokeWidth="1"
                 />
-                <path
-                  d="M110 100 A152 152 0 0 1 210 58"
+                <circle
+                  cx="210"
+                  cy="210"
+                  r="152"
                   stroke="#74AEF8"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M310 320 A152 152 0 0 1 210 362"
-                  stroke="#3474F7"
-                  strokeWidth="1.6"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeDasharray="175 302.52"
+                  strokeDashoffset="110"
                 />
               </g>
 
