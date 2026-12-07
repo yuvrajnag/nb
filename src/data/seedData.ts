@@ -17,7 +17,7 @@ export function createSeedSnapshot(): ArenaSnapshot {
   return {
     brandName: 'NOVA BLAZE',
     brandSubtitle: 'PLATO GAMING GROUP',
-    playersJoined: 813,
+    playersJoined: 817,
     currentUser: {
       id: 'watcher-unlinked',
       username: 'UNKNOWN',

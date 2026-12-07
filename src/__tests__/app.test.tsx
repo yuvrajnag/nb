@@ -92,7 +92,7 @@ describe('Nova Blaze — Production Platform Verification', () => {
   it('renders phone layout with default UNKNOWN / WATCHER / LEVEL ∞ identity and single-screen CONNECT PLATO modal', async () => {
     const user = userEvent.setup();
     renderArena('/', false);
-    expect(screen.getByText('813')).toBeInTheDocument();
+    expect(screen.getByText('817')).toBeInTheDocument();
     expect(screen.getByText('PLAYERS JOINED')).toBeInTheDocument();
     expect(screen.getByText('UNKNOWN')).toBeInTheDocument();
     expect(screen.getByText('WATCHER')).toBeInTheDocument();

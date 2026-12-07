@@ -12,7 +12,7 @@ export function createAboutPageData(): AboutPageData {
       { label: 'PLATFORM', value: 'PLATO' },
       { label: 'AI ENGINE', value: 'ZENO 2.0', accent: true },
       { label: 'STAFF TEAM', value: '20' },
-      { label: 'MEMBERS', value: '813 PPL' },
+      { label: 'MEMBERS', value: '817 PPL' },
     ],
     pillars: [
       {
