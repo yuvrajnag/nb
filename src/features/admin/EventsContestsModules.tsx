@@ -3,6 +3,7 @@ import { getSupabaseClient } from '../../lib/supabase';
 import { ChamferBox } from '../../components/ui/ChamferBox';
 import styles from '../../pages/AdminPage.module.css';
 import { logAdminAudit, type AdminModuleProps } from './adminTypes';
+import { AdminImageUploader } from './AdminImageUploader';
 
 interface EventRow {
   id: string;
@@ -40,6 +41,7 @@ const EMPTY_EVENT = {
 export function EventsModule({ adminUserId }: AdminModuleProps) {
   const [events, setEvents] = useState<EventRow[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_EVENT);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -120,6 +122,7 @@ export function EventsModule({ adminUserId }: AdminModuleProps) {
       }
       setEditingId(null);
       setForm(EMPTY_EVENT);
+      setFormOpen(false);
       await load();
     } catch (err) {
       setMsg({ kind: 'err', text: err instanceof Error ? err.message : 'Unable to save event.' });
@@ -164,7 +167,31 @@ export function EventsModule({ adminUserId }: AdminModuleProps) {
     if (error) setMsg({ kind: 'err', text: error.message });
     else {
       await logAdminAudit(adminUserId, 'event_status_change', 'events', ev.id, { status });
+      setMsg({ kind: 'ok', text: `"${ev.title}" marked as ${status}.` });
       await load();
+    }
+  };
+
+  const startEdit = (ev: EventRow) => {
+    setEditingId(ev.id);
+    setForm({
+      slug: ev.slug,
+      title: ev.title,
+      category: ev.category,
+      status: ev.status,
+      starts_at: ev.starts_at ? ev.starts_at.slice(0, 16) : '',
+      ends_at: ev.ends_at ? ev.ends_at.slice(0, 16) : '',
+      registration_deadline: ev.registration_deadline ? ev.registration_deadline.slice(0, 16) : '',
+      capacity: ev.capacity ? String(ev.capacity) : '',
+      prize_pool_label: ev.prize_pool_label,
+      theme: ev.theme ?? '',
+      requirements: ev.requirements,
+      about: ev.about,
+      image_url: ev.image_url ?? '',
+    });
+    setFormOpen(true);
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -173,242 +200,251 @@ export function EventsModule({ adminUserId }: AdminModuleProps) {
       <div className={styles.panel}>
         {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
 
-        <form className={styles.formGrid} onSubmit={handleSubmit}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-title">Event Title *</label>
-            <input
-              id="ev-title"
-              className={styles.input}
-              required
-              value={form.title}
-              onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="Nova Blaze Summer Cup"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-slug">Custom URL Slug</label>
-            <input
-              id="ev-slug"
-              className={styles.input}
-              value={form.slug}
-              onChange={(e) => setForm({ ...form, slug: e.target.value })}
-              placeholder="summer-cup-2026"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-cat">Category</label>
-            <select
-              id="ev-cat"
-              className={styles.select}
-              value={form.category}
-              onChange={(e) => setForm({ ...form, category: e.target.value as 'bday' | 'themed' })}
-            >
-              <option value="themed">Themed Tournament</option>
-              <option value="bday">Birthday Bash</option>
-            </select>
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-status">Visibility / Status</label>
-            <select
-              id="ev-status"
-              className={styles.select}
-              value={form.status}
-              onChange={(e) => setForm({ ...form, status: e.target.value as EventRow['status'] })}
-            >
-              <option value="COMING SOON">COMING SOON (Draft/Teaser)</option>
-              <option value="UPCOMING">UPCOMING (Registration Open)</option>
-              <option value="LIVE">LIVE (Active)</option>
-              <option value="OVER">OVER (Archived / Completed)</option>
-            </select>
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-prize">Prize Pool Label</label>
-            <input
-              id="ev-prize"
-              className={styles.input}
-              value={form.prize_pool_label}
-              onChange={(e) => setForm({ ...form, prize_pool_label: e.target.value })}
-              placeholder="25,000 PIPS + Exclusive Frame"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-cap">Capacity (optional)</label>
-            <input
-              id="ev-cap"
-              type="number"
-              min={1}
-              className={styles.input}
-              value={form.capacity}
-              onChange={(e) => setForm({ ...form, capacity: e.target.value })}
-              placeholder="64"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-start">Starts At</label>
-            <input
-              id="ev-start"
-              type="datetime-local"
-              className={styles.input}
-              value={form.starts_at}
-              onChange={(e) => setForm({ ...form, starts_at: e.target.value })}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-deadline">Registration Deadline</label>
-            <input
-              id="ev-deadline"
-              type="datetime-local"
-              className={styles.input}
-              value={form.registration_deadline}
-              onChange={(e) => setForm({ ...form, registration_deadline: e.target.value })}
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-theme">Game / Theme Format</label>
-            <input
-              id="ev-theme"
-              className={styles.input}
-              value={form.theme}
-              onChange={(e) => setForm({ ...form, theme: e.target.value })}
-              placeholder="8-Ball · Single Elimination"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ev-img">Banner / Poster URL</label>
-            <input
-              id="ev-img"
-              className={styles.input}
-              value={form.image_url}
-              onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-              placeholder="https://..."
-            />
-          </div>
-          <div className={`${styles.field} ${styles.fieldFull}`}>
-            <label className={styles.label} htmlFor="ev-req">Eligibility & Rules</label>
-            <textarea
-              id="ev-req"
-              className={styles.textarea}
-              value={form.requirements}
-              onChange={(e) => setForm({ ...form, requirements: e.target.value })}
-              placeholder="Linked Plato account required..."
-            />
-          </div>
-          <div className={`${styles.field} ${styles.fieldFull}`}>
-            <label className={styles.label} htmlFor="ev-about">Event Description</label>
-            <textarea
-              id="ev-about"
-              className={styles.textarea}
-              value={form.about}
-              onChange={(e) => setForm({ ...form, about: e.target.value })}
-            />
-          </div>
-          <div className={`${styles.btnRow} ${styles.fieldFull}`}>
-            <button type="submit" className={styles.btnPrimary} disabled={saving}>
-              {saving ? 'SAVING...' : editingId ? 'UPDATE EVENT' : 'CREATE EVENT'}
-            </button>
-            {editingId && (
-              <button
-                type="button"
-                className={styles.btnSecondary}
-                onClick={() => {
-                  setEditingId(null);
-                  setForm(EMPTY_EVENT);
-                }}
-              >
-                CANCEL EDIT
-              </button>
-            )}
-          </div>
-        </form>
-
-        <div>
-          <span className={styles.label}>MANAGED EVENTS ({events.length})</span>
-          {loading ? (
-            <p className={styles.moduleDesc}>Loading events...</p>
-          ) : events.length === 0 ? (
-            <p className={styles.moduleDesc}>No events in database yet. Create your first event above.</p>
-          ) : (
-            <div className={styles.tableWrap}>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>Title</th>
-                    <th>Status</th>
-                    <th>Prize</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {events.map((ev) => (
-                    <tr key={ev.id}>
-                      <td>
-                        <strong>{ev.title}</strong>
-                        <div style={{ fontSize: 11, color: 'var(--muted)' }}>/{ev.slug}</div>
-                      </td>
-                      <td><span className={styles.badge}>{ev.status}</span></td>
-                      <td>{ev.prize_pool_label || '—'}</td>
-                      <td>
-                        <div className={styles.btnRow}>
-                          <button
-                            type="button"
-                            className={styles.btnSecondary}
-                            onClick={() => {
-                              setEditingId(ev.id);
-                              setForm({
-                                slug: ev.slug,
-                                title: ev.title,
-                                category: ev.category,
-                                status: ev.status,
-                                starts_at: ev.starts_at ? ev.starts_at.slice(0, 16) : '',
-                                ends_at: ev.ends_at ? ev.ends_at.slice(0, 16) : '',
-                                registration_deadline: ev.registration_deadline
-                                  ? ev.registration_deadline.slice(0, 16)
-                                  : '',
-                                capacity: ev.capacity ? String(ev.capacity) : '',
-                                prize_pool_label: ev.prize_pool_label,
-                                theme: ev.theme ?? '',
-                                requirements: ev.requirements,
-                                about: ev.about,
-                                image_url: ev.image_url ?? '',
-                              });
-                            }}
-                          >
-                            EDIT
-                          </button>
-                          <button
-                            type="button"
-                            className={styles.btnSecondary}
-                            onClick={() => void handleDuplicate(ev)}
-                          >
-                            DUPLICATE
-                          </button>
-                          {ev.status !== 'LIVE' && (
-                            <button
-                              type="button"
-                              className={styles.btnPrimary}
-                              onClick={() => void handleQuickStatus(ev, 'LIVE')}
-                            >
-                              PUBLISH LIVE
-                            </button>
-                          )}
-                          {ev.status !== 'OVER' && (
-                            <button
-                              type="button"
-                              className={styles.btnDanger}
-                              onClick={() => void handleQuickStatus(ev, 'OVER')}
-                            >
-                              ARCHIVE
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+        <div className={styles.sectionCardHead}>
+          <span className={styles.label}>ALL EVENTS ({events.length})</span>
+          <button
+            type="button"
+            className={formOpen ? styles.btnSecondary : styles.btnPrimary}
+            onClick={() => {
+              if (formOpen) {
+                setFormOpen(false);
+                setEditingId(null);
+                setForm(EMPTY_EVENT);
+              } else {
+                setEditingId(null);
+                setForm(EMPTY_EVENT);
+                setFormOpen(true);
+              }
+            }}
+          >
+            {formOpen ? '✕ CLOSE FORM' : '+ CREATE NEW EVENT'}
+          </button>
         </div>
+
+        {formOpen && (
+          <div className={styles.sectionCard}>
+            <span className={styles.label}>
+              {editingId ? `EDITING: ${form.title || 'EVENT'}` : 'CREATE NEW EVENT'}
+            </span>
+            <form className={styles.formGrid} onSubmit={handleSubmit}>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-title">Event Name *</label>
+                <input
+                  id="ev-title"
+                  className={styles.input}
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  placeholder="Nova Blaze Summer Cup"
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-prize">Prize Pool</label>
+                <input
+                  id="ev-prize"
+                  className={styles.input}
+                  value={form.prize_pool_label}
+                  onChange={(e) => setForm({ ...form, prize_pool_label: e.target.value })}
+                  placeholder="25,000 PIPS + Exclusive Frame"
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-cat">Event Type</label>
+                <select
+                  id="ev-cat"
+                  className={styles.select}
+                  value={form.category}
+                  onChange={(e) => setForm({ ...form, category: e.target.value as 'bday' | 'themed' })}
+                >
+                  <option value="themed">Themed Tournament</option>
+                  <option value="bday">Birthday Bash</option>
+                </select>
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-status">Status</label>
+                <select
+                  id="ev-status"
+                  className={styles.select}
+                  value={form.status}
+                  onChange={(e) => setForm({ ...form, status: e.target.value as EventRow['status'] })}
+                >
+                  <option value="COMING SOON">COMING SOON (Teaser)</option>
+                  <option value="UPCOMING">UPCOMING (Registration Open)</option>
+                  <option value="LIVE">LIVE (Happening Now)</option>
+                  <option value="OVER">OVER (Completed)</option>
+                </select>
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-start">Start Date &amp; Time</label>
+                <input
+                  id="ev-start"
+                  type="datetime-local"
+                  className={styles.input}
+                  value={form.starts_at}
+                  onChange={(e) => setForm({ ...form, starts_at: e.target.value })}
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-deadline">Sign-up Deadline</label>
+                <input
+                  id="ev-deadline"
+                  type="datetime-local"
+                  className={styles.input}
+                  value={form.registration_deadline}
+                  onChange={(e) => setForm({ ...form, registration_deadline: e.target.value })}
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-theme">Game / Format</label>
+                <input
+                  id="ev-theme"
+                  className={styles.input}
+                  value={form.theme}
+                  onChange={(e) => setForm({ ...form, theme: e.target.value })}
+                  placeholder="8-Ball · Single Elimination"
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ev-cap">Max Players (Optional)</label>
+                <input
+                  id="ev-cap"
+                  type="number"
+                  min={1}
+                  className={styles.input}
+                  value={form.capacity}
+                  onChange={(e) => setForm({ ...form, capacity: e.target.value })}
+                  placeholder="64"
+                />
+              </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <AdminImageUploader
+                  label="Event Poster / Banner Image"
+                  hint="Upload a poster from your phone or PC — auto-converted to lightweight WebP."
+                  value={form.image_url}
+                  onChange={(url) => setForm({ ...form, image_url: url })}
+                  adminUserId={adminUserId}
+                  category="events"
+                  titleHint={form.title || 'event-poster'}
+                  disabled={saving}
+                  aspect="banner"
+                />
+              </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="ev-req">Who Can Join &amp; Rules</label>
+                <textarea
+                  id="ev-req"
+                  className={styles.textarea}
+                  value={form.requirements}
+                  onChange={(e) => setForm({ ...form, requirements: e.target.value })}
+                  placeholder="Open to Nova Blaze Plato members..."
+                />
+              </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="ev-about">About This Event</label>
+                <textarea
+                  id="ev-about"
+                  className={styles.textarea}
+                  value={form.about}
+                  onChange={(e) => setForm({ ...form, about: e.target.value })}
+                />
+              </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="ev-slug">Short Link Name (Optional — auto-filled from Event Name)</label>
+                <input
+                  id="ev-slug"
+                  className={styles.input}
+                  value={form.slug}
+                  onChange={(e) => setForm({ ...form, slug: e.target.value })}
+                  placeholder="summer-cup-2026"
+                />
+              </div>
+              <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+                <button type="submit" className={styles.btnPrimary} disabled={saving}>
+                  {saving ? 'SAVING...' : editingId ? 'SAVE CHANGES' : 'PUBLISH EVENT'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.btnSecondary}
+                  onClick={() => {
+                    setEditingId(null);
+                    setForm(EMPTY_EVENT);
+                    setFormOpen(false);
+                  }}
+                >
+                  CANCEL
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {loading ? (
+          <p className={styles.moduleDesc}>Loading events...</p>
+        ) : events.length === 0 ? (
+          <div className={styles.bannerInfo}>
+            No custom events saved yet. Tap <strong>+ CREATE NEW EVENT</strong> above to add one with a WebP poster.
+          </div>
+        ) : (
+          <div className={styles.itemCardList}>
+            {events.map((ev) => (
+              <div key={ev.id} className={styles.itemCard}>
+                <div className={styles.itemCardMain}>
+                  {ev.image_url ? (
+                    <img src={ev.image_url} alt={ev.title} className={styles.itemCardThumb} loading="lazy" />
+                  ) : (
+                    <div
+                      className={styles.itemCardThumb}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#74aef8',
+                        fontSize: 18,
+                      }}
+                    >
+                      ★
+                    </div>
+                  )}
+                  <div className={styles.itemCardMeta}>
+                    <div className={styles.btnRow} style={{ gap: 6 }}>
+                      <strong style={{ fontSize: 15 }}>{ev.title}</strong>
+                      <span className={styles.badge}>{ev.status}</span>
+                    </div>
+                    <span className={styles.fieldHint}>
+                      {ev.prize_pool_label || 'No prize set'} · /{ev.slug}
+                    </span>
+                  </div>
+                </div>
+                <div className={styles.btnRow}>
+                  <button type="button" className={styles.btnSecondary} onClick={() => startEdit(ev)}>
+                    EDIT
+                  </button>
+                  <button type="button" className={styles.btnSecondary} onClick={() => void handleDuplicate(ev)}>
+                    COPY
+                  </button>
+                  {ev.status !== 'LIVE' && (
+                    <button
+                      type="button"
+                      className={styles.btnPrimary}
+                      onClick={() => void handleQuickStatus(ev, 'LIVE')}
+                    >
+                      GO LIVE
+                    </button>
+                  )}
+                  {ev.status !== 'OVER' && (
+                    <button
+                      type="button"
+                      className={styles.btnDanger}
+                      onClick={() => void handleQuickStatus(ev, 'OVER')}
+                    >
+                      END EVENT
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </ChamferBox>
   );
@@ -436,6 +472,7 @@ export function ContestsModule({ adminUserId }: AdminModuleProps) {
   const [contests, setContests] = useState<ContestRow[]>([]);
   const [selectedContestId, setSelectedContestId] = useState<string>('');
   const [entries, setEntries] = useState<ContestEntryRow[]>([]);
+  const [formOpen, setFormOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [prizeLabel, setPrizeLabel] = useState('');
   const [description, setDescription] = useState('');
@@ -502,6 +539,7 @@ export function ContestsModule({ adminUserId }: AdminModuleProps) {
       setTitle('');
       setPrizeLabel('');
       setDescription('');
+      setFormOpen(false);
       setMsg({ kind: 'ok', text: 'Creative contest created.' });
       await load();
     }
@@ -564,132 +602,125 @@ export function ContestsModule({ adminUserId }: AdminModuleProps) {
       <div className={styles.panel}>
         {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
 
-        <form className={styles.formGrid} onSubmit={handleCreate}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ct-title">Contest Title</label>
-            <input
-              id="ct-title"
-              className={styles.input}
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Best Avatar Frame Design"
-            />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ct-prize">Prize Label</label>
-            <input
-              id="ct-prize"
-              className={styles.input}
-              value={prizeLabel}
-              onChange={(e) => setPrizeLabel(e.target.value)}
-              placeholder="5,000 PIPS"
-            />
-          </div>
-          <div className={`${styles.field} ${styles.fieldFull}`}>
-            <label className={styles.label} htmlFor="ct-desc">Prompt / Judging Rules</label>
-            <textarea
-              id="ct-desc"
-              className={styles.textarea}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-          </div>
-          <div className={`${styles.btnRow} ${styles.fieldFull}`}>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-              <input type="checkbox" checked={isOpen} onChange={(e) => setIsOpen(e.target.checked)} />
-              Open submissions immediately
-            </label>
-            <button type="submit" className={styles.btnPrimary}>CREATE CONTEST</button>
-          </div>
-        </form>
+        <div className={styles.sectionCardHead}>
+          <span className={styles.label}>CREATIVE CONTESTS ({contests.length})</span>
+          <button
+            type="button"
+            className={formOpen ? styles.btnSecondary : styles.btnPrimary}
+            onClick={() => setFormOpen((v) => !v)}
+          >
+            {formOpen ? '✕ CLOSE FORM' : '+ NEW CONTEST'}
+          </button>
+        </div>
 
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Contest</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {contests.map((c) => (
-                <tr key={c.id}>
-                  <td>
-                    <strong>{c.title}</strong>
-                    <div style={{ fontSize: 11, color: 'var(--muted)' }}>{c.prize_label}</div>
-                  </td>
-                  <td><span className={styles.badge}>{c.is_open ? 'OPEN' : 'CLOSED'}</span></td>
-                  <td>
-                    <div className={styles.btnRow}>
-                      <button
-                        type="button"
-                        className={selectedContestId === c.id ? styles.btnPrimary : styles.btnSecondary}
-                        onClick={() => setSelectedContestId(c.id)}
-                      >
-                        INSPECT ENTRIES
-                      </button>
-                      <button
-                        type="button"
-                        className={styles.btnSecondary}
-                        onClick={() => void handleToggleOpen(c)}
-                      >
-                        {c.is_open ? 'CLOSE' : 'REOPEN'}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        {formOpen && (
+          <div className={styles.sectionCard}>
+            <form className={styles.formGrid} onSubmit={handleCreate}>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ct-title">Contest Name *</label>
+                <input
+                  id="ct-title"
+                  className={styles.input}
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Best Profile Frame Design"
+                />
+              </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="ct-prize">Prize</label>
+                <input
+                  id="ct-prize"
+                  className={styles.input}
+                  value={prizeLabel}
+                  onChange={(e) => setPrizeLabel(e.target.value)}
+                  placeholder="5,000 PIPS"
+                />
+              </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="ct-desc">Contest Rules &amp; Details</label>
+                <textarea
+                  id="ct-desc"
+                  className={styles.textarea}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+              </div>
+              <label className={`${styles.toggleRow} ${styles.fieldFull}`}>
+                <input type="checkbox" checked={isOpen} onChange={(e) => setIsOpen(e.target.checked)} />
+                <span>Allow players to submit entries right away</span>
+              </label>
+              <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+                <button type="submit" className={styles.btnPrimary}>CREATE CONTEST</button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        <div className={styles.itemCardList}>
+          {contests.map((c) => (
+            <div key={c.id} className={styles.itemCard}>
+              <div className={styles.itemCardMeta}>
+                <div className={styles.btnRow} style={{ gap: 6 }}>
+                  <strong style={{ fontSize: 15 }}>{c.title}</strong>
+                  <span className={styles.badge}>{c.is_open ? 'OPEN' : 'CLOSED'}</span>
+                </div>
+                <span className={styles.fieldHint}>{c.prize_label || 'Community Contest'}</span>
+              </div>
+              <div className={styles.btnRow}>
+                <button
+                  type="button"
+                  className={selectedContestId === c.id ? styles.btnPrimary : styles.btnSecondary}
+                  onClick={() => setSelectedContestId(c.id)}
+                >
+                  VIEW ENTRIES
+                </button>
+                <button
+                  type="button"
+                  className={styles.btnSecondary}
+                  onClick={() => void handleToggleOpen(c)}
+                >
+                  {c.is_open ? 'CLOSE' : 'REOPEN'}
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
 
         {selectedContestId && (
-          <div>
-            <span className={styles.label}>ENTRIES &amp; EXPLICIT JUDGE PICK ({entries.length})</span>
+          <div className={styles.sectionCard}>
+            <span className={styles.label}>ENTRIES &amp; JUDGE PICK ({entries.length})</span>
             {entries.length === 0 ? (
-              <p className={styles.moduleDesc}>No submissions in this contest yet.</p>
+              <p className={styles.moduleDesc}>No player submissions in this contest yet.</p>
             ) : (
-              <div className={styles.tableWrap}>
-                <table className={styles.table}>
-                  <thead>
-                    <tr>
-                      <th>Caption</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {entries.map((en) => (
-                      <tr key={en.id}>
-                        <td>{en.caption || '(No caption)'}</td>
-                        <td>
-                          {en.is_judge_pick && <span className={styles.badge}>JUDGE PICK</span>}{' '}
-                          {en.is_hidden && <span className={styles.badge}>HIDDEN</span>}
-                        </td>
-                        <td>
-                          <div className={styles.btnRow}>
-                            <button
-                              type="button"
-                              className={styles.btnPrimary}
-                              onClick={() => void handleSetJudgePick(en)}
-                            >
-                              SET JUDGE PICK
-                            </button>
-                            <button
-                              type="button"
-                              className={styles.btnDanger}
-                              onClick={() => void handleHideEntry(en)}
-                            >
-                              {en.is_hidden ? 'UNHIDE' : 'HIDE'}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className={styles.itemCardList}>
+                {entries.map((en) => (
+                  <div key={en.id} className={styles.itemCard}>
+                    <div className={styles.itemCardMeta}>
+                      <strong>{en.caption || '(No caption)'}</strong>
+                      <div className={styles.btnRow} style={{ gap: 6 }}>
+                        {en.is_judge_pick && <span className={styles.badge}>JUDGE PICK</span>}
+                        {en.is_hidden && <span className={styles.badge}>HIDDEN</span>}
+                      </div>
+                    </div>
+                    <div className={styles.btnRow}>
+                      <button
+                        type="button"
+                        className={styles.btnPrimary}
+                        onClick={() => void handleSetJudgePick(en)}
+                      >
+                        SET JUDGE PICK
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.btnDanger}
+                        onClick={() => void handleHideEntry(en)}
+                      >
+                        {en.is_hidden ? 'UNHIDE' : 'HIDE'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </div>

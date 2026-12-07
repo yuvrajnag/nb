@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react';
 import { getSupabaseClient } from '../../lib/supabase';
-import { validateImageUpload } from '../../utils/platoValidation';
+import { formatFileSize, uploadAdminWebPImage } from '../../utils/webpUpload';
 import { ChamferBox } from '../../components/ui/ChamferBox';
 import styles from '../../pages/AdminPage.module.css';
 import { logAdminAudit, type AdminModuleProps } from './adminTypes';
+import { AdminImageUploader } from './AdminImageUploader';
 
 interface MediaRow {
   id: string;
@@ -17,11 +18,14 @@ interface MediaRow {
 }
 
 export function MediaLibraryModule({ adminUserId }: AdminModuleProps) {
+  const fileRef = useRef<HTMLInputElement | null>(null);
   const [assets, setAssets] = useState<MediaRow[]>([]);
   const [title, setTitle] = useState('');
-  const [category, setCategory] = useState('banners');
+  const [category, setCategory] = useState<'banners' | 'events' | 'frames' | 'sponsors' | 'general'>('banners');
   const [altText, setAltText] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const load = useCallback(async () => {
@@ -39,60 +43,47 @@ export function MediaLibraryModule({ adminUserId }: AdminModuleProps) {
     void load();
   }, [load]);
 
-  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const check = validateImageUpload(file, 10 * 1024 * 1024);
-    if (!check.valid) {
-      setMsg({ kind: 'err', text: check.reason ?? 'Invalid image file.' });
-      return;
-    }
-    const supabase = getSupabaseClient();
-    if (!supabase) {
-      setMsg({ kind: 'err', text: 'Supabase not configured.' });
-      return;
-    }
+  const uploadFile = async (file: File | undefined) => {
+    if (!file || uploading) return;
     setUploading(true);
     setMsg(null);
     try {
-      const ext = file.name.split('.').pop()?.toLowerCase() || 'png';
-      const storagePath = `media/${category}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-      const up = await supabase.storage.from('media').upload(storagePath, file, {
-        contentType: file.type,
-        upsert: false,
+      const res = await uploadAdminWebPImage(file, {
+        adminUserId,
+        category,
+        title: title.trim() || file.name.replace(/\.[^.]+$/, ''),
+        altText: altText.trim(),
       });
-      if (up.error) throw up.error;
-      const { data: pub } = supabase.storage.from('media').getPublicUrl(storagePath);
-
-      const { data: inserted, error } = await supabase
-        .from('media_assets')
-        .insert({
-          title: title.trim() || file.name,
-          category,
-          storage_path: storagePath,
-          public_url: pub.publicUrl,
-          alt_text: altText.trim(),
-          mime_type: file.type,
-          size_bytes: file.size,
-          uploaded_by: adminUserId,
-        })
-        .select('id')
-        .single();
-      if (error) throw error;
-
-      await logAdminAudit(adminUserId, 'media_upload', 'media_assets', String(inserted.id), { storagePath });
       setTitle('');
       setAltText('');
-      setMsg({ kind: 'ok', text: `Uploaded "${file.name}" to Media Library.` });
+      const savedText =
+        res.savingsPct > 0
+          ? ` · ${formatFileSize(res.originalBytes)} → ${formatFileSize(res.webpBytes)} (-${res.savingsPct}%)`
+          : ` · ${formatFileSize(res.webpBytes)}`;
+      setMsg({
+        kind: 'ok',
+        text: `Converted & uploaded "${res.fileName}" (${res.width}×${res.height}${savedText}). Ready to use in Events, Pages & Frames!`,
+      });
       await load();
     } catch (err) {
       setMsg({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Upload failed. Ensure the "media" Storage bucket exists in Supabase.',
+        text: err instanceof Error ? err.message : 'Upload failed.',
       });
     } finally {
       setUploading(false);
+      if (fileRef.current) fileRef.current.value = '';
     }
+  };
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    void uploadFile(e.target.files?.[0]);
+  };
+
+  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setDragging(false);
+    void uploadFile(e.dataTransfer.files?.[0]);
   };
 
   const toggleArchive = async (row: MediaRow) => {
@@ -102,61 +93,121 @@ export function MediaLibraryModule({ adminUserId }: AdminModuleProps) {
     await load();
   };
 
+  const copyUrl = async (row: MediaRow) => {
+    try {
+      await navigator.clipboard.writeText(row.public_url);
+      setCopiedId(row.id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === row.id ? null : prev)), 1800);
+    } catch {
+      setMsg({ kind: 'ok', text: row.public_url });
+    }
+  };
+
   return (
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
         {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
 
-        <div className={styles.formGrid}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ml-title">Asset Title</label>
-            <input id="ml-title" className={styles.input} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Summer Banner" />
+        <div className={styles.sectionCard}>
+          <div className={styles.uploaderHeader}>
+            <span className={styles.label}>UPLOAD NEW IMAGE (AUTO-CONVERTS TO WEBP)</span>
+            <span className={styles.webpPill}>PNG / JPG → WEBP</span>
           </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ml-cat">Category</label>
-            <select id="ml-cat" className={styles.select} value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="banners">Banners</option>
-              <option value="events">Events</option>
-              <option value="frames">Frame Studio</option>
-              <option value="sponsors">Sponsors</option>
-              <option value="general">General</option>
-            </select>
+
+          <div className={styles.formGrid}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="ml-title">Image Name (Optional)</label>
+              <input
+                id="ml-title"
+                className={styles.input}
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Summer Cup Banner"
+              />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="ml-cat">Folder / Category</label>
+              <select
+                id="ml-cat"
+                className={styles.select}
+                value={category}
+                onChange={(e) =>
+                  setCategory(e.target.value as 'banners' | 'events' | 'frames' | 'sponsors' | 'general')
+                }
+              >
+                <option value="banners">Page Banners</option>
+                <option value="events">Event Posters</option>
+                <option value="frames">Frame Studio</option>
+                <option value="sponsors">Sponsors &amp; Staff</option>
+                <option value="general">General</option>
+              </select>
+            </div>
           </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ml-alt">Alt Text (Accessibility)</label>
-            <input id="ml-alt" className={styles.input} value={altText} onChange={(e) => setAltText(e.target.value)} placeholder="Describe the image" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="ml-file">Upload PNG / JPG / WEBP (max 10 MB)</label>
-            <input id="ml-file" type="file" accept="image/png,image/jpeg,image/webp" disabled={uploading} onChange={(e) => void handleFileChange(e)} />
+
+          <input
+            ref={fileRef}
+            id="ml-file"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+            disabled={uploading}
+            onChange={handleFileChange}
+            className={styles.hiddenFileInput}
+          />
+
+          <div
+            className={`${styles.dropzone} ${dragging ? styles.dropzoneActive : ''}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              if (!uploading) setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={handleDrop}
+          >
+            <div className={styles.dropzoneText}>
+              <strong>{uploading ? 'Converting to WebP & uploading...' : 'Tap to Choose Photo or Drag & Drop Here'}</strong>
+              <span>Any PNG, JPG, GIF, or AVIF is automatically compressed to ultra-fast WebP</span>
+            </div>
+            <button
+              type="button"
+              className={styles.btnPrimary}
+              disabled={uploading}
+              onClick={() => fileRef.current?.click()}
+            >
+              {uploading ? 'CONVERTING TO WEBP...' : 'CHOOSE IMAGE TO UPLOAD'}
+            </button>
           </div>
         </div>
 
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>URL</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>UPLOADED IMAGES ({assets.length})</span>
+          {assets.length === 0 ? (
+            <p className={styles.fieldHint}>No uploaded images yet. Upload your first image above.</p>
+          ) : (
+            <div className={styles.mediaGalleryGrid}>
               {assets.map((a) => (
-                <tr key={a.id}>
-                  <td><strong>{a.title}</strong></td>
-                  <td><span className={styles.badge}>{a.category}</span></td>
-                  <td><code style={{ fontSize: 11 }}>{a.public_url.slice(0, 48)}</code></td>
-                  <td>
-                    <button type="button" className={styles.btnSecondary} onClick={() => void toggleArchive(a)}>
-                      {a.is_archived ? 'RESTORE' : 'ARCHIVE'}
-                    </button>
-                  </td>
-                </tr>
+                <div key={a.id} className={styles.mediaCard} style={{ opacity: a.is_archived ? 0.55 : 1 }}>
+                  <div className={styles.mediaCardImgWrap}>
+                    <img src={a.public_url} alt={a.alt_text || a.title} className={styles.mediaCardImg} loading="lazy" />
+                  </div>
+                  <div className={styles.mediaCardBody}>
+                    <strong style={{ fontSize: 13.5, wordBreak: 'break-word' }}>{a.title}</strong>
+                    <div className={styles.btnRow} style={{ gap: 6 }}>
+                      <span className={styles.badge}>{a.category}</span>
+                      <span className={styles.fieldHint}>{formatFileSize(a.size_bytes)}</span>
+                    </div>
+                    <div className={styles.btnRow}>
+                      <button type="button" className={styles.btnSecondary} onClick={() => void copyUrl(a)}>
+                        {copiedId === a.id ? '✓ COPIED' : 'COPY LINK'}
+                      </button>
+                      <button type="button" className={styles.btnGhost} onClick={() => void toggleArchive(a)}>
+                        {a.is_archived ? 'RESTORE' : 'ARCHIVE'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          )}
         </div>
       </div>
     </ChamferBox>
@@ -196,8 +247,12 @@ export function FramesAdminModule({ adminUserId }: AdminModuleProps) {
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
     const supabase = getSupabaseClient();
-    if (!supabase || !id.trim() || !name.trim() || !assetPath.trim()) return;
-    const cleanId = id.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    if (!supabase) return;
+    if (!name.trim() || !assetPath.trim()) {
+      setMsg({ kind: 'err', text: 'Enter a Frame Name and upload a transparent frame image.' });
+      return;
+    }
+    const cleanId = (id.trim() || name.trim()).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
     const { error } = await supabase.from('avatar_frames').upsert({
       id: cleanId,
       name: name.trim().toUpperCase(),
@@ -211,7 +266,7 @@ export function FramesAdminModule({ adminUserId }: AdminModuleProps) {
       setId('');
       setName('');
       setAssetPath('');
-      setMsg({ kind: 'ok', text: `Saved Frame Studio template "${cleanId}".` });
+      setMsg({ kind: 'ok', text: `Saved Frame Studio template "${name.trim().toUpperCase()}".` });
       await load();
     }
   };
@@ -228,55 +283,72 @@ export function FramesAdminModule({ adminUserId }: AdminModuleProps) {
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
         {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
-        <form className={styles.formGrid} onSubmit={handleAdd}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="fr-id">Frame ID</label>
-            <input id="fr-id" className={styles.input} required value={id} onChange={(e) => setId(e.target.value)} placeholder="nova-gold" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="fr-name">Display Name</label>
-            <input id="fr-name" className={styles.input} required value={name} onChange={(e) => setName(e.target.value)} placeholder="NOVA GOLD" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="fr-path">Asset URL / Path (1254×1254 PNG/WEBP)</label>
-            <input id="fr-path" className={styles.input} required value={assetPath} onChange={(e) => setAssetPath(e.target.value)} placeholder="/frames/nova-gold.webp" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="fr-order">Sort Order</label>
-            <input id="fr-order" type="number" className={styles.input} value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} />
-          </div>
-          <div className={`${styles.btnRow} ${styles.fieldFull}`}>
-            <button type="submit" className={styles.btnPrimary}>SAVE FRAME TEMPLATE</button>
-          </div>
-        </form>
 
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Name</th>
-                <th>Asset</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {frames.map((f) => (
-                <tr key={f.id}>
-                  <td>#{f.sort_order}</td>
-                  <td><strong>{f.name}</strong> ({f.id})</td>
-                  <td><code>{f.asset_path}</code></td>
-                  <td><span className={styles.badge}>{f.is_active ? 'ACTIVE' : 'DISABLED'}</span></td>
-                  <td>
-                    <button type="button" className={styles.btnSecondary} onClick={() => void toggleActive(f)}>
-                      {f.is_active ? 'DISABLE' : 'ENABLE'}
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>ADD NEW AVATAR FRAME</span>
+          <form className={styles.formGrid} onSubmit={handleAdd}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="fr-name">Frame Name *</label>
+              <input
+                id="fr-name"
+                className={styles.input}
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="NOVA GOLD"
+              />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="fr-order">Display Order</label>
+              <input
+                id="fr-order"
+                type="number"
+                className={styles.input}
+                value={sortOrder}
+                onChange={(e) => setSortOrder(e.target.value)}
+              />
+            </div>
+            <div className={`${styles.field} ${styles.fieldFull}`}>
+              <AdminImageUploader
+                label="Transparent Frame Image *"
+                hint="Upload a square transparent PNG or WebP (1254×1254 recommended) — transparency is preserved in WebP!"
+                value={assetPath}
+                onChange={setAssetPath}
+                adminUserId={adminUserId}
+                category="frames"
+                titleHint={name || 'avatar-frame'}
+                maxDimension={1254}
+                aspect="square"
+                required
+              />
+            </div>
+            <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+              <button type="submit" className={styles.btnPrimary}>SAVE FRAME TEMPLATE</button>
+            </div>
+          </form>
+        </div>
+
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>EXISTING FRAMES ({frames.length})</span>
+          <div className={styles.mediaGalleryGrid}>
+            {frames.map((f) => (
+              <div key={f.id} className={styles.mediaCard} style={{ opacity: f.is_active ? 1 : 0.55 }}>
+                <div className={styles.mediaCardImgWrap}>
+                  <img src={f.asset_path} alt={f.name} className={styles.mediaCardImgContain} loading="lazy" />
+                </div>
+                <div className={styles.mediaCardBody}>
+                  <strong>{f.name}</strong>
+                  <div className={styles.btnRow} style={{ gap: 6 }}>
+                    <span className={styles.badge}>{f.is_active ? 'ACTIVE' : 'DISABLED'}</span>
+                    <span className={styles.fieldHint}>Order #{f.sort_order}</span>
+                  </div>
+                  <button type="button" className={styles.btnSecondary} onClick={() => void toggleActive(f)}>
+                    {f.is_active ? 'DISABLE' : 'ENABLE'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </ChamferBox>
@@ -348,49 +420,42 @@ export function ZenoAdminModule({ adminUserId }: AdminModuleProps) {
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
         {msg && <div className={msg.kind === 'ok' ? styles.bannerOk : styles.bannerErr}>{msg.text}</div>}
-        <form className={styles.formGrid} onSubmit={handleCreateSeason}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="zn-key">Season Key</label>
-            <input id="zn-key" className={styles.input} required value={seasonKey} onChange={(e) => setSeasonKey(e.target.value)} placeholder="season-5-2026" />
-          </div>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="zn-label">Display Label</label>
-            <input id="zn-label" className={styles.input} required value={label} onChange={(e) => setLabel(e.target.value)} placeholder="SEASON 5 · SUMMER 2026" />
-          </div>
-          <div className={styles.field} style={{ justifyContent: 'flex-end' }}>
-            <button type="submit" className={styles.btnPrimary}>CREATE SEASON</button>
-          </div>
-        </form>
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>CREATE LEADERBOARD SEASON</span>
+          <form className={styles.formGrid} onSubmit={handleCreateSeason}>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="zn-key">Season Key</label>
+              <input id="zn-key" className={styles.input} required value={seasonKey} onChange={(e) => setSeasonKey(e.target.value)} placeholder="season-5-2026" />
+            </div>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="zn-label">Display Name</label>
+              <input id="zn-label" className={styles.input} required value={label} onChange={(e) => setLabel(e.target.value)} placeholder="SEASON 5 · SUMMER 2026" />
+            </div>
+            <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+              <button type="submit" className={styles.btnPrimary}>CREATE SEASON</button>
+            </div>
+          </form>
+        </div>
 
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Key</th>
-                <th>Label</th>
-                <th>Status</th>
-                <th>Last Sync</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {seasons.map((s) => (
-                <tr key={s.id}>
-                  <td><code>{s.season_key}</code></td>
-                  <td><strong>{s.label}</strong></td>
-                  <td><span className={styles.badge}>{s.is_active ? 'ACTIVE' : 'INACTIVE'}</span></td>
-                  <td>{s.last_synced_at ? new Date(s.last_synced_at).toLocaleString() : 'Never'}</td>
-                  <td>
-                    {!s.is_active && (
-                      <button type="button" className={styles.btnPrimary} onClick={() => void handleActivate(s)}>
-                        SET ACTIVE
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className={styles.itemCardList}>
+          {seasons.map((s) => (
+            <div key={s.id} className={styles.itemCard}>
+              <div className={styles.itemCardMeta}>
+                <div className={styles.btnRow} style={{ gap: 6 }}>
+                  <strong>{s.label}</strong>
+                  <span className={styles.badge}>{s.is_active ? 'ACTIVE' : 'INACTIVE'}</span>
+                </div>
+                <span className={styles.fieldHint}>
+                  Key: {s.season_key} · Last Sync: {s.last_synced_at ? new Date(s.last_synced_at).toLocaleString() : 'Never'}
+                </span>
+              </div>
+              {!s.is_active && (
+                <button type="button" className={styles.btnPrimary} onClick={() => void handleActivate(s)}>
+                  SET ACTIVE
+                </button>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </ChamferBox>
@@ -402,6 +467,7 @@ interface StaffRow {
   display_name: string;
   public_title: string;
   tier: string;
+  avatar_url: string | null;
   is_visible: boolean;
 }
 
@@ -410,6 +476,7 @@ interface SponsorRow {
   name: string;
   subtitle: string;
   tier: 'title' | 'partner';
+  logo_url: string | null;
   is_visible: boolean;
 }
 
@@ -419,17 +486,19 @@ export function StaffSponsorsModule({ adminUserId }: AdminModuleProps) {
   const [staffName, setStaffName] = useState('');
   const [staffTitle, setStaffTitle] = useState('');
   const [staffTier, setStaffTier] = useState('STAFF');
+  const [staffAvatar, setStaffAvatar] = useState('');
   const [spName, setSpName] = useState('');
   const [spSub, setSpSub] = useState('');
   const [spTier, setSpTier] = useState<'title' | 'partner'>('partner');
+  const [spLogo, setSpLogo] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     const supabase = getSupabaseClient();
     if (!supabase) return;
     const [stRes, spRes] = await Promise.all([
-      supabase.from('staff_directory').select('id, display_name, public_title, tier, is_visible').order('sort_order'),
-      supabase.from('sponsor_directory').select('id, name, subtitle, tier, is_visible').order('sort_order'),
+      supabase.from('staff_directory').select('id, display_name, public_title, tier, avatar_url, is_visible').order('sort_order'),
+      supabase.from('sponsor_directory').select('id, name, subtitle, tier, logo_url, is_visible').order('sort_order'),
     ]);
     setStaff((stRes.data as StaffRow[]) ?? []);
     setSponsors((spRes.data as SponsorRow[]) ?? []);
@@ -447,11 +516,13 @@ export function StaffSponsorsModule({ adminUserId }: AdminModuleProps) {
       display_name: staffName.trim(),
       public_title: staffTitle.trim(),
       tier: staffTier,
+      avatar_url: staffAvatar || null,
     });
     await logAdminAudit(adminUserId, 'staff_directory_add', 'staff_directory', staffName.trim(), { tier: staffTier });
     setStaffName('');
     setStaffTitle('');
-    setMsg('Added public staff directory entry (cosmetic badge only — does NOT grant Admin Studio permissions).');
+    setStaffAvatar('');
+    setMsg('Added public staff card (cosmetic display only — does NOT grant CMS access).');
     await load();
   };
 
@@ -463,10 +534,12 @@ export function StaffSponsorsModule({ adminUserId }: AdminModuleProps) {
       name: spName.trim(),
       subtitle: spSub.trim(),
       tier: spTier,
+      logo_url: spLogo || null,
     });
     await logAdminAudit(adminUserId, 'sponsor_directory_add', 'sponsor_directory', spName.trim(), { tier: spTier });
     setSpName('');
     setSpSub('');
+    setSpLogo('');
     setMsg('Added sponsor entry.');
     await load();
   };
@@ -475,17 +548,15 @@ export function StaffSponsorsModule({ adminUserId }: AdminModuleProps) {
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
         <div className={styles.bannerInfo}>
-          <strong>Security Separation:</strong> Public Staff Directory cards shown on the About page are purely display
-          entries and NEVER grant Admin Studio permissions. Admin Studio access is controlled solely by{' '}
-          <code>admin_registry</code> (maximum 5 Super Admins).
+          Public Staff cards shown on the About page are display-only and never grant Admin Studio permissions.
         </div>
         {msg && <div className={styles.bannerOk}>{msg}</div>}
 
         <div className={styles.splitTwo}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className={styles.sectionCard}>
             <span className={styles.label}>PUBLIC STAFF DIRECTORY ({staff.length})</span>
-            <form onSubmit={addStaff} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <input className={styles.input} required value={staffName} onChange={(e) => setStaffName(e.target.value)} placeholder="Display Name" />
+            <form onSubmit={addStaff} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <input className={styles.input} required value={staffName} onChange={(e) => setStaffName(e.target.value)} placeholder="Staff Name" />
               <input className={styles.input} required value={staffTitle} onChange={(e) => setStaffTitle(e.target.value)} placeholder="Public Title (e.g. Tournament Host)" />
               <select className={styles.select} value={staffTier} onChange={(e) => setStaffTier(e.target.value)}>
                 <option value="FOUNDER">FOUNDER</option>
@@ -494,55 +565,95 @@ export function StaffSponsorsModule({ adminUserId }: AdminModuleProps) {
                 <option value="MODERATOR">MODERATOR</option>
                 <option value="STAFF">STAFF</option>
               </select>
+              <AdminImageUploader
+                label="Staff Avatar (Optional)"
+                value={staffAvatar}
+                onChange={setStaffAvatar}
+                adminUserId={adminUserId}
+                category="sponsors"
+                titleHint={staffName || 'staff-avatar'}
+                maxDimension={512}
+                aspect="square"
+              />
               <button type="submit" className={styles.btnPrimary}>ADD STAFF CARD</button>
             </form>
-            {staff.map((s) => (
-              <div key={s.id} className={styles.bannerInfo} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span><strong>{s.display_name}</strong> · {s.public_title} ({s.tier})</span>
-                <button
-                  type="button"
-                  className={styles.btnSecondary}
-                  onClick={async () => {
-                    const supabase = getSupabaseClient();
-                    if (!supabase) return;
-                    await supabase.from('staff_directory').update({ is_visible: !s.is_visible }).eq('id', s.id);
-                    await load();
-                  }}
-                >
-                  {s.is_visible ? 'HIDE' : 'SHOW'}
-                </button>
-              </div>
-            ))}
+            <div className={styles.itemCardList}>
+              {staff.map((s) => (
+                <div key={s.id} className={styles.itemCard}>
+                  <div className={styles.itemCardMain}>
+                    {s.avatar_url && (
+                      <img src={s.avatar_url} alt={s.display_name} className={styles.itemCardThumb} style={{ width: 42, height: 42 }} />
+                    )}
+                    <div className={styles.itemCardMeta}>
+                      <strong>{s.display_name}</strong>
+                      <span className={styles.fieldHint}>{s.public_title} · {s.tier}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.btnSecondary}
+                    onClick={async () => {
+                      const supabase = getSupabaseClient();
+                      if (!supabase) return;
+                      await supabase.from('staff_directory').update({ is_visible: !s.is_visible }).eq('id', s.id);
+                      await load();
+                    }}
+                  >
+                    {s.is_visible ? 'HIDE' : 'SHOW'}
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className={styles.sectionCard}>
             <span className={styles.label}>SPONSORS DIRECTORY ({sponsors.length})</span>
-            <form onSubmit={addSponsor} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <form onSubmit={addSponsor} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <input className={styles.input} required value={spName} onChange={(e) => setSpName(e.target.value)} placeholder="Sponsor Name" />
               <input className={styles.input} value={spSub} onChange={(e) => setSpSub(e.target.value)} placeholder="Subtitle / Tagline" />
               <select className={styles.select} value={spTier} onChange={(e) => setSpTier(e.target.value as 'title' | 'partner')}>
                 <option value="title">Title Sponsor</option>
                 <option value="partner">Partner</option>
               </select>
+              <AdminImageUploader
+                label="Sponsor Logo (Optional)"
+                value={spLogo}
+                onChange={setSpLogo}
+                adminUserId={adminUserId}
+                category="sponsors"
+                titleHint={spName || 'sponsor-logo'}
+                maxDimension={512}
+                aspect="square"
+              />
               <button type="submit" className={styles.btnPrimary}>ADD SPONSOR</button>
             </form>
-            {sponsors.map((sp) => (
-              <div key={sp.id} className={styles.bannerInfo} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span><strong>{sp.name}</strong> · {sp.tier.toUpperCase()}</span>
-                <button
-                  type="button"
-                  className={styles.btnSecondary}
-                  onClick={async () => {
-                    const supabase = getSupabaseClient();
-                    if (!supabase) return;
-                    await supabase.from('sponsor_directory').update({ is_visible: !sp.is_visible }).eq('id', sp.id);
-                    await load();
-                  }}
-                >
-                  {sp.is_visible ? 'HIDE' : 'SHOW'}
-                </button>
-              </div>
-            ))}
+            <div className={styles.itemCardList}>
+              {sponsors.map((sp) => (
+                <div key={sp.id} className={styles.itemCard}>
+                  <div className={styles.itemCardMain}>
+                    {sp.logo_url && (
+                      <img src={sp.logo_url} alt={sp.name} className={styles.itemCardThumb} style={{ width: 42, height: 42 }} />
+                    )}
+                    <div className={styles.itemCardMeta}>
+                      <strong>{sp.name}</strong>
+                      <span className={styles.fieldHint}>{sp.tier.toUpperCase()}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={styles.btnSecondary}
+                    onClick={async () => {
+                      const supabase = getSupabaseClient();
+                      if (!supabase) return;
+                      await supabase.from('sponsor_directory').update({ is_visible: !sp.is_visible }).eq('id', sp.id);
+                      await load();
+                    }}
+                  >
+                    {sp.is_visible ? 'HIDE' : 'SHOW'}
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

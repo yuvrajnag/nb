@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { StatusPage } from './StatusPage';
 import {
   ADMIN_MODULES,
+  QUICK_NAV_IDS,
   type AdminModuleId,
   type AdminModuleMeta,
 } from '../features/admin/adminTypes';
@@ -34,12 +35,12 @@ import {
 } from '../features/admin/PlatformConfigModules';
 import styles from './AdminPage.module.css';
 
-const MODULE_GROUPS: AdminModuleMeta['group'][] = [
-  'CORE',
-  'COMPETITION',
-  'COMMUNITY',
-  'STUDIO & CONTENT',
-  'PLATFORM',
+const MODULE_GROUPS: Array<{ id: AdminModuleMeta['group']; title: string }> = [
+  { id: 'CORE', title: 'Essentials' },
+  { id: 'COMPETITION', title: 'Events & Prizes' },
+  { id: 'COMMUNITY', title: 'Community' },
+  { id: 'STUDIO & CONTENT', title: 'Media & Brand' },
+  { id: 'PLATFORM', title: 'Site & Safety' },
 ];
 
 const VALID_IDS = new Set<string>(ADMIN_MODULES.map((m) => m.id));
@@ -55,6 +56,8 @@ export function AdminPage() {
   })();
 
   const [activeTab, setActiveTab] = useState<AdminModuleId>(initialTab);
+  const [navSearch, setNavSearch] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const initialPageKey = searchParams.get('page') ?? undefined;
 
   useEffect(() => {
@@ -67,6 +70,24 @@ export function AdminPage() {
   const activeMeta = useMemo(
     () => ADMIN_MODULES.find((m) => m.id === activeTab) ?? ADMIN_MODULES[0],
     [activeTab],
+  );
+
+  const filteredModules = useMemo(() => {
+    const q = navSearch.trim().toLowerCase();
+    if (!q) return ADMIN_MODULES;
+    return ADMIN_MODULES.filter((m) =>
+      `${m.label} ${m.shortLabel} ${m.groupTitle} ${m.description} ${m.keywords}`
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [navSearch]);
+
+  const quickNavModules = useMemo(
+    () =>
+      QUICK_NAV_IDS.map((id) => ADMIN_MODULES.find((m) => m.id === id)).filter(
+        (m): m is AdminModuleMeta => Boolean(m),
+      ),
+    [],
   );
 
   // Strict server-verified Super Admin gate (works independently of Plato link status!)
@@ -82,10 +103,14 @@ export function AdminPage() {
 
   const handleSelectTab = (id: AdminModuleId) => {
     setActiveTab(id);
+    setMobileMenuOpen(false);
     const next = new URLSearchParams(searchParams);
     next.set('tab', id);
     if (id !== 'editor') next.delete('page');
     setSearchParams(next, { replace: true });
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const renderModule = () => {
@@ -139,62 +164,172 @@ export function AdminPage() {
   };
 
   return (
-    <div data-page="admin">
+    <div data-page="admin" className={styles.pageRoot}>
       <SectionHeader title="NOVA BLAZE ADMIN STUDIO" isDesktop={isDesktop} />
 
       <div className={`${styles.studio} ${!isDesktop ? styles.studioMobile : ''}`}>
         {isDesktop ? (
           <aside className={styles.sidebar} aria-label="Admin Studio modules">
             <div className={styles.sidebarHeader}>
-              <span className={styles.sidebarEyebrow}>NO-CODE CONTROL CENTER</span>
-              <h2 className={styles.sidebarTitle}>19 STUDIO MODULES</h2>
+              <div className={styles.sidebarTopRow}>
+                <span className={styles.sidebarEyebrow}>CONTROL CENTER</span>
+                <span className={styles.countPill}>19 STUDIO MODULES</span>
+              </div>
+              <input
+                type="search"
+                className={styles.sidebarSearch}
+                placeholder="Search tools (events, images...)"
+                value={navSearch}
+                onChange={(e) => setNavSearch(e.target.value)}
+                aria-label="Search admin tools"
+              />
             </div>
 
-            {MODULE_GROUPS.map((group) => (
-              <div key={group} className={styles.navGroup}>
-                <span className={styles.groupLabel}>{group}</span>
-                {ADMIN_MODULES.filter((m) => m.group === group).map((mod) => (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeTab === mod.id}
-                    className={`${styles.navBtn} ${activeTab === mod.id ? styles.navBtnActive : ''}`}
-                    onClick={() => handleSelectTab(mod.id)}
-                  >
-                    {mod.label}
-                  </button>
-                ))}
-              </div>
-            ))}
+            <div className={styles.sidebarScroll} role="tablist" aria-orientation="vertical">
+              {MODULE_GROUPS.map((group) => {
+                const items = filteredModules.filter((m) => m.group === group.id);
+                if (items.length === 0) return null;
+                return (
+                  <div key={group.id} className={styles.navGroup}>
+                    <span className={styles.groupLabel}>{group.title}</span>
+                    {items.map((mod) => (
+                      <button
+                        key={mod.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTab === mod.id}
+                        className={`${styles.navBtn} ${activeTab === mod.id ? styles.navBtnActive : ''}`}
+                        onClick={() => handleSelectTab(mod.id)}
+                      >
+                        <span className={styles.navIcon} aria-hidden="true">
+                          {mod.icon}
+                        </span>
+                        <span className={styles.navText}>{mod.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                );
+              })}
+              {filteredModules.length === 0 && (
+                <p className={styles.emptySearch}>No tools match “{navSearch}”.</p>
+              )}
+            </div>
+
+            <div className={styles.sidebarFooter}>
+              <Link to="/" className={styles.viewSiteLink}>
+                ← BACK TO LIVE SITE
+              </Link>
+            </div>
           </aside>
         ) : (
-          <div className={styles.mobileModuleSelect}>
-            <label className={styles.label} htmlFor="admin-mobile-mod">
-              SELECT ADMIN STUDIO MODULE (19)
-            </label>
-            <select
-              id="admin-mobile-mod"
-              className={styles.mobileSelect}
-              value={activeTab}
-              onChange={(e) => handleSelectTab(e.target.value as AdminModuleId)}
-            >
-              {ADMIN_MODULES.map((mod) => (
-                <option key={mod.id} value={mod.id}>
-                  [{mod.group}] {mod.label}
-                </option>
+          <div className={styles.mobileNavShell}>
+            {/* Sticky Mobile Command Header */}
+            <div className={styles.mobileBar}>
+              <div className={styles.mobileBarTitleWrap}>
+                <span className={styles.mobileBarIcon} aria-hidden="true">
+                  {activeMeta.icon}
+                </span>
+                <div className={styles.mobileBarCopy}>
+                  <span className={styles.mobileBarGroup}>{activeMeta.groupTitle}</span>
+                  <strong className={styles.mobileBarTitle}>{activeMeta.label}</strong>
+                </div>
+              </div>
+              <button
+                type="button"
+                className={`${styles.mobileMenuBtn} ${mobileMenuOpen ? styles.mobileMenuBtnOpen : ''}`}
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? '✕ CLOSE' : '☰ ALL TOOLS (19)'}
+              </button>
+            </div>
+
+            {/* 1-Tap Quick Shortcut Pills */}
+            <div className={styles.quickRail} role="tablist" aria-label="Quick admin shortcuts">
+              {quickNavModules.map((mod) => (
+                <button
+                  key={mod.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === mod.id}
+                  className={`${styles.quickChip} ${activeTab === mod.id ? styles.quickChipActive : ''}`}
+                  onClick={() => handleSelectTab(mod.id)}
+                >
+                  <span aria-hidden="true">{mod.icon}</span>
+                  <span>{mod.shortLabel}</span>
+                </button>
               ))}
-            </select>
+            </div>
+
+            {/* Expandable Visual Tool Directory Drawer */}
+            {mobileMenuOpen && (
+              <div className={styles.mobileDrawer}>
+                <div className={styles.mobileDrawerTop}>
+                  <span className={styles.sidebarEyebrow}>19 STUDIO MODULES · TAP ANY TOOL</span>
+                  <input
+                    type="search"
+                    className={styles.sidebarSearch}
+                    placeholder="Find a tool (events, upload, tickets...)"
+                    value={navSearch}
+                    onChange={(e) => setNavSearch(e.target.value)}
+                  />
+                </div>
+
+                {MODULE_GROUPS.map((group) => {
+                  const items = filteredModules.filter((m) => m.group === group.id);
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={group.id} className={styles.drawerGroup}>
+                      <span className={styles.groupLabel}>{group.title}</span>
+                      <div className={styles.drawerGrid}>
+                        {items.map((mod) => (
+                          <button
+                            key={mod.id}
+                            type="button"
+                            className={`${styles.drawerCard} ${
+                              activeTab === mod.id ? styles.drawerCardActive : ''
+                            }`}
+                            onClick={() => handleSelectTab(mod.id)}
+                          >
+                            <span className={styles.drawerCardIcon} aria-hidden="true">
+                              {mod.icon}
+                            </span>
+                            <span className={styles.drawerCardTitle}>{mod.label}</span>
+                            <span className={styles.drawerCardDesc}>{mod.description}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
         <section className={styles.mainCol} aria-label={activeMeta.label}>
           <div className={styles.moduleHeader}>
-            <div>
-              <h2 className={styles.moduleTitle}>{activeMeta.label}</h2>
-              <p className={styles.moduleDesc}>{activeMeta.description}</p>
+            <div className={styles.moduleHeaderLeft}>
+              {activeTab !== 'overview' && (
+                <button
+                  type="button"
+                  className={styles.backDashBtn}
+                  onClick={() => handleSelectTab('overview')}
+                >
+                  ← DASHBOARD
+                </button>
+              )}
+              <div>
+                <h2 className={styles.moduleTitle}>
+                  <span className={styles.moduleTitleIcon} aria-hidden="true">
+                    {activeMeta.icon}
+                  </span>
+                  {activeMeta.label}
+                </h2>
+                <p className={styles.moduleDesc}>{activeMeta.description}</p>
+              </div>
             </div>
-            <span className={styles.badge}>SUPER ADMIN · SERVER VERIFIED</span>
+            <span className={styles.badge}>SUPER ADMIN</span>
           </div>
 
           {renderModule()}

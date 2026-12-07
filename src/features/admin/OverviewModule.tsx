@@ -15,6 +15,50 @@ interface OverviewCounts {
   auditLogs: number;
 }
 
+const QUICK_TASKS: Array<{
+  target: AdminModuleId;
+  icon: string;
+  title: string;
+  desc: string;
+}> = [
+  {
+    target: 'editor',
+    icon: '✎',
+    title: 'EDIT WEBSITE PAGES',
+    desc: 'Change headings, text, buttons & upload WebP hero banners',
+  },
+  {
+    target: 'events',
+    icon: '★',
+    title: 'MANAGE EVENTS',
+    desc: 'Create tournaments or birthdays & upload event posters',
+  },
+  {
+    target: 'media',
+    icon: '▣',
+    title: 'UPLOAD IMAGES (WEBP)',
+    desc: 'Upload photos once — auto-converted to fast WebP',
+  },
+  {
+    target: 'tickets',
+    icon: '✉',
+    title: 'REPLY TO TICKETS',
+    desc: 'Review member support requests & prize claims',
+  },
+  {
+    target: 'winners',
+    icon: '♛',
+    title: 'POST WINNERS & PRIZES',
+    desc: 'Announce winners and award Pips or Coins',
+  },
+  {
+    target: 'announcements',
+    icon: '⚑',
+    title: 'POST ANNOUNCEMENT',
+    desc: 'Publish a site-wide banner or community alert',
+  },
+];
+
 export function OverviewModule({ onNavigate }: AdminModuleProps) {
   const [counts, setCounts] = useState<OverviewCounts | null>(null);
   const [recentAudits, setRecentAudits] = useState<
@@ -95,8 +139,8 @@ export function OverviewModule({ onNavigate }: AdminModuleProps) {
         { label: 'Total Accounts', value: counts.profiles, target: 'members' },
         { label: 'Linked Members', value: counts.linkedProfiles, target: 'members' },
         { label: 'Events', value: counts.events, target: 'events' },
-        { label: 'Creative Contests', value: counts.contests, target: 'contests' },
         { label: 'Open Tickets', value: counts.openTickets, target: 'tickets' },
+        { label: 'Creative Contests', value: counts.contests, target: 'contests' },
         { label: 'Live Brackets', value: counts.brackets, target: 'brackets' },
         { label: 'Spin Wheels', value: counts.spinWheels, target: 'spins' },
         { label: 'Audit Entries', value: counts.auditLogs, target: 'audit' },
@@ -107,58 +151,76 @@ export function OverviewModule({ onNavigate }: AdminModuleProps) {
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
         {error && <div className={styles.bannerErr}>{error}</div>}
-        {loading && <div className={styles.bannerInfo}>Querying live database telemetry...</div>}
 
-        {!loading && counts && (
-          <div className={styles.statGrid}>
-            {cards.map((c) => (
+        {/* Quick-Start Visual Launcher */}
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>WHAT DO YOU WANT TO DO?</span>
+          <div className={styles.actionGrid}>
+            {QUICK_TASKS.map((task) => (
               <button
-                key={c.label}
+                key={task.target}
                 type="button"
-                className={styles.statCard}
-                onClick={() => onNavigate?.(c.target)}
+                className={styles.actionTile}
+                onClick={() => onNavigate?.(task.target)}
               >
-                <span className={styles.statLabel}>{c.label}</span>
-                <span className={styles.statValue}>{c.value.toLocaleString('en-US')}</span>
+                <span className={styles.actionTileIcon} aria-hidden="true">
+                  {task.icon}
+                </span>
+                <span className={styles.actionTileBody}>
+                  <span className={styles.actionTileTitle}>{task.title}</span>
+                  <span className={styles.actionTileDesc}>{task.desc}</span>
+                </span>
               </button>
             ))}
           </div>
-        )}
-
-        <div className={styles.btnRow}>
-          <button type="button" className={styles.btnPrimary} onClick={() => onNavigate?.('editor')}>
-            OPEN VISUAL WEBSITE EDITOR
-          </button>
-          <button type="button" className={styles.btnSecondary} onClick={() => onNavigate?.('events')}>
-            CREATE EVENT
-          </button>
-          <button type="button" className={styles.btnSecondary} onClick={() => onNavigate?.('tickets')}>
-            REVIEW TICKETS
-          </button>
-          <button type="button" className={styles.btnSecondary} onClick={() => onNavigate?.('announcements')}>
-            POST ANNOUNCEMENT
-          </button>
         </div>
 
-        <div>
-          <span className={styles.label}>RECENT AUDIT ACTIVITY</span>
+        {/* Live Database Numbers */}
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>LIVE PLATFORM NUMBERS (TAP ANY CARD TO OPEN)</span>
+          {loading && <div className={styles.bannerInfo}>Loading live stats...</div>}
+          {!loading && counts && (
+            <div className={styles.statGrid}>
+              {cards.map((c) => (
+                <button
+                  key={c.label}
+                  type="button"
+                  className={styles.statCard}
+                  onClick={() => onNavigate?.(c.target)}
+                >
+                  <span className={styles.statLabel}>{c.label}</span>
+                  <span className={styles.statValue}>{c.value.toLocaleString('en-US')}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Recent Activity */}
+        <div className={styles.sectionCard}>
+          <div className={styles.sectionCardHead}>
+            <span className={styles.label}>RECENT ADMIN CHANGES</span>
+            <button type="button" className={styles.btnGhost} onClick={() => onNavigate?.('audit')}>
+              VIEW ALL →
+            </button>
+          </div>
           {recentAudits.length === 0 ? (
-            <p className={styles.moduleDesc}>No audit entries recorded yet.</p>
+            <p className={styles.moduleDesc}>No admin changes recorded yet.</p>
           ) : (
             <div className={styles.tableWrap}>
               <table className={styles.table}>
                 <thead>
                   <tr>
                     <th>Action</th>
-                    <th>Table</th>
-                    <th>Timestamp</th>
+                    <th>Section</th>
+                    <th>When</th>
                   </tr>
                 </thead>
                 <tbody>
                   {recentAudits.map((row) => (
                     <tr key={row.id}>
-                      <td><span className={styles.badge}>{row.action}</span></td>
-                      <td>{row.target_type} ({row.target_id.slice(0, 14)})</td>
+                      <td><span className={styles.badge}>{row.action.replace(/_/g, ' ')}</span></td>
+                      <td>{row.target_type}</td>
                       <td>{new Date(row.created_at).toLocaleString()}</td>
                     </tr>
                   ))}

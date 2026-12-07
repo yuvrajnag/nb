@@ -3,16 +3,26 @@ import { getSupabaseClient } from '../../lib/supabase';
 import { ChamferBox } from '../../components/ui/ChamferBox';
 import styles from '../../pages/AdminPage.module.css';
 import { logAdminAudit, type AdminModuleProps } from './adminTypes';
+import { AdminImageUploader } from './AdminImageUploader';
 
 const PAGE_KEYS = [
   { key: 'intro', label: 'Intro Gate' },
   { key: 'home', label: 'Home' },
-  { key: 'tournaments', label: 'Tournaments & Arena' },
-  { key: 'zeno', label: 'Zeno Bot & Rankings' },
+  { key: 'tournaments', label: 'Arena' },
+  { key: 'zeno', label: 'Zeno Bot' },
   { key: 'about', label: 'About & Staff' },
-  { key: 'rules', label: 'Rules & Fair Play' },
-  { key: 'global', label: 'Global Navigation & Footer' },
+  { key: 'rules', label: 'Rules' },
+  { key: 'global', label: 'Header & Footer' },
 ] as const;
+
+const CTA_PRESETS = [
+  { label: 'Home', url: '/' },
+  { label: 'Arena', url: '/tournaments' },
+  { label: 'Events', url: '/events' },
+  { label: 'Zeno', url: '/zeno' },
+  { label: 'About', url: '/about' },
+  { label: 'Rules', url: '/rules' },
+];
 
 interface CmsDraft {
   eyebrow: string;
@@ -62,6 +72,7 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
   const [status, setStatus] = useState<string>('draft');
   const [revisions, setRevisions] = useState<RevisionRow[]>([]);
   const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [showHistory, setShowHistory] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -146,7 +157,6 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
         });
         if (error) throw error;
       } else {
-        // Optimistic concurrency guard on revision
         const { data: updated, error } = await supabase
           .from('cms_pages')
           .update({
@@ -165,7 +175,7 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
         if (error) throw error;
         if (!updated) {
           throw new Error(
-            'Another administrator saved a newer revision of this page. Reload to avoid overwriting their changes.',
+            'Another admin just updated this page. Reload to get their latest version first.',
           );
         }
       }
@@ -187,8 +197,8 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
       setFeedback({
         kind: 'ok',
         text: publish
-          ? `Published "${pageKey}" live (revision #${revision === 0 ? 1 : nextRevision}).`
-          : `Saved draft for "${pageKey}" (revision #${revision === 0 ? 1 : nextRevision}).`,
+          ? `Published "${pageKey}" live (v${revision === 0 ? 1 : nextRevision}).`
+          : `Saved draft for "${pageKey}" (v${revision === 0 ? 1 : nextRevision}).`,
       });
       await loadPage(pageKey);
     } catch (err) {
@@ -204,22 +214,25 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
   return (
     <ChamferBox accent="both-bevel">
       <div className={styles.panel}>
-        <div className={styles.btnRow}>
-          {PAGE_KEYS.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              className={pageKey === p.key ? styles.btnPrimary : styles.btnSecondary}
-              onClick={() => setPageKey(p.key)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.bannerInfo}>
-          Editing <strong>{pageKey.toUpperCase()}</strong> · Status:{' '}
-          <span className={styles.badge}>{status}</span> · Revision #{revision}
+        {/* Step 1: Pick a Page */}
+        <div className={styles.sectionCard}>
+          <span className={styles.label}>1. CHOOSE WHICH PAGE TO EDIT</span>
+          <div className={styles.btnRow}>
+            {PAGE_KEYS.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                className={pageKey === p.key ? styles.btnPrimary : styles.btnSecondary}
+                onClick={() => setPageKey(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.bannerInfo}>
+            Editing <strong>{PAGE_KEYS.find((p) => p.key === pageKey)?.label ?? pageKey}</strong> · Status:{' '}
+            <span className={styles.badge}>{status}</span> · Version #{revision}
+          </div>
         </div>
 
         {feedback && (
@@ -229,139 +242,174 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
         )}
 
         <div className={styles.splitTwo}>
-          <div className={styles.formGrid}>
-            <div className={`${styles.field} ${styles.fieldFull}`}>
-              <label className={styles.label} htmlFor="cms-eyebrow">Eyebrow / Tagline</label>
-              <input
-                id="cms-eyebrow"
-                className={styles.input}
-                value={draft.eyebrow}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, eyebrow: e.target.value })}
-              />
-            </div>
+          {/* Step 2: Edit Content */}
+          <div className={styles.sectionCard}>
+            <span className={styles.label}>2. EDIT TEXT &amp; BANNER IMAGE</span>
 
-            <div className={`${styles.field} ${styles.fieldFull}`}>
-              <label className={styles.label} htmlFor="cms-headline">Main Heading</label>
-              <input
-                id="cms-headline"
-                className={styles.input}
-                value={draft.headline}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, headline: e.target.value })}
-              />
-            </div>
+            <div className={styles.formGrid}>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="cms-eyebrow">Small Top Tagline</label>
+                <input
+                  id="cms-eyebrow"
+                  className={styles.input}
+                  value={draft.eyebrow}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, eyebrow: e.target.value })}
+                />
+              </div>
 
-            <div className={`${styles.field} ${styles.fieldFull}`}>
-              <label className={styles.label} htmlFor="cms-sub">Subheadline</label>
-              <input
-                id="cms-sub"
-                className={styles.input}
-                value={draft.subheadline}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, subheadline: e.target.value })}
-              />
-            </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="cms-headline">Main Big Heading</label>
+                <input
+                  id="cms-headline"
+                  className={styles.input}
+                  value={draft.headline}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, headline: e.target.value })}
+                />
+              </div>
 
-            <div className={`${styles.field} ${styles.fieldFull}`}>
-              <label className={styles.label} htmlFor="cms-body">Body Copy</label>
-              <textarea
-                id="cms-body"
-                className={styles.textarea}
-                value={draft.bodyCopy}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, bodyCopy: e.target.value })}
-              />
-            </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="cms-sub">Subtitle</label>
+                <input
+                  id="cms-sub"
+                  className={styles.input}
+                  value={draft.subheadline}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, subheadline: e.target.value })}
+                />
+              </div>
 
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="cms-cta-label">Primary Button Label</label>
-              <input
-                id="cms-cta-label"
-                className={styles.input}
-                value={draft.primaryCtaLabel}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, primaryCtaLabel: e.target.value })}
-              />
-            </div>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <label className={styles.label} htmlFor="cms-body">Paragraph / Description</label>
+                <textarea
+                  id="cms-body"
+                  className={styles.textarea}
+                  value={draft.bodyCopy}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, bodyCopy: e.target.value })}
+                />
+              </div>
 
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="cms-cta-url">Primary Button Destination</label>
-              <input
-                id="cms-cta-url"
-                className={styles.input}
-                value={draft.primaryCtaUrl}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, primaryCtaUrl: e.target.value })}
-              />
-            </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="cms-cta-label">Button Text</label>
+                <input
+                  id="cms-cta-label"
+                  className={styles.input}
+                  value={draft.primaryCtaLabel}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, primaryCtaLabel: e.target.value })}
+                />
+              </div>
 
-            <div className={`${styles.field} ${styles.fieldFull}`}>
-              <label className={styles.label} htmlFor="cms-img">Hero Image / Banner URL (optional)</label>
-              <input
-                id="cms-img"
-                className={styles.input}
-                placeholder="https://..."
-                value={draft.heroImageUrl}
-                disabled={loading || saving}
-                onChange={(e) => setDraft({ ...draft, heroImageUrl: e.target.value })}
-              />
-            </div>
+              <div className={styles.field}>
+                <label className={styles.label} htmlFor="cms-cta-url">Button Goes To</label>
+                <input
+                  id="cms-cta-url"
+                  className={styles.input}
+                  value={draft.primaryCtaUrl}
+                  disabled={loading || saving}
+                  onChange={(e) => setDraft({ ...draft, primaryCtaUrl: e.target.value })}
+                />
+                <div className={styles.btnRow}>
+                  {CTA_PRESETS.map((preset) => (
+                    <button
+                      key={preset.url}
+                      type="button"
+                      className={styles.btnGhost}
+                      onClick={() => setDraft({ ...draft, primaryCtaUrl: preset.url })}
+                    >
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            <label className={styles.btnRow} style={{ gridColumn: '1 / -1', cursor: 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={draft.sectionVisible}
-                onChange={(e) => setDraft({ ...draft, sectionVisible: e.target.checked })}
-              />
-              <span className={styles.label}>Show hero section on live site</span>
-            </label>
+              <div className={`${styles.field} ${styles.fieldFull}`}>
+                <AdminImageUploader
+                  label="Hero Banner Image (Optional)"
+                  hint="Upload any PNG, JPG, or WebP from phone or PC — automatically optimized to WebP."
+                  value={draft.heroImageUrl}
+                  onChange={(url) => setDraft({ ...draft, heroImageUrl: url })}
+                  adminUserId={adminUserId}
+                  category="banners"
+                  titleHint={`${pageKey}-hero-banner`}
+                  disabled={loading || saving}
+                  aspect="banner"
+                />
+              </div>
 
-            <div className={`${styles.btnRow} ${styles.fieldFull}`}>
-              <button
-                type="button"
-                className={styles.btnSecondary}
-                disabled={saving}
-                onClick={() => void handleSave(false)}
-              >
-                SAVE DRAFT
-              </button>
-              <button
-                type="button"
-                className={styles.btnPrimary}
-                disabled={saving}
-                onClick={() => void handleSave(true)}
-              >
-                {saving ? 'SAVING...' : 'PUBLISH LIVE'}
-              </button>
+              <label className={`${styles.toggleRow} ${styles.fieldFull}`}>
+                <input
+                  type="checkbox"
+                  checked={draft.sectionVisible}
+                  onChange={(e) => setDraft({ ...draft, sectionVisible: e.target.checked })}
+                />
+                <span>Show this hero section on the live site</span>
+              </label>
+
+              <div className={`${styles.btnRow} ${styles.fieldFull}`}>
+                <button
+                  type="button"
+                  className={styles.btnPrimary}
+                  disabled={saving}
+                  onClick={() => void handleSave(true)}
+                >
+                  {saving ? 'SAVING...' : 'PUBLISH LIVE'}
+                </button>
+                <button
+                  type="button"
+                  className={styles.btnSecondary}
+                  disabled={saving}
+                  onClick={() => void handleSave(false)}
+                >
+                  SAVE DRAFT
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Live Desktop/Mobile Preview */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className={styles.btnRow}>
-              <span className={styles.label}>LIVE PREVIEW</span>
-              <button
-                type="button"
-                className={previewMode === 'desktop' ? styles.btnPrimary : styles.btnSecondary}
-                onClick={() => setPreviewMode('desktop')}
-              >
-                DESKTOP
-              </button>
-              <button
-                type="button"
-                className={previewMode === 'mobile' ? styles.btnPrimary : styles.btnSecondary}
-                onClick={() => setPreviewMode('mobile')}
-              >
-                MOBILE
-              </button>
+          {/* Step 3: Live Preview & History */}
+          <div className={styles.sectionCard}>
+            <div className={styles.sectionCardHead}>
+              <span className={styles.label}>3. LIVE PREVIEW</span>
+              <div className={styles.btnRow}>
+                <button
+                  type="button"
+                  className={previewMode === 'desktop' ? styles.btnPrimary : styles.btnSecondary}
+                  onClick={() => setPreviewMode('desktop')}
+                >
+                  PC VIEW
+                </button>
+                <button
+                  type="button"
+                  className={previewMode === 'mobile' ? styles.btnPrimary : styles.btnSecondary}
+                  onClick={() => setPreviewMode('mobile')}
+                >
+                  PHONE VIEW
+                </button>
+              </div>
             </div>
 
             <div
               className={`${styles.previewFrame} ${previewMode === 'mobile' ? styles.previewMobile : ''}`}
+              style={{ display: 'flex', flexDirection: 'column', gap: 10 }}
             >
               {!draft.sectionVisible && (
                 <span className={styles.badge}>HIDDEN ON LIVE SITE</span>
+              )}
+              {draft.heroImageUrl && (
+                <img
+                  src={draft.heroImageUrl}
+                  alt="Hero preview"
+                  style={{
+                    width: '100%',
+                    maxHeight: 170,
+                    objectFit: 'cover',
+                    borderRadius: 8,
+                    border: '1px solid rgba(116,174,248,0.35)',
+                  }}
+                />
               )}
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 10, letterSpacing: '0.16em', color: '#74aef8' }}>
                 {draft.eyebrow}
@@ -376,7 +424,7 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
                 {draft.bodyCopy}
               </p>
               {draft.primaryCtaLabel && (
-                <div>
+                <div style={{ marginTop: 4 }}>
                   <span className={styles.btnPrimary} style={{ display: 'inline-block' }}>
                     {draft.primaryCtaLabel}
                   </span>
@@ -385,42 +433,40 @@ export function WebsiteEditorModule({ adminUserId, initialPageKey }: AdminModule
             </div>
 
             <div>
-              <span className={styles.label}>REVISION HISTORY ({revisions.length})</span>
-              {revisions.length === 0 ? (
-                <p className={styles.moduleDesc}>No saved revisions for this page yet.</p>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 6 }}>
-                  {revisions.map((r) => (
-                    <div
-                      key={r.id}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '6px 10px',
-                        border: '1px solid rgba(52,116,247,0.28)',
-                        background: 'rgba(1,6,21,0.7)',
-                      }}
-                    >
-                      <span style={{ fontSize: 12 }}>
-                        Rev #{r.revision} · {new Date(r.created_at).toLocaleString()}
-                      </span>
-                      <button
-                        type="button"
-                        className={styles.btnSecondary}
-                        onClick={() => {
-                          setDraft({ ...draft, ...r.content_json });
-                          setFeedback({
-                            kind: 'ok',
-                            text: `Loaded revision #${r.revision} into editor. Click PUBLISH LIVE to restore.`,
-                          });
-                        }}
-                      >
-                        LOAD
-                      </button>
-                    </div>
-                  ))}
-                </div>
+              <button
+                type="button"
+                className={styles.btnGhost}
+                onClick={() => setShowHistory((v) => !v)}
+              >
+                {showHistory ? '▾ HIDE PREVIOUS VERSIONS' : `▸ PREVIOUS VERSIONS (${revisions.length})`}
+              </button>
+              {showHistory && (
+                revisions.length === 0 ? (
+                  <p className={styles.fieldHint} style={{ marginTop: 8 }}>No saved versions for this page yet.</p>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
+                    {revisions.map((r) => (
+                      <div key={r.id} className={styles.itemCard} style={{ padding: '8px 10px' }}>
+                        <span style={{ fontSize: 12.5 }}>
+                          Version #{r.revision} · {new Date(r.created_at).toLocaleString()}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.btnSecondary}
+                          onClick={() => {
+                            setDraft({ ...draft, ...r.content_json });
+                            setFeedback({
+                              kind: 'ok',
+                              text: `Loaded version #${r.revision}. Click PUBLISH LIVE to restore it.`,
+                            });
+                          }}
+                        >
+                          RESTORE
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )
               )}
             </div>
           </div>
