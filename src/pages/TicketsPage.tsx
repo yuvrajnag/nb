@@ -65,6 +65,30 @@ export function TicketsPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [cooldownSec, setCooldownSec] = useState(0);
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'OPEN' | 'RESOLVED'>('ALL');
+
+  useEffect(() => {
+    if (cooldownSec <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldownSec((s) => (s > 1 ? s - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldownSec]);
+
+  const openTicketInCategory = tickets.find(
+    (t) =>
+      t.category_slug === selectedCategory &&
+      (t.status === 'OPEN' || t.status === 'IN_REVIEW' || t.status === 'AWAITING_STAFF'),
+  );
+
+  const filteredTickets = tickets.filter((t) => {
+    if (statusFilter === 'ALL') return true;
+    if (statusFilter === 'OPEN') {
+      return t.status === 'OPEN' || t.status === 'IN_REVIEW' || t.status === 'AWAITING_STAFF' || t.status === 'AWAITING_USER';
+    }
+    return t.status === 'RESOLVED' || t.status === 'CLOSED';
+  });
 
   const eligibleEntitlements = data.wallet.entitlements.filter(
     (e) => e.status === 'ELIGIBLE',
@@ -109,6 +133,17 @@ export function TicketsPage() {
     setNotice(null);
 
     if (!user) return;
+    if (cooldownSec > 0) {
+      setError(`Please wait ${cooldownSec}s before creating another ticket.`);
+      return;
+    }
+    if (openTicketInCategory) {
+      setActiveTicketId(openTicketInCategory.id);
+      setError(
+        `You already have an open ${activeCategory.label} ticket (${openTicketInCategory.ticket_code}). Reply inside it instead of opening a duplicate.`,
+      );
+      return;
+    }
     if (activeCategory.requiresMember && !requireMemberAccess(() => undefined)) {
       return;
     }
@@ -180,6 +215,7 @@ export function TicketsPage() {
         setSubject('');
         setDetails('');
       }
+      setCooldownSec(60);
       await loadTickets();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit ticket.');
@@ -288,19 +324,48 @@ export function TicketsPage() {
               </>
             )}
 
-            <textarea
-              rows={4}
-              placeholder="Add details or notes..."
-              value={details}
-              onChange={(e) => setDetails(e.target.value)}
-              style={{ padding: 12, background: '#02071d', color: '#F4F6FF', border: '1px solid rgba(52,116,247,0.45)', fontFamily: 'var(--font-body)' }}
-            />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <textarea
+                rows={4}
+                maxLength={2000}
+                placeholder="Add details or notes..."
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                style={{ padding: 12, background: '#02071d', color: '#F4F6FF', border: '1px solid rgba(52,116,247,0.45)', fontFamily: 'var(--font-body)' }}
+              />
+              <span style={{ alignSelf: 'flex-end', fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--font-display)' }}>
+                {details.length} / 2000
+              </span>
+            </div>
+
+            {openTicketInCategory && (
+              <div style={{ padding: '10px 12px', border: '1px solid rgba(116,174,248,0.45)', background: 'rgba(52,116,247,0.12)', fontSize: 13, color: '#c4c9fb', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                <span>Active ticket in this category: <strong>{openTicketInCategory.ticket_code}</strong></span>
+                <button
+                  type="button"
+                  onClick={() => setActiveTicketId(openTicketInCategory.id)}
+                  style={{ color: '#74AEF8', fontFamily: 'var(--font-display)', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}
+                >
+                  OPEN THREAD →
+                </button>
+              </div>
+            )}
 
             {error && <p style={{ color: '#ff9a9a', fontSize: 13.5 }} role="alert">{error}</p>}
             {notice && <p style={{ color: '#74AEF8', fontSize: 13.5 }} role="status">{notice}</p>}
 
-            <ChamferButton type="submit" variant="primary" disabled={submitting}>
-              {submitting ? 'SUBMITTING...' : `SUBMIT ${activeCategory.label.toUpperCase()}`}
+            <ChamferButton
+              type="submit"
+              variant="primary"
+              disabled={submitting || cooldownSec > 0 || Boolean(openTicketInCategory)}
+            >
+              {submitting
+                ? 'SUBMITTING...'
+                : cooldownSec > 0
+                  ? `WAIT ${cooldownSec}S`
+                  : openTicketInCategory
+                    ? 'EXISTING TICKET OPEN'
+                    : `SUBMIT ${activeCategory.label.toUpperCase()}`}
             </ChamferButton>
           </form>
         </ChamferBox>
@@ -308,17 +373,42 @@ export function TicketsPage() {
         {/* Right: Private Ticket Inbox & Conversation */}
         <ChamferBox accent="top-left">
           <div style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
-              YOUR PRIVATE TICKETS ({tickets.length})
-            </span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
+                YOUR PRIVATE TICKETS ({filteredTickets.length})
+              </span>
+              <div style={{ display: 'flex', gap: 4 }}>
+                {(['ALL', 'OPEN', 'RESOLVED'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setStatusFilter(f)}
+                    style={{
+                      padding: '4px 8px',
+                      border: '1px solid rgba(52,116,247,0.45)',
+                      background: statusFilter === f ? '#3474F7' : 'transparent',
+                      color: statusFilter === f ? '#010615' : '#C4C9FB',
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 9.5,
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-            {tickets.length === 0 ? (
+            {filteredTickets.length === 0 ? (
               <p style={{ color: 'var(--muted)', fontSize: 14 }}>
-                No tickets yet. Your private conversations with NOVA BLAZE staff will appear here.
+                {tickets.length === 0
+                  ? 'No tickets yet. Your private conversations with NOVA BLAZE staff will appear here.'
+                  : 'No tickets match this filter.'}
               </p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {tickets.map((t) => (
+                {filteredTickets.map((t) => (
                   <button
                     key={t.id}
                     type="button"

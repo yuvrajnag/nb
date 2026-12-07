@@ -43,37 +43,60 @@
   color: var(--text);
 }
 
-/* Floating CREATE ACCOUNT pill for mobile Watchers — sits above the bottom HUD and follows scroll */
+/* Prominent floating CREATE ACCOUNT CTA for mobile Watchers — follows as user scrolls */
 .floatingCreateBtn {
   position: absolute;
-  right: calc(28 * var(--p));
-  bottom: calc(210 * var(--p));
-  padding: calc(18 * var(--p)) calc(30 * var(--p));
-  background: linear-gradient(135deg, #2144d2 0%, #3474f7 100%);
+  right: calc(24 * var(--p));
+  bottom: calc(222 * var(--p));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(14 * var(--p));
+  padding: calc(26 * var(--p)) calc(42 * var(--p));
+  background: linear-gradient(135deg, #1b3cc7 0%, #3474f7 55%, #5b98ff 100%);
   color: #f4f6ff;
-  border: 1.5px solid #74aef8;
+  border: 2px solid #96cbff;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(21 * var(--p));
-  letter-spacing: calc(1.2 * var(--p));
+  font-size: calc(26 * var(--p));
+  letter-spacing: calc(1.5 * var(--p));
   line-height: 1;
   white-space: nowrap;
   pointer-events: auto;
   cursor: pointer;
   clip-path: polygon(
     0 0,
-    calc(100% - calc(16 * var(--p))) 0,
-    100% calc(16 * var(--p)),
+    calc(100% - calc(20 * var(--p))) 0,
+    100% calc(20 * var(--p)),
     100% 100%,
-    calc(16 * var(--p)) 100%,
-    0 calc(100% - calc(16 * var(--p)))
+    calc(20 * var(--p)) 100%,
+    0 calc(100% - calc(20 * var(--p)))
   );
-  box-shadow: 0 6px 20px rgba(52, 116, 247, 0.45);
+  box-shadow:
+    0 10px 28px rgba(52, 116, 247, 0.58),
+    0 0 22px rgba(116, 174, 248, 0.42);
+  animation: nbCreatePulse 2.6s ease-in-out infinite;
   transition: transform 140ms ease, filter 140ms ease;
 }
 
+.floatingCreatePlus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(34 * var(--p));
+  height: calc(34 * var(--p));
+  background: rgba(1, 6, 21, 0.35);
+  border: 1px solid rgba(244, 246, 255, 0.65);
+  font-size: calc(24 * var(--p));
+  line-height: 1;
+}
+
 .floatingCreateBtn:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
+}
+
+@keyframes nbCreatePulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(52, 116, 247, 0.52), 0 0 18px rgba(116, 174, 248, 0.36); }
+  50% { box-shadow: 0 12px 34px rgba(74, 148, 255, 0.78), 0 0 30px rgba(146, 206, 255, 0.6); }
 }
 
 /* Transparent text trigger fitted directly inside the original SVG bottom-right wing */

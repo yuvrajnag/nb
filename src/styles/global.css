@@ -139,31 +139,38 @@ button:disabled {
   will-change: transform;
 }
 
-/* Sleek minimal route entry (no blank flash) */
+/* Cinematic sci-fi holographic page entry transition */
 @keyframes pageStageEnter {
   0% {
-    opacity: 0.86;
-    transform: translate3d(0, 5px, 0);
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale3d(0.986, 0.986, 1);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    filter: blur(0);
   }
 }
 
 .page-stage-enter {
-  animation: pageStageEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageStageEnter 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
 }
 
-/* Pure GPU transform-only scroll settle for below-the-fold sections (NO opacity fades) */
+/* Cinematic GPU scroll reveal for below-the-fold sections */
 [data-reveal='pending'] {
-  transform: translate3d(0, 22px, 0);
-  will-change: transform;
+  opacity: 0.08;
+  transform: translate3d(0, 38px, 0) scale3d(0.972, 0.972, 1);
+  will-change: transform, opacity;
 }
 
 [data-reveal='settled'] {
-  transform: translate3d(0, 0, 0);
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  transition:
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sr-only {

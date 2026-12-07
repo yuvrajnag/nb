@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { getSupabaseClient } from '../../../lib/supabase';
+import { validateCustomSlug } from '../../../utils/platoValidation';
 import { estimateGroupsMatches } from '../engine/groups';
 import { countRoundRobinMatches } from '../engine/roundRobin';
 import { nextPowerOfTwo } from '../engine/seeding';
@@ -9,7 +11,7 @@ import type {
   TournamentSettings,
   TournamentState,
 } from '../engine/types';
-import { IconBolt, IconChevron, IconClose, IconShuffle } from './BracketIcons';
+import { IconBolt, IconClose, IconShuffle } from './BracketIcons';
 import { DrawControls } from './DrawControls';
 import { FormatCards } from './FormatCards';
 import { PlayerPasteInput } from './PlayerPasteInput';
@@ -60,7 +62,50 @@ export function SetupWizard({
   onUndo,
 }: SetupWizardProps) {
   const [showTip, setShowTip] = useState(true);
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [phoneStep, setPhoneStep] = useState<'players' | 'details' | 'format'>('details');
+  const [slugAvailability, setSlugAvailability] = useState<
+    'idle' | 'checking' | 'available' | 'taken' | 'invalid'
+  >('idle');
+  const [slugHint, setSlugHint] = useState<string>('');
+
+  const derivedSlugCheck = useMemo(() => validateCustomSlug(state.name), [state.name]);
+
+  useEffect(() => {
+    if (!state.name.trim()) {
+      setSlugAvailability('idle');
+      setSlugHint('');
+      return;
+    }
+    if (!derivedSlugCheck.valid || !derivedSlugCheck.slug) {
+      setSlugAvailability('invalid');
+      setSlugHint(derivedSlugCheck.reason ?? 'Use 4+ letters or numbers for your live link.');
+      return;
+    }
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setSlugAvailability('available');
+      setSlugHint('Ready to publish');
+      return;
+    }
+    setSlugAvailability('checking');
+    const timer = window.setTimeout(() => {
+      void supabase
+        .from('shared_resources')
+        .select('slug')
+        .eq('slug', derivedSlugCheck.slug!)
+        .maybeSingle()
+        .then(({ data }) => {
+          if (data?.slug) {
+            setSlugAvailability('taken');
+            setSlugHint('Already taken — pick a unique tournament name.');
+          } else {
+            setSlugAvailability('available');
+            setSlugHint('Unique link available!');
+          }
+        });
+    }, 320);
+    return () => window.clearTimeout(timer);
+  }, [state.name, derivedSlugCheck]);
 
   const count = state.participants.length;
   const canGenerate = count >= 2 && !isViewerMode;
@@ -100,30 +145,62 @@ export function SetupWizard({
     return r0.slice(0, 12);
   }, [state.matches]);
 
+  const liveLinkPreview = (
+    <div className={styles.liveLinkBox}>
+      <div className={styles.liveLinkHead}>
+        <span className={styles.liveLinkLabel}>THIS WILL BE YOUR LIVE LINK</span>
+        {slugAvailability === 'checking' && (
+          <span className={styles.slugChecking}>CHECKING...</span>
+        )}
+        {slugAvailability === 'available' && (
+          <span className={styles.slugAvailable}>✓ AVAILABLE</span>
+        )}
+        {slugAvailability === 'taken' && (
+          <span className={styles.slugTaken}>✕ ALREADY TAKEN</span>
+        )}
+        {slugAvailability === 'invalid' && (
+          <span className={styles.slugTaken}>! SHORT / RESERVED</span>
+        )}
+      </div>
+      <div className={styles.liveLinkUrl}>
+        <span className={styles.liveLinkOrigin}>
+          {typeof window !== 'undefined' ? window.location.host : 'nb-fawn-eight.vercel.app'}/
+        </span>
+        <strong className={styles.liveLinkSlug}>
+          {derivedSlugCheck.slug || 'your-bracket-name'}
+        </strong>
+      </div>
+      {slugHint && <span className={styles.liveLinkHint}>{slugHint}</span>}
+    </div>
+  );
+
   const metaFields = (
-    <div className={styles.metaGrid}>
-      <label className={styles.field}>
-        <span className={styles.fieldLabel}>TOURNAMENT NAME</span>
-        <input
-          type="text"
-          value={state.name}
-          disabled={isViewerMode}
-          onChange={(e) => onUpdateMeta({ name: e.target.value })}
-          placeholder="e.g. Friday Plato Ocho Cup"
-          className={styles.textInput}
-        />
-      </label>
-      <label className={styles.field}>
-        <span className={styles.fieldLabel}>GAME / MODE</span>
-        <input
-          type="text"
-          value={state.game}
-          disabled={isViewerMode}
-          onChange={(e) => onUpdateMeta({ game: e.target.value })}
-          placeholder="e.g. Plato Ocho, Pool, Bankroll"
-          className={styles.textInput}
-        />
-      </label>
+    <div className={styles.metaWrap}>
+      <div className={styles.metaGrid}>
+        <label className={styles.field}>
+          <span className={styles.fieldLabel}>UNIQUE BRACKET NAME</span>
+          <input
+            type="text"
+            value={state.name}
+            disabled={isViewerMode}
+            onChange={(e) => onUpdateMeta({ name: e.target.value })}
+            placeholder="e.g. Friday Plato Ocho Cup"
+            className={styles.textInput}
+          />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.fieldLabel}>GAME / MODE</span>
+          <input
+            type="text"
+            value={state.game}
+            disabled={isViewerMode}
+            onChange={(e) => onUpdateMeta({ game: e.target.value })}
+            placeholder="e.g. Plato Ocho, Pool, Bankroll"
+            className={styles.textInput}
+          />
+        </label>
+      </div>
+      {liveLinkPreview}
     </div>
   );
 
@@ -263,88 +340,118 @@ export function SetupWizard({
     );
   }
 
-  // Phone: ultra-clean single-screen Challonge-style setup (paste -> tap Generate!)
+  // Phone: super-clean 3-step guided setup (1. Name & Link -> 2. Players -> 3. Format -> Start!)
   return (
     <div className={styles.phoneSimple}>
-      {/* Top 1-tap launch card */}
-      <div className={styles.phoneQuickCard}>
-        <div className={styles.phoneQuickSummary}>{summaryLine}</div>
-        <div className={styles.phoneQuickActions}>
-          <button
-            type="button"
-            className={styles.generateBtn}
-            disabled={!canGenerate}
-            onClick={onStartTournament}
-          >
-            <IconBolt size={13} />
-            <span>
-              {state.started ? `Open Bracket (${count})` : `Generate (${count})`}
-            </span>
-          </button>
-          {!state.started && !isViewerMode && (
-            <button
-              type="button"
-              className={styles.phoneRedrawBtn}
-              onClick={() => onRedraw()}
-              title="Shuffle random draw"
-            >
-              <IconShuffle size={13} />
-              <span>Re-draw</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Collapsible Format & Tournament Details bar */}
-      <div className={styles.phoneOptionsBox}>
+      {/* Step Switcher Pills */}
+      <div className={styles.phoneStepBar} role="tablist" aria-label="Bracket setup steps">
         <button
           type="button"
-          className={styles.phoneOptionsToggle}
-          aria-expanded={optionsOpen}
-          onClick={() => setOptionsOpen((v) => !v)}
+          role="tab"
+          aria-selected={phoneStep === 'details'}
+          className={`${styles.phoneStepPill} ${phoneStep === 'details' ? styles.phoneStepActive : ''}`}
+          onClick={() => setPhoneStep('details')}
         >
-          <span>
-            <strong>{shortFormatName(state.settings.format)}</strong> · Bo
-            {state.settings.bestOfDefault} · {state.drawSeedCode}
-          </span>
-          <span className={styles.phoneOptionsChevron}>
-            <span>{optionsOpen ? 'Hide' : 'Format & Name'}</span>
-            <IconChevron size={12} up={optionsOpen} />
-          </span>
+          1. NAME &amp; LINK
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={phoneStep === 'players'}
+          className={`${styles.phoneStepPill} ${phoneStep === 'players' ? styles.phoneStepActive : ''}`}
+          onClick={() => setPhoneStep('players')}
+        >
+          2. PLAYERS ({count})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={phoneStep === 'format'}
+          className={`${styles.phoneStepPill} ${phoneStep === 'format' ? styles.phoneStepActive : ''}`}
+          onClick={() => setPhoneStep('format')}
+        >
+          3. FORMAT
+        </button>
+      </div>
 
-        {optionsOpen && (
-          <div className={styles.phoneOptionsBody}>
+      {/* Focused Step Card */}
+      <div className={styles.phoneStepCard}>
+        {phoneStep === 'details' && (
+          <>
             {metaFields}
+            <button
+              type="button"
+              className={styles.phoneNextBtn}
+              onClick={() => setPhoneStep('players')}
+            >
+              NEXT: ADD PLAYERS ({count}) →
+            </button>
+          </>
+        )}
+
+        {phoneStep === 'players' && (
+          <>
+            <PlayerPasteInput
+              participants={state.participants}
+              drawMode={state.settings.drawMode}
+              disabled={state.started || isViewerMode}
+              onChangeParticipants={onChangeParticipants}
+              onToggleLock={onToggleLock}
+              onSwap={onSwapParticipants}
+              onUndo={onUndo}
+            />
+            <div className={styles.phoneStepNavRow}>
+              {!state.started && !isViewerMode && (
+                <button
+                  type="button"
+                  className={styles.phoneRedrawBtn}
+                  onClick={() => onRedraw()}
+                >
+                  <IconShuffle size={13} />
+                  <span>SHUFFLE</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className={styles.phoneNextBtn}
+                onClick={() => setPhoneStep('format')}
+              >
+                NEXT: FORMAT →
+              </button>
+            </div>
+          </>
+        )}
+
+        {phoneStep === 'format' && (
+          <>
             <FormatCards
               playerCount={count}
               settings={state.settings}
               disabled={state.started || isViewerMode}
               onUpdateSettings={onUpdateSettings}
             />
-            <DrawControls
-              drawMode={state.settings.drawMode}
-              drawSeedCode={state.drawSeedCode}
-              started={state.started}
-              lockedCount={lockedCount}
-              onChangeMode={onChangeDrawMode}
-              onRedraw={onRedraw}
-              onCopyMatchups={onCopyMatchups}
-            />
-          </div>
+            <div className={styles.phoneQuickSummary}>{summaryLine}</div>
+          </>
         )}
       </div>
 
-      {/* Paste / Add Players front and center */}
-      <PlayerPasteInput
-        participants={state.participants}
-        drawMode={state.settings.drawMode}
-        disabled={state.started || isViewerMode}
-        onChangeParticipants={onChangeParticipants}
-        onToggleLock={onToggleLock}
-        onSwap={onSwapParticipants}
-        onUndo={onUndo}
-      />
+      {/* Clear Single Launch Action */}
+      <div className={styles.phoneLaunchBar}>
+        <div className={styles.phoneQuickSummary}>
+          <strong>{shortFormatName(state.settings.format)}</strong> · {count} Players
+        </div>
+        <button
+          type="button"
+          className={styles.generateBtn}
+          disabled={!canGenerate}
+          onClick={onStartTournament}
+        >
+          <IconBolt size={14} />
+          <span>
+            {state.started ? 'OPEN LIVE BRACKET' : `START BRACKET (${count} PLAYERS)`}
+          </span>
+        </button>
+      </div>
     </div>
   );
 }

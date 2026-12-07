@@ -6,8 +6,10 @@ import { soundEngine } from '../../utils/soundEngine';
 import { QuickLinksSection } from '../home/QuickLinksSection';
 import { AccountRegistrationModal } from '../account/AccountRegistrationModal';
 import { ComingSoonModal } from '../ui/ComingSoonModal';
+import { NavigationProgressBar } from '../ui/RouteLoader';
 import { ScrollProgressBar } from '../ui/ScrollProgressBar';
 import { TacticalCursor } from '../ui/TacticalCursor';
+import { ArenaFooter } from './ArenaFooter';
 import { DesktopFrame } from './DesktopFrame';
 import { DesktopHeader } from './DesktopHeader';
 import { PhoneBottomHud } from './PhoneBottomHud';
@@ -83,6 +85,7 @@ export function AppShell({ children }: AppShellProps) {
     return (
       <div className={styles.desktopShell} data-layout="desktop">
         <DesktopHeader />
+        <NavigationProgressBar />
         <div
           ref={scrollRef}
           className={styles.desktopScroll}
@@ -93,7 +96,12 @@ export function AppShell({ children }: AppShellProps) {
           <main className={styles.desktopMain}>
             <div key={location.pathname} className="page-stage-enter">
               {children}
-              {!hideQuickLinks && <QuickLinksSection isDesktop />}
+              {!hideQuickLinks && (
+                <>
+                  <QuickLinksSection isDesktop />
+                  <ArenaFooter isDesktop />
+                </>
+              )}
             </div>
           </main>
         </div>
@@ -114,6 +122,7 @@ export function AppShell({ children }: AppShellProps) {
           isDesktop={false}
           routeKey={location.pathname}
         />
+        <NavigationProgressBar />
         <div
           ref={scrollRef}
           className={styles.phoneScroll}
@@ -123,7 +132,12 @@ export function AppShell({ children }: AppShellProps) {
             <main className={styles.phoneMain}>
               <div key={location.pathname} className="page-stage-enter">
                 {children}
-                {!hideQuickLinks && <QuickLinksSection isDesktop={false} />}
+                {!hideQuickLinks && (
+                  <>
+                    <QuickLinksSection isDesktop={false} />
+                    <ArenaFooter isDesktop={false} />
+                  </>
+                )}
               </div>
             </main>
           </div>

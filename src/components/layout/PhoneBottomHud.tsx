@@ -184,7 +184,7 @@ export function PhoneBottomHud() {
         </div>
       </div>
 
-      {/* Floating CREATE ACCOUNT pill for mobile Watchers — follows as user scrolls */}
+      {/* Prominent Floating CREATE ACCOUNT button on mobile for Watchers */}
       {!isLinked && (
         <button
           type="button"
@@ -192,7 +192,8 @@ export function PhoneBottomHud() {
           onClick={() => openConnectModal('connect')}
           aria-label="Create account"
         >
-          CREATE ACCOUNT
+          <span className={styles.floatingCreatePlus} aria-hidden="true">+</span>
+          <span>CREATE ACCOUNT</span>
         </button>
       )}
 

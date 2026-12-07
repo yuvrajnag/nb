@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useArena } from '../context/ArenaContext';
 import { useAuth } from '../context/AuthContext';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { getSupabaseClient } from '../lib/supabase';
+import { validatePlatoProfileUrl } from '../utils/platoValidation';
 import { ChamferBox } from '../components/ui/ChamferBox';
 import { ChamferButton } from '../components/ui/ChamferButton';
 import { SquareAvatar } from '../components/ui/Icons';
@@ -19,32 +20,72 @@ interface NotificationRow {
   created_at: string;
 }
 
+const EXPORT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
 export function AccountPage() {
   const isDesktop = useIsDesktop();
   const { data } = useArena();
   const { user, openConnectModal, signOut } = useAuth();
   const [notifications, setNotifications] = useState<NotificationRow[]>([]);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const [errorNotice, setErrorNotice] = useState<string | null>(null);
+
+  // Export data anti-spam state (1 export request per 24h)
+  const [exportLockedUntil, setExportLockedUntil] = useState<number>(0);
+  const [exporting, setExporting] = useState(false);
+
+  // Direct account deletion modal/panel state (NO ticket — confirm + re-verify Plato link)
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePlatoLink, setDeletePlatoLink] = useState('');
+  const [deleteAck, setDeleteAck] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (!user?.id) return;
+    try {
+      const saved = Number(window.localStorage.getItem(`nb_export_lock_${user.id}`) || '0');
+      if (saved > Date.now()) setExportLockedUntil(saved);
+    } catch {
+      // ignore storage errors
+    }
+
     let active = true;
     const supabase = getSupabaseClient();
-    if (!supabase || !user?.id) return;
-    void supabase
-      .from('notifications')
-      .select('id, category, title, body, is_read, created_at')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(12)
-      .then(({ data: rows }) => {
-        if (active && rows) setNotifications(rows as NotificationRow[]);
-      });
+    if (!supabase) return;
+
+    void Promise.all([
+      supabase
+        .from('notifications')
+        .select('id, category, title, body, is_read, created_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(12),
+      supabase
+        .from('tickets')
+        .select('created_at, status')
+        .eq('user_id', user.id)
+        .eq('category_slug', 'account-help')
+        .ilike('subject', '%Data Export%')
+        .order('created_at', { ascending: false })
+        .limit(1),
+    ]).then(([notifRes, expRes]) => {
+      if (!active) return;
+      if (notifRes.data) setNotifications(notifRes.data as NotificationRow[]);
+      const latestExp = expRes.data?.[0];
+      if (latestExp?.created_at) {
+        const ts = new Date(latestExp.created_at).getTime() + EXPORT_COOLDOWN_MS;
+        if (ts > Date.now()) setExportLockedUntil(ts);
+      }
+    });
+
     return () => {
       active = false;
     };
   }, [user?.id]);
 
   if (!user) return null;
+
+  const isExportLocked = exportLockedUntil > Date.now();
 
   const markAllRead = async () => {
     const supabase = getSupabaseClient();
@@ -57,26 +98,108 @@ export function AccountPage() {
     setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
   };
 
-  const requestPrivacyAction = async (kind: 'export' | 'delete') => {
-    const supabase = getSupabaseClient();
-    if (!supabase) {
-      setStatusNotice('Connect Supabase to submit account privacy requests.');
+  const handleExportData = async () => {
+    setErrorNotice(null);
+    setStatusNotice(null);
+
+    if (isExportLocked) {
+      setErrorNotice('You already exported/requested your data within the last 24 hours.');
       return;
     }
-    const code = `NB-ACC-${Math.floor(10000 + Math.random() * 90000)}`;
-    const { error } = await supabase.from('tickets').insert({
-      ticket_code: code,
-      category_slug: 'account-help',
-      user_id: user.id,
-      subject: kind === 'export' ? 'Personal Data Export Request' : 'Account Deletion Request',
-      form_answers: { requestType: kind },
-      status: 'OPEN',
-    });
-    setStatusNotice(
-      error
-        ? error.message
-        : `Privacy request submitted (${code}). Track updates in My Tickets.`,
-    );
+
+    setExporting(true);
+    try {
+      // Instant client-side personal account JSON download (zero ticket spam!)
+      const exportPayload = {
+        exportedAt: new Date().toISOString(),
+        account: {
+          id: user.id,
+          publicDisplayName: user.publicDisplayName,
+          platoHandle: user.platoHandle,
+          role: user.role,
+          level: user.isLinkedMember ? (user.level ?? 1) : null,
+          xp: user.xp,
+          rankTitle: user.rankTitle,
+          status: user.accountStatus,
+        },
+        wallet: {
+          coinsBalance: data.wallet.coinsBalance,
+          pipsBalance: data.wallet.pipsBalance,
+          pendingCoins: data.wallet.pendingCoins,
+          pendingPips: data.wallet.pendingPips,
+          deliveredCoins: data.wallet.deliveredCoins,
+          deliveredPips: data.wallet.deliveredPips,
+          entitlementsCount: data.wallet.entitlements.length,
+        },
+        notificationsCount: notifications.length,
+      };
+
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nova-blaze-data-${user.publicDisplayName.toLowerCase()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const lockUntil = Date.now() + EXPORT_COOLDOWN_MS;
+      setExportLockedUntil(lockUntil);
+      try {
+        window.localStorage.setItem(`nb_export_lock_${user.id}`, String(lockUntil));
+      } catch {
+        // ignore
+      }
+      setStatusNotice('Your NOVA BLAZE account data JSON has been downloaded (1 export per 24h).');
+    } catch {
+      setErrorNotice('Unable to generate data export right now. Please try again later.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleConfirmDeleteAccount = async (e: FormEvent) => {
+    e.preventDefault();
+    setErrorNotice(null);
+    setStatusNotice(null);
+
+    if (!deleteAck) {
+      setErrorNotice('Please tick the confirmation box to proceed with account deletion.');
+      return;
+    }
+
+    // Linked users must re-submit a valid Plato friend link before deletion
+    if (user.isLinkedMember) {
+      const check = validatePlatoProfileUrl(deletePlatoLink);
+      if (!check.valid) {
+        setErrorNotice(
+          'Please paste your valid Plato friend link (https://platoapp.com/link/...) to confirm deletion.',
+        );
+        return;
+      }
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setErrorNotice('Backend connection is required to delete your account.');
+      return;
+    }
+
+    setDeleting(true);
+    try {
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) {
+        setErrorNotice(error.message || 'Unable to delete account right now.');
+        return;
+      }
+      setDeleteOpen(false);
+      await signOut();
+    } catch (err) {
+      setErrorNotice(err instanceof Error ? err.message : 'Unable to delete account right now.');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -208,25 +331,36 @@ export function AccountPage() {
           <span style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#74AEF8' }}>
             PRIVACY &amp; ACCOUNT CONTROLS
           </span>
+
           {statusNotice && (
             <p style={{ color: '#74AEF8', fontSize: 13.5, margin: 0 }} role="status">
               {statusNotice}
             </p>
           )}
+          {errorNotice && (
+            <p style={{ color: '#fca5a5', fontSize: 13.5, margin: 0 }} role="alert">
+              {errorNotice}
+            </p>
+          )}
+
           <div style={{ display: 'grid', gap: 10, gridTemplateColumns: isDesktop ? 'repeat(3, minmax(0, 1fr))' : '1fr' }}>
             <ChamferButton
               variant="chip"
+              disabled={isExportLocked || exporting}
               style={{ width: '100%', fontSize: 11.5 }}
-              onClick={() => void requestPrivacyAction('export')}
+              onClick={() => void handleExportData()}
             >
-              EXPORT DATA
+              {isExportLocked ? 'EXPORTED (24H LIMIT)' : exporting ? 'EXPORTING...' : 'EXPORT DATA'}
             </ChamferButton>
             <ChamferButton
               variant="chip"
               style={{ width: '100%', fontSize: 11.5 }}
-              onClick={() => void requestPrivacyAction('delete')}
+              onClick={() => {
+                setDeleteOpen((v) => !v);
+                setErrorNotice(null);
+              }}
             >
-              DELETE ACCOUNT
+              {deleteOpen ? 'CANCEL DELETE' : 'DELETE ACCOUNT'}
             </ChamferButton>
             <ChamferButton
               variant="outline"
@@ -236,6 +370,75 @@ export function AccountPage() {
               SIGN OUT
             </ChamferButton>
           </div>
+
+          {/* Direct Account Deletion Panel — NO ticket required! */}
+          {deleteOpen && (
+            <form
+              onSubmit={(e) => void handleConfirmDeleteAccount(e)}
+              style={{
+                marginTop: 8,
+                padding: 16,
+                border: '1px solid rgba(239, 68, 68, 0.5)',
+                background: 'rgba(127, 29, 29, 0.16)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 12,
+              }}
+            >
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 12, color: '#fca5a5', letterSpacing: '0.1em' }}>
+                CONFIRM DIRECT ACCOUNT DELETION
+              </strong>
+              <p style={{ fontSize: 13, color: '#fecaca', margin: 0, lineHeight: 1.45 }}>
+                This immediately deletes your NOVA BLAZE profile, unlinks your Plato ID, and signs you out — no ticket needed.
+                {user.isLinkedMember && ' Paste your Plato friend link below to confirm.'}
+              </p>
+
+              {user.isLinkedMember && (
+                <input
+                  type="url"
+                  value={deletePlatoLink}
+                  onChange={(e) => setDeletePlatoLink(e.target.value)}
+                  placeholder="Paste your Plato friend link (https://platoapp.com/link/...)"
+                  aria-label="Confirm Plato friend link for account deletion"
+                  style={{
+                    width: '100%',
+                    padding: '10px 12px',
+                    background: 'rgba(1, 6, 21, 0.9)',
+                    border: '1px solid rgba(239, 68, 68, 0.55)',
+                    color: '#f4f6ff',
+                    fontSize: 13.5,
+                  }}
+                />
+              )}
+
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#fecaca', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={deleteAck}
+                  onChange={(e) => setDeleteAck(e.target.checked)}
+                />
+                <span>I confirm I want to delete my NOVA BLAZE account right now.</span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={deleting}
+                style={{
+                  padding: '10px 16px',
+                  background: '#ef4444',
+                  color: '#fff',
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 800,
+                  fontSize: 11.5,
+                  letterSpacing: '0.1em',
+                  cursor: deleting ? 'wait' : 'pointer',
+                  alignSelf: 'flex-start',
+                }}
+              >
+                {deleting ? 'DELETING ACCOUNT...' : 'CONFIRM DELETE ACCOUNT'}
+              </button>
+            </form>
+          )}
         </div>
       </ChamferBox>
     </div>

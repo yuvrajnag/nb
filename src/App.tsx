@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
-import { NavigationProgressBar, RouteLoader } from './components/ui/RouteLoader';
+import { RouteLoader } from './components/ui/RouteLoader';
 import { ArenaProvider } from './context/ArenaContext';
 import { AuthProvider, useAuth, type AuthUser } from './context/AuthContext';
 import { HomePage } from './pages/HomePage';
@@ -83,7 +83,6 @@ export function ArenaRoutes() {
 
   return (
     <AppShell>
-      <NavigationProgressBar />
       <Suspense fallback={<RouteLoader />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
