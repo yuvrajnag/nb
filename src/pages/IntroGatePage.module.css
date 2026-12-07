@@ -84,53 +84,23 @@
   animation: nbScanSweep 10s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Glowing curved planetary horizon rising from the bottom */
+/* Cinematic Deep-Space Planetary Horizon SVG container */
 .planetWrap {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
-  width: max(150vw, 1100px);
-  height: clamp(190px, 27vh, 300px);
-  transform: translateX(-50%);
+  height: clamp(200px, 31vh, 330px);
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
 }
 
-.planetGlow {
-  position: absolute;
-  left: 50%;
-  top: 18px;
+.planetSvg {
+  display: block;
   width: 100%;
-  height: 980px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(116, 174, 248, 0.52) 0%,
-    rgba(52, 116, 247, 0.28) 12%,
-    rgba(12, 34, 112, 0.08) 32%,
-    transparent 52%
-  );
-  filter: blur(18px);
-}
-
-.planetBody {
-  position: absolute;
-  left: 50%;
-  top: 38px;
-  width: 100%;
-  height: 1120px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 50% 2%, rgba(164, 214, 255, 0.88) 0%, rgba(52, 116, 247, 0.42) 6%, rgba(8, 22, 68, 0.92) 18%, #010513 38%);
-  border-top: 2px solid rgba(154, 212, 255, 0.85);
-  box-shadow:
-    0 -4px 24px rgba(116, 174, 248, 0.65),
-    0 -14px 60px rgba(52, 116, 247, 0.42),
-    inset 0 10px 36px rgba(116, 174, 248, 0.34);
-  animation: nbHorizonPulse 6s ease-in-out infinite;
+  height: 100%;
+  animation: nbHorizonPulse 7s ease-in-out infinite;
 }
 
 /* Top bar matching mockup: [Crest | NOVA BLAZE]  ...  [ PRIVACY  TERMS ] */
@@ -727,8 +697,8 @@
 }
 
 @keyframes nbHorizonPulse {
-  0%, 100% { box-shadow: 0 -4px 24px rgba(116, 174, 248, 0.62), 0 -14px 58px rgba(52, 116, 247, 0.4), inset 0 10px 36px rgba(116, 174, 248, 0.32); }
-  50% { box-shadow: 0 -6px 32px rgba(146, 206, 255, 0.82), 0 -18px 72px rgba(52, 116, 247, 0.56), inset 0 12px 42px rgba(116, 174, 248, 0.42); }
+  0%, 100% { filter: drop-shadow(0 -2px 18px rgba(52, 116, 247, 0.32)); opacity: 0.94; }
+  50% { filter: drop-shadow(0 -6px 28px rgba(116, 174, 248, 0.56)); opacity: 1; }
 }
 
 @keyframes nbScanSweep {
@@ -742,7 +712,7 @@
   .orbitOuter,
   .orbitInner,
   .crestCore,
-  .planetBody,
+  .planetSvg,
   .scanLine,
   .reveal1,
   .reveal2,

@@ -58,9 +58,9 @@
   --wallet-gradient: linear-gradient(140deg, #151B6D 0%, #060C37 46%, #010615 74%, #09124D 100%);
   --wallet-chip: linear-gradient(135deg, #C4C9FB 0%, #4E4BDD 35%, #74AEF8 70%, #2144D2 100%);
 
-  /* Typography */
+  /* Typography: Orbitron for UI/headings/buttons, Sansation for subtext/body */
   --font-display: 'Orbitron', sans-serif;
-  --font-body: 'Rajdhani', sans-serif;
+  --font-body: 'Sansation', 'Rajdhani', sans-serif;
 
   /* Proportional unit scales */
   --ps: calc(min(100vw, 560px) / 1013);

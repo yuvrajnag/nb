@@ -184,7 +184,7 @@ export function PhoneBottomHud() {
         </div>
       </div>
 
-      {/* Prominent Floating CREATE ACCOUNT button on mobile for Watchers */}
+      {/* Sleek Dark-Glass Neon Floating CREATE ACCOUNT CTA on mobile for Watchers */}
       {!isLinked && (
         <button
           type="button"
@@ -192,8 +192,17 @@ export function PhoneBottomHud() {
           onClick={() => openConnectModal('connect')}
           aria-label="Create account"
         >
-          <span className={styles.floatingCreatePlus} aria-hidden="true">+</span>
-          <span>CREATE ACCOUNT</span>
+          <span className={styles.floatingCreateRim} aria-hidden="true" />
+          <span className={styles.floatingCreateTopFlare} aria-hidden="true" />
+          <span className={styles.floatingCreateContent}>
+            <svg viewBox="0 0 24 24" fill="none" className={styles.floatingCreateIcon} aria-hidden="true">
+              <circle cx="10" cy="8" r="3.5" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M3.5 19c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M18.5 8v5M16 10.5h5" stroke="#96cbff" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span>CREATE ACCOUNT</span>
+            <span className={styles.floatingCreateArrow} aria-hidden="true">&raquo;</span>
+          </span>
         </button>
       )}
 

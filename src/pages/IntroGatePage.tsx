@@ -38,10 +38,101 @@ export function IntroGatePage() {
       <div className={styles.beamRight} aria-hidden="true" />
       <div className={styles.scanLine} aria-hidden="true" />
 
-      {/* Glowing planetary horizon rising cleanly from bottom */}
+      {/* Cinematic Deep-Space Planetary Horizon SVG with atmospheric nebula & optical apex flare */}
       <div className={styles.planetWrap} aria-hidden="true">
-        <div className={styles.planetGlow} />
-        <div className={styles.planetBody} />
+        <svg
+          viewBox="0 0 1440 360"
+          preserveAspectRatio="xMidYMax slice"
+          className={styles.planetSvg}
+          fill="none"
+        >
+          <defs>
+            <radialGradient id="nbAtmosCorona" cx="50%" cy="18%" r="55%">
+              <stop offset="0%" stopColor="#A6DCFF" stopOpacity="0.65" />
+              <stop offset="22%" stopColor="#3B82F6" stopOpacity="0.34" />
+              <stop offset="52%" stopColor="#1D4ED8" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#01040D" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="nbPlanetSurface" cx="50%" cy="6%" r="72%">
+              <stop offset="0%" stopColor="#1E4FB8" stopOpacity="0.88" />
+              <stop offset="18%" stopColor="#0C2366" stopOpacity="0.96" />
+              <stop offset="48%" stopColor="#040C29" stopOpacity="1" />
+              <stop offset="100%" stopColor="#01040D" stopOpacity="1" />
+            </radialGradient>
+            <linearGradient id="nbRimLaser" x1="12%" y1="0%" x2="88%" y2="0%">
+              <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0" />
+              <stop offset="22%" stopColor="#3474F7" stopOpacity="0.65" />
+              <stop offset="46%" stopColor="#B8E4FF" stopOpacity="0.98" />
+              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="54%" stopColor="#B8E4FF" stopOpacity="0.98" />
+              <stop offset="78%" stopColor="#3474F7" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="nbCloudBand1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
+              <stop offset="35%" stopColor="#93C5FD" stopOpacity="0.22" />
+              <stop offset="65%" stopColor="#3B82F6" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="nbCloudBand2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
+              <stop offset="50%" stopColor="#BAE6FD" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+            </linearGradient>
+            <filter id="nbSoftBlur" x="-15%" y="-25%" width="130%" height="150%">
+              <feGaussianBlur stdDeviation="14" />
+            </filter>
+            <filter id="nbRimBlur" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+            <clipPath id="nbPlanetClip">
+              <path d="M-120 360 Q720 62 1560 360 Z" />
+            </clipPath>
+          </defs>
+
+          {/* Outer atmospheric bloom above the planet curve */}
+          <ellipse cx="720" cy="215" rx="680" ry="155" fill="url(#nbAtmosCorona)" filter="url(#nbSoftBlur)" />
+
+          {/* Faint upper orbital telemetry arc */}
+          <path
+            d="M190 250 Q720 112 1250 250"
+            stroke="rgba(116, 174, 248, 0.22)"
+            strokeWidth="1"
+            strokeDasharray="4 10"
+          />
+
+          {/* Main planetary silhouette */}
+          <path d="M-120 360 Q720 62 1560 360 Z" fill="url(#nbPlanetSurface)" />
+
+          {/* Curved volumetric nebula / cloud wisps clipped cleanly to the planet surface */}
+          <g clipPath="url(#nbPlanetClip)">
+            <path
+              d="M80 286 Q560 154 1140 248 Q1280 272 1420 315 L1420 360 L80 360 Z"
+              fill="url(#nbCloudBand1)"
+              filter="url(#nbSoftBlur)"
+            />
+            <path
+              d="M240 264 Q720 176 1210 268"
+              stroke="url(#nbCloudBand2)"
+              strokeWidth="18"
+              filter="url(#nbSoftBlur)"
+            />
+            <path
+              d="M360 310 Q720 225 1090 308"
+              stroke="rgba(96, 165, 250, 0.14)"
+              strokeWidth="10"
+              filter="url(#nbSoftBlur)"
+            />
+          </g>
+
+          {/* Soft atmospheric halo + razor-sharp luminous limb */}
+          <path d="M-60 342 Q720 68 1500 342" stroke="url(#nbRimLaser)" strokeWidth="7" filter="url(#nbRimBlur)" />
+          <path d="M-60 342 Q720 68 1500 342" stroke="url(#nbRimLaser)" strokeWidth="2" />
+
+          {/* Optical apex flare sitting precisely on the illuminated horizon crest */}
+          <ellipse cx="720" cy="205" rx="160" ry="8" fill="url(#nbRimLaser)" filter="url(#nbRimBlur)" opacity="0.9" />
+          <ellipse cx="720" cy="205" rx="54" ry="2.2" fill="#FFFFFF" opacity="0.95" />
+        </svg>
       </div>
 
       {/* Top HUD Bar */}

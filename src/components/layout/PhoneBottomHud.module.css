@@ -43,51 +43,93 @@
   color: var(--text);
 }
 
-/* Prominent floating CREATE ACCOUNT CTA for mobile Watchers — follows as user scrolls */
+/* Sleek Dark-Glass Obsidian + Neon Rim Floating CREATE ACCOUNT CTA for mobile Watchers */
 .floatingCreateBtn {
   position: absolute;
   right: calc(24 * var(--p));
-  bottom: calc(222 * var(--p));
+  bottom: calc(224 * var(--p));
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(52, 116, 247, 0.72) 0%,
+    rgba(164, 214, 255, 0.98) 50%,
+    rgba(52, 116, 247, 0.72) 100%
+  );
+  clip-path: polygon(
+    calc(18 * var(--p)) 0,
+    calc(100% - calc(18 * var(--p))) 0,
+    100% calc(18 * var(--p)),
+    100% calc(100% - calc(18 * var(--p))),
+    calc(100% - calc(18 * var(--p))) 100%,
+    calc(18 * var(--p)) 100%,
+    0 calc(100% - calc(18 * var(--p))),
+    0 calc(18 * var(--p))
+  );
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(1, 6, 21, 0.85),
+    0 0 22px rgba(52, 116, 247, 0.42);
+  animation: nbCreatePulse 3s ease-in-out infinite;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.floatingCreateRim {
+  position: absolute;
+  inset: 1.5px;
+  background: linear-gradient(180deg, #071645 0%, #030a24 56%, #081c56 100%);
+  clip-path: polygon(
+    calc(17 * var(--p)) 0,
+    calc(100% - calc(17 * var(--p))) 0,
+    100% calc(17 * var(--p)),
+    100% calc(100% - calc(17 * var(--p))),
+    calc(100% - calc(17 * var(--p))) 100%,
+    calc(17 * var(--p)) 100%,
+    0 calc(100% - calc(17 * var(--p))),
+    0 calc(17 * var(--p))
+  );
+  pointer-events: none;
+}
+
+.floatingCreateTopFlare {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cfe9ff, transparent);
+  box-shadow: 0 0 10px #74aef8;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floatingCreateContent {
+  position: relative;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: calc(14 * var(--p));
-  padding: calc(26 * var(--p)) calc(42 * var(--p));
-  background: linear-gradient(135deg, #1b3cc7 0%, #3474f7 55%, #5b98ff 100%);
-  color: #f4f6ff;
-  border: 2px solid #96cbff;
+  padding: calc(20 * var(--p)) calc(32 * var(--p));
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: calc(26 * var(--p));
-  letter-spacing: calc(1.5 * var(--p));
+  font-weight: 700;
+  font-size: calc(23 * var(--p));
+  letter-spacing: calc(1.8 * var(--p));
+  color: #f4f6ff;
   line-height: 1;
   white-space: nowrap;
-  pointer-events: auto;
-  cursor: pointer;
-  clip-path: polygon(
-    0 0,
-    calc(100% - calc(20 * var(--p))) 0,
-    100% calc(20 * var(--p)),
-    100% 100%,
-    calc(20 * var(--p)) 100%,
-    0 calc(100% - calc(20 * var(--p)))
-  );
-  box-shadow:
-    0 10px 28px rgba(52, 116, 247, 0.58),
-    0 0 22px rgba(116, 174, 248, 0.42);
-  animation: nbCreatePulse 2.6s ease-in-out infinite;
-  transition: transform 140ms ease, filter 140ms ease;
 }
 
-.floatingCreatePlus {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: calc(34 * var(--p));
-  height: calc(34 * var(--p));
-  background: rgba(1, 6, 21, 0.35);
-  border: 1px solid rgba(244, 246, 255, 0.65);
-  font-size: calc(24 * var(--p));
-  line-height: 1;
+.floatingCreateIcon {
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  color: #74aef8;
+  flex-shrink: 0;
+}
+
+.floatingCreateArrow {
+  font-size: calc(26 * var(--p));
+  color: #96cbff;
 }
 
 .floatingCreateBtn:active {
@@ -95,8 +137,8 @@
 }
 
 @keyframes nbCreatePulse {
-  0%, 100% { box-shadow: 0 10px 26px rgba(52, 116, 247, 0.52), 0 0 18px rgba(116, 174, 248, 0.36); }
-  50% { box-shadow: 0 12px 34px rgba(74, 148, 255, 0.78), 0 0 30px rgba(146, 206, 255, 0.6); }
+  0%, 100% { box-shadow: 0 10px 26px rgba(1, 6, 21, 0.85), 0 0 18px rgba(52, 116, 247, 0.36); }
+  50% { box-shadow: 0 12px 32px rgba(1, 6, 21, 0.88), 0 0 28px rgba(116, 174, 248, 0.62); }
 }
 
 /* Transparent text trigger fitted directly inside the original SVG bottom-right wing */

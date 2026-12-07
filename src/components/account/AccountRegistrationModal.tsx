@@ -192,8 +192,8 @@ export function AccountRegistrationModal() {
               {submitting
                 ? 'CONNECTING...'
                 : isRefresh
-                  ? 'UPDATE ACCOUNT'
-                  : 'CONNECT PLATO'}
+                  ? 'SAVE CHANGES'
+                  : 'CONTINUE'}
             </ChamferButton>
           </form>
         </ChamferBox>

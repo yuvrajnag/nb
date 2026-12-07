@@ -144,33 +144,36 @@
 }
 
 .accountBtn {
-  height: calc(46 * var(--d));
+  height: calc(44 * var(--d));
   padding: 0 calc(20 * var(--d));
-  background: linear-gradient(135deg, #2450de 0%, #3474f7 60%, #5b98ff 100%);
+  background: linear-gradient(180deg, #071645 0%, #030a24 56%, #081c56 100%);
   color: #f4f6ff;
-  border: 1px solid #96cbff;
+  border: 1.5px solid #74aef8;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: calc(13.5 * var(--d));
-  letter-spacing: calc(1 * var(--d));
+  font-weight: 700;
+  font-size: calc(12.5 * var(--d));
+  letter-spacing: calc(1.4 * var(--d));
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(52, 116, 247, 0.45);
+  box-shadow: 0 0 16px rgba(52, 116, 247, 0.35), inset 0 1px 0 rgba(198, 232, 255, 0.45);
   clip-path: polygon(
-    0 0,
+    calc(10 * var(--d)) 0,
     calc(100% - calc(10 * var(--d))) 0,
     100% calc(10 * var(--d)),
-    100% 100%,
+    100% calc(100% - calc(10 * var(--d))),
+    calc(100% - calc(10 * var(--d))) 100%,
     calc(10 * var(--d)) 100%,
-    0 calc(100% - calc(10 * var(--d)))
+    0 calc(100% - calc(10 * var(--d))),
+    0 calc(10 * var(--d))
   );
-  transition: transform var(--dur-fast) var(--ease-ui), filter var(--dur-fast) var(--ease-ui);
+  transition: transform var(--dur-fast) var(--ease-ui), box-shadow var(--dur-fast) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
 }
 
 .accountBtn:hover {
   transform: translate3d(0, -1px, 0);
-  filter: brightness(1.08);
+  border-color: #c7e5ff;
+  box-shadow: 0 4px 22px rgba(116, 174, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .accountBtnVerified {

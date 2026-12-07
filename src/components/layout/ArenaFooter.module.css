@@ -1,9 +1,9 @@
 .footer {
   margin-top: 28px;
-  padding-bottom: 18px;
+  padding-bottom: 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .desktop {
@@ -12,9 +12,9 @@
 
 .arcadeCard {
   position: relative;
-  border: 1.5px solid rgba(52, 116, 247, 0.45);
-  background: linear-gradient(160deg, rgba(6, 15, 48, 0.9) 0%, rgba(1, 6, 21, 0.96) 100%);
-  padding: 14px;
+  border: 1.5px solid rgba(52, 116, 247, 0.5);
+  background: linear-gradient(160deg, rgba(6, 15, 48, 0.92) 0%, rgba(1, 6, 21, 0.98) 100%);
+  padding: 16px 14px 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -26,7 +26,30 @@
     0 100%,
     0 14px
   );
-  box-shadow: 0 12px 34px rgba(1, 6, 21, 0.72);
+  box-shadow: 0 14px 38px rgba(1, 6, 21, 0.78), 0 0 24px rgba(52, 116, 247, 0.14);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.arcadeOverdrive {
+  border-color: #96cbff;
+  box-shadow: 0 14px 40px rgba(1, 6, 21, 0.8), 0 0 34px rgba(116, 174, 248, 0.45);
+}
+
+.timerRail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(52, 116, 247, 0.16);
+  overflow: hidden;
+}
+
+.timerFill {
+  height: 100%;
+  background: linear-gradient(90deg, #2144d2 0%, #3474f7 55%, #b8e4ff 100%);
+  box-shadow: 0 0 10px #74aef8;
+  transition: width 300ms linear;
 }
 
 .arcadeHeader {
@@ -54,46 +77,54 @@
 .arcadeTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: #f4f6ff;
 }
 
 .statsRow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .statBox {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 52px;
-  padding: 4px 8px;
-  background: rgba(1, 6, 21, 0.85);
-  border: 1px solid rgba(52, 116, 247, 0.35);
+  min-width: 48px;
+  padding: 4px 7px;
+  background: rgba(1, 6, 21, 0.88);
+  border: 1px solid rgba(52, 116, 247, 0.36);
 }
 
 .statLabel {
   font-family: var(--font-display);
-  font-size: 8px;
+  font-size: 7.5px;
   letter-spacing: 0.12em;
   color: var(--muted);
 }
 
 .statVal {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #f4f6ff;
   font-variant-numeric: tabular-nums;
 }
 
+.statCombo {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  color: #96cbff;
+  font-variant-numeric: tabular-nums;
+}
+
 .statBest {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: #74aef8;
   font-variant-numeric: tabular-nums;
@@ -101,46 +132,81 @@
 
 .arena {
   position: relative;
-  height: 152px;
-  background: radial-gradient(circle at 50% 50%, rgba(33, 68, 210, 0.22) 0%, rgba(1, 6, 21, 0.96) 76%);
-  border: 1px solid rgba(116, 174, 248, 0.32);
+  height: 174px;
+  background: radial-gradient(circle at 50% 50%, rgba(33, 68, 210, 0.28) 0%, rgba(1, 6, 21, 0.98) 76%);
+  border: 1px solid rgba(116, 174, 248, 0.36);
   overflow: hidden;
   user-select: none;
+  cursor: crosshair;
 }
 
 .arenaGrid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(116, 174, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 174, 248, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(116, 174, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 174, 248, 0.09) 1px, transparent 1px);
   background-size: 24px 24px;
   pointer-events: none;
 }
 
+.radarSweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(52, 116, 247, 0.24) 0deg, transparent 72deg, transparent 360deg);
+  pointer-events: none;
+  animation: nbRadarSpin 4.5s linear infinite;
+}
+
 .quipBubble {
   position: absolute;
-  top: 8px;
+  top: 9px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 3px 10px;
-  background: rgba(5, 14, 48, 0.9);
-  border: 1px solid rgba(116, 174, 248, 0.45);
+  padding: 4px 12px;
+  background: rgba(5, 14, 48, 0.92);
+  border: 1px solid rgba(116, 174, 248, 0.5);
   font-family: var(--font-display);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #96cbff;
+  color: #b8e4ff;
   white-space: nowrap;
   z-index: 3;
   pointer-events: none;
 }
 
+.hitPopup {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #96cbff;
+  text-shadow: 0 0 10px rgba(52, 116, 247, 0.9);
+  pointer-events: none;
+  z-index: 6;
+  animation: nbPopupFloat 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hitPopupSuper {
+  font-size: 15px;
+  color: #ffffff;
+  text-shadow: 0 0 14px #74aef8, 0 0 26px #3474f7;
+}
+
 .zenoTarget {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 58px;
-  height: 58px;
+  width: 62px;
+  height: 62px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -148,124 +214,121 @@
   border: none;
   cursor: pointer;
   z-index: 4;
-  transition: left 210ms cubic-bezier(0.16, 1, 0.3, 1), top 210ms cubic-bezier(0.16, 1, 0.3, 1), transform 110ms ease;
+  transition: left 190ms cubic-bezier(0.16, 1, 0.3, 1), top 190ms cubic-bezier(0.16, 1, 0.3, 1), transform 100ms ease;
 }
 
 .zenoTarget:active {
-  transform: translate(-50%, -50%) scale(0.86);
+  transform: translate(-50%, -50%) scale(0.84);
 }
 
 .zenoActive {
-  filter: drop-shadow(0 0 14px rgba(116, 174, 248, 0.85));
+  filter: drop-shadow(0 0 14px rgba(116, 174, 248, 0.9));
+}
+
+.zenoSuper {
+  filter: drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 28px #74aef8);
+  transform: translate(-50%, -50%) scale(1.14);
 }
 
 .zenoIcon {
-  width: 52px;
+  width: 54px;
   height: auto;
   display: block;
 }
 
 .hitRing {
   position: absolute;
-  inset: -8px;
+  inset: -10px;
   border-radius: 50%;
-  border: 2px solid #96cbff;
+  border: 2px solid #b8e4ff;
+  box-shadow: 0 0 14px #3474f7;
   pointer-events: none;
   animation: nbHitBurst 360ms ease-out forwards;
 }
 
 .playOverlayBtn {
   position: absolute;
-  bottom: 10px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
-  padding: 7px 14px;
-  background: linear-gradient(135deg, #2144d2 0%, #3474f7 100%);
-  border: 1px solid #96cbff;
+  padding: 9px 18px;
+  background: linear-gradient(180deg, #071645 0%, #030a24 55%, #081c56 100%);
+  border: 1.5px solid #96cbff;
   color: #f4f6ff;
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(52, 116, 247, 0.45);
+  box-shadow: 0 4px 20px rgba(52, 116, 247, 0.45);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
 }
 
+.playOverlayBtn:hover {
+  border-color: #ffffff;
+  box-shadow: 0 4px 26px rgba(116, 174, 248, 0.72);
+}
+
+/* Clean minimal footer: NOVA BLAZE + PRIVACY · TERMS */
 .bottomBar {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   text-align: center;
-}
-
-.ticksRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: min(360px, 88%);
-}
-
-.hairline {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(116, 174, 248, 0.38), transparent);
-}
-
-.ticks {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: #74aef8;
-}
-
-.metaRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  padding-top: 4px;
 }
 
 .brandCopy {
   font-family: var(--font-display);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: rgba(244, 246, 255, 0.85);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #f4f6ff;
 }
 
 .legalLinks {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+.dot {
+  color: rgba(116, 174, 248, 0.45);
 }
 
 .legalLink {
   font-family: var(--font-display);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: #74aef8;
+  transition: color 150ms ease;
 }
 
 .legalLink:hover {
   color: #f4f6ff;
 }
 
-.signature {
-  font-family: var(--font-display);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: rgba(196, 201, 251, 0.52);
+@keyframes nbHitBurst {
+  0% { transform: scale(0.65); opacity: 1; }
+  100% { transform: scale(1.75); opacity: 0; }
 }
 
-@keyframes nbHitBurst {
-  0% { transform: scale(0.7); opacity: 1; }
-  100% { transform: scale(1.65); opacity: 0; }
+@keyframes nbPopupFloat {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 1; }
+  100% { transform: translate(-50%, -170%) scale(1.15); opacity: 0; }
+}
+
+@keyframes nbRadarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radarSweep {
+    animation: none;
+  }
 }

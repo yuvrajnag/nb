@@ -105,7 +105,7 @@ describe('Nova Blaze — Production Platform Verification', () => {
     expect(dialog).toBeInTheDocument();
     expect(within(dialog).getByText('Google account connected.')).toBeInTheDocument();
     expect(within(dialog).getByPlaceholderText(/Paste your Plato friend link/i)).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: 'CONNECT PLATO' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'CONTINUE' })).toBeInTheDocument();
     expect(within(dialog).queryByText(/STEP 1/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Sign out/i })).not.toBeInTheDocument();
   });
